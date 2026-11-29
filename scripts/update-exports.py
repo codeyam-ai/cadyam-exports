@@ -889,7 +889,7 @@ main {{
     <p class="eyebrow">CadYam gallery</p>
     <h1>Made with CadYam</h1>
     <p class="lede">Jewellery, airships, gardens, garments, furniture and data stories, each designed in CadYam, many with an AI agent at the keyboard. Every piece opens right here in your browser: turn it, take it apart, walk through it.</p>
-    <p class="cta"><a class="button" href="https://codeyam.com/apps/cadyam">Download CadYam, free</a><span>macOS, Windows and Linux</span></p>
+    <p class="cta"><a class="button" href="https://codeyam.com/apps/cadyam">Learn more about CadYam: Download free</a><span>macOS, Windows and Linux</span></p>
   </div>
 </header>
 <main>
