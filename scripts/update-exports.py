@@ -412,13 +412,13 @@ PREFERRED_ORDER = [
     "hillside-vineyard-estate.html",
     "trees-exhibit.html",
     "tweed-sport-coat.html",
-    "nube-cloud-pavilion.html",
     "bikes-deck.html",
     "live-edge-coffee-table.html",
     "chalk-stripe-suit.html",
     "floral-dress.html",
     "luxuryhousepond.html",
     "american-economy-story.html",
+    "nube-cloud-pavilion.html",
 ]
 
 
