@@ -40,6 +40,15 @@ Static site hosting interactive 2D + 3D HTML drawings exported from CadYam.
 - **[Town Center](town-center.html)** — Landscape & Garden (Exported 5 November 2026)
 - **[The American Macro-Economy in 3D & Motion](american-economy-story.html)** — Data Stories (Exported 5 November 2026)
 
+## Rebuilding pages after CadYam improves
+
+`python3 scripts/rebuild-gallery.py` rebuilds every page listed in
+`sources/manifest.json` from its source with the current CadYam, gives each its
+title and the live page's extras, and writes a review page (live vs rebuilt at
+card size, and frames of the rebuilt page turning). Look at the review, then
+rerun with `--publish` and the stems you accept. Held pages (waiting on a CadYam
+fix) are skipped unless named or `--include-held`.
+
 ## Adding a New Export
 
 1. Copy the exported `.html` file into the repository root.
