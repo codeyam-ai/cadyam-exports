@@ -411,10 +411,10 @@ PREFERRED_ORDER = [
     # interleaved so the first screen shows the range.
     "aurora-bridal-set.html",
     "brass-zephyr-airship.html",
-    "meridian-pocket-watch.html",
     "shorai-an-tea-garden.html",
     "staunton-chess-set.html",
     "quake-explorer.html",
+    "meridian-pocket-watch.html",
     "gull-rock-lighthouse.html",
     "couture-evening-gown.html",
     "nadia-field-notes-before-after.html",
@@ -444,6 +444,17 @@ PREFERRED_ORDER = [
     "walnut-bookcase.html",
     "live-edge-coffee-table.html",
 ]
+
+
+# Pieces shown twice the size on the unfiltered index, and which side of the
+# grid each sits on: spaced down the page and alternating, so the big cards
+# break the grid up rather than stacking. The rest flow round them.
+FEATURED = {
+    "aurora-bridal-set.html": "left",
+    "meridian-pocket-watch.html": "right",
+    "ridgeline-house.html": "left",
+    "loon-lake-cabin.html": "right",
+}
 
 
 # Pages that stay published at their own URL (to share by link) but get no
@@ -603,8 +614,10 @@ def build_index():
         )
         cat = category_of(byline)
         seen_cats[cat[2]] = seen_cats.get(cat[2], (cat[1], 0))[0], seen_cats.get(cat[2], (cat[1], 0))[1] + 1
+        side = FEATURED.get(exp.name)
+        feature_cls = f" featured {side}" if side else ""
         items_html.append(
-            f"""    <li class="export-item" data-cat="{html.escape(cat[2])}">
+            f"""    <li class="export-item{feature_cls}" data-cat="{html.escape(cat[2])}">
       <a href="{html.escape(exp.name)}">
         {thumb_markup}
         <div class="export-body">
@@ -766,17 +779,20 @@ main {{
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  grid-auto-flow: dense;
 }}
 .export-item {{
   display: flex;
   min-width: 0;
 }}
-/* The first piece leads, twice the size. */
+/* Featured pieces show twice the size, alternating sides down the page. */
 @media (min-width: 981px) {{
-  .export-list:not(.filtered) .export-item:first-child {{ grid-column: span 2; grid-row: span 2; }}
-  .export-list:not(.filtered) .export-item:first-child .export-thumb {{ aspect-ratio: auto; flex: 1; min-height: 0; }}
-  .export-list:not(.filtered) .export-item:first-child .export-title {{ font-size: 19px; }}
-  .export-list:not(.filtered) .export-item:first-child .export-body {{ flex: 0 0 auto; }}
+  .export-list:not(.filtered) .export-item.featured {{ grid-row: span 2; }}
+  .export-list:not(.filtered) .export-item.featured.left {{ grid-column: 1 / span 2; }}
+  .export-list:not(.filtered) .export-item.featured.right {{ grid-column: 2 / span 2; }}
+  .export-list:not(.filtered) .export-item.featured .export-thumb {{ aspect-ratio: auto; flex: 1; min-height: 0; }}
+  .export-list:not(.filtered) .export-item.featured .export-title {{ font-size: 19px; }}
+  .export-list:not(.filtered) .export-item.featured .export-body {{ flex: 0 0 auto; }}
 }}
 .export-thumb {{ position: relative; }}
 .replay-badge {{

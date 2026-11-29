@@ -98,17 +98,20 @@ main {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  grid-auto-flow: dense;
 }
 .export-item {
   display: flex;
   min-width: 0;
 }
-/* The first piece leads, twice the size. */
+/* Featured pieces show twice the size, alternating sides down the page. */
 @media (min-width: 981px) {
-  .export-list:not(.filtered) .export-item:first-child { grid-column: span 2; grid-row: span 2; }
-  .export-list:not(.filtered) .export-item:first-child .export-thumb { aspect-ratio: auto; flex: 1; min-height: 0; }
-  .export-list:not(.filtered) .export-item:first-child .export-title { font-size: 19px; }
-  .export-list:not(.filtered) .export-item:first-child .export-body { flex: 0 0 auto; }
+  .export-list:not(.filtered) .export-item.featured { grid-row: span 2; }
+  .export-list:not(.filtered) .export-item.featured.left { grid-column: 1 / span 2; }
+  .export-list:not(.filtered) .export-item.featured.right { grid-column: 2 / span 2; }
+  .export-list:not(.filtered) .export-item.featured .export-thumb { aspect-ratio: auto; flex: 1; min-height: 0; }
+  .export-list:not(.filtered) .export-item.featured .export-title { font-size: 19px; }
+  .export-list:not(.filtered) .export-item.featured .export-body { flex: 0 0 auto; }
 }
 .export-thumb { position: relative; }
 .replay-badge {
@@ -273,7 +276,7 @@ main {
     <button class="chip" data-filter="laser-cnc-cutting" style="--c:#6b6b76" aria-pressed="false">Laser &amp; CNC Cutting <span>1</span></button>
   </nav>
   <ul class="export-list">
-    <li class="export-item" data-cat="objects">
+    <li class="export-item featured left" data-cat="objects">
       <a href="aurora-bridal-set.html">
         <div class="export-thumb"><img src="thumbnails/aurora-bridal-set.jpg?v=d29f073a" alt="The Aurora Bridal Set preview" loading="lazy"></div>
         <div class="export-body">
@@ -293,19 +296,6 @@ main {
           <div class="export-info">
             <span class="export-kind" style="--c:#7c4dff">3D Objects &amp; Jewellery</span>
             <h3 class="export-title">The Brass Zephyr — Steampunk Airship</h3>
-            <p class="export-meta">Forms · Exported 29 November 2026</p>
-          </div>
-          <span class="export-action">Open &rarr;</span>
-        </div>
-      </a>
-    </li>
-    <li class="export-item" data-cat="objects">
-      <a href="meridian-pocket-watch.html">
-        <div class="export-thumb"><img src="thumbnails/meridian-pocket-watch.jpg?v=1c3f45fb" alt="The Meridian Pocket Watch preview" loading="lazy"></div>
-        <div class="export-body">
-          <div class="export-info">
-            <span class="export-kind" style="--c:#7c4dff">3D Objects &amp; Jewellery</span>
-            <h3 class="export-title">The Meridian Pocket Watch</h3>
             <p class="export-meta">Forms · Exported 29 November 2026</p>
           </div>
           <span class="export-action">Open &rarr;</span>
@@ -346,6 +336,19 @@ main {
             <span class="export-kind" style="--c:#1c7ed6">Data Stories</span>
             <h3 class="export-title">The Restless Year</h3>
             <p class="export-meta">Data Stories · Exported 6 November 2026</p>
+          </div>
+          <span class="export-action">Open &rarr;</span>
+        </div>
+      </a>
+    </li>
+    <li class="export-item featured right" data-cat="objects">
+      <a href="meridian-pocket-watch.html">
+        <div class="export-thumb"><img src="thumbnails/meridian-pocket-watch.jpg?v=1c3f45fb" alt="The Meridian Pocket Watch preview" loading="lazy"></div>
+        <div class="export-body">
+          <div class="export-info">
+            <span class="export-kind" style="--c:#7c4dff">3D Objects &amp; Jewellery</span>
+            <h3 class="export-title">The Meridian Pocket Watch</h3>
+            <p class="export-meta">Forms · Exported 29 November 2026</p>
           </div>
           <span class="export-action">Open &rarr;</span>
         </div>
@@ -416,7 +419,7 @@ main {
         </div>
       </a>
     </li>
-    <li class="export-item" data-cat="architecture">
+    <li class="export-item featured left" data-cat="architecture">
       <a href="ridgeline-house.html">
         <div class="export-thumb"><img src="thumbnails/ridgeline-house.jpg?v=27a04fe2" alt="Ridgeline House — a modern two-storey home with a switchback stair, lap pool and hot tub preview" loading="lazy"></div>
         <div class="export-body">
@@ -520,7 +523,7 @@ main {
         </div>
       </a>
     </li>
-    <li class="export-item" data-cat="landscapes">
+    <li class="export-item featured right" data-cat="landscapes">
       <a href="loon-lake-cabin.html">
         <div class="export-thumb"><img src="thumbnails/loon-lake-cabin.jpg?v=e719b1db" alt="Loon Lake Cabin — walk in from the lake at dusk, up to the loft preview" loading="lazy"></div>
         <div class="export-body">
