@@ -201,6 +201,23 @@ def externalize_heavy_payload(export_path: Path, content: str) -> str:
     return updated
 
 
+def point_loading_picture_at_card(export_path: Path, content: str) -> str:
+    """Repoint the loading picture's <img> from <stem>.png to the card in thumbnails/."""
+    stem = export_path.stem
+    for ext in ("jpg", "png"):
+        card = THUMB_DIR / f"{stem}.{ext}"
+        if card.exists():
+            break
+    else:
+        return content
+    src = f"thumbnails/{card.name}?v={short_file_hash(card)}"
+    return re.sub(
+        rf'(<div class="loading"[^>]*>\s*<img src=")(?:thumbnails/)?{re.escape(stem)}\.(?:png|jpg)(?:\?v=[^"]*)?"',
+        rf'\g<1>{src}"',
+        content,
+    )
+
+
 def upgrade_export_html(
     export_path: Path,
     title: str,
@@ -227,6 +244,11 @@ def upgrade_export_html(
     # 2. Externalize multi-megabyte inline #plan-view SVG and #drawing JSON into assets/<slug>-data.js
     #    so the HTML document is ~85 KB and unfurls reliably in iMessage & social media crawlers.
     content = externalize_heavy_payload(export_path, content)
+
+    # 2b. The export shows its preview picture (<stem>.png beside the page)
+    #     while the model loads, but ensure_thumbnail moves that picture into
+    #     thumbnails/, so point the loading picture at the card instead.
+    content = point_loading_picture_at_card(export_path, content)
 
     # 3. Inject or update Open Graph & Twitter Card meta tags in <head>.
     page_url = f"{SITE_BASE_URL}/{export_path.name}"
@@ -888,7 +910,7 @@ main {{
   <div class="hero-inner">
     <p class="eyebrow">CadYam gallery</p>
     <h1>Made with CadYam</h1>
-    <p class="lede">Jewellery, airships, gardens, garments, furniture and data stories, each designed in CadYam, many with an AI agent at the keyboard. Every piece opens right here in your browser: turn it, take it apart, walk through it.</p>
+    <p class="lede">Here are a variety of examples of what can be easily built, explored, iterated on, and shared with CadYam either by yourself or through a collaboration with an AI agent.</p>
     <p class="cta"><a class="button" href="https://codeyam.com/apps/cadyam">Learn more about CadYam: Download free</a><span>macOS, Windows and Linux</span></p>
   </div>
 </header>
