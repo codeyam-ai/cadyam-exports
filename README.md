@@ -4,6 +4,7 @@ Static site hosting interactive 2D + 3D HTML drawings exported from CadYam.
 
 ## Exports
 
+- **[The Brookline Tall-Case Clock — a Federal grandfather clock with a moon-phase dial](brookline-tall-case-clock.html)** — Woodworking & Furniture (Exported 29 November 2026)
 - **[Bichito lila en la colina](bichito-lila-en-la-colina.html)**: 3D Modeling (Exported 24 November 2026)
 
 - **[Nube: a smiling cloud pavilion in welded steel mesh](nube-cloud-pavilion.html)**: 3D Modeling (Exported 23 November 2026)

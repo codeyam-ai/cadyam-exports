@@ -20,6 +20,7 @@ reopened in CadYam, improved and re-exported.
 | willow-creek-farm.html | `willow-creek-farm/` |
 | walnut-bookcase.html | `walnut-bookcase/` |
 | shaker-rocking-chair.html | `shaker-rocking-chair/gen_chair.py` (Woodworking) |
+| brookline-tall-case-clock.html | `brookline-tall-case-clock/gen_clock.py` (Woodworking; `python3 gen_clock.py clock.txt`, then `cadyam render clock.txt --export html`) |
 | staunton-chess-set.html | `staunton-chess-set/gen_chess.py` |
 | shorai-an-tea-garden.html | `shorai-an-tea-garden/gen_tea.py` (Landscape) |
 | meridian-pocket-watch.html | `meridian-pocket-watch/gen_watch.py` |
