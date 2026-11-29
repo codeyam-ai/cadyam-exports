@@ -151,10 +151,22 @@ aside .pins .where { display: block; font-size: 12px; color: var(--muted); }
 aside .pin-at { color: var(--muted); margin: 0 0 8px; }
 aside .note { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: break-word; max-height: 110px; overflow-y: auto; }
 #model-view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
-#floor-switch { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; padding: 3px; background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 99px; box-shadow: 0 2px 8px rgba(0,0,0,.12); z-index: 3; }
+/* The Floors switch, in the model's Options row and centred over the view (the row stands 10px down). */
+#floor-switch { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); display: flex; padding: 3px; background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 99px; box-shadow: 0 2px 8px rgba(0,0,0,.12); z-index: 3; }
 #floor-switch button { border: 0; border-radius: 99px; padding: 6px 14px; font: 600 13px system-ui, sans-serif; cursor: pointer; background: none; color: var(--ink); }
 #floor-switch button.on { background: var(--accent); color: #fff; }.empty[hidden] { display: none; }
 .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); margin: 0; }
+/* While the model downloads: the export's own picture of it, and a quiet line under it. The viewer fades it out on its first frame. */
+.loading { position: absolute; inset: 0; z-index: 1; background: var(--panel); pointer-events: none; transition: opacity .2s ease-out; }
+.loading img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.loading-line { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); margin: 0; padding: 4px 12px; border-radius: 99px; background: rgba(255,255,255,.88); box-shadow: 0 1px 4px rgba(29,29,31,.12); color: var(--muted); font-size: 13px; white-space: nowrap; }
+.loading .dots::after { content: "…"; display: inline-block; animation: cadyam-dots 1.2s steps(4, end) infinite; overflow: hidden; vertical-align: bottom; width: 1.1em; }
+@keyframes cadyam-dots { 0% { width: 0; } 100% { width: 1.1em; } }
+.loading.text-only .loading-line { top: 50%; bottom: auto; transform: translate(-50%, -50%); background: none; box-shadow: none; }
+.loading.done { opacity: 0; }
+.loading.failed .loading-line { color: var(--ink); }
+.loading.failed .dots { display: none; }
+@media (prefers-reduced-motion: reduce) { .loading { transition: none; } .loading .dots::after { animation: none; } }
 aside { position: absolute; right: 14px; bottom: 56px; width: 280px; max-height: calc(100% - 110px); overflow-y: auto; overflow-x: hidden; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(29,29,31,.16); z-index: 3; }
 aside[hidden] { display: none; }
 aside .close { position: absolute; top: 8px; right: 8px; height: 26px; border: 0; padding: 0 6px; font-size: 18px; line-height: 1.2; color: var(--muted); background: none; }
@@ -177,6 +189,16 @@ body.touch.walking #walk-pad { display: block; }
 /* A view's first-touch gesture hint, top centre under its tools; an open Options list drops over it. */
 .touch-hint { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); z-index: 1; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 24px); padding: 6px 6px 6px 12px; background: rgba(29,29,31,.86); color: #fff; border-radius: 8px; font-size: 13px; box-shadow: 0 4px 14px rgba(29,29,31,.2); }
 .touch-hint .close { height: 28px; min-width: 28px; padding: 0 6px; border: 0; background: none; color: #fff; font-size: 18px; }
+/* A credit line the page was given (a gallery's paintings): bottom left, wrapping short of the zoom pill. */
+.credits { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 240px); z-index: 2; }
+body[data-mode="split"] .credits { max-width: calc(50% - 240px); }
+.credits-text { margin: 0; padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,.88); color: var(--muted); font-size: 12px; line-height: 1.35; box-shadow: 0 1px 4px rgba(29,29,31,.1); }
+.credits-toggle { display: none; }
+body.touch.walking .credits { display: none; }
+/* The pins chip, a phone's stand-in for the open list: bottom left of the views. */
+.pins-chip { position: absolute; left: calc(12px + env(safe-area-inset-left)); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 3; border-radius: 99px; padding: 0 14px; font-weight: 600; box-shadow: 0 2px 8px rgba(29,29,31,.14); }
+.pins-chip::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pin); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--pin); }
+.pins-chip[hidden], body.no-pins .pins-chip, body.touch.walking .pins-chip { display: none; }
 /* A touch screen: controls big enough for a finger. */
 @media (pointer: coarse) {
   button, select, summary { height: 40px; }
@@ -189,14 +211,28 @@ body.touch.walking #walk-pad { display: block; }
   main, body[data-mode] main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
   body[data-mode="2d"] main, body[data-mode="3d"] main { grid-template-rows: 1fr; }
   #plan { border-right: 0; border-bottom: 1px solid var(--line); }
-  aside { left: 10px; right: 10px; bottom: 52px; width: auto; max-height: 45%; }
+  /* The inspector as a bottom sheet: full width, at most 40% of the view, clear of the home bar; a grabber says it swipes down. */
+  aside { left: 0; right: 0; bottom: 0; width: auto; max-height: 40%; border-radius: 14px 14px 0 0; border-bottom: 0; padding: 18px calc(16px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
+  aside::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--line-strong); }
+  aside .pins { max-height: none; }
+  /* One row of controls up top: Options and the Floors switch side by side, the switch wrapping under (and scrolling sideways) when there's no room. */
+  .tools { left: calc(10px + env(safe-area-inset-left)); right: calc(10px + env(safe-area-inset-right)); }
+  #floor-switch { position: static; transform: none; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  #floor-switch button { flex: none; padding: 6px 12px; }
+  .zoom-controls { right: calc(12px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); }
+  /* Credits fold into a chip over the zoom pill; a tap shows them above it. */
+  .credits { left: auto; right: calc(12px + env(safe-area-inset-right)); bottom: calc(54px + env(safe-area-inset-bottom)); max-width: none; }
+  body[data-mode="split"] .credits { max-width: none; }
+  .credits-toggle { display: inline-flex; height: 28px; border-radius: 99px; padding: 0 10px; font-size: 12px; color: var(--muted); background: rgba(255,255,255,.92); box-shadow: 0 1px 4px rgba(29,29,31,.12); }
+  .credits-text { display: none; position: absolute; right: 0; bottom: calc(100% + 6px); width: min(300px, calc(100vw - 24px)); padding: 8px 10px; background: var(--panel); }
+  .credits.open .credits-text { display: block; }
   /* A narrow header: one line, the title truncating and the modes kept whole ("Split", not "Split (2D + 3D)"). */
   header { gap: 10px; padding: 8px calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left)); }
   header h1 { font-size: 15px; }
   .modes { flex-wrap: nowrap; flex-shrink: 0; }
   .modes .wide { display: none; }
   .show span { display: none; }
-  @media (pointer: coarse) { aside { bottom: 64px; } }
+  @media (pointer: coarse) { .credits { bottom: calc(66px + env(safe-area-inset-bottom)); } .credits-toggle { height: 36px; } }
 }
 </style>
 </head>
@@ -215,11 +251,12 @@ body.touch.walking #walk-pad { display: block; }
 <section id="model">
 <div class="tools" id="model-tools"></div>
 <canvas id="model-view"></canvas>
+<div class="loading" role="status"><img src="ridgeline-house.png?v=0f0c1673" alt="" decoding="async"><p class="loading-line"><span class="loading-text">Loading the 3D model</span><span class="dots" aria-hidden="true"></span></p></div>
 <p class="empty" hidden>This drawing has no 3D model.</p>
 </section>
 <aside id="inspector" hidden></aside>
 </main>
-<script src="assets/ridgeline-house-data.js?v=2745b65e"></script>
+<script src="assets/ridgeline-house-data.js?v=306bb71f"></script>
 <script>
 var FINISH_GLSL = "// Surface finishes, as CadYam's own 3D view works them out per pixel\n// (crates/app/src/ui/view3d/finish.rs): the same patterns, sizes and hash\n// noise, from the world point (mm) and the face's normal alone. `pattern`\n// is the face's Pattern::code (crates/cad-core/src/finish_pattern.rs).\nfloat hash(int x, int y){\n uint h=(uint(x)*0x9E3779B1u)^(uint(y)*0x85EBCA77u);\n h^=h>>15u; h*=0x2C1B3C6Du; h^=h>>12u; h*=0x297A2D39u; h^=h>>15u;\n return float(h>>8u)/16777216.0; }\nfloat noise(float x, float y){\n float fx=floor(x), fy=floor(y); int ix=int(fx), iy=int(fy);\n float u=x-fx, v=y-fy; u=u*u*(3.0-2.0*u); v=v*v*(3.0-2.0*v);\n float top=hash(ix,iy)+(hash(ix+1,iy)-hash(ix,iy))*u;\n float bottom=hash(ix,iy+1)+(hash(ix+1,iy+1)-hash(ix,iy+1))*u;\n return top+(bottom-top)*v; }\nfloat joint(float at, float size, float gap, float dark){\n float d=max(min(at,size-at),0.0); return dark+(1.0-dark)*clamp((d-gap/2.0)/gap,0.0,1.0); }\nfloat running_bond(float s, float t, float w, float h, float gap){\n float row=floor(t/h); s+=mod(row,2.0)<0.5 ? 0.0 : w/2.0; float col=floor(s/w);\n float tone=1.0+0.10*(hash(int(col),int(row))-0.5);\n return tone*joint(s-col*w,w,gap,0.72)*joint(t-row*h,h,gap,0.72); }\nconst float BOARD=140.0; const float BOARD_RUN=2400.0;\n// A sloped face's (along the eave, up the slope) coordinates; x and y on a\n// level face.\nvec2 slope_frame(vec3 p, vec3 n){\n float h=length(n.xy); if (h<1e-3) return p.xy;\n return vec2((-n.y*p.x+n.x*p.y)/h, -(n.x*p.x+n.y*p.y)*n.z/h+p.z*h); }\n// Patterned wood floors' planks: 3.5\" wide, five times as long; parquet\n// squares of four.\nconst float PLANK=90.0; const float PLANK_RUN=5.0; const float PARQUET=4.0;\nfloat plank(float along, float across, float len, float i, float j){\n float tone=1.0+0.12*(hash(int(i),int(j)+11)-0.5);\n float grain=1.0+0.05*(noise(along/300.0,across/12.0)-0.5);\n return tone*grain*joint(along,len,3.0,0.66)*joint(across,PLANK,3.0,0.66); }\nfloat herringbone(float s, float t){\n float k=0.70710677/PLANK; float a=(s+t)*k, b=(t-s)*k; float x=floor(a), y=floor(b);\n float n=PLANK_RUN; float r=mod(x-y,2.0*n);\n if (r<n) { float x0=x-r; return plank((a-x0)*PLANK,(b-y)*PLANK,n*PLANK,x0,y); }\n float y0=y-(2.0*n-1.0-r); return plank((b-y0)*PLANK,(a-x)*PLANK,n*PLANK,x,y0+500.0); }\nfloat chevron(float s, float t){\n float half_=PLANK_RUN*PLANK*0.70710677; float col=floor(s/(2.0*half_)); float x=s-col*2.0*half_;\n float xl=x<half_ ? x : 2.0*half_-x; float side=x<half_ ? 0.0 : 1.0;\n float w=(t-xl)*0.70710677; float row=floor(w/PLANK);\n return plank(xl*1.4142135,w-row*PLANK,PLANK_RUN*PLANK,row,col*2.0+side); }\nfloat parquet(float s, float t){\n float side=PARQUET*PLANK; float i=floor(s/side), j=floor(t/side); float u=s-i*side, v=t-j*side;\n bool turned=mod(i+j,2.0)>=1.0; float along=turned ? v : u; float across=turned ? u : v;\n float row=floor(across/PLANK); return plank(along,across-row*PLANK,side,i*7.0+row,j); }\n// Subway tile at its real size (crates/cad-core/src/tile_layout.rs):\n// `code` is size*4+bond — sizes 3x6, 2x8, 4x12 inches; bonds running,\n// stack, herringbone, vertical — with 1/16\" light grout and a bevel.\nfloat subway(int code, float s, float t){\n int sz=code/4; int bond=code-sz*4;\n float l=sz==0 ? 152.4 : (sz==1 ? 203.2 : 304.8); float w=sz==0 ? 76.2 : (sz==1 ? 50.8 : 101.6);\n float u, ul, v, vl; int i, j;\n if (bond==2) {\n  float nn=floor(l/w+0.5); float k=0.70710677/w; float a=(s+t)*k, b=(t-s)*k; float x=floor(a), y=floor(b);\n  float r=mod(x-y,2.0*nn);\n  if (r<nn) { float x0=x-r; u=(a-x0)*w; ul=nn*w; v=(b-y)*w; vl=w; i=int(x0); j=int(y); }\n  else { float y0=y-(2.0*nn-1.0-r); u=(a-x)*w; ul=w; v=(b-y0)*w; vl=nn*w; i=int(x); j=int(y0)+500; }\n } else {\n  float cw=bond==3 ? w : l; float ch=bond==3 ? l : w;\n  if (bond==0 && mod(floor(t/w),2.0)>=0.5) s+=l/2.0;\n  float col=floor(s/cw), row=floor(t/ch); u=s-col*cw; ul=cw; v=t-row*ch; vl=ch; i=int(col); j=int(row);\n }\n float grout=joint(u,ul,1.5875,0.8)*joint(v,vl,1.5875,0.8);\n float bevel=vl-v<3.0 ? 1.06 : (v<3.0 ? 0.93 : 1.0);\n return (1.0+0.04*(hash(i,j)-0.5))*bevel*grout; }\nfloat pattern_light(int pattern, vec3 p, vec3 n){\n bool flat_=abs(n.z)>0.7;\n float s=flat_ ? p.x : p.x*abs(n.y)+p.y*abs(n.x); float t=flat_ ? p.y : p.z;\n if (pattern==1) {\n  float grain=1.0+0.05*(noise(s/600.0,t/25.0)-0.5); if (!flat_) return grain;\n  float row=floor(t/BOARD); float across=t-row*BOARD;\n  float along=s+hash(int(row),7)*BOARD_RUN; float run=floor(along/BOARD_RUN); float end=along-run*BOARD_RUN;\n  float tone=1.0+0.10*(hash(int(row),int(run))-0.5);\n  return grain*tone*joint(across,BOARD,5.0,0.62)*joint(end,BOARD_RUN,4.0,0.75); }\n if (pattern==2) return 1.0+0.16*(noise(s/900.0,t/900.0)-0.5)+0.10*(noise(s/140.0,t/140.0)-0.5)+0.08*(noise(s/30.0,t/30.0)-0.5);\n if (pattern==3) {\n  float clump=noise(p.x/300.0+p.z/500.0,p.y/300.0-p.z/400.0);\n  return (0.72+0.28*smoothstep(0.25,0.6,clump))*(1.0+0.14*(noise(s/60.0,t/60.0)-0.5)); }\n if (pattern==4) return running_bond(s,t,400.0,200.0,6.0);\n if (pattern==5) return running_bond(s,t,215.0,75.0,5.0);\n if (pattern==6) return joint(mod(s,300.0),300.0,2.5,0.84)*joint(mod(t,300.0),300.0,2.5,0.84);\n if (pattern==7) return 1.0+0.08*(noise(s/90.0,t/90.0)-0.5)+0.08*(noise(s/18.0,t/18.0)-0.5);\n if (pattern==8) {\n  vec2 st=slope_frame(p,n); s=st.x; t=st.y;\n  float course=floor(t/127.0); float up=t-course*127.0; float off=mod(course,2.0)<0.5 ? 0.0 : 152.0;\n  float tab=floor((s+off)/305.0); float across=mod(s+off,305.0);\n  float tone=1.0+0.14*(hash(int(course),int(tab))-0.5);\n  return tone*joint(up,127.0,9.0,0.66)*joint(across,305.0,4.0,0.8); }\n if (pattern==9) {\n  float wave=sin((s*0.8+t*0.6)/140.0+3.0*noise(s/700.0,t/700.0));\n  return wave>0.82 ? 1.13 : (wave< -0.5 ? 0.95 : 1.0); }\n if (pattern==11) return 1.0+0.06*(noise(s/12.0,t/12.0)-0.5);\n if (pattern==12) {\n  float cs=floor(s/2.5), ct=floor(t/2.5); int ci=int(cs), cj=int(ct); float h=hash(ci,cj);\n  if (h<0.66) return 1.0+0.03*(noise(s/9.0,t/9.0)-0.5);\n  float ox=hash(ci,cj+7)*1.2+0.65, oy=hash(ci+7,cj)*1.2+0.65; float dx=s-cs*2.5-ox, dy=t-ct*2.5-oy;\n  float r=0.45+0.35*hash(cj,ci); if (dx*dx+dy*dy>r*r) return 1.0; return h<0.85 ? 0.62 : 0.82; }\n if (pattern==13) {\n  float u=abs(s/3.0-trunc(s/3.0))-0.5, v=abs(t/3.0-trunc(t/3.0))-0.5;\n  return sqrt(u*u+v*v)*3.0<0.85 ? 0.3 : 1.0; }\n if (pattern>=48 && pattern<=59) return subway(pattern-48,s,t);\n if (pattern>=20 && pattern<=22) {\n  if (!flat_) return 1.0+0.05*(noise(s/600.0,t/25.0)-0.5);\n  if (pattern==20) return herringbone(s,t);\n  if (pattern==21) return chevron(s,t);\n  return parquet(s,t); }\n if (pattern>=16) {\n  int a=min(pattern-16,2); float along=p[a]; float across=p[(a+1)%3]+p[(a+2)%3];\n  if (abs(n[a])>0.7) return 0.84+0.06*(noise(across/4.0,along/4.0)-0.5);\n  float wobble=2.0*noise(along/900.0,across/60.0);\n  return 1.0+0.09*(noise(along/500.0,across/2.5+wobble)-0.5)+0.04*(noise(along/80.0,across/12.0)-0.5); }\n return 1.0; }\n// Up to a fifth darker at a wall's foot, easing out by knee height.\nfloat contact_light(vec3 p, vec3 n){\n if (uHasFloor==0 || abs(n.z)>0.5) return 1.0;\n return 1.0-0.2*(1.0-smoothstep(0.0,450.0,max(p.z-uFloor,0.0))); }\n";
 var JEWEL_GLSL = "// Jewellery under a jeweller's studio light: polished metal (finish codes\n// 30 to 39, mirror to matte) and cut stones (40), as export/html_jewel.rs\n// codes them. Read by the model's fragment shader (html_viewer_3d.js) as\n// JEWEL_GLSL; it uses that shader's vWorld and uSun.\n//\n// A jeweller's studio, as a polished metal or a cut stone reflects it: a\n// white sweep with three soft boxes, and a few black cards and a dark\n// horizon that draw the crisp dark lines polished metal needs to read as\n// metal. A facet flashes bright or dark as it turns.\nvec3 studio(vec3 r){ float up=r.z; float az=atan(r.y,r.x);\n vec3 c=mix(vec3(0.62,0.62,0.64),vec3(1.05,1.05,1.07),smoothstep(-0.6,0.6,up));\n c+=vec3(2.4)*smoothstep(0.90,0.98,dot(r,normalize(vec3(0.55,-0.6,0.62))));\n c+=vec3(1.9)*smoothstep(0.88,0.97,dot(r,normalize(vec3(-0.75,-0.25,0.45))));\n c+=vec3(1.5)*smoothstep(0.86,0.96,dot(r,normalize(vec3(0.1,0.85,0.55))));\n float card=smoothstep(0.16,0.04,abs(sin(az*1.5+0.7)))*smoothstep(-0.35,0.0,up)*smoothstep(0.65,0.35,up);\n c*=1.0-0.65*card;\n c*=1.0-0.85*exp(-pow((up+0.08)*11.0,2.0));\n return c; }\nvec3 tonemap(vec3 c){ return vec3(1.0)-exp(-c*1.6); }\n// A stone's body colour from its base: a coloured stone (ruby, sapphire)\n// holds its colour deeply, as light that travels through it is tinted\n// twice over; a near-white diamond stays white.\nvec3 gemBody(vec3 base){\n float white=smoothstep(0.75,0.9,min(base.r,min(base.g,base.b)));\n return mix(pow(base,vec3(1.7))*1.25,base,white); }\nvec3 jewel(int pat, vec3 base, vec3 n, vec3 v, float lit){\n float nv=clamp(dot(n,v),0.0,1.0); vec3 r=reflect(-v,n);\n if (pat==40) {\n// A stone: its facets mirror the studio (more at grazing angles), and\n// light bounced inside through the pavilion comes back out of each facet\n// as one bright or dark flat — with a little fire.\n  float fr=0.17+0.83*pow(1.0-nv,5.0);\n  vec3 t=refract(-v,n,1.0/2.42); if (dot(t,t)<1e-4) t=r;\n// Each facet sends its light back out along its own two paths through the\n// pavilion (from the facet's orientation, so it stays put as the stone\n// turns and flashes as the view does). Keyed on the facet's plane (its\n// normal and its distance along it), which is the same all across one\n// facet and differs stone to stone.\n  vec3 nq=floor(n*48.0+0.5)/48.0; float po=floor(dot(n,vWorld)*6.0+0.5);\n  vec3 h3=fract(sin(vec3(dot(nq,vec3(12.99,78.23,37.72))+po*1.7,dot(nq,vec3(39.35,11.13,83.11))+po*2.3,dot(nq,vec3(73.16,52.27,9.41))+po*3.1))*43758.55)-0.5;\n  vec3 b1=normalize(reflect(t,normalize(n+1.1*h3)));\n  vec3 b2=normalize(reflect(t,normalize(n-0.9*h3.zxy)));\n  vec3 inner=0.5*(studio(b1)+studio(b2)); inner=pow(inner*0.6,vec3(1.8))*2.2+0.12;\n// A cut stone is a mosaic: some facets send back the bright studio, others\n// the dark of the camera and the setting.\n  float lightFacet=max(step(0.4,fract(h3.x*7.13+h3.y*3.7+0.5)),smoothstep(0.62,0.9,nv));\n  inner*=mix(0.2,1.45,lightFacet);\n  float h=fract(dot(nq,vec3(12.9898,78.233,37.719))*43.7+dot(v,n)*2.3);\n  vec3 fire=0.5+0.5*cos(6.2832*(h+vec3(0.0,0.33,0.67)));\n  float tableish=smoothstep(0.8,0.95,nv);\n  vec3 body=gemBody(base);\n  vec3 c=inner*mix(body,body*fire*1.6,(0.07+0.1*lightFacet)*(1.0-tableish))*1.1+studio(r)*fr*0.9;\n  return tonemap(c); }\n// A metal: the studio in its own colour, the edge whitening toward grazing\n// (Schlick), softened by its roughness, with the sun's glint.\n float rough=float(pat-30)/9.0;\n vec3 F=base+(vec3(1.0)-base)*pow(1.0-nv,5.0);\n vec3 env=mix(studio(r),studio(normalize(r+n)),rough*0.85);\n vec3 c=env*F*(0.7+0.3*lit);\n c+=F*pow(max(dot(r,uSun),0.0),mix(600.0,24.0,rough))*2.5*lit;\n return tonemap(c); }\n";
@@ -830,7 +867,18 @@ var CadYamPins = (function () {
     return closed && all ? d + "Z" : d;
   }
 
-  return { points: points, planPoints: planPoints, bounds: bounds, planPath: planPath, fit: fit, project: project, screenPath: screenPath };
+  // The page's narrow breakpoint (the CSS's `max-width: 760px`): a screen
+  // this wide or less is a phone's, where the pins start tucked away.
+  var NARROW = 760;
+  function startsCollapsed(width) { return width <= NARROW; }
+
+  // The chip that stands for `n` tucked-away pins.
+  function chipLabel(n) { return "Pins · " + n; }
+
+  // Whether a finger dragged `dy` px down the pins sheet closes it.
+  function swipeCloses(dy) { return dy > 60; }
+
+  return { points: points, planPoints: planPoints, bounds: bounds, planPath: planPath, fit: fit, project: project, screenPath: screenPath, startsCollapsed: startsCollapsed, chipLabel: chipLabel, swipeCloses: swipeCloses };
 })();
 // The exported viewer's sun, apart from the page so it can be run on its
 // own: the app's solar model (crates/cad-core/src/sun.rs) for the Sun date
@@ -1716,6 +1764,169 @@ var CadYamModelView = (function () {
     phaseUniforms: phaseUniforms
   };
 })();
+// How a 3D page opens (html_opening.rs writes `scene.opening`): on the
+// subject the export chose, turning slowly until the visitor touches it,
+// and — for an object — standing on a soft studio floor: a gradient
+// backdrop behind it and a blurred contact shadow under it
+// (html_studio_shadow.js).
+var CadYamOpening = (function () {
+  // The turntable's pace: about 6° a second, a full turn a minute.
+  var TURN_RATE = 6 * Math.PI / 180;
+  // The longest step one frame may take, so a tab coming back from the
+  // background doesn't jump the model round.
+  var MAX_STEP = 0.1;
+  // The studio's backdrop: light at the top, a soft grey floor below.
+  var STUDIO_BACKDROP = "radial-gradient(ellipse 120% 90% at 50% 30%, #fdfdfe 0%, #eef0f3 48%, #d6dae0 100%)";
+  // The colour the dim of a cue's highlight leans toward on a studio page.
+  var STUDIO_SKY = [0.93, 0.94, 0.95];
+
+  // The box `opening.focus` names ([[lo], [hi]]) as the corners framing
+  // weighs, its middle and its largest side; null when there is none.
+  function focus(opening) {
+    var f = opening && opening.focus;
+    if (!f || f.length !== 2) return null;
+    var lo = f[0], hi = f[1], corners = [];
+    for (var i = 0; i < 8; i++) {
+      corners.push(i & 1 ? hi[0] : lo[0], i & 2 ? hi[1] : lo[1], i & 4 ? hi[2] : lo[2]);
+    }
+    return {
+      corners: corners,
+      centre: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2],
+      size: Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) || 1
+    };
+  }
+
+  function isStudio(opening) { return !!opening && opening.look === "studio"; }
+
+  // How far the turntable turns in `dt` seconds.
+  function turnStep(dt) { return TURN_RATE * Math.min(Math.max(dt, 0), MAX_STEP); }
+
+  // Whether the visitor asked their system for less motion.
+  function reducedMotion(win) {
+    return !!(win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  // A slow orbit that starts with the first frame and stops for good at
+  // the visitor's first pointer, touch, wheel or key. `host.canTurn()`
+  // says whether it may turn now (not walking, no cue tour, the view not
+  // yet moved); `host.turn(radians)` turns the view. Never runs under
+  // reduced motion; pauses while the tab is hidden.
+  function turntable(win, host) {
+    var stopped = false, last = 0;
+    var events = ["pointerdown", "wheel", "keydown", "touchstart"];
+    function stop() {
+      if (stopped) return;
+      stopped = true;
+      events.forEach(function (t) { win.removeEventListener(t, stop, true); });
+    }
+    if (reducedMotion(win)) return { stop: stop, running: function () { return false; } };
+    events.forEach(function (t) { win.addEventListener(t, stop, true); });
+    function tick(now) {
+      if (stopped) return;
+      var dt = last ? (now - last) / 1000 : 0;
+      last = now;
+      var hidden = win.document && win.document.hidden;
+      if (!host.canTurn()) { stop(); return; }
+      if (!hidden && dt > 0) host.turn(turnStep(dt));
+      win.requestAnimationFrame(tick);
+    }
+    win.requestAnimationFrame(tick);
+    return { stop: stop, running: function () { return !stopped; } };
+  }
+
+  // The page's opening (`data.scene.opening`; {} when the export wrote
+  // none) and whether it stands on the studio floor. A studio page's
+  // canvas gets the backdrop behind it.
+  function setUp(data, canvas) {
+    var opening = (data && data.scene && data.scene.opening) || {};
+    var studio = isStudio(opening);
+    if (studio) canvas.style.background = STUDIO_BACKDROP;
+    return { opening: opening, studio: studio };
+  }
+
+  return {
+    TURN_RATE: TURN_RATE, STUDIO_BACKDROP: STUDIO_BACKDROP, STUDIO_SKY: STUDIO_SKY,
+    focus: focus, isStudio: isStudio, turnStep: turnStep, reducedMotion: reducedMotion,
+    turntable: turntable, setUp: setUp
+  };
+})();
+// The studio floor's contact shadow under an object on a 3D page (see
+// html_opening.js): a blurred ellipse the model stands on.
+var CadYamStudioShadow = (function () {
+  // How dark the contact shadow is at its heart (0 to 1), and how far it
+  // spreads past the model's footprint each way, as a share of it.
+  var SHADOW_DARK = 0.38, SHADOW_SPREAD = 0.35;
+
+  // The shadow's quad under a model spanning `lo`..`hi` (mm, Z up): its
+  // middle, its radii each way and its height just under the lowest point.
+  function extent(lo, hi) {
+    var w = hi[0] - lo[0], d = hi[1] - lo[1];
+    return {
+      cx: (lo[0] + hi[0]) / 2,
+      cy: (lo[1] + hi[1]) / 2,
+      rx: Math.max(w, d * 0.35) / 2 * (1 + SHADOW_SPREAD),
+      ry: Math.max(d, w * 0.35) / 2 * (1 + SHADOW_SPREAD),
+      z: lo[2] - Math.max(w, d, hi[2] - lo[2]) * 0.002
+    };
+  }
+
+  // The contact shadow under a model spanning `lo`..`hi` (mm, Z up): one
+  // quad just under its lowest point, a soft ellipse falling off from the
+  // middle of its footprint. `draw(mvp)` lays it over the backdrop before
+  // the model is drawn, blended, writing no depth.
+  function contactShadow(gl, lo, hi) {
+    var e = extent(lo, hi), cx = e.cx, cy = e.cy, rx = e.rx, ry = e.ry, z = e.z;
+    var quad = new Float32Array([
+      cx - rx, cy - ry, z, -1, -1, cx + rx, cy - ry, z, 1, -1, cx + rx, cy + ry, z, 1, 1,
+      cx - rx, cy - ry, z, -1, -1, cx + rx, cy + ry, z, 1, 1, cx - rx, cy + ry, z, -1, 1
+    ]);
+    function shader(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER,
+      "#version 300 es\nin vec3 aPos; in vec2 aUv; uniform mat4 uMvp; out vec2 vUv;\n" +
+      "void main(){ vUv=aUv; gl_Position=uMvp*vec4(aPos,1.0); }"));
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER,
+      "#version 300 es\nprecision mediump float; in vec2 vUv; uniform float uDark; out vec4 o;\n" +
+      "void main(){ float r=length(vUv); float a=uDark*pow(1.0-smoothstep(0.0,1.0,r),1.6); o=vec4(0.0,0.0,0.0,a); }"));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return { draw: function () {} };
+    var vao = gl.createVertexArray(), buf = gl.createBuffer();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW);
+    var aPos = gl.getAttribLocation(prog, "aPos"), aUv = gl.getAttribLocation(prog, "aUv");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 20, 0);
+    gl.enableVertexAttribArray(aUv);
+    gl.vertexAttribPointer(aUv, 2, gl.FLOAT, false, 20, 12);
+    gl.bindVertexArray(null);
+    var uMvp = gl.getUniformLocation(prog, "uMvp"), uDark = gl.getUniformLocation(prog, "uDark");
+    return {
+      draw: function (mvp) {
+        var was = gl.getParameter(gl.CURRENT_PROGRAM), vaoWas = gl.getParameter(gl.VERTEX_ARRAY_BINDING);
+        gl.useProgram(prog);
+        gl.uniformMatrix4fv(uMvp, false, mvp);
+        gl.uniform1f(uDark, SHADOW_DARK);
+        gl.bindVertexArray(vao);
+        gl.enable(gl.BLEND);
+        gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+        gl.bindVertexArray(vaoWas);
+        gl.useProgram(was);
+      }
+    };
+  }
+
+  return { SHADOW_DARK: SHADOW_DARK, extent: extent, contactShadow: contactShadow };
+})();
 // A Forms page's Loadout switch: the scene each loadout shows, rebuilt
 // from its delta against the page's own scene where it stores only what
 // differs (`html_loadout_delta.rs`), and base64 decoding shared with the
@@ -1787,6 +1998,86 @@ var CadYamLoadoutView = (function () {
     loadoutScene: loadoutScene, deltaScene: deltaScene, keptCount: keptCount,
     spliceRuns: spliceRuns, unpack64: unpack64
   };
+})();
+// A shared page's model arrives compact (`html_compact_scene.rs`): shared
+// corners as u16s within each chunk's box, and the owner, colour, pattern
+// and phase stored once per run of triangles. `expand` turns it back into
+// the one-entry-per-corner arrays every reader of a packed scene expects,
+// as bytes (which `CadYamLoadoutView.unpack64` passes through).
+var CadYamCompactScene = (function () {
+  "use strict";
+
+  function unpack(b64) {
+    var s = atob(b64), out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  }
+
+  // `scene` with `compact` expanded into positions, colors, owners,
+  // patterns and phases; a scene without it is returned as it is.
+  function expand(scene) {
+    var c = scene && scene.compact;
+    if (!c) return scene;
+    var n = c.count;
+    var chunks = new DataView(unpack(c.chunks).buffer);
+    var vb = unpack(c.verts), ib = unpack(c.index);
+    // The next base-128 varint in `b` from `at` (see push_varint).
+    function vint(b, at) {
+      var v = 0, shift = 0, x;
+      do { x = b[at.i++]; v += (x & 127) * Math.pow(2, shift); shift += 7; } while (x & 128);
+      return v;
+    }
+    var vAt = { i: 0 }, iAt = { i: 0 };
+    var pos = new Float32Array(n * 9), q = new Uint16Array(65535 * 3);
+    var t = 0;
+    for (var at = 0; at + 32 <= chunks.byteLength; at += 32) {
+      var tris = chunks.getUint32(at, true), nv = chunks.getUint32(at + 4, true);
+      var x0 = chunks.getFloat32(at + 8, true), y0 = chunks.getFloat32(at + 12, true),
+        z0 = chunks.getFloat32(at + 16, true), sx = chunks.getFloat32(at + 20, true),
+        sy = chunks.getFloat32(at + 24, true), sz = chunks.getFloat32(at + 28, true);
+      // The chunk's vertices, each axis a zigzagged step from the last.
+      var px = 0, py = 0, pz = 0, d;
+      for (var v = 0; v < nv; v++) {
+        d = vint(vb, vAt); px += (d & 1) ? -((d + 1) / 2) : d / 2;
+        d = vint(vb, vAt); py += (d & 1) ? -((d + 1) / 2) : d / 2;
+        d = vint(vb, vAt); pz += (d & 1) ? -((d + 1) / 2) : d / 2;
+        q[v * 3] = px; q[v * 3 + 1] = py; q[v * 3 + 2] = pz;
+      }
+      // Each corner: how far back from the next new vertex (0 is new).
+      var next = 0;
+      for (var end = t + tris; t < end; t++) {
+        for (var k = 0; k < 3; k++) {
+          var back = vint(ib, iAt), i = (next - back) * 3, o = t * 9 + k * 3;
+          if (back === 0) next++;
+          pos[o] = x0 + q[i] * sx;
+          pos[o + 1] = y0 + q[i + 1] * sy;
+          pos[o + 2] = z0 + q[i + 2] * sz;
+        }
+      }
+    }
+    var runs = new DataView(unpack(c.runs).buffer);
+    var col = new Uint8Array(n * 3), own = new Int32Array(n),
+      pat = new Uint8Array(n), tph = new Uint8Array(n);
+    t = 0;
+    for (var r = 0; r + 13 <= runs.byteLength; r += 13) {
+      var count = runs.getUint32(r, true), owner = runs.getInt32(r + 4, true);
+      var cr = runs.getUint8(r + 8), cg = runs.getUint8(r + 9), cb = runs.getUint8(r + 10);
+      var p = runs.getUint8(r + 11), ph = runs.getUint8(r + 12);
+      for (var e = t + count; t < e; t++) {
+        col[t * 3] = cr; col[t * 3 + 1] = cg; col[t * 3 + 2] = cb;
+        own[t] = owner; pat[t] = p; tph[t] = ph;
+      }
+    }
+    scene.positions = new Uint8Array(pos.buffer);
+    scene.colors = col;
+    scene.owners = new Uint8Array(own.buffer);
+    scene.patterns = pat;
+    scene.phases = tph;
+    delete scene.compact;
+    return scene;
+  }
+
+  return { expand: expand };
 })();
 // CadYam's shared WebGL2 pieces for 3D on a web page, used by both the
 // architecture viewer (html_viewer_3d.js) and Data Stories' 3D views
@@ -2298,8 +2589,9 @@ var CadYamAssembly = (function () {
 // layer switches; the model (WebGL2) with orbit, walk-through, cutaway and
 // sun; a renovation's Show switch driving both; and an inspector both
 // views pick into.
-// One script in six files, joined in order by html_page.rs: this one (page
-// set-up, menus, touch, pan, zoom pill and inspector), html_viewer_plan.js,
+// One script in seven files, joined in order by html_page.rs: this one (page
+// set-up, menus, touch, pan, zoom pill and inspector), html_viewer_phone.js
+// (the pins' phone sheet and page credits), html_viewer_plan.js,
 // then the 3D model in html_viewer_3d.js, html_viewer_3d_view.js,
 // html_viewer_3d_input.js and html_viewer_3d_options.js, which closes the
 // function opened here.
@@ -2309,13 +2601,32 @@ var CadYamAssembly = (function () {
   // (which sets this global); a page made in one piece carries them inline.
   var external = window.__CADYAM_EXPORT_DATA__;
   var inline = document.getElementById("drawing");
+  // The 3D pane's picture and "Loading the 3D model…" line, shown while
+  // the data downloads: faded out on the model's first frame, or turned
+  // into a short failure line so it never sits there for good.
+  var loadingEl = document.querySelector("#model .loading");
+  function loadingDone(failure) {
+    var l = loadingEl;
+    if (!l) return;
+    loadingEl = null;
+    if (failure) {
+      l.classList.add("failed");
+      l.querySelector(".loading-text").textContent = failure;
+      return;
+    }
+    l.classList.add("done");
+    setTimeout(function () { if (l.parentNode) l.parentNode.removeChild(l); }, 250);
+  }
   if (!external && !inline) {
+    loadingDone("Couldn't load the 3D model");
     document.getElementById("plan-view").textContent =
       "This page's drawing data didn't load. Keep the -data.js file " +
       "that was saved with it in the same folder.";
     return;
   }
   var data = external ? external.drawing : JSON.parse(inline.textContent);
+  // A downloaded model comes compact; every reader below wants it per corner.
+  if (typeof CadYamCompactScene !== "undefined") CadYamCompactScene.expand(data.scene);
   if (external && external.planSvg) {
     document.getElementById("plan-view").innerHTML = external.planSvg;
   }
@@ -2620,12 +2931,75 @@ var CadYamAssembly = (function () {
     if (pins) inspector.appendChild(pins);
     inspector.hidden = !e && !pin && (!pins || pinsClosed);
     if (!e && !pin && pins) pinsClosed = true;
+    if (pinsTab) pinsTab.hidden = !inspector.hidden;
     var pickedLi = inspector.querySelector(".pins li.picked");
     if (pickedLi && pickedLi.scrollIntoView) pickedLi.scrollIntoView({ block: "nearest" });
   }
-  var pinsClosed = false;
+  // The pins' phone sheet and its state (`narrow`, `pinsClosed`,
+  // `pinsTab`) are in html_viewer_phone.js, joined next.
 
-  // (Viewer script, part 2 of 6: the 2D plan — follows html_viewer_controls.js.)
+  // (Viewer script, part 2 of 7: the page on a small screen — follows
+  // html_viewer_controls.js, inside the same function, so the inspector and
+  // its render are in reach.)
+  // On a phone the model gets the screen: the pins start tucked behind a
+  // "Pins · N" chip at the bottom, which opens them as a sheet (closed with
+  // × or a swipe down); a pin tapped on the model opens the sheet at it. A
+  // wide screen opens on the list as before.
+  var narrow = CadYamPins.startsCollapsed(window.innerWidth);
+  var pinsClosed = narrow;
+  var pinsTab = null;
+  if (narrow && data.pins.length) {
+    pinsTab = el("button", { class: "pins-chip", type: "button", "aria-label": "Show the pins" },
+      CadYamPins.chipLabel(data.pins.length));
+    pinsTab.addEventListener("click", function () { pinsClosed = false; inspect(null); });
+    inspector.parentNode.appendChild(pinsTab);
+  }
+  // A swipe down on the sheet, from its top or with its list scrolled to
+  // the top, closes it.
+  (function () {
+    var y0 = null;
+    inspector.addEventListener("touchstart", function (ev) {
+      var list = inspector.querySelector(".pins");
+      var atTop = inspector.scrollTop <= 0 && (!list || !list.contains(ev.target) || list.scrollTop <= 0);
+      y0 = atTop && ev.touches.length === 1 ? ev.touches[0].clientY : null;
+    }, { passive: true });
+    inspector.addEventListener("touchend", function (ev) {
+      if (y0 == null || !narrow) return;
+      var dy = ev.changedTouches[0].clientY - y0;
+      y0 = null;
+      if (CadYamPins.swipeCloses(dy)) inspect(null);
+    }, { passive: true });
+  })();
+  // A credit line pasted after the page's views (the gallery adds its
+  // paintings' credits so) is taken into the page: it sits above the zoom
+  // pill, wrapping rather than running under it, and on a phone folds into
+  // an "ⓘ Credits" chip that shows it on a tap. It is pasted after this
+  // script, so it is looked for once the page has been read.
+  function adoptCredits() {
+    var main = document.querySelector("main");
+    var notes = Array.prototype.filter.call(document.body.children, function (n) {
+      return n.tagName === "P" || (n.classList && n.classList.contains("credits"));
+    });
+    notes.forEach(function (n) {
+      var box = el("div", { class: "credits" });
+      var toggle = el("button", { class: "credits-toggle", type: "button", "aria-expanded": "false" }, "ⓘ Credits");
+      var text = el("p", { class: "credits-text" });
+      text.innerHTML = n.innerHTML;
+      toggle.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var open = box.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+      box.appendChild(toggle);
+      box.appendChild(text);
+      n.parentNode.removeChild(n);
+      main.appendChild(box);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", adoptCredits);
+  else adoptCredits();
+
+  // (Viewer script, part 3 of 7: the 2D plan — follows html_viewer_phone.js.)
   // ── 2D plan ─────────────────────────────────────────────────────────
   var planView = document.getElementById("plan-view");
   var svg = planView.querySelector("svg");
@@ -2902,7 +3276,7 @@ var CadYamAssembly = (function () {
   pinsChip(planOptions);
   if (planLayers) planOptions.appendChild(planLayers);
 
-  // (Viewer script, part 3 of 6: the 3D model's start, the Show switch, the
+  // (Viewer script, part 4 of 7: the 3D model's start, the Show switch, the
   // model's WebGL resources and make3d's scene, camera and rays — follows
   // html_viewer_plan.js. make3d opens here and runs on through
   // html_viewer_3d_view.js and html_viewer_3d_input.js; html_viewer_3d_options.js
@@ -3168,6 +3542,7 @@ var CadYamAssembly = (function () {
     var empty = section.querySelector(".empty");
     var gl = data.scene && canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
     if (!gl) {
+      loadingDone();
       canvas.hidden = true;
       empty.hidden = false;
       if (data.scene) empty.textContent = "This browser can't show 3D (WebGL2 is off).";
@@ -3390,6 +3765,10 @@ var CadYamAssembly = (function () {
     var SPEEDS = [["Walk", 1], ["Run", 4], ["Fly", 12]];
     var pace = site ? 4 : 1;
     var cam = V.home(size, centre, box);
+    // How the page opens (html_opening.js), set before anything draws. Not
+    // `opening`: the Floors switch's flag (html_viewer_3d_options.js) shares this scope.
+    var opened = CadYamOpening.setUp(data, canvas), pageOpening = opened.opening, studio = opened.studio;
+    var studioShadow = studio ? CadYamStudioShadow.contactShadow(gl, lo, hi) : null;
     var walk = { on: false, at: [0, 0, 0], yaw: Math.PI / 2, pitch: 0, floor: floor, velocity: [0, 0], spin: 0, lift: 0, rise: 0, flying: false };
     var cut = V.cutHeight(false, floor, hi[2]), sel = 0, shadows = true;
     // A cue track's highlight (ids + 1, -100 unused) and how far it has
@@ -3442,13 +3821,18 @@ var CadYamAssembly = (function () {
     var hull = null;
     // Every corner of the model (not its box, so a sloping site fills the
     // view) within 85% of it (see html_model_view.js).
+    // Until the visitor moves it, the view opens on the subject the export
+    // chose (opening.focus: a site's buildings with some yard round them);
+    // 100% on the zoom pill stays the whole model's framing.
     function frame(w, h) {
       if (!hull) hull = CadYamWalk.outline(pos, 8000);
       var f = V.frame(hull, orbitDir(), lens(w, h), centre, size);
+      homeDist = f.dist;
+      var focus = !cam.moved && CadYamOpening.focus(pageOpening);
+      if (focus) f = V.frame(focus.corners, orbitDir(), lens(w, h), focus.centre, focus.size);
       cam.target = f.target;
       cam.dist = f.dist;
       cam.framed = true;
-      homeDist = cam.dist;
     }
     // How far the framed view stands off: the zoom pill's 100%.
     var homeDist = 0;
@@ -3540,7 +3924,7 @@ var CadYamAssembly = (function () {
       return clear > 0 && nearest(from, V.norm(v), clear) < clear;
     }
 
-    // (Viewer script, part 4 of 6: make3d's pins over the model, drawing and
+    // (Viewer script, part 5 of 7: make3d's pins over the model, drawing and
     // picking — follows html_viewer_3d.js, inside the make3d it opened.)
     // Pins over the model: an SVG laid on the canvas, each pin's area,
     // strokes and numbered marker projected from the camera on every draw,
@@ -3725,9 +4109,14 @@ var CadYamAssembly = (function () {
       gl.uniform1i(U.uAoOn, aoOn ? 1 : 0);
       gl.uniform2f(U.uView, canvas.width, canvas.height);
       gl.viewport(0, 0, canvas.width, canvas.height);
-      var skies = skyNow(), bg = skies.sky;
-      if (pick) gl.clearColor(0, 0, 0, 1); else gl.clearColor(bg[0], bg[1], bg[2], 1);
+      var skies = skyNow(), bg = studio ? CadYamOpening.STUDIO_SKY : skies.sky;
+      // A studio page clears to clear, so the backdrop's gradient behind
+      // the canvas shows, then lays the contact shadow on it.
+      if (pick) gl.clearColor(0, 0, 0, 1);
+      else if (studio) gl.clearColor(0, 0, 0, 0);
+      else gl.clearColor(bg[0], bg[1], bg[2], 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      if (studio && !pick) studioShadow.draw(mvp);
       gl.uniformMatrix4fv(U.uMvp, false, mvp);
       gl.uniformMatrix4fv(U.uLight, false, light);
       gl.uniform1f(U.uTexel, 2 * radius / SHADOW);
@@ -3764,6 +4153,7 @@ var CadYamAssembly = (function () {
       if (!pick) {
         placePins(w, h);
         modelZoom.update();
+        loadingDone();
       }
     }
     var queued = false;
@@ -3796,7 +4186,7 @@ var CadYamAssembly = (function () {
       return V.pickedId(px);
     }
 
-    // (Viewer script, part 5 of 6: make3d's pointer, wheel, keys and walk pad
+    // (Viewer script, part 6 of 7: make3d's pointer, wheel, keys and walk pad
     // — follows html_viewer_3d_view.js, inside the same make3d.)
     // Orbit (drag), pan (right or shift drag), zoom toward the pointer
     // (wheel, trackpad pinch, + and -), double-click to fly to a spot; in
@@ -4067,7 +4457,7 @@ var CadYamAssembly = (function () {
       }
     }
 
-    // (Viewer script, part 6 of 6: make3d's Options menu, zoom pill and the
+    // (Viewer script, part 7 of 7: make3d's Options menu, zoom pill and the
     // handle it returns, then start-up — follows html_viewer_3d_input.js and
     // closes both make3d and the function html_viewer_controls.js opened.)
     // The model's Options: walking, cutaway, sun and shadows, pins, reset.
@@ -4181,7 +4571,9 @@ var CadYamAssembly = (function () {
       ? floorSwitch(V.floorNames(levels), showFloor, startFloor) : null;
     opening = false;
     if (floorPick) {
-      section.appendChild(floorPick);
+      // In the Options row, so on a phone it sits beside Options (or wraps
+      // under it) rather than on top of it; a wide view still centres it.
+      document.getElementById("model-tools").appendChild(floorPick);
       // The walk prompt sits under the switch rather than on it.
       prompt.style.top = "52px";
     }
@@ -4296,6 +4688,14 @@ var CadYamAssembly = (function () {
     // Until the visitor moves it, the view stays framed as the canvas changes.
     window.addEventListener("resize", function () { if (!cam.moved) cam.framed = false; redraw(); });
     redraw();
+    // The opening turntable (html_opening.js): a slow orbit until the
+    // visitor touches the page. Never walking, on a cue tour's page, or once
+    // anything (a pin, a cue, Reset) has moved the view.
+    var cueTour = !!document.getElementById("cue-video");
+    CadYamOpening.turntable(window, {
+      canTurn: function () { return !walk.on && !cam.moved && !cueTour; },
+      turn: function (a) { cam.yaw += a; redraw(); }
+    });
     // Bucket the triangles for rays once the first picture is up, a slice
     // at a time between frames, so neither the first zoom toward the
     // pointer nor the first step of a walk waits on it.

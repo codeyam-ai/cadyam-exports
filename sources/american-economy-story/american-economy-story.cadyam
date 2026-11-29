@@ -1,0 +1,1117 @@
+{
+  "format": "cadyam-scenario",
+  "version": 1,
+  "title": "The American Macro-Economy in 3D & Motion",
+  "app": "data_stories",
+  "document": {
+    "next_id": 1,
+    "entities": []
+  },
+  "log": [
+    {
+      "seq": 1,
+      "source": "typed",
+      "raw": "data load sample:treasury-yields as yields",
+      "action": {
+        "apply": {
+          "v": 2611041300,
+          "op": "data",
+          "edit": {
+            "edit": "load",
+            "dataset": {
+              "name": "yields",
+              "source": {
+                "type": "file",
+                "location": "sample:treasury-yields"
+              },
+              "format": "csv",
+              "content_hash": "5651887ab6584f442b636933246250666f838cbf511d72e5ef817349d47cf56e",
+              "bytes": 175032,
+              "rows": 4862,
+              "schema": [
+                {
+                  "name": "date",
+                  "kind": {
+                    "kind": "time"
+                  },
+                  "value_type": "time"
+                },
+                {
+                  "name": "maturity_years",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number"
+                },
+                {
+                  "name": "yield",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number",
+                  "unit": {
+                    "type": "percent"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "source": "typed",
+      "raw": "data load sample:us-counties as counties",
+      "action": {
+        "apply": {
+          "v": 2611041300,
+          "op": "data",
+          "edit": {
+            "edit": "load",
+            "dataset": {
+              "name": "counties",
+              "source": {
+                "type": "file",
+                "location": "sample:us-counties"
+              },
+              "format": "csv",
+              "content_hash": "c170209c0c36d2aac8383b99a3f21d2b328c21819609bddd2b304421d6b9aafe",
+              "bytes": 220010,
+              "rows": 3143,
+              "schema": [
+                {
+                  "name": "fips",
+                  "kind": {
+                    "kind": "geo",
+                    "geo": "fips"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "county",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "state",
+                  "kind": {
+                    "kind": "geo",
+                    "geo": "us_state"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "region",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "population",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number"
+                },
+                {
+                  "name": "median_income",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number",
+                  "unit": {
+                    "type": "currency",
+                    "code": "USD"
+                  }
+                },
+                {
+                  "name": "unemployment_rate",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number",
+                  "unit": {
+                    "type": "percent"
+                  }
+                },
+                {
+                  "name": "lat",
+                  "kind": {
+                    "kind": "geo",
+                    "geo": "latitude"
+                  },
+                  "value_type": "number"
+                },
+                {
+                  "name": "lon",
+                  "kind": {
+                    "kind": "geo",
+                    "geo": "longitude"
+                  },
+                  "value_type": "number"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "source": "typed",
+      "raw": "data load sample:college-tuition as tuition",
+      "action": {
+        "apply": {
+          "v": 2611041300,
+          "op": "data",
+          "edit": {
+            "edit": "load",
+            "dataset": {
+              "name": "tuition",
+              "source": {
+                "type": "file",
+                "location": "sample:college-tuition"
+              },
+              "format": "csv",
+              "content_hash": "994882ca3d8b7c3f31be2af513ce9b566961eeaed402359f0c57a253ab9cd7bb",
+              "bytes": 1080,
+              "rows": 45,
+              "schema": [
+                {
+                  "name": "year",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number"
+                },
+                {
+                  "name": "public_tuition",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number",
+                  "unit": {
+                    "type": "currency",
+                    "code": "USD"
+                  }
+                },
+                {
+                  "name": "private_tuition",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number",
+                  "unit": {
+                    "type": "currency",
+                    "code": "USD"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "source": "typed",
+      "raw": "data load sample:state-jobs as jobs",
+      "action": {
+        "apply": {
+          "v": 2611041300,
+          "op": "data",
+          "edit": {
+            "edit": "load",
+            "dataset": {
+              "name": "jobs",
+              "source": {
+                "type": "file",
+                "location": "sample:state-jobs"
+              },
+              "format": "csv",
+              "content_hash": "e69c9abae99d6e4bf6fbdf2a1179372bd8ac9ff4853319cafc34f970b2e541ef",
+              "bytes": 52500,
+              "rows": 1250,
+              "schema": [
+                {
+                  "name": "state",
+                  "kind": {
+                    "kind": "geo",
+                    "geo": "us_state"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "region",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "year",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number"
+                },
+                {
+                  "name": "unemployment_rate",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number",
+                  "unit": {
+                    "type": "percent"
+                  }
+                },
+                {
+                  "name": "grid_x",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number"
+                },
+                {
+                  "name": "grid_y",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "source": "typed",
+      "raw": "data load sample:store-sales as sales",
+      "action": {
+        "apply": {
+          "v": 2611041300,
+          "op": "data",
+          "edit": {
+            "edit": "load",
+            "dataset": {
+              "name": "sales",
+              "source": {
+                "type": "file",
+                "location": "sample:store-sales"
+              },
+              "format": "ndjson",
+              "content_hash": "5149d0ea625dd9f7bcf98ea5e2afee34af464436ee8464ab37b8d4721cc3e963",
+              "bytes": 74400,
+              "rows": 1200,
+              "schema": [
+                {
+                  "name": "month",
+                  "kind": {
+                    "kind": "time"
+                  },
+                  "value_type": "time"
+                },
+                {
+                  "name": "store",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "product_line",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "units",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number"
+                },
+                {
+                  "name": "revenue",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number",
+                  "unit": {
+                    "type": "currency",
+                    "code": "USD"
+                  }
+                },
+                {
+                  "name": "had_returns",
+                  "kind": {
+                    "kind": "bool"
+                  },
+                  "value_type": "bool"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 6,
+      "source": "typed",
+      "raw": "data load sample:daily-runs as runs",
+      "action": {
+        "apply": {
+          "v": 2611041300,
+          "op": "data",
+          "edit": {
+            "edit": "load",
+            "dataset": {
+              "name": "runs",
+              "source": {
+                "type": "file",
+                "location": "sample:daily-runs"
+              },
+              "format": "csv",
+              "content_hash": "5945d93cd6b6844476a1ebb4764cb11c428690a097d3165a6b5c086e0b2e9068",
+              "bytes": 7616,
+              "rows": 272,
+              "schema": [
+                {
+                  "name": "date",
+                  "kind": {
+                    "kind": "time"
+                  },
+                  "value_type": "time"
+                },
+                {
+                  "name": "distance_km",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number",
+                  "unit": {
+                    "type": "symbol",
+                    "code": "km"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 7,
+      "source": "typed",
+      "raw": "story dek \"Thirty-six years of U.S. Treasury yield surfaces, 3,143 county economies, regional labor cycles, and four decades of college tuition — explored through scrollytelling 3D camera flights and live reader controls.\"",
+      "action": {
+        "apply": {
+          "v": 2611041900,
+          "op": "data",
+          "edit": {
+            "edit": "set_dek",
+            "dek": "Thirty-six years of U.S. Treasury yield surfaces, 3,143 county economies, regional labor cycles, and four decades of college tuition — explored through scrollytelling 3D camera flights and live reader controls."
+          }
+        }
+      }
+    },
+    {
+      "seq": 8,
+      "source": "typed",
+      "raw": "theme set editorial",
+      "action": {
+        "apply": {
+          "v": 2611041900,
+          "op": "data",
+          "edit": {
+            "edit": "set_theme",
+            "preset": "editorial"
+          }
+        }
+      }
+    },
+    {
+      "seq": 9,
+      "source": "typed",
+      "raw": "story layout side scroll scrub mode scrolly",
+      "action": {
+        "apply": {
+          "v": 2611041810,
+          "op": "data",
+          "edit": {
+            "edit": "set_play",
+            "layout": "side",
+            "scroll": "scrub",
+            "mode": "scroll"
+          }
+        }
+      }
+    },
+    {
+      "seq": 10,
+      "source": "typed",
+      "raw": "view add surface from yields x date y maturity_years z yield color yield as yield-curve",
+      "action": {
+        "apply": {
+          "v": 2611042200,
+          "op": "data",
+          "edit": {
+            "edit": "add_view",
+            "chart": "surface",
+            "from": "yields",
+            "name": "yield-curve",
+            "encodings": [
+              {
+                "channel": "x",
+                "column": "date"
+              },
+              {
+                "channel": "y",
+                "column": "maturity_years"
+              },
+              {
+                "channel": "z",
+                "column": "yield"
+              },
+              {
+                "channel": "color",
+                "column": "yield"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seq": 11,
+      "source": "typed",
+      "raw": "view set yield-curve title \"36 Years of the U.S. Treasury Yield Curve (1990–2026)\"",
+      "action": {
+        "apply": {
+          "v": 2611041800,
+          "op": "data",
+          "edit": {
+            "edit": "set_title",
+            "view": "yield-curve",
+            "title": "36 Years of the U.S. Treasury Yield Curve (1990–2026)"
+          }
+        }
+      }
+    },
+    {
+      "seq": 12,
+      "source": "typed",
+      "raw": "camera yield-curve az -38 el 26 dist 2.25",
+      "action": {
+        "apply": {
+          "v": 2611042200,
+          "op": "data",
+          "edit": {
+            "edit": "set_camera",
+            "view": "yield-curve",
+            "camera": {
+              "azimuth": -38.0,
+              "elevation": 26.0,
+              "distance": 2.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 13,
+      "source": "typed",
+      "raw": "view add scatter from counties x median_income y unemployment_rate size population color region as county-wealth",
+      "action": {
+        "apply": {
+          "v": 2611041800,
+          "op": "data",
+          "edit": {
+            "edit": "add_view",
+            "chart": "scatter",
+            "from": "counties",
+            "name": "county-wealth",
+            "encodings": [
+              {
+                "channel": "x",
+                "column": "median_income"
+              },
+              {
+                "channel": "y",
+                "column": "unemployment_rate"
+              },
+              {
+                "channel": "size",
+                "column": "population"
+              },
+              {
+                "channel": "color",
+                "column": "region"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seq": 14,
+      "source": "typed",
+      "raw": "view set county-wealth title \"Household Income vs. Unemployment Across 3,143 U.S. Counties\"",
+      "action": {
+        "apply": {
+          "v": 2611041800,
+          "op": "data",
+          "edit": {
+            "edit": "set_title",
+            "view": "county-wealth",
+            "title": "Household Income vs. Unemployment Across 3,143 U.S. Counties"
+          }
+        }
+      }
+    },
+    {
+      "seq": 15,
+      "source": "typed",
+      "raw": "tooltip county-wealth \"{county}, {state} ({region}) — Income: {median_income}, Unemployment: {unemployment_rate}\"",
+      "action": {
+        "apply": {
+          "v": 2611050100,
+          "op": "data",
+          "edit": {
+            "edit": "set_tooltip",
+            "view": "county-wealth",
+            "template": "{county}, {state} ({region}) — Income: {median_income}, Unemployment: {unemployment_rate}"
+          }
+        }
+      }
+    },
+    {
+      "seq": 16,
+      "source": "typed",
+      "raw": "beat add \"From 1990 to 2026, the U.S. Treasury yield curve traces five distinct monetary regimes across 11 maturities from 1-month bills out to 30-year bonds.\" on yield-curve then camera az -38 el 26 dist 2.25 over 1.2s ease in-out",
+      "action": {
+        "apply": {
+          "v": 2611042200,
+          "op": "data",
+          "edit": {
+            "edit": "add_beat",
+            "beat": {
+              "text": "From 1990 to 2026, the U.S. Treasury yield curve traces five distinct monetary regimes across 11 maturities from 1-month bills out to 30-year bonds.",
+              "view": "yield-curve",
+              "changes": [
+                {
+                  "change": "camera",
+                  "camera": {
+                    "azimuth": -38.0,
+                    "elevation": 26.0,
+                    "distance": 2.25
+                  }
+                }
+              ],
+              "duration_ms": 1200,
+              "ease": "in_out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 17,
+      "source": "typed",
+      "raw": "beat add \"After the 2008 financial crisis, short-term rates collapsed to near zero for seven years — carving a steep canyon along the front edge while 10- and 30-year yields remained above 3%.\" on yield-curve then camera az -14 el 18 dist 1.85 over 1.4s ease in-out",
+      "action": {
+        "apply": {
+          "v": 2611042200,
+          "op": "data",
+          "edit": {
+            "edit": "add_beat",
+            "beat": {
+              "text": "After the 2008 financial crisis, short-term rates collapsed to near zero for seven years — carving a steep canyon along the front edge while 10- and 30-year yields remained above 3%.",
+              "view": "yield-curve",
+              "changes": [
+                {
+                  "change": "camera",
+                  "camera": {
+                    "azimuth": -14.0,
+                    "elevation": 18.0,
+                    "distance": 1.85
+                  }
+                }
+              ],
+              "duration_ms": 1400,
+              "ease": "in_out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 18,
+      "source": "typed",
+      "raw": "beat add \"Between 2022 and 2024, rapid rate hikes inverted the curve as short-term T-bills topped 5%, before settling into a balanced plateau in 2026.\" on yield-curve then camera az 28 el 34 dist 2.05 over 1.4s ease in-out",
+      "action": {
+        "apply": {
+          "v": 2611042200,
+          "op": "data",
+          "edit": {
+            "edit": "add_beat",
+            "beat": {
+              "text": "Between 2022 and 2024, rapid rate hikes inverted the curve as short-term T-bills topped 5%, before settling into a balanced plateau in 2026.",
+              "view": "yield-curve",
+              "changes": [
+                {
+                  "change": "camera",
+                  "camera": {
+                    "azimuth": 28.0,
+                    "elevation": 34.0,
+                    "distance": 2.05
+                  }
+                }
+              ],
+              "duration_ms": 1400,
+              "ease": "in_out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 19,
+      "source": "typed",
+      "raw": "beat add \"Shifting from national interest rates to local communities: each circle represents one of 3,143 U.S. counties, sized by population and colored by Census region.\" on county-wealth over 1.2s ease out",
+      "action": {
+        "apply": {
+          "v": 2611041810,
+          "op": "data",
+          "edit": {
+            "edit": "add_beat",
+            "beat": {
+              "text": "Shifting from national interest rates to local communities: each circle represents one of 3,143 U.S. counties, sized by population and colored by Census region.",
+              "view": "county-wealth",
+              "duration_ms": 1200,
+              "ease": "out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 20,
+      "source": "typed",
+      "raw": "beat add \"Filtering to major metropolitan counties (population above 250,000) reveals how urban economic engines cluster toward higher household incomes and tighter labor markets.\" on county-wealth then filter population > 250000 over 1.2s ease in-out",
+      "action": {
+        "apply": {
+          "v": 2611041810,
+          "op": "data",
+          "edit": {
+            "edit": "add_beat",
+            "beat": {
+              "text": "Filtering to major metropolitan counties (population above 250,000) reveals how urban economic engines cluster toward higher household incomes and tighter labor markets.",
+              "view": "county-wealth",
+              "changes": [
+                {
+                  "change": "pipe",
+                  "step": {
+                    "op": "filter",
+                    "expr": "population > 250000"
+                  }
+                }
+              ],
+              "duration_ms": 1200,
+              "ease": "in_out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 21,
+      "source": "typed",
+      "raw": "view add line from tuition x year y public_tuition as tuition-draw",
+      "action": {
+        "apply": {
+          "v": 2611041800,
+          "op": "data",
+          "edit": {
+            "edit": "add_view",
+            "chart": "line",
+            "from": "tuition",
+            "name": "tuition-draw",
+            "encodings": [
+              {
+                "channel": "x",
+                "column": "year"
+              },
+              {
+                "channel": "y",
+                "column": "public_tuition"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seq": 22,
+      "source": "typed",
+      "raw": "view set tuition-draw title \"You Draw It: Four Decades of Public University Tuition (1980–2024)\"",
+      "action": {
+        "apply": {
+          "v": 2611041800,
+          "op": "data",
+          "edit": {
+            "edit": "set_title",
+            "view": "tuition-draw",
+            "title": "You Draw It: Four Decades of Public University Tuition (1980–2024)"
+          }
+        }
+      }
+    },
+    {
+      "seq": 23,
+      "source": "typed",
+      "raw": "annotate tuition-draw callout at year = 2008 \"Post-2008 state budget cuts accelerated tuition growth\" side above",
+      "action": {
+        "apply": {
+          "v": 2611042000,
+          "op": "data",
+          "edit": {
+            "edit": "annotate",
+            "view": "tuition-draw",
+            "annotation": {
+              "kind": "callout",
+              "anchor": {
+                "terms": [
+                  {
+                    "column": "year",
+                    "value": "2008"
+                  }
+                ]
+              },
+              "text": "Post-2008 state budget cuts accelerated tuition growth",
+              "side": "above",
+              "priority": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 24,
+      "source": "typed",
+      "raw": "control add draw guess_tuition on tuition-draw from 2000 label \"Sketch how public tuition rose after 2000, then reveal the actual trajectory\"",
+      "action": {
+        "apply": {
+          "v": 2611050100,
+          "op": "data",
+          "edit": {
+            "edit": "add_control",
+            "control": {
+              "kind": "draw",
+              "param": "guess_tuition",
+              "view": "tuition-draw",
+              "label": "Sketch how public tuition rose after 2000, then reveal the actual trajectory",
+              "from": 2000.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 25,
+      "source": "typed",
+      "raw": "view add histogram from counties x median_income as income-distribution",
+      "action": {
+        "apply": {
+          "v": 2611041800,
+          "op": "data",
+          "edit": {
+            "edit": "add_view",
+            "chart": "histogram",
+            "from": "counties",
+            "name": "income-distribution",
+            "encodings": [
+              {
+                "channel": "x",
+                "column": "median_income"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seq": 26,
+      "source": "typed",
+      "raw": "view set income-distribution title \"Where Does Your Household Fit in the U.S. County Income Distribution?\"",
+      "action": {
+        "apply": {
+          "v": 2611041800,
+          "op": "data",
+          "edit": {
+            "edit": "set_title",
+            "view": "income-distribution",
+            "title": "Where Does Your Household Fit in the U.S. County Income Distribution?"
+          }
+        }
+      }
+    },
+    {
+      "seq": 27,
+      "source": "typed",
+      "raw": "param my_income 74000",
+      "action": {
+        "apply": {
+          "v": 2611050100,
+          "op": "data",
+          "edit": {
+            "edit": "set_param",
+            "name": "my_income",
+            "value": 74000.0
+          }
+        }
+      }
+    },
+    {
+      "seq": 28,
+      "source": "typed",
+      "raw": "control add locate my_income on income-distribution by median_income label \"Household income ($)\" say \"At {value}, a household sits above {pct} of all U.S. counties (rank {rank} of {n}).\"",
+      "action": {
+        "apply": {
+          "v": 2611050100,
+          "op": "data",
+          "edit": {
+            "edit": "add_control",
+            "control": {
+              "kind": "locate",
+              "param": "my_income",
+              "view": "income-distribution",
+              "column": "median_income",
+              "label": "Household income ($)",
+              "say": "At {value}, a household sits above {pct} of all U.S. counties (rank {rank} of {n})."
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 29,
+      "source": "typed",
+      "raw": "view add line from jobs x year y unemployment_rate color region as regional-jobs",
+      "action": {
+        "apply": {
+          "v": 2611041800,
+          "op": "data",
+          "edit": {
+            "edit": "add_view",
+            "chart": "line",
+            "from": "jobs",
+            "name": "regional-jobs",
+            "encodings": [
+              {
+                "channel": "x",
+                "column": "year"
+              },
+              {
+                "channel": "y",
+                "column": "unemployment_rate"
+              },
+              {
+                "channel": "color",
+                "column": "region"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seq": 30,
+      "source": "typed",
+      "raw": "view set regional-jobs title \"State Unemployment Cycles Across Four U.S. Census Regions (2000–2024)\"",
+      "action": {
+        "apply": {
+          "v": 2611041800,
+          "op": "data",
+          "edit": {
+            "edit": "set_title",
+            "view": "regional-jobs",
+            "title": "State Unemployment Cycles Across Four U.S. Census Regions (2000–2024)"
+          }
+        }
+      }
+    },
+    {
+      "seq": 31,
+      "source": "typed",
+      "raw": "facet regional-jobs by region cols 2 scales shared",
+      "action": {
+        "apply": {
+          "v": 2611050100,
+          "op": "data",
+          "edit": {
+            "edit": "set_small_multiples",
+            "view": "regional-jobs",
+            "facet": {
+              "view": "regional-jobs",
+              "column": "region",
+              "cols": 2,
+              "scales": "shared"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 32,
+      "source": "typed",
+      "raw": "view add bar from sales x product_line y revenue color product_line as retail-lines",
+      "action": {
+        "apply": {
+          "v": 2611041800,
+          "op": "data",
+          "edit": {
+            "edit": "add_view",
+            "chart": "bar",
+            "from": "sales",
+            "name": "retail-lines",
+            "encodings": [
+              {
+                "channel": "x",
+                "column": "product_line"
+              },
+              {
+                "channel": "y",
+                "column": "revenue"
+              },
+              {
+                "channel": "color",
+                "column": "product_line"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seq": 33,
+      "source": "typed",
+      "raw": "view set retail-lines title \"National Store Revenue by Product Category\"",
+      "action": {
+        "apply": {
+          "v": 2611041800,
+          "op": "data",
+          "edit": {
+            "edit": "set_title",
+            "view": "retail-lines",
+            "title": "National Store Revenue by Product Category"
+          }
+        }
+      }
+    },
+    {
+      "seq": 34,
+      "source": "typed",
+      "raw": "view add extrude from sales x store y product_line z revenue color revenue as retail-matrix-3d",
+      "action": {
+        "apply": {
+          "v": 2611042200,
+          "op": "data",
+          "edit": {
+            "edit": "add_view",
+            "chart": "extrude",
+            "from": "sales",
+            "name": "retail-matrix-3d",
+            "encodings": [
+              {
+                "channel": "x",
+                "column": "store"
+              },
+              {
+                "channel": "y",
+                "column": "product_line"
+              },
+              {
+                "channel": "z",
+                "column": "revenue"
+              },
+              {
+                "channel": "color",
+                "column": "revenue"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seq": 35,
+      "source": "typed",
+      "raw": "view set retail-matrix-3d title \"3D Extruded Revenue Matrix: 10 U.S. Metro Flagship Stores × 10 Product Lines\"",
+      "action": {
+        "apply": {
+          "v": 2611041800,
+          "op": "data",
+          "edit": {
+            "edit": "set_title",
+            "view": "retail-matrix-3d",
+            "title": "3D Extruded Revenue Matrix: 10 U.S. Metro Flagship Stores × 10 Product Lines"
+          }
+        }
+      }
+    },
+    {
+      "seq": 36,
+      "source": "typed",
+      "raw": "camera retail-matrix-3d az -34 el 30 dist 2.2",
+      "action": {
+        "apply": {
+          "v": 2611042200,
+          "op": "data",
+          "edit": {
+            "edit": "set_camera",
+            "view": "retail-matrix-3d",
+            "camera": {
+              "azimuth": -34.0,
+              "elevation": 30.0,
+              "distance": 2.2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "view": {
+    "camera": {
+      "center": [
+        4000.0,
+        2500.0
+      ],
+      "px_per_mm": 0.08
+    },
+    "fit_on_load": false,
+    "selection": [],
+    "tool": "select",
+    "pending": [],
+    "cursor": null,
+    "data": {
+      "selected": "runs"
+    },
+    "units": "metric",
+    "snap_grid": true,
+    "snap_endpoint": true,
+    "tools_open": true,
+    "props_open": true,
+    "log_open": false,
+    "command_text": "",
+    "command_error": null,
+    "command_echo": null
+  }
+}

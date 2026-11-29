@@ -1,0 +1,140 @@
+app landscape
+budget 185000
+rect 0,0 200',160'
+make boundary last
+contour 10',14' 65',12' 125',14' 190',16' 0'
+contour 10',44' 65',46' 125',44' 190',46' +4'
+contour 10',76' 65',78' 125',76' 190',78' +8'
+contour 10',108' 65',110' 125',108' 190',110' +12'
+contour 10',144' 65',146' 125',144' 190',146' +16'
+level 42',106' 170',106' 170',142' 42',142' at +12' bank 10'
+level 40',68' 168',68' 168',104' 40',104' at +8' bank 10'
+level 14',26' 44',26' 44',54' 14',54' at +4' bank 8'
+level 56',12' 164',12' 164',52' 56',52' at 0' bank 10'
+gardenwall 40',143' 105',144' 172',143' height 4' material "Mortared stone" type retaining cap stone
+gardenwall 40',105' 76',105' height 4' material "Mortared stone" type retaining cap stone
+gardenwall 122',105' 170',105' height 4' material "Mortared stone" type retaining cap stone
+gardenwall 40',67' 84',67' height 4' material "Dry stone" type retaining cap stone
+gardenwall 120',67' 168',67' height 4' material "Dry stone" type retaining cap stone
+pond 106',30' 52'x26' depth 5'
+set last name "Lower Reflection & Irrigation Pond"
+creek 118',138' 116',112' 114',88' 112',64' 110',42' width 6' depth 2'
+set last name "Winery Cascade Creek"
+place footbridge from 106',84' to 122',84'
+rect 48',110' 108',136'
+make building last
+set last name "Main Winery Villa & Tasting Room" height 16' roof Hip pitch 5 ridge_angle 0 overhang 2' roofing Metal siding Plaster trim Black chimney Stone door_side South
+place sliding door on 19.south at 14' width 10'
+place sliding door on 19.south at 36' width 10'
+window 19.north at 12' width 6' sill 3'
+window 19.north at 30' width 8' sill 2'6"
+window 19.north at 48' width 6' sill 3'
+window 19.west at 13' width 6' sill 2'6"
+rect 126',110' 166',134'
+make building last
+set last name "Barrel Aging Cellar & Crush Pad" height 14' roof Gable pitch 6 ridge_angle 0 overhang 1'6" roofing Metal siding "Stone veneer" trim Black door_side South
+window 26.south at 10' width 5' sill 3'
+window 26.south at 30' width 5' sill 3'
+window 26.east at 12' width 6' sill 3'
+rect 18',30' 38',48'
+make building last
+set last name "Vineyard Gatehouse" height 11' roof Hip pitch 5 ridge_angle 0 overhang 1'6" roofing Metal siding Plaster trim Black door_side East
+rect 46',72' 106',102'
+make patio last
+set last name "Tasting Courtyard Terrace" material Flagstone
+deck 124',72' 162',100' height 2'6"
+set last name "Cellar Overlook Deck" material Ipe railing Glass
+stairs last at 143',72' width 5'
+deck 76',56' 100',72' height 2'
+set last name "Vineyard Overlook Balcony" material Cedar railing Cable
+stairs last at 88',56' width 5'
+driveway 26',4' 28',26' 32',56' 36',88' 42',118' width 14' material Gravel
+set last name "Cypress Estate Drive"
+polyline 88',56' 88',44' 74',34'
+make path last
+set last name "Pond Promenade Walk" material Flagstone width 4'
+polyline 122',84' 124',84'
+make path last
+set last name "Bridge Connection Walk" material Flagstone width 4'
+rect 44',42' 74',62'
+make bed last
+set last name "West Cabernet Vineyard Block" mulch Bark edging Steel
+rect 124',42' 168',62'
+make bed last
+set last name "East Chardonnay Vineyard Block" mulch Bark edging Steel
+rect 12',62' 30',102'
+make bed last
+set last name "Hillside Lavender & Rose Border" mulch Gravel edging Brick
+item define "Oak Wine Barrel" 2'8"x2'8" height 3'2" material oak shape cylinder category structures
+item define "Limestone Boulder" 4'6"x3'2" height 2'2" material stone shape ellipsoid category structures
+item define "Grapevine" 3'2"x3'2" height 4'4" material foliage shape ellipsoid category plants
+place oak wine barrel 130',106'
+place oak wine barrel 134',106'
+place oak wine barrel 138',106'
+place oak wine barrel 154',106'
+place oak wine barrel 158',106'
+place limestone boulder 114',58' facing 25°
+place limestone boulder 80',36' facing 110°
+place limestone boulder 134',32' facing 200°
+place pergola 76',88'
+place outdoor dining table 76',88'
+place outdoor dining chair 76',91'6" facing south
+place outdoor dining chair 76',84'6" facing north
+place outdoor dining chair 71'6",88' facing east
+place outdoor dining chair 80'6",88' facing west
+place grill 98',96' facing south
+place fire pit 58',84'
+place adirondack chair 58',91' facing south
+place adirondack chair 58',77' facing north
+place adirondack chair 51',84' facing east
+place adirondack chair 65',84' facing west
+place outdoor sofa 142',92' facing south
+place outdoor coffee table 142',88'
+place outdoor lounge chair 134',78' facing south
+place outdoor lounge chair 150',78' facing south
+place grapevine 48',48'
+place grapevine 56',48'
+place grapevine 64',48'
+place grapevine 70',48'
+place grapevine 48',56'
+place grapevine 56',56'
+place grapevine 64',56'
+place grapevine 70',56'
+place grapevine 130',48'
+place grapevine 138',48'
+place grapevine 146',48'
+place grapevine 154',48'
+place grapevine 162',48'
+place grapevine 130',56'
+place grapevine 138',56'
+place grapevine 146',56'
+place grapevine 154',56'
+place grapevine 162',56'
+place lavender 18',68'
+place lavender 18',76'
+place lavender 18',84'
+place lavender 18',92'
+place rose 25',68'
+place rose 25',76'
+place rose 25',84'
+place rose 25',92'
+place dwarf apple 22',114'
+place dwarf apple 22',128'
+place red oak 24',148'
+place sugar maple 182',148'
+place eastern white pine 18',18'
+place eastern white pine 20',42'
+place eastern white pine 24',66'
+place eastern white pine 28',90'
+place paper birch 72',26'
+place paper birch 142',28'
+place japanese maple 44',102'
+place japanese maple 120',102'
+place dogwood 176',88'
+place hydrangea 102',74'
+place hydrangea 102',96'
+pin 1 "Main Winery Villa & Tasting Room" at 78',123',26' note "Hipped-roof stuccovilla on the +12' upper terrace pad"
+pin 2 "Barrel Aging Cellar & Oak Barrels" at 146',122',24' note "Stone-clad barrel cellar with custom 3D oak wine barrels lined along the crush pad"
+pin 3 "Tasting Courtyard & Pergola" at 76',88',14' note "Flagstone dining terrace with timber pergola, outdoor kitchen grill, and fire-pit circle"
+pin 4 "Cascade Creek & Footbridge" at 114',84',11' note "Hillside creek tumbling from +12' to the valley pond, crossed by an arched footbridge"
+pin 5 "Terraced Cabernet & Chardonnay Blocks" at 60',52',6' note "South-facing terraced vineyard beds flanking the lower reflection pond"

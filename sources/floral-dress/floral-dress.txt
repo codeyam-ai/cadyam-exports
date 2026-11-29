@@ -1,0 +1,12 @@
+app fashion
+block bodice darts
+block skirt a-line 0,-28"
+neckline wide 1.5"
+neckline scoop 3.5"
+armhole strap 3/8"
+block skirt a-line 0,-28"
+fabric all silk charmeuse
+fabric all color blush
+fabric all print floral small blush rose green
+place bow 0",10.917"
+set 19 colour Pink

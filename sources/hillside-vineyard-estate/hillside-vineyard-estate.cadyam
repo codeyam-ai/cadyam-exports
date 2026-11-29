@@ -1,0 +1,5323 @@
+{
+  "format": "cadyam-scenario",
+  "version": 1,
+  "title": "Hillside Vineyard & Winery Estate",
+  "app": "landscape",
+  "document": {
+    "next_id": 1,
+    "entities": []
+  },
+  "log": [
+    {
+      "seq": 1,
+      "source": "typed",
+      "raw": "budget 185000",
+      "action": {
+        "apply": {
+          "v": 25,
+          "op": "set_budget",
+          "amount": 185000.0
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "source": "typed",
+      "raw": "rect 0,0 200',160'",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "add_entity",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              0.0,
+              0.0
+            ],
+            "width": 60960.0,
+            "height": 48768.0
+          }
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "source": "typed",
+      "raw": "make boundary last",
+      "action": {
+        "apply": {
+          "v": 5,
+          "op": "set_kind",
+          "ids": [
+            1
+          ],
+          "kind": "boundary"
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "source": "typed",
+      "raw": "contour 10',14' 65',12' 125',14' 190',16' 0'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                3048.0,
+                4267.2
+              ],
+              [
+                19812.0,
+                3657.6
+              ],
+              [
+                38100.0,
+                4267.2
+              ],
+              [
+                57912.0,
+                4876.8
+              ]
+            ],
+            "closed": false
+          },
+          "kind": "contour",
+          "attrs": {
+            "elevation": {
+              "length": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "source": "typed",
+      "raw": "contour 10',44' 65',46' 125',44' 190',46' +4'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                3048.0,
+                13411.2
+              ],
+              [
+                19812.0,
+                14020.8
+              ],
+              [
+                38100.0,
+                13411.2
+              ],
+              [
+                57912.0,
+                14020.8
+              ]
+            ],
+            "closed": false
+          },
+          "kind": "contour",
+          "attrs": {
+            "elevation": {
+              "length": 1219.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 6,
+      "source": "typed",
+      "raw": "contour 10',76' 65',78' 125',76' 190',78' +8'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                3048.0,
+                23164.8
+              ],
+              [
+                19812.0,
+                23774.4
+              ],
+              [
+                38100.0,
+                23164.8
+              ],
+              [
+                57912.0,
+                23774.4
+              ]
+            ],
+            "closed": false
+          },
+          "kind": "contour",
+          "attrs": {
+            "elevation": {
+              "length": 2438.4
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 7,
+      "source": "typed",
+      "raw": "contour 10',108' 65',110' 125',108' 190',110' +12'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                3048.0,
+                32918.4
+              ],
+              [
+                19812.0,
+                33528.0
+              ],
+              [
+                38100.0,
+                32918.4
+              ],
+              [
+                57912.0,
+                33528.0
+              ]
+            ],
+            "closed": false
+          },
+          "kind": "contour",
+          "attrs": {
+            "elevation": {
+              "length": 3657.6
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 8,
+      "source": "typed",
+      "raw": "contour 10',144' 65',146' 125',144' 190',146' +16'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                3048.0,
+                43891.2
+              ],
+              [
+                19812.0,
+                44500.8
+              ],
+              [
+                38100.0,
+                43891.2
+              ],
+              [
+                57912.0,
+                44500.8
+              ]
+            ],
+            "closed": false
+          },
+          "kind": "contour",
+          "attrs": {
+            "elevation": {
+              "length": 4876.8
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 9,
+      "source": "typed",
+      "raw": "level 42',106' 170',106' 170',142' 42',142' at +12' bank 10'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                12801.6,
+                32308.8
+              ],
+              [
+                51816.0,
+                32308.8
+              ],
+              [
+                51816.0,
+                43281.6
+              ],
+              [
+                12801.6,
+                43281.6
+              ]
+            ],
+            "closed": true
+          },
+          "kind": "earthwork",
+          "attrs": {
+            "bank": {
+              "length": 3048.0
+            },
+            "height": {
+              "length": 3657.6
+            },
+            "name": {
+              "text": ""
+            },
+            "op": {
+              "choice": "Level"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 10,
+      "source": "typed",
+      "raw": "level 40',68' 168',68' 168',104' 40',104' at +8' bank 10'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                12192.0,
+                20726.4
+              ],
+              [
+                51206.4,
+                20726.4
+              ],
+              [
+                51206.4,
+                31699.2
+              ],
+              [
+                12192.0,
+                31699.2
+              ]
+            ],
+            "closed": true
+          },
+          "kind": "earthwork",
+          "attrs": {
+            "bank": {
+              "length": 3048.0
+            },
+            "height": {
+              "length": 2438.4
+            },
+            "name": {
+              "text": ""
+            },
+            "op": {
+              "choice": "Level"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 11,
+      "source": "typed",
+      "raw": "level 14',26' 44',26' 44',54' 14',54' at +4' bank 8'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                4267.2,
+                7924.8
+              ],
+              [
+                13411.2,
+                7924.8
+              ],
+              [
+                13411.2,
+                16459.2
+              ],
+              [
+                4267.2,
+                16459.2
+              ]
+            ],
+            "closed": true
+          },
+          "kind": "earthwork",
+          "attrs": {
+            "bank": {
+              "length": 2438.4
+            },
+            "height": {
+              "length": 1219.2
+            },
+            "name": {
+              "text": ""
+            },
+            "op": {
+              "choice": "Level"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 12,
+      "source": "typed",
+      "raw": "level 56',12' 164',12' 164',52' 56',52' at 0' bank 10'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                17068.8,
+                3657.6
+              ],
+              [
+                49987.2,
+                3657.6
+              ],
+              [
+                49987.2,
+                15849.6
+              ],
+              [
+                17068.8,
+                15849.6
+              ]
+            ],
+            "closed": true
+          },
+          "kind": "earthwork",
+          "attrs": {
+            "bank": {
+              "length": 3048.0
+            },
+            "height": {
+              "length": 0.0
+            },
+            "name": {
+              "text": ""
+            },
+            "op": {
+              "choice": "Level"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 13,
+      "source": "typed",
+      "raw": "gardenwall 40',143' 105',144' 172',143' height 4' material \"Mortared stone\" type retaining cap stone",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                12192.0,
+                43586.4
+              ],
+              [
+                32004.0,
+                43891.2
+              ],
+              [
+                52425.6,
+                43586.4
+              ]
+            ],
+            "closed": false
+          },
+          "kind": "garden_wall",
+          "attrs": {
+            "cap": {
+              "choice": "Stone"
+            },
+            "height": {
+              "length": 1219.2
+            },
+            "material": {
+              "choice": "Mortared stone"
+            },
+            "thickness": {
+              "length": 304.79999999999995
+            },
+            "type": {
+              "choice": "Retaining"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 14,
+      "source": "typed",
+      "raw": "gardenwall 40',105' 76',105' height 4' material \"Mortared stone\" type retaining cap stone",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                12192.0,
+                32004.0
+              ],
+              [
+                23164.8,
+                32004.0
+              ]
+            ],
+            "closed": false
+          },
+          "kind": "garden_wall",
+          "attrs": {
+            "cap": {
+              "choice": "Stone"
+            },
+            "height": {
+              "length": 1219.2
+            },
+            "material": {
+              "choice": "Mortared stone"
+            },
+            "thickness": {
+              "length": 304.79999999999995
+            },
+            "type": {
+              "choice": "Retaining"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 15,
+      "source": "typed",
+      "raw": "gardenwall 122',105' 170',105' height 4' material \"Mortared stone\" type retaining cap stone",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                37185.6,
+                32004.0
+              ],
+              [
+                51816.0,
+                32004.0
+              ]
+            ],
+            "closed": false
+          },
+          "kind": "garden_wall",
+          "attrs": {
+            "cap": {
+              "choice": "Stone"
+            },
+            "height": {
+              "length": 1219.2
+            },
+            "material": {
+              "choice": "Mortared stone"
+            },
+            "thickness": {
+              "length": 304.79999999999995
+            },
+            "type": {
+              "choice": "Retaining"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 16,
+      "source": "typed",
+      "raw": "gardenwall 40',67' 84',67' height 4' material \"Dry stone\" type retaining cap stone",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                12192.0,
+                20421.6
+              ],
+              [
+                25603.2,
+                20421.6
+              ]
+            ],
+            "closed": false
+          },
+          "kind": "garden_wall",
+          "attrs": {
+            "cap": {
+              "choice": "Stone"
+            },
+            "height": {
+              "length": 1219.2
+            },
+            "material": {
+              "choice": "Dry stone"
+            },
+            "thickness": {
+              "length": 457.2
+            },
+            "type": {
+              "choice": "Retaining"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 17,
+      "source": "typed",
+      "raw": "gardenwall 120',67' 168',67' height 4' material \"Dry stone\" type retaining cap stone",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                36576.0,
+                20421.6
+              ],
+              [
+                51206.4,
+                20421.6
+              ]
+            ],
+            "closed": false
+          },
+          "kind": "garden_wall",
+          "attrs": {
+            "cap": {
+              "choice": "Stone"
+            },
+            "height": {
+              "length": 1219.2
+            },
+            "material": {
+              "choice": "Dry stone"
+            },
+            "thickness": {
+              "length": 457.2
+            },
+            "type": {
+              "choice": "Retaining"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 18,
+      "source": "typed",
+      "raw": "pond 106',30' 52'x26' depth 5'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                40233.6,
+                9144.0
+              ],
+              [
+                40165.80223741517,
+                9661.196984052733
+              ],
+              [
+                39963.56898817561,
+                10169.544584314228
+              ],
+              [
+                39630.36051924544,
+                10660.344832403433
+              ],
+              [
+                39171.87811991092,
+                11125.2
+              ],
+              [
+                38595.96655113998,
+                11556.156286304154
+              ],
+              [
+                37912.47981954715,
+                11945.839909773575
+              ],
+              [
+                37133.11257260831,
+                12287.58327556999
+              ],
+              [
+                36271.2,
+                12575.53905995546
+              ],
+              [
+                35341.48966480686,
+                12804.780259622723
+              ],
+              [
+                34359.889168628455,
+                12971.384494087804
+              ],
+              [
+                33343.193968105465,
+                13072.501118707587
+              ],
+              [
+                32308.8,
+                13106.4
+              ],
+              [
+                31274.406031894534,
+                13072.501118707587
+              ],
+              [
+                30257.710831371543,
+                12971.384494087804
+              ],
+              [
+                29276.110335193138,
+                12804.780259622723
+              ],
+              [
+                28346.4,
+                12575.53905995546
+              ],
+              [
+                27484.48742739169,
+                12287.58327556999
+              ],
+              [
+                26705.120180452846,
+                11945.839909773576
+              ],
+              [
+                26021.63344886002,
+                11556.156286304156
+              ],
+              [
+                25445.72188008908,
+                11125.2
+              ],
+              [
+                24987.239480754553,
+                10660.344832403433
+              ],
+              [
+                24654.03101182439,
+                10169.54458431423
+              ],
+              [
+                24451.797762584825,
+                9661.196984052734
+              ],
+              [
+                24384.0,
+                9144.0
+              ],
+              [
+                24451.797762584825,
+                8626.803015947267
+              ],
+              [
+                24654.03101182439,
+                8118.455415685772
+              ],
+              [
+                24987.239480754553,
+                7627.655167596568
+              ],
+              [
+                25445.721880089077,
+                7162.800000000001
+              ],
+              [
+                26021.63344886002,
+                6731.8437136958455
+              ],
+              [
+                26705.120180452846,
+                6342.160090226425
+              ],
+              [
+                27484.487427391687,
+                6000.416724430011
+              ],
+              [
+                28346.399999999994,
+                5712.4609400445415
+              ],
+              [
+                29276.110335193138,
+                5483.219740377277
+              ],
+              [
+                30257.710831371543,
+                5316.615505912196
+              ],
+              [
+                31274.406031894534,
+                5215.498881292413
+              ],
+              [
+                32308.8,
+                5181.6
+              ],
+              [
+                33343.193968105465,
+                5215.498881292413
+              ],
+              [
+                34359.889168628455,
+                5316.615505912196
+              ],
+              [
+                35341.48966480686,
+                5483.219740377277
+              ],
+              [
+                36271.2,
+                5712.460940044541
+              ],
+              [
+                37133.112572608305,
+                6000.416724430008
+              ],
+              [
+                37912.47981954715,
+                6342.160090226424
+              ],
+              [
+                38595.96655113998,
+                6731.843713695844
+              ],
+              [
+                39171.878119910914,
+                7162.799999999998
+              ],
+              [
+                39630.36051924544,
+                7627.655167596569
+              ],
+              [
+                39963.568988175604,
+                8118.4554156857685
+              ],
+              [
+                40165.80223741517,
+                8626.803015947267
+              ]
+            ],
+            "closed": true
+          },
+          "kind": "pond",
+          "attrs": {
+            "depth": {
+              "length": 1524.0
+            },
+            "name": {
+              "text": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 19,
+      "source": "typed",
+      "raw": "set last name \"Lower Reflection & Irrigation Pond\"",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 16,
+          "attrs": {
+            "name": {
+              "text": "Lower Reflection & Irrigation Pond"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 20,
+      "source": "typed",
+      "raw": "creek 118',138' 116',112' 114',88' 112',64' 110',42' width 6' depth 2'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                35966.4,
+                42062.4
+              ],
+              [
+                35356.8,
+                34137.6
+              ],
+              [
+                34747.2,
+                26822.4
+              ],
+              [
+                34137.6,
+                19507.2
+              ],
+              [
+                33528.0,
+                12801.6
+              ]
+            ],
+            "closed": false
+          },
+          "kind": "creek",
+          "attrs": {
+            "depth": {
+              "length": 609.6
+            },
+            "name": {
+              "text": ""
+            },
+            "width": {
+              "length": 1828.8
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 21,
+      "source": "typed",
+      "raw": "set last name \"Winery Cascade Creek\"",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 17,
+          "attrs": {
+            "name": {
+              "text": "Winery Cascade Creek"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 22,
+      "source": "typed",
+      "raw": "place footbridge from 106',84' to 122',84'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                32308.8,
+                24993.600000000002
+              ],
+              [
+                37185.6,
+                24993.600000000002
+              ],
+              [
+                37185.6,
+                26212.8
+              ],
+              [
+                32308.8,
+                26212.8
+              ]
+            ],
+            "closed": true
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "structures"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1066.8
+            },
+            "material": {
+              "text": "Cedar"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Footbridge"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "bridge"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 23,
+      "source": "typed",
+      "raw": "rect 48',110' 108',136'",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "add_entity",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              14630.4,
+              33528.0
+            ],
+            "width": 18288.0,
+            "height": 7924.800000000003
+          }
+        }
+      }
+    },
+    {
+      "seq": 24,
+      "source": "typed",
+      "raw": "make building last",
+      "action": {
+        "apply": {
+          "v": 5,
+          "op": "set_kind",
+          "ids": [
+            19
+          ],
+          "kind": "structure"
+        }
+      }
+    },
+    {
+      "seq": 25,
+      "source": "typed",
+      "raw": "set last name \"Main Winery Villa & Tasting Room\" height 16' roof Hip pitch 5 ridge_angle 0 overhang 2' roofing Metal siding Plaster trim Black chimney Stone door_side South",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 19,
+          "attrs": {
+            "chimney": {
+              "choice": "Stone"
+            },
+            "door_side": {
+              "choice": "South"
+            },
+            "height": {
+              "length": 4876.8
+            },
+            "name": {
+              "text": "Main Winery Villa & Tasting Room"
+            },
+            "overhang": {
+              "length": 609.6
+            },
+            "pitch": {
+              "number": 5.0
+            },
+            "ridge_angle": {
+              "number": 0.0
+            },
+            "roof": {
+              "choice": "Hip"
+            },
+            "roofing": {
+              "choice": "Metal roof"
+            },
+            "siding": {
+              "choice": "Plaster"
+            },
+            "trim": {
+              "choice": "Black"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 26,
+      "source": "typed",
+      "raw": "place sliding door on 19.south at 14' width 10'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "line",
+            "a": [
+              17373.6,
+              33528.0
+            ],
+            "b": [
+              20421.6,
+              33528.0
+            ]
+          },
+          "kind": "opening",
+          "attrs": {
+            "building": {
+              "number": 19.0
+            },
+            "height": {
+              "length": 2032.0
+            },
+            "panels": {
+              "number": 2.0
+            },
+            "sill": {
+              "length": 0.0
+            },
+            "type": {
+              "choice": "Sliding door"
+            },
+            "width": {
+              "length": 3048.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 27,
+      "source": "typed",
+      "raw": "place sliding door on 19.south at 36' width 10'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "line",
+            "a": [
+              24079.199999999997,
+              33528.0
+            ],
+            "b": [
+              27127.199999999997,
+              33528.0
+            ]
+          },
+          "kind": "opening",
+          "attrs": {
+            "building": {
+              "number": 19.0
+            },
+            "height": {
+              "length": 2032.0
+            },
+            "panels": {
+              "number": 2.0
+            },
+            "sill": {
+              "length": 0.0
+            },
+            "type": {
+              "choice": "Sliding door"
+            },
+            "width": {
+              "length": 3048.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 28,
+      "source": "typed",
+      "raw": "window 19.north at 12' width 6' sill 3'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "line",
+            "a": [
+              30175.2,
+              41452.8
+            ],
+            "b": [
+              28346.4,
+              41452.8
+            ]
+          },
+          "kind": "opening",
+          "attrs": {
+            "building": {
+              "number": 19.0
+            },
+            "height": {
+              "length": 1219.2
+            },
+            "panels": {
+              "number": 1.0
+            },
+            "sill": {
+              "length": 914.4
+            },
+            "type": {
+              "choice": "Window"
+            },
+            "width": {
+              "length": 1828.8
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 29,
+      "source": "typed",
+      "raw": "window 19.north at 30' width 8' sill 2'6\"",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "line",
+            "a": [
+              24993.600000000002,
+              41452.8
+            ],
+            "b": [
+              22555.2,
+              41452.8
+            ]
+          },
+          "kind": "opening",
+          "attrs": {
+            "building": {
+              "number": 19.0
+            },
+            "height": {
+              "length": 1219.2
+            },
+            "panels": {
+              "number": 1.0
+            },
+            "sill": {
+              "length": 762.0
+            },
+            "type": {
+              "choice": "Window"
+            },
+            "width": {
+              "length": 2438.4
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 30,
+      "source": "typed",
+      "raw": "window 19.north at 48' width 6' sill 3'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "line",
+            "a": [
+              19202.4,
+              41452.8
+            ],
+            "b": [
+              17373.600000000002,
+              41452.8
+            ]
+          },
+          "kind": "opening",
+          "attrs": {
+            "building": {
+              "number": 19.0
+            },
+            "height": {
+              "length": 1219.2
+            },
+            "panels": {
+              "number": 1.0
+            },
+            "sill": {
+              "length": 914.4
+            },
+            "type": {
+              "choice": "Window"
+            },
+            "width": {
+              "length": 1828.8
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 31,
+      "source": "typed",
+      "raw": "window 19.west at 13' width 6' sill 2'6\"",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "line",
+            "a": [
+              14630.4,
+              38404.8
+            ],
+            "b": [
+              14630.4,
+              36576.0
+            ]
+          },
+          "kind": "opening",
+          "attrs": {
+            "building": {
+              "number": 19.0
+            },
+            "height": {
+              "length": 1219.2
+            },
+            "panels": {
+              "number": 1.0
+            },
+            "sill": {
+              "length": 762.0
+            },
+            "type": {
+              "choice": "Window"
+            },
+            "width": {
+              "length": 1828.8
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 32,
+      "source": "typed",
+      "raw": "rect 126',110' 166',134'",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "add_entity",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              38404.8,
+              33528.0
+            ],
+            "width": 12192.0,
+            "height": 7315.199999999997
+          }
+        }
+      }
+    },
+    {
+      "seq": 33,
+      "source": "typed",
+      "raw": "make building last",
+      "action": {
+        "apply": {
+          "v": 5,
+          "op": "set_kind",
+          "ids": [
+            26
+          ],
+          "kind": "structure"
+        }
+      }
+    },
+    {
+      "seq": 34,
+      "source": "typed",
+      "raw": "set last name \"Barrel Aging Cellar & Crush Pad\" height 14' roof Gable pitch 6 ridge_angle 0 overhang 1'6\" roofing Metal siding \"Stone veneer\" trim Black door_side South",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 26,
+          "attrs": {
+            "door_side": {
+              "choice": "South"
+            },
+            "height": {
+              "length": 4267.2
+            },
+            "name": {
+              "text": "Barrel Aging Cellar & Crush Pad"
+            },
+            "overhang": {
+              "length": 457.2
+            },
+            "pitch": {
+              "number": 6.0
+            },
+            "ridge_angle": {
+              "number": 0.0
+            },
+            "roof": {
+              "choice": "Gable"
+            },
+            "roofing": {
+              "choice": "Metal roof"
+            },
+            "siding": {
+              "choice": "Stone veneer"
+            },
+            "trim": {
+              "choice": "Black"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 35,
+      "source": "typed",
+      "raw": "window 26.south at 10' width 5' sill 3'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "line",
+            "a": [
+              40690.8,
+              33528.0
+            ],
+            "b": [
+              42214.8,
+              33528.0
+            ]
+          },
+          "kind": "opening",
+          "attrs": {
+            "building": {
+              "number": 26.0
+            },
+            "height": {
+              "length": 1219.2
+            },
+            "panels": {
+              "number": 1.0
+            },
+            "sill": {
+              "length": 914.4
+            },
+            "type": {
+              "choice": "Window"
+            },
+            "width": {
+              "length": 1524.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 36,
+      "source": "typed",
+      "raw": "window 26.south at 30' width 5' sill 3'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "line",
+            "a": [
+              46786.8,
+              33528.0
+            ],
+            "b": [
+              48310.8,
+              33528.0
+            ]
+          },
+          "kind": "opening",
+          "attrs": {
+            "building": {
+              "number": 26.0
+            },
+            "height": {
+              "length": 1219.2
+            },
+            "panels": {
+              "number": 1.0
+            },
+            "sill": {
+              "length": 914.4
+            },
+            "type": {
+              "choice": "Window"
+            },
+            "width": {
+              "length": 1524.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 37,
+      "source": "typed",
+      "raw": "window 26.east at 12' width 6' sill 3'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "line",
+            "a": [
+              50596.8,
+              36271.2
+            ],
+            "b": [
+              50596.8,
+              38100.0
+            ]
+          },
+          "kind": "opening",
+          "attrs": {
+            "building": {
+              "number": 26.0
+            },
+            "height": {
+              "length": 1219.2
+            },
+            "panels": {
+              "number": 1.0
+            },
+            "sill": {
+              "length": 914.4
+            },
+            "type": {
+              "choice": "Window"
+            },
+            "width": {
+              "length": 1828.8
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 38,
+      "source": "typed",
+      "raw": "rect 18',30' 38',48'",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "add_entity",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              5486.4,
+              9144.0
+            ],
+            "width": 6096.0,
+            "height": 5486.4
+          }
+        }
+      }
+    },
+    {
+      "seq": 39,
+      "source": "typed",
+      "raw": "make building last",
+      "action": {
+        "apply": {
+          "v": 5,
+          "op": "set_kind",
+          "ids": [
+            30
+          ],
+          "kind": "structure"
+        }
+      }
+    },
+    {
+      "seq": 40,
+      "source": "typed",
+      "raw": "set last name \"Vineyard Gatehouse\" height 11' roof Hip pitch 5 ridge_angle 0 overhang 1'6\" roofing Metal siding Plaster trim Black door_side East",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 30,
+          "attrs": {
+            "door_side": {
+              "choice": "East"
+            },
+            "height": {
+              "length": 3352.8
+            },
+            "name": {
+              "text": "Vineyard Gatehouse"
+            },
+            "overhang": {
+              "length": 457.2
+            },
+            "pitch": {
+              "number": 5.0
+            },
+            "ridge_angle": {
+              "number": 0.0
+            },
+            "roof": {
+              "choice": "Hip"
+            },
+            "roofing": {
+              "choice": "Metal roof"
+            },
+            "siding": {
+              "choice": "Plaster"
+            },
+            "trim": {
+              "choice": "Black"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 41,
+      "source": "typed",
+      "raw": "rect 46',72' 106',102'",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "add_entity",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              14020.8,
+              21945.6
+            ],
+            "width": 18288.0,
+            "height": 9144.0
+          }
+        }
+      }
+    },
+    {
+      "seq": 42,
+      "source": "typed",
+      "raw": "make patio last",
+      "action": {
+        "apply": {
+          "v": 5,
+          "op": "set_kind",
+          "ids": [
+            31
+          ],
+          "kind": "patio"
+        }
+      }
+    },
+    {
+      "seq": 43,
+      "source": "typed",
+      "raw": "set last name \"Tasting Courtyard Terrace\" material Flagstone",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 31,
+          "attrs": {
+            "material": {
+              "choice": "Flagstone"
+            },
+            "name": {
+              "text": "Tasting Courtyard Terrace"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 44,
+      "source": "typed",
+      "raw": "deck 124',72' 162',100' height 2'6\"",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              37795.2,
+              21945.6
+            ],
+            "width": 11582.400000000001,
+            "height": 8534.400000000001
+          },
+          "kind": "deck",
+          "attrs": {
+            "height": {
+              "length": 762.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 45,
+      "source": "typed",
+      "raw": "set last name \"Cellar Overlook Deck\" material Ipe railing Glass",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 32,
+          "attrs": {
+            "material": {
+              "choice": "Ipe"
+            },
+            "name": {
+              "text": "Cellar Overlook Deck"
+            },
+            "railing": {
+              "choice": "Glass"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 46,
+      "source": "typed",
+      "raw": "stairs last at 143',72' width 5'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "line",
+            "a": [
+              42824.4,
+              21945.6
+            ],
+            "b": [
+              44348.4,
+              21945.6
+            ]
+          },
+          "kind": "stairs",
+          "attrs": {
+            "at": {
+              "length": 5791.200000000004
+            },
+            "host": {
+              "number": 32.0
+            },
+            "width": {
+              "length": 1524.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 47,
+      "source": "typed",
+      "raw": "deck 76',56' 100',72' height 2'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              23164.8,
+              17068.8
+            ],
+            "width": 7315.200000000001,
+            "height": 4876.799999999999
+          },
+          "kind": "deck",
+          "attrs": {
+            "height": {
+              "length": 609.6
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 48,
+      "source": "typed",
+      "raw": "set last name \"Vineyard Overlook Balcony\" material Cedar railing Cable",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 34,
+          "attrs": {
+            "material": {
+              "choice": "Cedar"
+            },
+            "name": {
+              "text": "Vineyard Overlook Balcony"
+            },
+            "railing": {
+              "choice": "Cable"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 49,
+      "source": "typed",
+      "raw": "stairs last at 88',56' width 5'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "line",
+            "a": [
+              26060.4,
+              17068.8
+            ],
+            "b": [
+              27584.4,
+              17068.8
+            ]
+          },
+          "kind": "stairs",
+          "attrs": {
+            "at": {
+              "length": 3657.600000000002
+            },
+            "host": {
+              "number": 34.0
+            },
+            "width": {
+              "length": 1524.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 50,
+      "source": "typed",
+      "raw": "driveway 26',4' 28',26' 32',56' 36',88' 42',118' width 14' material Gravel",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                7924.8,
+                1219.2
+              ],
+              [
+                8534.4,
+                7924.8
+              ],
+              [
+                9753.6,
+                17068.8
+              ],
+              [
+                10972.8,
+                26822.4
+              ],
+              [
+                12801.6,
+                35966.4
+              ]
+            ],
+            "closed": false
+          },
+          "kind": "driveway",
+          "attrs": {
+            "material": {
+              "choice": "Gravel"
+            },
+            "width": {
+              "length": 4267.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 51,
+      "source": "typed",
+      "raw": "set last name \"Cypress Estate Drive\"",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 36,
+          "attrs": {
+            "name": {
+              "text": "Cypress Estate Drive"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 52,
+      "source": "typed",
+      "raw": "polyline 88',56' 88',44' 74',34'",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "add_entity",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                26822.4,
+                17068.8
+              ],
+              [
+                26822.4,
+                13411.2
+              ],
+              [
+                22555.2,
+                10363.2
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 53,
+      "source": "typed",
+      "raw": "make path last",
+      "action": {
+        "apply": {
+          "v": 5,
+          "op": "set_kind",
+          "ids": [
+            37
+          ],
+          "kind": "path"
+        }
+      }
+    },
+    {
+      "seq": 54,
+      "source": "typed",
+      "raw": "set last name \"Pond Promenade Walk\" material Flagstone width 4'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 37,
+          "attrs": {
+            "material": {
+              "choice": "Flagstone"
+            },
+            "name": {
+              "text": "Pond Promenade Walk"
+            },
+            "width": {
+              "length": 1219.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 55,
+      "source": "typed",
+      "raw": "polyline 122',84' 124',84'",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "add_entity",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                37185.6,
+                25603.2
+              ],
+              [
+                37795.2,
+                25603.2
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 56,
+      "source": "typed",
+      "raw": "make path last",
+      "action": {
+        "apply": {
+          "v": 5,
+          "op": "set_kind",
+          "ids": [
+            38
+          ],
+          "kind": "path"
+        }
+      }
+    },
+    {
+      "seq": 57,
+      "source": "typed",
+      "raw": "set last name \"Bridge Connection Walk\" material Flagstone width 4'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 38,
+          "attrs": {
+            "material": {
+              "choice": "Flagstone"
+            },
+            "name": {
+              "text": "Bridge Connection Walk"
+            },
+            "width": {
+              "length": 1219.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 58,
+      "source": "typed",
+      "raw": "rect 44',42' 74',62'",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "add_entity",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              13411.2,
+              12801.6
+            ],
+            "width": 9144.0,
+            "height": 6095.999999999998
+          }
+        }
+      }
+    },
+    {
+      "seq": 59,
+      "source": "typed",
+      "raw": "make bed last",
+      "action": {
+        "apply": {
+          "v": 5,
+          "op": "set_kind",
+          "ids": [
+            39
+          ],
+          "kind": "bed"
+        }
+      }
+    },
+    {
+      "seq": 60,
+      "source": "typed",
+      "raw": "set last name \"West Cabernet Vineyard Block\" mulch Bark edging Steel",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 39,
+          "attrs": {
+            "edging": {
+              "choice": "Steel"
+            },
+            "mulch": {
+              "choice": "Bark mulch"
+            },
+            "name": {
+              "text": "West Cabernet Vineyard Block"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 61,
+      "source": "typed",
+      "raw": "rect 124',42' 168',62'",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "add_entity",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              37795.2,
+              12801.6
+            ],
+            "width": 13411.200000000004,
+            "height": 6095.999999999998
+          }
+        }
+      }
+    },
+    {
+      "seq": 62,
+      "source": "typed",
+      "raw": "make bed last",
+      "action": {
+        "apply": {
+          "v": 5,
+          "op": "set_kind",
+          "ids": [
+            40
+          ],
+          "kind": "bed"
+        }
+      }
+    },
+    {
+      "seq": 63,
+      "source": "typed",
+      "raw": "set last name \"East Chardonnay Vineyard Block\" mulch Bark edging Steel",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 40,
+          "attrs": {
+            "edging": {
+              "choice": "Steel"
+            },
+            "mulch": {
+              "choice": "Bark mulch"
+            },
+            "name": {
+              "text": "East Chardonnay Vineyard Block"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 64,
+      "source": "typed",
+      "raw": "rect 12',62' 30',102'",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "add_entity",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              3657.6,
+              18897.6
+            ],
+            "width": 5486.4,
+            "height": 12192.0
+          }
+        }
+      }
+    },
+    {
+      "seq": 65,
+      "source": "typed",
+      "raw": "make bed last",
+      "action": {
+        "apply": {
+          "v": 5,
+          "op": "set_kind",
+          "ids": [
+            41
+          ],
+          "kind": "bed"
+        }
+      }
+    },
+    {
+      "seq": 66,
+      "source": "typed",
+      "raw": "set last name \"Hillside Lavender & Rose Border\" mulch Gravel edging Brick",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 41,
+          "attrs": {
+            "edging": {
+              "choice": "Brick"
+            },
+            "mulch": {
+              "choice": "Gravel"
+            },
+            "name": {
+              "text": "Hillside Lavender & Rose Border"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 67,
+      "source": "typed",
+      "raw": "item define \"Oak Wine Barrel\" 2'8\"x2'8\" height 3'2\" material oak shape cylinder category structures",
+      "action": {
+        "apply": {
+          "v": 23,
+          "op": "define_item",
+          "item": {
+            "id": "oak_wine_barrel",
+            "label": "Oak Wine Barrel",
+            "footprint": {
+              "kind": "rect",
+              "w": 812.8,
+              "d": 812.8
+            },
+            "height": 965.2,
+            "material": "oak",
+            "shape": "cylinder",
+            "category": "structures"
+          }
+        }
+      }
+    },
+    {
+      "seq": 68,
+      "source": "typed",
+      "raw": "item define \"Limestone Boulder\" 4'6\"x3'2\" height 2'2\" material stone shape ellipsoid category structures",
+      "action": {
+        "apply": {
+          "v": 23,
+          "op": "define_item",
+          "item": {
+            "id": "limestone_boulder",
+            "label": "Limestone Boulder",
+            "footprint": {
+              "kind": "rect",
+              "w": 1371.6,
+              "d": 965.2
+            },
+            "height": 660.4,
+            "material": "stone",
+            "shape": "ellipsoid",
+            "category": "structures"
+          }
+        }
+      }
+    },
+    {
+      "seq": 69,
+      "source": "typed",
+      "raw": "item define \"Grapevine\" 3'2\"x3'2\" height 4'4\" material foliage shape ellipsoid category plants",
+      "action": {
+        "apply": {
+          "v": 23,
+          "op": "define_item",
+          "item": {
+            "id": "grapevine",
+            "label": "Grapevine",
+            "footprint": {
+              "kind": "rect",
+              "w": 965.2,
+              "d": 965.2
+            },
+            "height": 1320.8,
+            "material": "foliage",
+            "shape": "ellipsoid",
+            "category": "plants"
+          }
+        }
+      }
+    },
+    {
+      "seq": 70,
+      "source": "typed",
+      "raw": "place oak wine barrel 130',106'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              39217.6,
+              31902.399999999998
+            ],
+            "width": 812.8,
+            "height": 812.8
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "structures"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 965.2
+            },
+            "material": {
+              "text": "Oak"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Oak Wine Barrel"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "cylinder"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 71,
+      "source": "typed",
+      "raw": "place oak wine barrel 134',106'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              40436.799999999996,
+              31902.399999999998
+            ],
+            "width": 812.8,
+            "height": 812.8
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "structures"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 965.2
+            },
+            "material": {
+              "text": "Oak"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Oak Wine Barrel"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "cylinder"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 72,
+      "source": "typed",
+      "raw": "place oak wine barrel 138',106'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              41656.0,
+              31902.399999999998
+            ],
+            "width": 812.8,
+            "height": 812.8
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "structures"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 965.2
+            },
+            "material": {
+              "text": "Oak"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Oak Wine Barrel"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "cylinder"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 73,
+      "source": "typed",
+      "raw": "place oak wine barrel 154',106'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              46532.799999999996,
+              31902.399999999998
+            ],
+            "width": 812.8,
+            "height": 812.8
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "structures"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 965.2
+            },
+            "material": {
+              "text": "Oak"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Oak Wine Barrel"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "cylinder"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 74,
+      "source": "typed",
+      "raw": "place oak wine barrel 158',106'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              47752.0,
+              31902.399999999998
+            ],
+            "width": 812.8,
+            "height": 812.8
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "structures"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 965.2
+            },
+            "material": {
+              "text": "Oak"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Oak Wine Barrel"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "cylinder"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 75,
+      "source": "typed",
+      "raw": "place limestone boulder 114',58' facing 25°",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                35572.701453465794,
+                17825.952534122116
+              ],
+              [
+                34329.609692766324,
+                18405.61574192566
+              ],
+              [
+                33921.6985465342,
+                17530.847465877887
+              ],
+              [
+                35164.79030723367,
+                16951.184258074343
+              ]
+            ],
+            "closed": true
+          },
+          "kind": "item",
+          "attrs": {
+            "angle": {
+              "number": 155.0
+            },
+            "category": {
+              "choice": "structures"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 660.4
+            },
+            "material": {
+              "text": "Stone veneer"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Limestone Boulder"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 76,
+      "source": "typed",
+      "raw": "place limestone boulder 80',36' facing 110°",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                24602.938244498535,
+                10163.299879496055
+              ],
+              [
+                25072.053073084022,
+                11452.182278166007
+              ],
+              [
+                24165.061755501465,
+                11782.300120503944
+              ],
+              [
+                23695.946926915978,
+                10493.417721833992
+              ]
+            ],
+            "closed": true
+          },
+          "kind": "item",
+          "attrs": {
+            "angle": {
+              "number": 70.0
+            },
+            "category": {
+              "choice": "structures"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 660.4
+            },
+            "material": {
+              "text": "Stone veneer"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Limestone Boulder"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 77,
+      "source": "typed",
+      "raw": "place limestone boulder 134',32' facing 200°",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                40033.69987949605,
+                9534.661755501464
+              ],
+              [
+                41322.582278166,
+                9065.546926915977
+              ],
+              [
+                41652.70012050394,
+                9972.538244498537
+              ],
+              [
+                40363.81772183399,
+                10441.653073084024
+              ]
+            ],
+            "closed": true
+          },
+          "kind": "item",
+          "attrs": {
+            "angle": {
+              "number": 340.0
+            },
+            "category": {
+              "choice": "structures"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 660.4
+            },
+            "material": {
+              "text": "Stone veneer"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Limestone Boulder"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 78,
+      "source": "typed",
+      "raw": "place pergola 76',88'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              21336.0,
+              25298.4
+            ],
+            "width": 3657.6000000000004,
+            "height": 3048.0
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "structures"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 2743.2000000000003
+            },
+            "material": {
+              "text": "Cedar"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Pergola"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "pergola"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 79,
+      "source": "typed",
+      "raw": "place outdoor dining table 76',88'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              22250.399999999998,
+              26289.0
+            ],
+            "width": 1828.8000000000002,
+            "height": 1066.8
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "outdoor_furniture"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 762.0
+            },
+            "material": {
+              "text": "Ipe"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Outdoor dining table"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "table"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 80,
+      "source": "typed",
+      "raw": "place outdoor dining chair 76',91'6\" facing south",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              22910.8,
+              27609.8
+            ],
+            "width": 508.0,
+            "height": 558.8
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "outdoor_furniture"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 863.5999999999999
+            },
+            "material": {
+              "text": "Black aluminum"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Outdoor dining chair"
+            },
+            "profile": {
+              "text": "0,0 38.1,0 38.1,431.8 508,431.8 508,0 558.8,0 558.8,863.6 508,863.6 508,469.9 0,469.9"
+            },
+            "profile_view": {
+              "choice": "side"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "extrude"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 81,
+      "source": "typed",
+      "raw": "place outdoor dining chair 76',84'6\" facing north",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              22910.8,
+              25476.199999999997
+            ],
+            "width": 508.0,
+            "height": 558.8
+          },
+          "kind": "item",
+          "attrs": {
+            "angle": {
+              "number": 180.0
+            },
+            "category": {
+              "choice": "outdoor_furniture"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 863.5999999999999
+            },
+            "material": {
+              "text": "Black aluminum"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Outdoor dining chair"
+            },
+            "profile": {
+              "text": "0,0 38.1,0 38.1,431.8 508,431.8 508,0 558.8,0 558.8,863.6 508,863.6 508,469.9 0,469.9"
+            },
+            "profile_view": {
+              "choice": "side"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "extrude"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 82,
+      "source": "typed",
+      "raw": "place outdoor dining chair 71'6\",88' facing east",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              21513.8,
+              26568.4
+            ],
+            "width": 558.8,
+            "height": 508.0
+          },
+          "kind": "item",
+          "attrs": {
+            "angle": {
+              "number": 90.0
+            },
+            "category": {
+              "choice": "outdoor_furniture"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 863.5999999999999
+            },
+            "material": {
+              "text": "Black aluminum"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Outdoor dining chair"
+            },
+            "profile": {
+              "text": "0,0 38.1,0 38.1,431.8 508,431.8 508,0 558.8,0 558.8,863.6 508,863.6 508,469.9 0,469.9"
+            },
+            "profile_view": {
+              "choice": "side"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "extrude"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 83,
+      "source": "typed",
+      "raw": "place outdoor dining chair 80'6\",88' facing west",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              24257.0,
+              26568.4
+            ],
+            "width": 558.8,
+            "height": 508.0
+          },
+          "kind": "item",
+          "attrs": {
+            "angle": {
+              "number": 270.0
+            },
+            "category": {
+              "choice": "outdoor_furniture"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 863.5999999999999
+            },
+            "material": {
+              "text": "Black aluminum"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Outdoor dining chair"
+            },
+            "profile": {
+              "text": "0,0 38.1,0 38.1,431.8 508,431.8 508,0 558.8,0 558.8,863.6 508,863.6 508,469.9 0,469.9"
+            },
+            "profile_view": {
+              "choice": "side"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "extrude"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 84,
+      "source": "typed",
+      "raw": "place grill 98',96' facing south",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              29108.4,
+              28956.0
+            ],
+            "width": 1524.0,
+            "height": 609.6
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "outdoor_furniture"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1143.0
+            },
+            "material": {
+              "text": "Charcoal"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grill"
+            },
+            "profile": {
+              "text": "76.2,0 533.4,0 533.4,762 584.2,762 584.2,914.4 558.8,1016 508,1092.2 406.4,1143 203.2,1143 101.6,1092.2 50.8,1016 25.4,914.4 25.4,762 76.2,762"
+            },
+            "profile_view": {
+              "choice": "side"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "extrude"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 85,
+      "source": "typed",
+      "raw": "place fire pit 58',84'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              17678.4,
+              25603.2
+            ],
+            "radius": 533.4
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "outdoor_furniture"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 355.59999999999997
+            },
+            "material": {
+              "text": "Stone veneer"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Fire pit"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "cylinder"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 86,
+      "source": "typed",
+      "raw": "place adirondack chair 58',91' facing south",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              17297.4,
+              27305.0
+            ],
+            "width": 762.0,
+            "height": 863.5999999999999
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "outdoor_furniture"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 914.4
+            },
+            "material": {
+              "text": "White"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Adirondack chair"
+            },
+            "profile": {
+              "text": "0,0 76.2,0 76.2,330.2 431.8,228.6 431.8,0 533.4,0 533.4,228.6 863.6,838.2 812.8,914.4 469.9,304.8 0,419.1"
+            },
+            "profile_view": {
+              "choice": "side"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "extrude"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 87,
+      "source": "typed",
+      "raw": "place adirondack chair 58',77' facing north",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              17297.4,
+              23037.8
+            ],
+            "width": 762.0,
+            "height": 863.5999999999999
+          },
+          "kind": "item",
+          "attrs": {
+            "angle": {
+              "number": 180.0
+            },
+            "category": {
+              "choice": "outdoor_furniture"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 914.4
+            },
+            "material": {
+              "text": "White"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Adirondack chair"
+            },
+            "profile": {
+              "text": "0,0 76.2,0 76.2,330.2 431.8,228.6 431.8,0 533.4,0 533.4,228.6 863.6,838.2 812.8,914.4 469.9,304.8 0,419.1"
+            },
+            "profile_view": {
+              "choice": "side"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "extrude"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 88,
+      "source": "typed",
+      "raw": "place adirondack chair 51',84' facing east",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              15113.0,
+              25222.2
+            ],
+            "width": 863.5999999999999,
+            "height": 762.0
+          },
+          "kind": "item",
+          "attrs": {
+            "angle": {
+              "number": 90.0
+            },
+            "category": {
+              "choice": "outdoor_furniture"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 914.4
+            },
+            "material": {
+              "text": "White"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Adirondack chair"
+            },
+            "profile": {
+              "text": "0,0 76.2,0 76.2,330.2 431.8,228.6 431.8,0 533.4,0 533.4,228.6 863.6,838.2 812.8,914.4 469.9,304.8 0,419.1"
+            },
+            "profile_view": {
+              "choice": "side"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "extrude"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 89,
+      "source": "typed",
+      "raw": "place adirondack chair 65',84' facing west",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              19380.2,
+              25222.2
+            ],
+            "width": 863.5999999999999,
+            "height": 762.0
+          },
+          "kind": "item",
+          "attrs": {
+            "angle": {
+              "number": 270.0
+            },
+            "category": {
+              "choice": "outdoor_furniture"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 914.4
+            },
+            "material": {
+              "text": "White"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Adirondack chair"
+            },
+            "profile": {
+              "text": "0,0 76.2,0 76.2,330.2 431.8,228.6 431.8,0 533.4,0 533.4,228.6 863.6,838.2 812.8,914.4 469.9,304.8 0,419.1"
+            },
+            "profile_view": {
+              "choice": "side"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "extrude"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 90,
+      "source": "typed",
+      "raw": "place outdoor sofa 142',92' facing south",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              42214.799999999996,
+              27609.8
+            ],
+            "width": 2133.6,
+            "height": 863.5999999999999
+          },
+          "kind": "furniture",
+          "attrs": {
+            "angle": {
+              "number": 0.0
+            },
+            "category": {
+              "choice": "Sofa"
+            },
+            "finish": {
+              "choice": "White"
+            },
+            "name": {
+              "text": "Outdoor sofa"
+            },
+            "open": {
+              "choice": "Open"
+            },
+            "price": {
+              "number": 1499.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 91,
+      "source": "typed",
+      "raw": "place outdoor coffee table 142',88'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              42672.0,
+              26517.600000000002
+            ],
+            "width": 1219.1999999999998,
+            "height": 609.5999999999999
+          },
+          "kind": "furniture",
+          "attrs": {
+            "angle": {
+              "number": 0.0
+            },
+            "category": {
+              "choice": "Accent"
+            },
+            "finish": {
+              "choice": "Teak"
+            },
+            "name": {
+              "text": "Outdoor coffee table"
+            },
+            "open": {
+              "choice": "Open"
+            },
+            "price": {
+              "number": 449.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 92,
+      "source": "typed",
+      "raw": "place outdoor lounge chair 134',78' facing south",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              40436.799999999996,
+              23342.600000000002
+            ],
+            "width": 812.8,
+            "height": 863.5999999999999
+          },
+          "kind": "furniture",
+          "attrs": {
+            "angle": {
+              "number": 0.0
+            },
+            "category": {
+              "choice": "Chair"
+            },
+            "finish": {
+              "choice": "White"
+            },
+            "name": {
+              "text": "Outdoor lounge chair"
+            },
+            "open": {
+              "choice": "Open"
+            },
+            "price": {
+              "number": 599.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 93,
+      "source": "typed",
+      "raw": "place outdoor lounge chair 150',78' facing south",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              45313.6,
+              23342.600000000002
+            ],
+            "width": 812.8,
+            "height": 863.5999999999999
+          },
+          "kind": "furniture",
+          "attrs": {
+            "angle": {
+              "number": 0.0
+            },
+            "category": {
+              "choice": "Chair"
+            },
+            "finish": {
+              "choice": "White"
+            },
+            "name": {
+              "text": "Outdoor lounge chair"
+            },
+            "open": {
+              "choice": "Open"
+            },
+            "price": {
+              "number": 599.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 94,
+      "source": "typed",
+      "raw": "place grapevine 48',48'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              14147.8,
+              14147.8
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 95,
+      "source": "typed",
+      "raw": "place grapevine 56',48'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              16586.2,
+              14147.8
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 96,
+      "source": "typed",
+      "raw": "place grapevine 64',48'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              19024.600000000002,
+              14147.8
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 97,
+      "source": "typed",
+      "raw": "place grapevine 70',48'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              20853.4,
+              14147.8
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 98,
+      "source": "typed",
+      "raw": "place grapevine 48',56'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              14147.8,
+              16586.2
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 99,
+      "source": "typed",
+      "raw": "place grapevine 56',56'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              16586.2,
+              16586.2
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 100,
+      "source": "typed",
+      "raw": "place grapevine 64',56'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              19024.600000000002,
+              16586.2
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 101,
+      "source": "typed",
+      "raw": "place grapevine 70',56'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              20853.4,
+              16586.2
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 102,
+      "source": "typed",
+      "raw": "place grapevine 130',48'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              39141.4,
+              14147.8
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 103,
+      "source": "typed",
+      "raw": "place grapevine 138',48'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              41579.8,
+              14147.8
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 104,
+      "source": "typed",
+      "raw": "place grapevine 146',48'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              44018.200000000004,
+              14147.8
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 105,
+      "source": "typed",
+      "raw": "place grapevine 154',48'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              46456.6,
+              14147.8
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 106,
+      "source": "typed",
+      "raw": "place grapevine 162',48'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              48895.0,
+              14147.8
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 107,
+      "source": "typed",
+      "raw": "place grapevine 130',56'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              39141.4,
+              16586.2
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 108,
+      "source": "typed",
+      "raw": "place grapevine 138',56'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              41579.8,
+              16586.2
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 109,
+      "source": "typed",
+      "raw": "place grapevine 146',56'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              44018.200000000004,
+              16586.2
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 110,
+      "source": "typed",
+      "raw": "place grapevine 154',56'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              46456.6,
+              16586.2
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 111,
+      "source": "typed",
+      "raw": "place grapevine 162',56'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "rect",
+            "origin": [
+              48895.0,
+              16586.2
+            ],
+            "width": 965.2,
+            "height": 965.2
+          },
+          "kind": "item",
+          "attrs": {
+            "category": {
+              "choice": "plants"
+            },
+            "elevation": {
+              "length": 0.0
+            },
+            "height": {
+              "length": 1320.8
+            },
+            "material": {
+              "text": "Foliage"
+            },
+            "mount": {
+              "choice": "Ground"
+            },
+            "name": {
+              "text": "Grapevine"
+            },
+            "roll": {
+              "number": 0.0
+            },
+            "shape": {
+              "choice": "ellipsoid"
+            },
+            "tilt": {
+              "number": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 112,
+      "source": "typed",
+      "raw": "place lavender 18',68'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              5486.4,
+              20726.4
+            ],
+            "radius": 304.8
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 609.6
+            },
+            "species": {
+              "choice": "Lavender"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 113,
+      "source": "typed",
+      "raw": "place lavender 18',76'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              5486.4,
+              23164.8
+            ],
+            "radius": 304.8
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 609.6
+            },
+            "species": {
+              "choice": "Lavender"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 114,
+      "source": "typed",
+      "raw": "place lavender 18',84'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              5486.4,
+              25603.2
+            ],
+            "radius": 304.8
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 609.6
+            },
+            "species": {
+              "choice": "Lavender"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 115,
+      "source": "typed",
+      "raw": "place lavender 18',92'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              5486.4,
+              28041.6
+            ],
+            "radius": 304.8
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 609.6
+            },
+            "species": {
+              "choice": "Lavender"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 116,
+      "source": "typed",
+      "raw": "place rose 25',68'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              7620.0,
+              20726.4
+            ],
+            "radius": 457.20000000000005
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 1219.2
+            },
+            "species": {
+              "choice": "Shrub rose"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 117,
+      "source": "typed",
+      "raw": "place rose 25',76'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              7620.0,
+              23164.8
+            ],
+            "radius": 457.20000000000005
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 1219.2
+            },
+            "species": {
+              "choice": "Shrub rose"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 118,
+      "source": "typed",
+      "raw": "place rose 25',84'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              7620.0,
+              25603.2
+            ],
+            "radius": 457.20000000000005
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 1219.2
+            },
+            "species": {
+              "choice": "Shrub rose"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 119,
+      "source": "typed",
+      "raw": "place rose 25',92'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              7620.0,
+              28041.6
+            ],
+            "radius": 457.20000000000005
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 1219.2
+            },
+            "species": {
+              "choice": "Shrub rose"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 120,
+      "source": "typed",
+      "raw": "place dwarf apple 22',114'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              6705.6,
+              34747.2
+            ],
+            "radius": 1524.0
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 3048.0
+            },
+            "species": {
+              "choice": "Dwarf apple"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 121,
+      "source": "typed",
+      "raw": "place dwarf apple 22',128'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              6705.6,
+              39014.4
+            ],
+            "radius": 1524.0
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 3048.0
+            },
+            "species": {
+              "choice": "Dwarf apple"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 122,
+      "source": "typed",
+      "raw": "place red oak 24',148'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              7315.2,
+              45110.4
+            ],
+            "radius": 7620.0
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 21336.0
+            },
+            "species": {
+              "choice": "Red oak"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 123,
+      "source": "typed",
+      "raw": "place sugar maple 182',148'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              55473.6,
+              45110.4
+            ],
+            "radius": 6858.0
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 21336.0
+            },
+            "species": {
+              "choice": "Sugar maple"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 124,
+      "source": "typed",
+      "raw": "place eastern white pine 18',18'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              5486.4,
+              5486.4
+            ],
+            "radius": 5334.0
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 24384.0
+            },
+            "species": {
+              "choice": "Eastern white pine"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 125,
+      "source": "typed",
+      "raw": "place eastern white pine 20',42'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              6096.0,
+              12801.6
+            ],
+            "radius": 5334.0
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 24384.0
+            },
+            "species": {
+              "choice": "Eastern white pine"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 126,
+      "source": "typed",
+      "raw": "place eastern white pine 24',66'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              7315.2,
+              20116.8
+            ],
+            "radius": 5334.0
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 24384.0
+            },
+            "species": {
+              "choice": "Eastern white pine"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 127,
+      "source": "typed",
+      "raw": "place eastern white pine 28',90'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              8534.4,
+              27432.0
+            ],
+            "radius": 5334.0
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 24384.0
+            },
+            "species": {
+              "choice": "Eastern white pine"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 128,
+      "source": "typed",
+      "raw": "place paper birch 72',26'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              21945.6,
+              7924.8
+            ],
+            "radius": 4572.0
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 15240.0
+            },
+            "species": {
+              "choice": "Paper birch"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 129,
+      "source": "typed",
+      "raw": "place paper birch 142',28'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              43281.6,
+              8534.4
+            ],
+            "radius": 4572.0
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 15240.0
+            },
+            "species": {
+              "choice": "Paper birch"
+            },
+            "sun": {
+              "choice": "Full sun"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 130,
+      "source": "typed",
+      "raw": "place japanese maple 44',102'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              13411.2,
+              31089.6
+            ],
+            "radius": 2286.0
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 4572.0
+            },
+            "species": {
+              "choice": "Japanese maple"
+            },
+            "sun": {
+              "choice": "Part shade"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 131,
+      "source": "typed",
+      "raw": "place japanese maple 120',102'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              36576.0,
+              31089.6
+            ],
+            "radius": 2286.0
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 4572.0
+            },
+            "species": {
+              "choice": "Japanese maple"
+            },
+            "sun": {
+              "choice": "Part shade"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 132,
+      "source": "typed",
+      "raw": "place dogwood 176',88'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              53644.8,
+              26822.4
+            ],
+            "radius": 3048.0
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 6096.0
+            },
+            "species": {
+              "choice": "Dogwood"
+            },
+            "sun": {
+              "choice": "Part shade"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 133,
+      "source": "typed",
+      "raw": "place hydrangea 102',74'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              31089.6,
+              22555.2
+            ],
+            "radius": 609.6
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 1219.2
+            },
+            "species": {
+              "choice": "Hydrangea"
+            },
+            "sun": {
+              "choice": "Part shade"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 134,
+      "source": "typed",
+      "raw": "place hydrangea 102',96'",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "circle",
+            "center": [
+              31089.6,
+              29260.8
+            ],
+            "radius": 609.6
+          },
+          "kind": "plant",
+          "attrs": {
+            "height": {
+              "length": 1219.2
+            },
+            "species": {
+              "choice": "Hydrangea"
+            },
+            "sun": {
+              "choice": "Part shade"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 135,
+      "source": "typed",
+      "raw": "pin 1 \"Main Winery Villa & Tasting Room\" at 78',123',26' note \"Hipped-roof stuccovilla on the +12' upper terrace pad\"",
+      "action": {
+        "apply": {
+          "v": 24,
+          "op": "set_pin",
+          "pin": {
+            "number": 1,
+            "name": "Main Winery Villa & Tasting Room",
+            "at": "point:23774.4,37490.4,7924.8",
+            "note": "Hipped-roof stuccovilla on the +12' upper terrace pad"
+          }
+        }
+      }
+    },
+    {
+      "seq": 136,
+      "source": "typed",
+      "raw": "pin 2 \"Barrel Aging Cellar & Oak Barrels\" at 146',122',24' note \"Stone-clad barrel cellar with custom 3D oak wine barrels lined along the crush pad\"",
+      "action": {
+        "apply": {
+          "v": 24,
+          "op": "set_pin",
+          "pin": {
+            "number": 2,
+            "name": "Barrel Aging Cellar & Oak Barrels",
+            "at": "point:44500.8,37185.6,7315.2",
+            "note": "Stone-clad barrel cellar with custom 3D oak wine barrels lined along the crush pad"
+          }
+        }
+      }
+    },
+    {
+      "seq": 137,
+      "source": "typed",
+      "raw": "pin 3 \"Tasting Courtyard & Pergola\" at 76',88',14' note \"Flagstone dining terrace with timber pergola, outdoor kitchen grill, and fire-pit circle\"",
+      "action": {
+        "apply": {
+          "v": 24,
+          "op": "set_pin",
+          "pin": {
+            "number": 3,
+            "name": "Tasting Courtyard & Pergola",
+            "at": "point:23164.8,26822.4,4267.2",
+            "note": "Flagstone dining terrace with timber pergola, outdoor kitchen grill, and fire-pit circle"
+          }
+        }
+      }
+    },
+    {
+      "seq": 138,
+      "source": "typed",
+      "raw": "pin 4 \"Cascade Creek & Footbridge\" at 114',84',11' note \"Hillside creek tumbling from +12' to the valley pond, crossed by an arched footbridge\"",
+      "action": {
+        "apply": {
+          "v": 24,
+          "op": "set_pin",
+          "pin": {
+            "number": 4,
+            "name": "Cascade Creek & Footbridge",
+            "at": "point:34747.2,25603.2,3352.8",
+            "note": "Hillside creek tumbling from +12' to the valley pond, crossed by an arched footbridge"
+          }
+        }
+      }
+    },
+    {
+      "seq": 139,
+      "source": "typed",
+      "raw": "pin 5 \"Terraced Cabernet & Chardonnay Blocks\" at 60',52',6' note \"South-facing terraced vineyard beds flanking the lower reflection pond\"",
+      "action": {
+        "apply": {
+          "v": 24,
+          "op": "set_pin",
+          "pin": {
+            "number": 5,
+            "name": "Terraced Cabernet & Chardonnay Blocks",
+            "at": "point:18288,15849.6,1828.8",
+            "note": "South-facing terraced vineyard beds flanking the lower reflection pond"
+          }
+        }
+      }
+    }
+  ],
+  "view": {
+    "camera": {
+      "center": [
+        4000.0,
+        2500.0
+      ],
+      "px_per_mm": 0.08
+    },
+    "fit_on_load": false,
+    "selection": [
+      106
+    ],
+    "tool": "select",
+    "pending": [],
+    "cursor": null,
+    "units": "imperial",
+    "snap_grid": true,
+    "snap_endpoint": true,
+    "tools_open": true,
+    "props_open": true,
+    "log_open": false,
+    "command_text": "",
+    "command_error": null,
+    "command_echo": null
+  },
+  "kinds": "landscape"
+}

@@ -1,0 +1,37 @@
+app data_stories
+data load sample:treasury-yields as yields
+data load sample:us-counties as counties
+data load sample:college-tuition as tuition
+data load sample:state-jobs as jobs
+data load sample:store-sales as sales
+data load sample:daily-runs as runs
+story dek "Thirty-six years of U.S. Treasury yield surfaces, 3,143 county economies, regional labor cycles, and four decades of college tuition — explored through scrollytelling 3D camera flights and live reader controls."
+theme set editorial
+story layout side scroll scrub mode scrolly
+view add surface from yields x date y maturity_years z yield color yield as yield-curve
+view set yield-curve title "36 Years of the U.S. Treasury Yield Curve (1990–2026)"
+camera yield-curve az -38 el 26 dist 2.25
+view add scatter from counties x median_income y unemployment_rate size population color region as county-wealth
+view set county-wealth title "Household Income vs. Unemployment Across 3,143 U.S. Counties"
+tooltip county-wealth "{county}, {state} ({region}) — Income: {median_income}, Unemployment: {unemployment_rate}"
+beat add "From 1990 to 2026, the U.S. Treasury yield curve traces five distinct monetary regimes across 11 maturities from 1-month bills out to 30-year bonds." on yield-curve then camera az -38 el 26 dist 2.25 over 1.2s ease in-out
+beat add "After the 2008 financial crisis, short-term rates collapsed to near zero for seven years — carving a steep canyon along the front edge while 10- and 30-year yields remained above 3%." on yield-curve then camera az -14 el 18 dist 1.85 over 1.4s ease in-out
+beat add "Between 2022 and 2024, rapid rate hikes inverted the curve as short-term T-bills topped 5%, before settling into a balanced plateau in 2026." on yield-curve then camera az 28 el 34 dist 2.05 over 1.4s ease in-out
+beat add "Shifting from national interest rates to local communities: each circle represents one of 3,143 U.S. counties, sized by population and colored by Census region." on county-wealth over 1.2s ease out
+beat add "Filtering to major metropolitan counties (population above 250,000) reveals how urban economic engines cluster toward higher household incomes and tighter labor markets." on county-wealth then filter population > 250000 over 1.2s ease in-out
+view add line from tuition x year y public_tuition as tuition-draw
+view set tuition-draw title "You Draw It: Four Decades of Public University Tuition (1980–2024)"
+annotate tuition-draw callout at year = 2008 "Post-2008 state budget cuts accelerated tuition growth" side above
+control add draw guess_tuition on tuition-draw from 2000 label "Sketch how public tuition rose after 2000, then reveal the actual trajectory"
+view add histogram from counties x median_income as income-distribution
+view set income-distribution title "Where Does Your Household Fit in the U.S. County Income Distribution?"
+param my_income 74000
+control add locate my_income on income-distribution by median_income label "Household income ($)" say "At {value}, a household sits above {pct} of all U.S. counties (rank {rank} of {n})."
+view add line from jobs x year y unemployment_rate color region as regional-jobs
+view set regional-jobs title "State Unemployment Cycles Across Four U.S. Census Regions (2000–2024)"
+facet regional-jobs by region cols 2 scales shared
+view add bar from sales x product_line y revenue color product_line as retail-lines
+view set retail-lines title "National Store Revenue by Product Category"
+view add extrude from sales x store y product_line z revenue color revenue as retail-matrix-3d
+view set retail-matrix-3d title "3D Extruded Revenue Matrix: 10 U.S. Metro Flagship Stores × 10 Product Lines"
+camera retail-matrix-3d az -34 el 30 dist 2.2

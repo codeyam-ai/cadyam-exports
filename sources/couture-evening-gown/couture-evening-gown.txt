@@ -1,0 +1,37 @@
+app fashion
+block bodice darts
+neckline wide 1.25"
+neckline scoop 3.25"
+block sleeve 30",0"
+fabric velvet
+fabric print polka-dot small #1d4633 #f3e5ab
+block skirt a-line 0,-28"
+fabric all silk charmeuse
+fabric 1 color #163828
+fabric 7 color #163828
+fabric 1 print paisley small #163828 #f3e5ab #d4af37
+fabric 7 print paisley small #163828 #f3e5ab #d4af37
+fabric 12 velvet
+fabric 12 color #2b1824
+fabric 12 print polka-dot small #2b1824 #f3e5ab #d4af37
+fabric 18 color #f7efe2
+fabric 21 color #f7efe2
+fabric 18 print floral small #f7efe2 #163828 #d4af37 #c94f6d
+fabric 21 print floral small #f7efe2 #163828 #d4af37 #c94f6d
+buttons 7 1/2" 0.4",1.5" 0.4",12.5"
+line 0,0.2" 9",0.2"
+trim lace 1"
+place bow 0.5",11.5"
+set last colour Gold
+place bow 15.5",10.5"
+set last colour Red
+place applique flower 3.2",10.5"
+place applique flower 6.2",8.5"
+place applique heart 2.5",6.5"
+notch 3",0
+notch 19",0
+notch 0,-28"
+pin 1 "Scoop Neckline & Couture Bow" at 1.5",11.2" note "Scoop neckline accented with a sculpted 3D gold satin bow and pearl button placket"
+pin 2 "Paisley Silk-Charmeuse Bodice" at 4.5",7" note "Darted emerald silk-charmeuse bodice with gold paisley motif and floral appliques"
+pin 3 "Set-In Couture Sleeve" at 36",8" note "Set-in velvet sleeve with champagne polka-dot motif drafted alongside the bodice block"
+pin 4 "Botanical Silk-Charmeuse A-Line Skirt" at 6",-14" note "Full A-line silk-charmeuse skirt with emerald & gold botanical surface print"

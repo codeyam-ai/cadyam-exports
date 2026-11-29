@@ -1,0 +1,554 @@
+app landscape
+rect 0,0 600',480'
+make boundary
+contour 0,15' 600',15' 0'
+contour 0,164' 600',164' 0'
+contour 0,174' 600',174' +6'
+contour 0,332' 600',332' +6'
+contour 0,344' 600',344' +12'
+contour 0,470' 600',470' +12'
+level 15',15' 585',15' 585',164' 15',164' at 0' bank 8'
+set name "Lower Harbor Waterfront Terrace"
+level 15',174' 278',174' 278',332' 15',332' at 6' bank 8'
+set name "Midtown West Urban Terrace"
+level 322',174' 585',174' 585',332' 322',332' at 6' bank 8'
+set name "Midtown East Urban Terrace"
+level 15',344' 585',344' 585',468' 15',468' at 12' bank 8'
+set name "Upper Acropolis Civic Terrace"
+grade 300',344' +12'
+grade 300',250' +6'
+grade 300',164' 0'
+polyline 140',28' 460',28' 476',44' 476',96' 460',112' 140',112' 124',96' 124',44' close
+make pond
+set name "Grand Harbor Basin"
+polyline 300',354' 300',290' 300',250' 300',190' 300',110'
+make creek
+set width 22'
+set name "Central Grand Canal"
+gardenwall 20',169' 116',169' height 5'6" material "Mortared stone" type retaining cap stone
+gardenwall 144',169' 282',169' 282',236' height 5'6" material "Mortared stone" type retaining cap stone
+gardenwall 318',236' 318',169' 456',169' height 5'6" material "Mortared stone" type retaining cap stone
+gardenwall 484',169' 580',169' height 5'6" material "Mortared stone" type retaining cap stone
+gardenwall 282',264' 282',338' 144',338' height 5'6" material "Mortared stone" type retaining cap stone
+gardenwall 318',264' 318',338' 456',338' height 5'6" material "Mortared stone" type retaining cap stone
+gardenwall 20',338' 116',338' height 5'6" material "Mortared stone" type retaining cap stone
+gardenwall 484',338' 580',338' height 5'6" material "Mortared stone" type retaining cap stone
+rect 24',122' 284',154'
+make patio
+set material Pavers
+set name "West Waterfront Esplanade"
+rect 316',122' 576',154'
+make patio
+set material Pavers
+set name "East Waterfront Esplanade"
+rect 24',238' 282',262'
+make patio
+set material Concrete
+set name "West Midtown Boulevard"
+rect 318',238' 576',262'
+make patio
+set material Concrete
+set name "East Midtown Boulevard"
+rect 116',154' 144',168'
+make patio
+set material Brick
+set name "Lower West Civic Approach"
+rect 456',154' 484',168'
+make patio
+set material Brick
+set name "Lower East Market Approach"
+rect 116',175' 144',336'
+make patio
+set material Brick
+set name "West Civic Avenue"
+rect 456',175' 484',336'
+make patio
+set material Brick
+set name "East Market Avenue"
+rect 116',345' 144',460'
+make patio
+set material Brick
+set name "Upper West Avenue"
+rect 456',345' 484',460'
+make patio
+set material Brick
+set name "Upper East Avenue"
+rect 144',354' 456',460'
+make patio
+set material Flagstone
+set name "Acropolis Civic Plaza"
+rect 144',176' 278',238'
+make patio
+set material Flagstone
+set name "West Arts & Theater Square"
+rect 322',176' 456',238'
+make patio
+set material Brick
+set name "East Artisanal Market Court"
+rect 104',14' 496',26'
+make patio
+set material Pavers
+set name "South Harbor Boardwalk"
+rect 104',26' 122',122'
+make patio
+set material Pavers
+set name "West Harbor Quay Walk"
+rect 478',26' 496',122'
+make patio
+set material Pavers
+set name "East Harbor Quay Walk"
+item define "Canal Arch Bridge" 42'x24' height 5'6" material Stone shape bridge category structures
+place canal arch bridge from 279',138' to 321',138'
+place canal arch bridge from 279',250' to 321',250'
+item define "Upper Canal Bridge" 42'x16' height 4'6" material Stone shape bridge category structures
+place upper canal bridge from 279',346' to 321',346'
+item define "Grand Civic Stairs" 28'x10' height 6' shape extrude profile side 0,0 10',0 10',6' 8',6' 8',4'9" 6',4'9" 6',3'6" 4',3'6" 4',2'3" 2',2'3" 2',1' 0,1' material Stone category structures
+place grand civic stairs 130',169'
+place grand civic stairs 470',169'
+place grand civic stairs 130',339'
+place grand civic stairs 470',339'
+delete 44 45 46 47
+item remove "Grand Civic Stairs"
+deck 116',170' 144',176' height 2"
+set material Ipe railing Cable name "West Avenue Lower Landing"
+stairs last at 130',170' width 18'
+deck 456',170' 484',176' height 2"
+set material Ipe railing Cable name "East Avenue Lower Landing"
+stairs last at 470',170' width 18'
+deck 116',339' 144',345' height 2"
+set material Ipe railing Cable name "West Avenue Upper Landing"
+stairs last at 130',339' width 18'
+deck 456',339' 484',345' height 2"
+set material Ipe railing Cable name "East Avenue Upper Landing"
+stairs last at 470',339' width 18'
+set 48 50 52 54 railing None
+rect 156',392' 266',448'
+make house
+set 56 height 34' storeys 3 roof Flat trim Charcoal window_spacing 10' window_width 5'
+set 56 roofing "Metal roof"
+set 56 siding "Stone veneer"
+set 56 name "Civic Museum & Gallery Hall"
+rect 334',392' 444',448'
+make house
+set height 36' storeys 3 roof Shed pitch 1.5 siding White trim Black window_spacing 9' window_width 5'6"
+set roofing "Metal roof"
+set name "Symphony & Conservatory Hall"
+rect 36',364' 106',448'
+make house
+set height 44' storeys 4 roof Flat siding Brick trim Cream window_spacing 10' window_width 4'6"
+set roofing "Metal roof"
+set name "Citadel Terrace Apartments"
+rect 494',364' 564',448'
+make house
+set height 42' storeys 4 roof Hip pitch 4 siding Brick trim Charcoal window_spacing 10' window_width 4'6"
+set name "Acropolis East Lofts"
+rect 36',190' 106',316'
+make house
+set height 64' storeys 6 roof Flat siding Grey trim Black window_spacing 9' window_width 5'
+set roofing "Metal roof"
+set name "Harborview Spire Tower"
+rect 156',274' 268',324'
+make house
+set height 32' storeys 3 roof Gable pitch 5 siding Brick trim White window_spacing 9' window_width 4'
+set name "Canal Rowhouse & Bistro Block"
+rect 332',274' 444',324'
+make house
+set height 30' storeys 2 roof Gable pitch 4.5 siding Tan trim Black window_spacing 10' window_width 5'6"
+set roofing "Metal roof"
+set name "Grand Artisanal Market Hall"
+rect 494',190' 564',316'
+make house
+set height 48' storeys 4 roof Flat trim Charcoal window_spacing 10' window_width 5'
+set roofing "Metal roof"
+set siding "Stone veneer"
+set name "East Design Exchange"
+rect 34',62' 96',116'
+make house
+set height 22' storeys 2 roof Shed pitch 2 siding Cedar trim Black window_spacing 9' window_width 5'
+set roofing "Metal roof"
+set name "West Maritime Terminal"
+rect 504',62' 566',116'
+make house
+set height 24' storeys 2 roof Hip pitch 4.5 siding Green trim White window_spacing 8' window_width 5'
+set roofing "Metal roof"
+set name "Waterfront Botanical Conservatory"
+move 61 62 0,-6'
+item define "Civic Reflecting Fountain" 44'x44' round height 2'8" material Stone shape tub category structures
+place civic reflecting fountain 300',406'
+item define "Obelisk Plinth" 12'x12' round height 5' material Stone shape cylinder category structures
+place obelisk plinth 300',406'
+item define "Acropolis Obelisk" 6'x6' height 48' elevation 5' material Stone shape cone category structures
+place acropolis obelisk 300',406'
+item define "Classical Stone Column" 2'6"x2'6" round height 28' material Stone shape cylinder category structures
+place classical stone column 164',387'
+array last between 164',387' 258',387' count 8
+item define "Museum Portico Entablature" 100'x6' height 3' elevation 28' material Stone shape block category structures
+place museum portico entablature 211',388'
+item define "Symphony Canopy" 76'x10' height 2' elevation 16' material White shape slab category structures
+place symphony canopy 389',387'
+item define "Tower Upper Tier" 46'x80' height 18' elevation 64' material Grey shape block category structures
+place tower upper tier 71',253'
+item define "Tower Crown Lantern" 28'x44' height 14' elevation 82' material White shape block category structures
+place tower crown lantern 71',253'
+item define "Tower Spire" 4'x4' height 28' elevation 96' material Black shape cone category structures
+place tower spire 71',253'
+item define "Sky Garden Pavilion" 42'x64' height 12' elevation 48' material Cedar shape pergola category structures
+place sky garden pavilion 529',253'
+deck 122',54' 176',86' height 2'6"
+set material Ipe railing Glass name "West Harbor Ferry Pier"
+stairs last at 122',70' width 10'
+deck 424',54' 478',86' height 2'6"
+set material Ipe railing Glass name "East Harbor Viewing Pier"
+stairs last at 478',70' width 10'
+deck 256',22' 344',36' height 2'
+set material Ipe railing Glass name "South Harbor Overlook Deck"
+stairs last at 300',22' width 12'
+stairs 87 at 256',25' width 6'
+stairs 87 at 344',25' width 6'
+deck 164',254' 260',268' height 1'
+set material Cedar railing Cable
+set name "Canal Bistro Terrace"
+stairs 91 at 180',254' width 8'
+stairs 91 at 212',254' width 8'
+stairs 91 at 244',254' width 8'
+deck 340',254' 436',268' height 1'
+set material Cedar railing Cable
+set name "Market Hall Terrace"
+stairs 95 at 356',254' width 8'
+stairs 95 at 388',254' width 8'
+stairs 95 at 420',254' width 8'
+item define "Market Court Canopy" 64'x28' height 13' material Cedar shape pergola category structures
+place market court canopy 389',207'
+item define "Theater Square Fountain" 26'x26' round height 2'4" material Stone shape tub category structures
+place theater square fountain 211',207'
+item define "Modern Bronze Sculpture" 5'x5' sides 8 height 16' elevation 2' material Cedar shape prism category structures
+place modern bronze sculpture 211',207'
+item define "Harbor Boat" 22'x7' height 2'6" material Cedar shape wedge low 2' high 3' category other
+item define "Boat Cabin" 9'x5' height 3'6" elevation 2' material White shape block category other
+place harbor boat 220',70'
+place boat cabin 220',70'
+place harbor boat 305',56'
+place boat cabin 305',56'
+place harbor boat 375',78'
+place boat cabin 375',78'
+move 104 105 -5',14'
+move 106 107 5',-8'
+place sliding door on 56.south at 35' width 12' height 10'
+place sliding door on 56.south at 55' width 12' height 10'
+place sliding door on 56.south at 75' width 12' height 10'
+place sliding door on 57.south at 35' width 12' height 10'
+place sliding door on 57.south at 55' width 12' height 10'
+place sliding door on 57.south at 75' width 12' height 10'
+place sliding door on 61.south at 24' width 10' height 8' sill 1'
+place sliding door on 61.south at 56' width 10' height 8' sill 1'
+place sliding door on 61.south at 88' width 10' height 8' sill 1'
+place sliding door on 62.south at 24' width 12' height 9' sill 1'
+place sliding door on 62.south at 56' width 12' height 9' sill 1'
+place sliding door on 62.south at 88' width 12' height 9' sill 1'
+place sliding door on 60.east at 42' width 12' height 10'
+place sliding door on 60.east at 84' width 12' height 10'
+place sliding door on 63.west at 42' width 12' height 10'
+place sliding door on 63.west at 84' width 12' height 10'
+item define "Urban Streetlamp" 1'2"x1'2" round height 14' material Black shape cylinder category utilities
+place urban streetlamp 150',124'
+array last between 150',124' 270',124' count 5
+place urban streetlamp 330',124'
+array last between 330',124' 450',124' count 5
+place urban streetlamp 160',358'
+array last between 160',358' 270',358' count 4
+place urban streetlamp 330',358'
+array last between 330',358' 440',358' count 4
+place outdoor dining table 188',261'
+place outdoor dining table 212',261'
+place outdoor dining table 236',261'
+place outdoor dining table 372',207'
+place outdoor dining table 389',207'
+place outdoor dining table 406',207'
+place grill 430',207'
+place outdoor sofa 156',76' facing east
+place outdoor coffee table 162',76'
+place outdoor lounge chair 162',62' facing east
+place outdoor sofa 444',76' facing west
+place outdoor coffee table 438',76'
+place outdoor lounge chair 438',62' facing west
+rect 28',22' 94',52'
+make bed
+set mulch "Bark mulch"
+set name "West Maritime Park Garden"
+rect 506',22' 534',52'
+make bed
+set mulch "Bark mulch"
+set name "West Botanical Parterre"
+rect 544',22' 572',52'
+make bed
+set mulch "Bark mulch"
+set name "East Botanical Parterre"
+polyline 104',20' 65',20' 65',62'
+make path
+set width 8'
+set material Flagstone
+set name "West Maritime Promenade"
+polyline 496',20' 539',20' 539',62'
+make path
+set width 8'
+set material Flagstone
+set name "Botanical Conservatory Walk"
+polyline 65',116' 65',122'
+make path
+set width 8'
+set material Flagstone
+set name "West Terminal Esplanade Link"
+polyline 535',116' 535',122'
+make path
+set width 8'
+set material Flagstone
+set name "East Conservatory Esplanade Link"
+place red oak 50',158'
+place red oak 96',158'
+place red oak 170',158'
+place red oak 220',158'
+place red oak 264',158'
+place red oak 336',158'
+place red oak 380',158'
+place red oak 430',158'
+place red oak 504',158'
+place red oak 550',158'
+place sugar maple 170',328'
+place sugar maple 220',328'
+place sugar maple 264',328'
+place sugar maple 336',328'
+place sugar maple 380',328'
+place sugar maple 430',328'
+place dogwood 162',218'
+place dogwood 260',218'
+place dogwood 340',218'
+place dogwood 438',218'
+place japanese maple 162',186'
+place japanese maple 260',186'
+place japanese maple 340',186'
+place japanese maple 438',186'
+place eastern redbud 164',368'
+place eastern redbud 256',368'
+place eastern redbud 344',368'
+place eastern redbud 436',368'
+place eastern white pine 24',456'
+place eastern white pine 80',462'
+place eastern white pine 180',462'
+place eastern white pine 300',462'
+place eastern white pine 420',462'
+place eastern white pine 520',462'
+place eastern white pine 576',456'
+place paper birch 42',36'
+place paper birch 82',36'
+place serviceberry 520',36'
+place serviceberry 558',36'
+place hydrangea 36',44'
+place hydrangea 48',44'
+place hydrangea 74',44'
+place hydrangea 86',44'
+place lavender 514',44'
+place lavender 526',44'
+place lavender 552',44'
+place lavender 564',44'
+place coneflower 514',30'
+place coneflower 526',30'
+place coneflower 552',30'
+place coneflower 564',30'
+place window on 56.south at 15' width 8' height 7' sill 3'
+place window on 56.south at 95' width 8' height 7' sill 3'
+place window on 56.south at 15' width 10' height 8' sill 13'
+place window on 56.south at 35' width 10' height 8' sill 13'
+place window on 56.south at 55' width 10' height 8' sill 13'
+place window on 56.south at 75' width 10' height 8' sill 13'
+place window on 56.south at 95' width 10' height 8' sill 13'
+place window on 56.south at 15' width 10' height 7' sill 24'
+place window on 56.south at 35' width 10' height 7' sill 24'
+place window on 56.south at 55' width 10' height 7' sill 24'
+place window on 56.south at 75' width 10' height 7' sill 24'
+place window on 56.south at 95' width 10' height 7' sill 24'
+place window on 57.south at 15' width 8' height 7' sill 3'
+place window on 57.south at 95' width 8' height 7' sill 3'
+place window on 57.south at 15' width 11' height 9' sill 13'
+place window on 57.south at 35' width 11' height 9' sill 13'
+place window on 57.south at 55' width 11' height 9' sill 13'
+place window on 57.south at 75' width 11' height 9' sill 13'
+place window on 57.south at 95' width 11' height 9' sill 13'
+place window on 57.south at 15' width 11' height 9' sill 24'
+place window on 57.south at 35' width 11' height 9' sill 24'
+place window on 57.south at 55' width 11' height 9' sill 24'
+place window on 57.south at 75' width 11' height 9' sill 24'
+place window on 57.south at 95' width 11' height 9' sill 24'
+place window on 61.south at 10' width 6' height 6' sill 3'
+place window on 61.south at 40' width 6' height 6' sill 3'
+place window on 61.south at 72' width 6' height 6' sill 3'
+place window on 61.south at 102' width 6' height 6' sill 3'
+place window on 61.south at 12' width 5' height 7' sill 12'
+place window on 61.south at 28' width 5' height 7' sill 12'
+place window on 61.south at 44' width 5' height 7' sill 12'
+place window on 61.south at 60' width 5' height 7' sill 12'
+place window on 61.south at 76' width 5' height 7' sill 12'
+place window on 61.south at 92' width 5' height 7' sill 12'
+place window on 61.south at 12' width 5' height 7' sill 22'
+place window on 61.south at 28' width 5' height 7' sill 22'
+place window on 61.south at 44' width 5' height 7' sill 22'
+place window on 61.south at 60' width 5' height 7' sill 22'
+place window on 61.south at 76' width 5' height 7' sill 22'
+place window on 61.south at 92' width 5' height 7' sill 22'
+place window on 62.south at 10' width 6' height 7' sill 3'
+place window on 62.south at 40' width 6' height 7' sill 3'
+place window on 62.south at 72' width 6' height 7' sill 3'
+place window on 62.south at 102' width 6' height 7' sill 3'
+place window on 62.south at 16' width 10' height 12' sill 14'
+place window on 62.south at 36' width 10' height 12' sill 14'
+place window on 62.south at 56' width 10' height 12' sill 14'
+place window on 62.south at 76' width 10' height 12' sill 14'
+place window on 62.south at 96' width 10' height 12' sill 14'
+place window on 60.east at 18' width 8' height 7' sill 3'
+place window on 60.east at 63' width 8' height 7' sill 3'
+place window on 60.east at 108' width 8' height 7' sill 3'
+place window on 60.east at 18' width 8' height 6' sill 13'
+place window on 60.east at 40' width 8' height 6' sill 13'
+place window on 60.east at 63' width 8' height 6' sill 13'
+place window on 60.east at 86' width 8' height 6' sill 13'
+place window on 60.east at 108' width 8' height 6' sill 13'
+place window on 60.east at 18' width 8' height 6' sill 23'
+place window on 60.east at 40' width 8' height 6' sill 23'
+place window on 60.east at 63' width 8' height 6' sill 23'
+place window on 60.east at 86' width 8' height 6' sill 23'
+place window on 60.east at 108' width 8' height 6' sill 23'
+place window on 60.east at 18' width 8' height 6' sill 33'
+place window on 60.east at 40' width 8' height 6' sill 33'
+place window on 60.east at 63' width 8' height 6' sill 33'
+place window on 60.east at 86' width 8' height 6' sill 33'
+place window on 60.east at 108' width 8' height 6' sill 33'
+place window on 60.east at 18' width 8' height 6' sill 43'
+place window on 60.east at 40' width 8' height 6' sill 43'
+place window on 60.east at 63' width 8' height 6' sill 43'
+place window on 60.east at 86' width 8' height 6' sill 43'
+place window on 60.east at 108' width 8' height 6' sill 43'
+place window on 60.east at 18' width 8' height 6' sill 53'
+place window on 60.east at 40' width 8' height 6' sill 53'
+place window on 60.east at 63' width 8' height 6' sill 53'
+place window on 60.east at 86' width 8' height 6' sill 53'
+place window on 60.east at 108' width 8' height 6' sill 53'
+place window on 63.west at 18' width 8' height 7' sill 3'
+place window on 63.west at 63' width 8' height 7' sill 3'
+place window on 63.west at 108' width 8' height 7' sill 3'
+place window on 63.west at 18' width 8' height 7' sill 14'
+place window on 63.west at 40' width 8' height 7' sill 14'
+place window on 63.west at 63' width 8' height 7' sill 14'
+place window on 63.west at 86' width 8' height 7' sill 14'
+place window on 63.west at 108' width 8' height 7' sill 14'
+place window on 63.west at 18' width 8' height 7' sill 26'
+place window on 63.west at 40' width 8' height 7' sill 26'
+place window on 63.west at 63' width 8' height 7' sill 26'
+place window on 63.west at 86' width 8' height 7' sill 26'
+place window on 63.west at 108' width 8' height 7' sill 26'
+place window on 63.west at 18' width 8' height 7' sill 38'
+place window on 63.west at 40' width 8' height 7' sill 38'
+place window on 63.west at 63' width 8' height 7' sill 38'
+place window on 63.west at 86' width 8' height 7' sill 38'
+place window on 63.west at 108' width 8' height 7' sill 38'
+rect 106',376' 116',436'
+make patio
+set material Brick
+set name "Citadel West Entry Court"
+rect 484',376' 494',436'
+make patio
+set material Brick
+set name "Acropolis East Entry Court"
+rect 106',190' 116',316'
+make patio
+set material Pavers
+set name "Harborview Tower Forecourt"
+rect 484',190' 494',316'
+make patio
+set material Pavers
+set name "Design Exchange Forecourt"
+set 102 104 106 elevation 2'6"
+set 103 105 107 elevation 4'6"
+move 173 -200',-118'
+move 174 -244',-38'
+move 175 244',-118'
+move 176 200',-38'
+move 187 -12',0
+move 188 12',0
+delete 173 174 175 176
+place serviceberry 18',220'
+place serviceberry 18',285'
+place serviceberry 582',220'
+place serviceberry 582',285'
+item define "Streetcar Body" 42'x8'6" height 10'6" material #D94E34 shape block
+item define "Streetcar Window Band" 39'x8'10" height 4'2" elevation 4'6" material #2C4356 shape block
+item define "Streetcar Roof" 36'x7'6" height 1'6" elevation 10'6" material #E8ECEF shape block
+item define "Streetcar Pantograph" 6'x5' height 4'0" elevation 12'0" material #4A5560 shape frame
+item define "Transit Shelter Canopy" 34'x10' height 1'0" elevation 11'0" material #2B3A42 shape block
+item define "Transit Shelter Pillar" 1'2"x1'2" round height 11'0" material #2B3A42 shape cylinder
+item define "Transit Bench" 10'x2'0" height 1'8" material #A66E38 shape table
+item define "Ferry Hull" 42'x13' height 3'6" elevation 2'4" material #1D3557 shape block
+item define "Ferry Cabin" 30'x10'6" height 6'6" elevation 5'10" material #F1FAEE shape block
+item define "Ferry Wheelhouse" 14'x9'0" height 4'6" elevation 12'4" material #E63946 shape block
+item define "Granite Outcrop" 8'6"x6'6" height 4'0" material #7D848A shape ellipsoid
+item define "Shoreline Boulder" 5'6"x4'6" height 2'8" material #8C9298 shape ellipsoid
+item define "Canal Arch Rib" 34'x3'0" height 16'0" material #3D5A6C shape bridge
+item define "Conservatory Glass Dome" 42'x28' height 11'0" elevation 24'0" material #A8DADC shape ellipsoid
+item define "Solar Fin" 1'2"x3'0" height 22'0" material #C89B6E shape block
+place Streetcar Body 210',159'
+place Streetcar Window Band 210',159'
+place Streetcar Roof 210',159'
+place Streetcar Pantograph 210',159'
+place Streetcar Body 390',159'
+place Streetcar Window Band 390',159'
+place Streetcar Roof 390',159'
+place Streetcar Pantograph 390',159'
+place Transit Shelter Canopy 70',168'
+place Transit Shelter Pillar 56',165'
+place Transit Shelter Pillar 84',165'
+place Transit Shelter Pillar 56',171'
+place Transit Shelter Pillar 84',171'
+place Transit Bench 63',168'
+place Transit Bench 77',168'
+place Transit Shelter Canopy 530',168'
+place Transit Shelter Pillar 516',165'
+place Transit Shelter Pillar 544',165'
+place Transit Shelter Pillar 516',171'
+place Transit Shelter Pillar 544',171'
+place Transit Bench 523',168'
+place Transit Bench 537',168'
+place Ferry Hull 166',70'
+place Ferry Cabin 166',70'
+place Ferry Wheelhouse 172',70'
+move 324 325 326 327 328 329 330 331 332 333 334 335 336 337 0,10'
+place Conservatory Glass Dome 535',89'
+place Canal Arch Rib 300',241'
+place Canal Arch Rib 300',259'
+place Shoreline Boulder 118',44'
+place Shoreline Boulder 118',94'
+place Shoreline Boulder 482',44'
+place Shoreline Boulder 482',94'
+place Granite Outcrop 278',362'
+place Granite Outcrop 322',362'
+rect 24',10' 112',22'
+make bed
+set mulch "Bark mulch"
+rect 488',10' 576',22'
+make bed
+set mulch "Bark mulch"
+rect 272',194' 284',236'
+make bed
+set mulch "Gravel"
+rect 316',194' 328',236'
+make bed
+set mulch "Gravel"
+rect 160',454' 262',468'
+make bed
+set mulch "Bark mulch"
+rect 338',454' 440',468'
+make bed
+set mulch "Bark mulch"
+scatter fountain grass,ostrich fern,coneflower,hydrangea in 350 spacing 5'
+scatter fountain grass,ostrich fern,hosta,hydrangea in 351 spacing 5'
+scatter fountain grass,lavender,coneflower in 352 spacing 4'
+scatter fountain grass,lavender,coneflower in 353 spacing 4'
+scatter ostrich fern,hosta,hydrangea in 354 spacing 5'
+scatter ostrich fern,hosta,hydrangea in 355 spacing 5'

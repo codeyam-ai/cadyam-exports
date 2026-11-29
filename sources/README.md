@@ -29,11 +29,14 @@ reopened in CadYam, improved and re-exported.
 | architectural-loft-renovation.html (Grand Courtyard Residence) | `grand-courtyard-residence/` (drawing, generator, paintings in `art/`) |
 | pecking-bird-automaton.html | `laser-automaton/` (assembled drawing; `gen_auto.py` writes the flat kit, `assemble.txt` stands it up and wires the crank) |
 | nadia-field-notes-before-after.html | `nadia-field-notes-before-after/` (Video project; `make_stickers.py` draws the 15 word-pinned stickers in `stickers/`; the raw iPhone take is not included, relink it with media add) |
+| floral-dress.html, couture-evening-gown.html, chalk-stripe-suit.html | `floral-dress/`, `couture-evening-gown/`, `chalk-stripe-suit/` (Fashion drawings, recovered 29 November 2026; open the `.cadyam` — the `.txt` beside each lists its command lines, but some relied on a hand selection and won't replay until fashion scripts name their pieces) |
+| heirloom-craftsman-sideboard.html, live-edge-coffee-table.html | `heirloom-craftsman-sideboard/`, `live-edge-coffee-table/` (Woodworking drawings, recovered) |
+| hillside-vineyard-estate.html, luxuryhousepond.html, town-center.html | `hillside-vineyard-estate/`, `luxuryhousepond/`, `town-center/` (Landscape drawings, recovered) |
+| american-economy-story.html | `american-economy-story/` (Data Stories drawing, recovered) |
 
-Pages not listed here (the dresses and suit, the data stories and decks,
-the vineyard, town centre, pond house, sideboard and coffee table) were made
-before sources were kept. Their pages hold what they show, but not an
-editable drawing.
+Pages not listed here (the other data stories and decks, Nube and Bichito)
+were made before sources were kept. Their pages hold what they show, but not
+an editable drawing.
 
 ## Art
 

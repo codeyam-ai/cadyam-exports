@@ -1,0 +1,529 @@
+app landscape
+rect 0,0 200',180'
+make boundary last
+contour 10',16' 60',14' 100',14' 145',16' 190',18' 0'
+contour 10',52' 55',54' 95',54' 135',54' 190',52' 0'
+grade 50',35' 0'
+grade 95',36' 0'
+grade 140',35' 0'
+grade 95',20' 0'
+contour 10',70' 60',72' 115',70' 155',72' 190',74' +4'
+contour 10',96' 65',98' 120',96' 160',98' 190',100' +6'
+contour 10',118' 65',120' 120',118' 165',120' 190',122' +10'
+contour 10',152' 70',154' 130',152' 190',150' +14'
+contour 10',172' 100',174' 190',172' +16'
+grade 35',165' +15'6"
+grade 165',165' +16'
+level 24',111' 138',111' 138',149' 24',149' at +10' bank 12'
+level 28',73' 168',73' 168',109' 28',109' at +5' bank 10'
+level 24',18' 172',18' 172',62' 24',62' at 0' bank 10'
+gardenwall 22',150' 85',151' 142',150' height 4' material "Mortared stone" type retaining cap stone
+gardenwall 24',110' 46',110' height 4'6" material "Mortared stone" type retaining cap stone
+gardenwall 118',110' 166',110' height 4'6" material "Dry stone" type retaining cap stone
+gardenwall 28',72' 80',72' height 4'6" material "Dry stone" type retaining cap stone
+gardenwall 132',72' 168',72' 168',102' height 3'6" material "Dry stone" type retaining cap stone
+pond 95',36' 44'x26' depth 5'
+set last name "Lower Mirror Pond"
+creek 148',158' 140',134' 132',106' 124',82' 115',60' 108',46' width 7' depth 2'
+set last name "Hillside Cascade Creek"
+place footbridge from 117',82' to 131',82'
+item define "Granite boulder" 5'x3'6" height 2'4" material stone shape ellipsoid category structures
+item define "Mossy creek stone" 3'4"x2'4" height 1'6" material slate shape ellipsoid category structures
+place granite boulder 116',52' facing 35°
+place granite boulder 70',48' facing 120°
+place granite boulder 120',32' facing 210°
+place granite boulder 144',154' facing 80°
+place mossy creek stone 120',54' facing 15°
+place mossy creek stone 120',86' facing 45°
+place mossy creek stone 70',32' facing 160°
+place mossy creek stone 112',20' facing 250°
+deck 64',42' 90',56' height 2'6"
+set last name "Cantilevered Water Deck" material Ipe railing Glass
+stairs last at 64',49' width 4'6"
+rect 50',114' 94',138'
+make building last
+set 36 name "Upper Living Pavilion" height 14' roof Shed pitch 3 ridge_angle 0 overhang 2' roofing Metal siding Cedar trim Black chimney Stone door_side None
+place sliding door on 36.south at 10' width 10'
+place sliding door on 36.south at 28' width 10'
+door 36.north at 16' width 3'6" color Black
+window 36.north at 8' width 5' sill 3'
+window 36.north at 32' width 6' sill 3'6"
+window 36.east at 12' width 6' sill 2'6"
+rect 28',116' 50',144'
+make building last
+set last name "West Studio & Master Wing" height 11'6" roof Gable pitch 5 ridge_angle 90 overhang 1'6" roofing Metal siding Charcoal trim Black door_side None
+place sliding door on 43.south at 11' width 8'
+window 43.west at 8' width 5' sill 2'6"
+window 43.west at 19' width 5' sill 2'6"
+window 43.north at 11' width 6' sill 3'
+rect 86',88' 116',114'
+make building last
+set last name "Garden Dining & Sunroom Wing" height 11' roof Shed pitch 2.5 ridge_angle 90 overhang 2' roofing Metal siding Slate trim Black door_side None
+place sliding door on 48.south at 9' width 8'
+place sliding door on 48.south at 21' width 8'
+window 48.east at 7' width 6' sill 2'
+window 48.east at 18' width 6' sill 2'
+place sliding door on 48.west at 10' width 8'
+delete 15 18
+level 16',111' 138',111' 138',156' 16',156' at +10' bank 10'
+gardenwall 16',157' 85',158' 140',157' height 4' material "Mortared stone" type retaining cap stone
+rect 94',114' 116',134'
+make building last
+set last name "East Gallery & Entry Wing" height 10'6" roof Shed pitch 2 ridge_angle 180 overhang 1'6" roofing Metal siding Cedar trim Black door_side None
+window last.north at 11' width 6' sill 3'
+window 56.east at 10' width 6' sill 2'6"
+delete 16 54
+level 28',73' 168',73' 168',114' 28',114' at +5' bank 6'
+level 16',114' 138',114' 138',156' 16',156' at +10' bank 6"
+move 48 0,-2'
+delete 59 60
+level 28',73' 168',73' 168',112'6" 28',112'6" at +5' bank 6'
+level 16',114' 138',114' 138',156' 16',156' at +10' bank 1'
+deck 50',100' 86',114' height 2'6"
+set last name "Upper Horizon Deck" material Ipe railing Glass
+stairs last at 68',100' width 5'
+deck 28',102' 50',116' height 2'
+set last name "West Sunset Deck" material Cedar railing Cable
+stairs last at 39',102' width 4'
+deck 86',73' 116',86' height 1'8"
+set last name "Creek-View Dining Deck" material Cedar railing Cable
+stairs last at 101',73' width 5'
+item define "Timber beam" 8"x14" shape beam material cedar category structures
+item define "Brise-soleil louver" 6"x10" shape beam material cedar category structures
+item define "Steel column" 8"x8" height 10' shape block material black category structures
+place timber beam from 50',114' to 50',100' elevation 11'6"
+place timber beam from 68',114' to 68',100' elevation 11'6"
+place timber beam from 86',114' to 86',100' elevation 11'6"
+place timber beam from 50',100' to 86',100' elevation 11'6"
+place brise-soleil louver from 50',112' to 86',112' elevation 11'6"
+place brise-soleil louver from 50',110' to 86',110' elevation 11'6"
+place brise-soleil louver from 50',108' to 86',108' elevation 11'6"
+place brise-soleil louver from 50',106' to 86',106' elevation 11'6"
+place steel column 50'6",100'6"
+place steel column 68',100'6"
+place steel column 85'6",100'6"
+move 77 6",6"
+move 78 0,6"
+move 79 -6",6"
+item define "Cantilever steel girder" 10"x16" shape beam material black category structures
+place cantilever steel girder from 64',45' to 90',45' elevation 1'
+place cantilever steel girder from 64',53' to 90',53' elevation 1'
+rect 56',138' 88',152'
+make patio last
+set last name "Arrival Courtyard Patio" material Pavers
+rect 44',76' 82',96'
+make patio last
+set last name "Middle Terrace Courtyard" material Flagstone
+circle 44',40' r 11'
+make patio last
+set last name "Waterside Fire-Pit Lounge" material Flagstone
+gardenwall 32',46' 31',38' 35',30' 44',27' height 2'2" material "Dry stone" type freestanding cap stone
+polyline 60',76' 60',60' 52',48'
+make path last
+set last name "Lower Garden Walk" material Flagstone width 4'
+polyline 60',60' 62',49'
+make path last
+set last name "Pond Deck Walk" material Flagstone width 4'
+polyline 116',82' 131',82' 146',82'
+make path last
+set last name "Creek Bridge Walk" material Flagstone width 4'
+place fire pit 44',40'
+place adirondack chair 44',47'6" facing south
+place adirondack chair 51'6",40' facing west
+place adirondack chair 44',32'6" facing north
+place adirondack chair 36'6",40' facing east
+place outdoor sofa 62',109' facing south
+place outdoor coffee table 62',105'
+place outdoor loveseat 77',107' facing west
+place outdoor dining table 98',80'
+place outdoor dining chair 98',83'6" facing south
+place outdoor dining chair 98',76'6" facing north
+place outdoor dining chair 93'6",80' facing east
+place outdoor dining chair 102'6",80' facing west
+place grill 112',83' facing south
+place outdoor lounge chair 83',51'6" facing east
+place outdoor lounge chair 83',46'6" facing east
+place outdoor side table 83',49'
+rect 134',75' 166',102'
+make patio last
+set last name "Terraced Kitchen & Berry Court" material Gravel
+place raised bed 142',88'
+place raised bed 152',88'
+place raised bed 147',97'
+place tomato 142',86'
+place tomato 142',90'
+place basil 142',88'
+place pepper 152',86'
+place kale 152',90'
+place lettuce 152',88'
+place strawberry 146',97'
+place strawberry 148',97'
+place blueberry 162',80'
+place blueberry 162',86'
+place raspberry 162',92'
+place blackberry 162',98'
+place red currant 156',98'
+place dwarf apple 156',105'
+place dwarf apple 164',105'
+rect 90',138' 132',150'
+make bed last
+set last name "Upper Entry Hydrangea & Shade Bed" mulch Bark edging Steel
+place hydrangea 95',144'
+place hydrangea 102',145'
+place hydrangea 110',144'
+place hydrangea 118',145'
+place ostrich fern 98',141'
+place ostrich fern 106',141'
+place ostrich fern 114',141'
+place ostrich fern 124',144'
+place hosta 94',140'
+place hosta 102',140'
+place hosta 110',140'
+place hosta 120',140'
+place hosta 127',142'
+rect 32',76' 43',98'
+make bed last
+set last name "Middle Terrace Sun Border" mulch Bark edging Steel
+place lavender 39',79'
+place lavender 39',83'
+place lavender 39',87'
+place lavender 39',91'
+place lavender 39',95'
+place coneflower 35',80'
+place coneflower 35',84'
+place coneflower 35',88'
+place coneflower 35',92'
+place fountain grass 36',77'
+place fountain grass 36',86'
+place fountain grass 36',96'
+rect 54',22' 70',34'
+make bed last
+set last name "West Waterside Perennial Bed" mulch Bark edging Steel
+place hydrangea 58',28'
+place hydrangea 65',28'
+place fountain grass 56',25'
+place fountain grass 62',25'
+place fountain grass 68',25'
+place coneflower 59',31'
+place coneflower 63',31'
+place lavender 67',31'
+rect 122',26' 146',46'
+make bed last
+set last name "East Pond Riparian Bed" mulch Pine edging Steel
+place ostrich fern 126',42'
+place ostrich fern 132',42'
+place ostrich fern 138',40'
+place hosta 125',36'
+place hosta 130',35'
+place hosta 136',34'
+place hosta 142',36'
+place hydrangea 130',29'
+place hydrangea 138',29'
+place fountain grass 125',30'
+place fountain grass 143',30'
+scatter eastern white pine,paper birch in 154',114' 180',114' 180',158' 154',158' spacing 18' seed 7
+place red oak 28',152'
+place sugar maple 172',148'
+place eastern white pine 22',132'
+place paper birch 20',92'
+place red oak 26',62'
+place sugar maple 174',62'
+place eastern white pine 178',36'
+place paper birch 156',26'
+place eastern white pine 24',24'
+place japanese maple 48',144'
+place japanese maple 82',96'
+place japanese maple 60',54'
+place eastern redbud 126',128'
+place eastern redbud 134',64'
+place dogwood 42',106'
+place dogwood 88',146'
+place dogwood 124',96'
+place serviceberry 114',68'
+place serviceberry 54',66'
+place serviceberry 148',52'
+place eastern white pine 64',161'
+place paper birch 82',162'
+place sugar maple 104',156'
+place eastern white pine 126',160'
+place paper birch 146',162'
+set 36 ridge_angle 90
+nowindows 48.north
+delete 21
+gardenwall 28',72' 56'6",72' height 4'6" material "Dry stone" type retaining cap stone
+gardenwall 63'6",72' 80',72' height 4'6" material "Dry stone" type retaining cap stone
+move 27 52',-12'
+delete 80 81
+place hot tub 73'6",49'
+delete 139
+rect 29',76' 36'6",98'
+make bed
+set mulch Bark
+set name "Middle Terrace Sun Border"
+move 140 141 142 143 144 -4',0'
+move 145 146 147 148 -3'6",0'
+move 149 150 151 -3'6",0'
+polyline 39',101' 39',76' 44',76'
+make path
+set width 4'
+set material Flagstone
+set name "West Terrace Garden Walk"
+polyline 39',87' 44',87'
+make path
+set width 4'
+set material Flagstone
+set name "Courtyard Garden Link"
+pin done 1 2 3
+delete 42
+place window on 36.south at 2'6" width 3' height 5'6" sill 1'2"
+place window on 36.south at 19' width 5' height 5'6" sill 1'2"
+place window on 36.south at 38'6" width 7' height 5'6" sill 1'2"
+set 40 height 5' sill 2'
+set 41 height 5' sill 2'
+place window on 36.north at 24' width 6' height 5' sill 2'
+place window on 36.north at 39'6" width 5' height 5' sill 2'
+place window on 43.south at 3'6" width 4' height 5'6" sill 1'2"
+place window on 43.south at 18'6" width 4' height 5'6" sill 1'2"
+delete 45 46
+place window on 43.west at 5'6" width 6' height 5'6" sill 1'6"
+place window on 43.west at 14' width 6' height 5'6" sill 1'6"
+place window on 43.west at 22'6" width 6' height 5'6" sill 1'6"
+delete 47
+place window on 43.north at 6' width 6' height 5' sill 2'
+place window on 43.north at 16' width 6' height 5' sill 2'
+move 49 50 0,-2'
+place window on 48.south at 2'6" width 3' height 5'6" sill 1'2"
+place window on 48.south at 15' width 2'6" height 5'6" sill 1'2"
+place window on 48.south at 27'6" width 3' height 5'6" sill 1'2"
+place window on 48.west at 4'6" width 5' height 5'6" sill 1'2"
+place window on 48.west at 11' width 5' height 5'6" sill 1'2"
+delete 51 52
+place window on 48.east at 5' width 6' height 5'6" sill 1'6"
+place window on 48.east at 13' width 6' height 5'6" sill 1'6"
+place window on 48.east at 21' width 6' height 5'6" sill 1'6"
+delete 58
+place window on 56.east at 5'6" width 6' height 5'6" sill 1'6"
+place window on 56.east at 14'6" width 6' height 5'6" sill 1'6"
+delete 57
+place window on 56.north at 6' width 6' height 5'6" sill 1'6"
+place window on 56.north at 16' width 6' height 5'6" sill 1'6"
+move 221 0,-11'6"
+move 222 0,-11'
+place window on 36.south at 10' width 10' height 3'4" sill 8'6"
+place window on 36.south at 19' width 5' height 3'4" sill 8'6"
+place window on 36.south at 28' width 10' height 3'4" sill 8'6"
+place window on 36.south at 38'6" width 7' height 3'4" sill 8'6"
+place window on 48.south at 9' width 8' height 2'4" sill 7'4"
+place window on 48.south at 21' width 8' height 2'4" sill 7'4"
+place window on 43.south at 11' width 8' height 2'6" sill 7'4"
+set 230 sill 13'6" height 4'
+set 231 sill 13'6" height 4'
+set 232 sill 13'6" height 4'
+set 233 sill 13'6" height 4'
+place window on 36.south at 2'6" width 3' height 4' sill 13'6"
+place window on 36.south at 10' width 10' height 2'6" sill 8'2"
+place window on 36.south at 19' width 5' height 2'6" sill 8'2"
+place window on 36.south at 28' width 10' height 2'6" sill 8'2"
+place window on 36.south at 38'6" width 7' height 2'6" sill 8'2"
+set 234 sill 8'6" height 4'6"
+set 235 sill 8'6" height 4'6"
+place window on 48.south at 2'6" width 3' height 4'6" sill 8'6"
+place window on 48.south at 15' width 2'6" height 4'6" sill 8'6"
+place window on 48.south at 27'6" width 3' height 4'6" sill 8'6"
+place window on 48.east at 5' width 6' height 3' sill 8'6"
+place window on 48.east at 13' width 6' height 3' sill 8'6"
+place window on 48.west at 21'6" width 5' height 3' sill 8'6"
+place window on 48.west at 15' width 5' height 3' sill 8'6"
+place window on 56.south at 6' width 6' height 3'6" sill 6'6"
+place window on 56.south at 16' width 6' height 3'6" sill 6'6"
+set 236 sill 8'2" height 3'6"
+place window on 43.south at 3'6" width 4' height 2'6" sill 8'2"
+place window on 43.south at 18'6" width 4' height 2'6" sill 8'2"
+set 36 height 16'6" pitch 1.5
+set 48 height 13'6" pitch 1.25
+set 56 height 12' pitch 1.25
+set 43 height 12'6" pitch 3.5
+set 206 sill 1' height 5'8"
+set 207 sill 1' height 5'8"
+set 208 sill 1' height 5'8"
+set 238 sill 7'6" height 3'6"
+set 239 sill 7'6" height 3'6"
+set 240 sill 7'6" height 3'6"
+set 241 sill 7'6" height 3'6"
+place window on 36.south at 2'6" width 3' height 3'6" sill 7'6"
+set 230 sill 12' height 4'
+set 231 sill 12' height 4'
+set 232 sill 12' height 4'
+set 233 sill 12' height 4'
+set 237 sill 12' height 4'
+set 218 sill 1' height 5'8"
+set 219 sill 1' height 5'8"
+set 220 sill 1' height 5'8"
+set 234 sill 7'8" height 5'
+set 235 sill 7'8" height 5'
+set 242 sill 7'8" height 5'
+set 243 sill 7'8" height 5'
+set 244 sill 7'8" height 5'
+set 245 sill 8' height 4'6"
+set 246 sill 8' height 4'6"
+set 247 sill 8' height 4'6"
+set 248 sill 8' height 4'6"
+place window on 48.east at 21' width 6' height 4'6" sill 8'
+set 249 sill 7' height 4'4"
+set 250 sill 7' height 4'4"
+place window on 56.south at 11' width 3' height 4'4" sill 7'
+set 236 sill 7'8" height 4'2"
+set 251 sill 7'8" height 3'6"
+set 252 sill 7'8" height 3'6"
+delete 62
+level 16',113' 138',113' 138',156' 16',156' at +10' bank 1'
+set name "Upper Residence Pad"
+set 36 height 15'6" pitch 1.5
+set 230 sill 11'6" height 3'6"
+set 231 sill 11'6" height 3'6"
+set 232 sill 11'6" height 3'6"
+set 233 sill 11'6" height 3'6"
+set 237 sill 11'6" height 3'6"
+move 188 -21',-1'
+move 185 -5',3'
+move 184 -37',3'
+move 189 -37',1'
+move 190 11',8'
+delete 19 20
+gardenwall 24',112'6" 50',112'6" height 4'6" material "Mortared stone" type retaining cap stone
+gardenwall 138',110' 168',110' height 4'6" material "Mortared stone" type retaining cap stone
+set 65 height 4"
+set 44 sill 4"
+set 67 height 1'
+set 49 sill 1'
+set 50 sill 1'
+move 69 4",0
+move 71 -4",0
+move 72 0,4"
+set 69 elevation 10'
+set 70 elevation 10'
+set 71 elevation 10'
+set 72 elevation 10'
+set 73 elevation 10'10"
+set 74 elevation 10'10"
+set 75 elevation 10'10"
+set 76 elevation 10'10"
+delete 83 86 87 201
+gardenwall 63'6",72' 98',72' height 4' material "Dry stone" type retaining cap stone
+gardenwall 104',72' 114',72' height 4' material "Dry stone" type retaining cap stone
+polyline 44',76' 86',76' 86',108' 78',108' 78',100' 64',100' 64',96' 44',96' 44',76'
+delete 261
+rect 44',76' 86',96'
+make patio
+set material Flagstone
+set name "Middle Terrace Courtyard"
+rect 64',96' 86',108'
+make patio
+set material Flagstone
+set name "East Wing Courtyard Terrace"
+stairs 67 at 86',80' width 5'
+stairs 67 at 116',82' width 4'
+move 25 2',0
+polyline 60',76' 60',60' 50',46'
+make path
+set width 4'
+set material Flagstone
+set name "Lower Garden Walk"
+polyline 60',60' 60',49' 64',49'
+make path
+set width 4'
+set material Flagstone
+set name "Pond Deck Walk"
+polyline 101',70' 101',64' 60',64'
+make path
+set width 4'
+set material Flagstone
+set name "Lower Creekside Walk"
+polyline 16',145' 56',145'
+make path
+set width 5'
+set material Pavers
+set name "Arrival Entry Walk"
+move 111 -18',13'
+move 112 -8',0
+move 116 -22',4'
+move 125 10',-2'
+move 186 10',0
+move 187 22',-2'
+move 189 -3',6'
+move 190 7',10'
+move 191 -12',-6'
+move 111 18',-13'
+move 112 8',0
+move 116 22',-4'
+move 125 -10',2'
+move 191 12',6'
+move 173 0,0
+move 174 0,0
+move 175 0,0
+move 176 0,0
+move 177 0,0
+move 178 0,0
+move 179 0,0
+move 180 0,0
+move 181 0,0
+move 182 0,0
+move 183 0,0
+move 184 0,0
+move 185 0,0
+move 186 0,0
+move 187 0,0
+move 188 0,0
+move 189 0,0
+move 190 0,0
+move 191 0,0
+move 192 0,0
+move 193 0,0
+move 194 0,0
+move 195 0,0
+move 196 0,0
+move 197 0,0
+move 198 0,0
+move 173 1",0
+move 174 1",0
+move 175 1",0
+move 176 1",0
+move 177 1",0
+move 178 1",0
+move 179 1",0
+move 180 1",0
+move 181 1",0
+move 182 1",0
+move 183 1",0
+move 184 1",0
+move 185 1",0
+move 186 1",0
+move 187 1",0
+move 188 1",0
+move 189 1",0
+move 190 1",0
+move 191 1",0
+move 192 1",0
+move 193 1",0
+move 194 1",0
+move 195 1",0
+move 196 1",0
+move 197 1",0
+move 198 1",0
+move 165 1",0
+move 166 1",0
+move 167 1",0
+move 168 1",0
+move 169 1",0
+move 170 1",0
+move 171 1",0
+move 172 1",0
+move 176 -4',0
+move 183 0,-5'
+move 184 6',-1'
+move 186 10',0
+move 29 4',4'
+move 29 -4',-4'
+move 30 4',4'
+move 30 -4',-4'
+move 31 4',4'

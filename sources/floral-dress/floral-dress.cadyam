@@ -1,0 +1,1695 @@
+{
+  "format": "cadyam-scenario",
+  "version": 1,
+  "title": "Floral Dress",
+  "app": "fashion",
+  "document": {
+    "next_id": 1,
+    "entities": []
+  },
+  "log": [
+    {
+      "seq": 1,
+      "source": "typed",
+      "raw": "block bodice darts",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 10,
+          "op": "draft_bodice",
+          "measurements": {
+            "bust": 863.5999999999999,
+            "waist": 685.8,
+            "hip": 914.4,
+            "neck": 355.59999999999997,
+            "shoulder": 127.0,
+            "back_waist": 406.4,
+            "front_waist": 438.15,
+            "across_back": 355.59999999999997,
+            "across_chest": 330.2,
+            "bust_span": 190.5,
+            "arm_length": 584.1999999999999,
+            "upper_arm": 279.4,
+            "wrist": 165.1,
+            "waist_to_hip": 203.2,
+            "skirt_length": 609.5999999999999
+          },
+          "at": [
+            0.0,
+            0.0
+          ],
+          "darts": true
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "source": "typed",
+      "raw": "block skirt a-line 0,-28\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 29,
+          "op": "draft_skirt",
+          "measurements": {
+            "bust": 863.5999999999999,
+            "waist": 685.8,
+            "hip": 914.4,
+            "neck": 355.59999999999997,
+            "shoulder": 127.0,
+            "back_waist": 406.4,
+            "front_waist": 438.15,
+            "across_back": 355.59999999999997,
+            "across_chest": 330.2,
+            "bust_span": 190.5,
+            "arm_length": 584.1999999999999,
+            "upper_arm": 279.4,
+            "wrist": 165.1,
+            "waist_to_hip": 203.2,
+            "skirt_length": 609.5999999999999
+          },
+          "at": [
+            0.0,
+            -711.2
+          ],
+          "style": "a_line"
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "source": "typed",
+      "actor": "Antigravity",
+      "action": "undo",
+      "target": 2
+    },
+    {
+      "seq": 4,
+      "source": "typed",
+      "raw": "neckline wide 1.5\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "set_geometry",
+          "id": 1,
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                142.6543734168403,
+                -15.004555071330742
+              ],
+              [
+                229.35043799662657,
+                125.60268198756918
+              ],
+              [
+                119.64706053032985,
+                173.907932894091
+              ],
+              [
+                238.1842718790128,
+                156.09900765048152
+              ],
+              [
+                241.29999999999998,
+                165.1
+              ],
+              [
+                241.29999999999998,
+                219.075
+              ],
+              [
+                229.2560348346989,
+                220.26597196275122
+              ],
+              [
+                218.5241393387958,
+                223.83888785100498
+              ],
+              [
+                209.10431351229053,
+                229.79374766476118
+              ],
+              [
+                200.99655735518317,
+                238.1305514040199
+              ],
+              [
+                194.20087086747372,
+                248.84929906878108
+              ],
+              [
+                188.71725404916214,
+                261.9499906590448
+              ],
+              [
+                184.54570690024846,
+                277.43262617481093
+              ],
+              [
+                181.68622942073276,
+                295.2972056160797
+              ],
+              [
+                180.13882161061488,
+                315.5437289828508
+              ],
+              [
+                179.90348346989492,
+                338.17219627512446
+              ],
+              [
+                180.9802149985728,
+                363.1826074929005
+              ],
+              [
+                183.36901619664866,
+                390.5749626361792
+              ],
+              [
+                100.94237152566126,
+                423.87748879085376
+              ],
+              [
+                97.30408512043138,
+                415.7271129162432
+              ],
+              [
+                92.56147038837355,
+                407.7339132498393
+              ],
+              [
+                86.75143695315609,
+                400.05252889727853
+              ],
+              [
+                79.92841509225757,
+                392.83256398037884
+              ],
+              [
+                72.16308083445102,
+                386.2161666866408
+              ],
+              [
+                63.54084222396976,
+                380.33572007988505
+              ],
+              [
+                54.16013389347876,
+                375.3116756006996
+              ],
+              [
+                44.130574962397816,
+                371.2505558875953
+              ],
+              [
+                33.57104970854315,
+                368.24314980706646
+              ],
+              [
+                22.60776864782377,
+                366.3629205584654
+              ],
+              [
+                11.372357233981468,
+                365.6646484203341
+              ],
+              [
+                0.0,
+                366.18333333333334
+              ]
+            ],
+            "closed": true
+          }
+        }
+      },
+      "run": {
+        "id": 4,
+        "name": "neckline wide 1.5\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 5,
+      "source": "typed",
+      "raw": "neckline wide 1.5\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 1,
+          "attrs": {
+            "seams": {
+              "text": "waist:0 side:1 dart:2 side:4 armhole:6 shoulder:18 neck:19 centre:31"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 4,
+        "name": "neckline wide 1.5\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 6,
+      "source": "typed",
+      "raw": "neckline wide 1.5\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "set_geometry",
+          "id": 7,
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                393.69999999999993,
+                0.0
+              ],
+              [
+                565.1499999999999,
+                0.0
+              ],
+              [
+                622.3,
+                165.1
+              ],
+              [
+                622.3,
+                219.075
+              ],
+              [
+                614.2458391960843,
+                220.10333223412763
+              ],
+              [
+                607.0166901176708,
+                223.1883289365106
+              ],
+              [
+                600.6125527647594,
+                228.32999010714883
+              ],
+              [
+                595.03342713735,
+                235.52831574604244
+              ],
+              [
+                590.2793132354428,
+                244.78330585319125
+              ],
+              [
+                586.3502110590377,
+                256.0949604285954
+              ],
+              [
+                583.2461206081347,
+                269.46327947225484
+              ],
+              [
+                580.9670418827338,
+                284.8882629841696
+              ],
+              [
+                579.5129748828349,
+                302.3699109643397
+              ],
+              [
+                578.8839196084382,
+                321.90822341276504
+              ],
+              [
+                579.0798760595436,
+                343.5032003294456
+              ],
+              [
+                580.100844236151,
+                367.15484171438163
+              ],
+              [
+                495.55191993751197,
+                394.62645251431445
+              ],
+              [
+                493.7001167969032,
+                392.5592190499046
+              ],
+              [
+                490.5258817308022,
+                390.60254210640113
+              ],
+              [
+                485.9291302610511,
+                388.84006743924454
+              ],
+              [
+                479.9028716093035,
+                387.32977840412485
+              ],
+              [
+                472.5023746216703,
+                386.11306130908224
+              ],
+              [
+                463.82536926452144,
+                385.22012294199686
+              ],
+              [
+                454.00127650233696,
+                384.67242982245625
+              ],
+              [
+                443.1845925890568,
+                384.4837709662355
+              ],
+              [
+                431.549980716597,
+                384.6607578548033
+              ],
+              [
+                419.28802619862887,
+                385.2031195013455
+              ],
+              [
+                406.60122053648047,
+                386.1039523909241
+              ],
+              [
+                393.69999999999993,
+                387.34999999999997
+              ]
+            ],
+            "closed": true
+          }
+        }
+      },
+      "run": {
+        "id": 4,
+        "name": "neckline wide 1.5\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 7,
+      "source": "typed",
+      "raw": "neckline wide 1.5\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 7,
+          "attrs": {
+            "seams": {
+              "text": "waist:0 side:1 armhole:3 shoulder:15 neck:16 centre:28"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 4,
+        "name": "neckline wide 1.5\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 8,
+      "source": "typed",
+      "raw": "neckline scoop 3.5\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "set_geometry",
+          "id": 1,
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                142.6543734168403,
+                -15.004555071330742
+              ],
+              [
+                229.35043799662657,
+                125.60268198756918
+              ],
+              [
+                119.64706053032985,
+                173.907932894091
+              ],
+              [
+                238.1842718790128,
+                156.09900765048152
+              ],
+              [
+                241.29999999999998,
+                165.1
+              ],
+              [
+                241.29999999999998,
+                219.075
+              ],
+              [
+                229.2560348346989,
+                220.26597196275122
+              ],
+              [
+                218.5241393387958,
+                223.83888785100498
+              ],
+              [
+                209.10431351229053,
+                229.79374766476118
+              ],
+              [
+                200.99655735518317,
+                238.1305514040199
+              ],
+              [
+                194.20087086747372,
+                248.84929906878108
+              ],
+              [
+                188.71725404916214,
+                261.9499906590448
+              ],
+              [
+                184.54570690024846,
+                277.43262617481093
+              ],
+              [
+                181.68622942073276,
+                295.2972056160797
+              ],
+              [
+                180.13882161061488,
+                315.5437289828508
+              ],
+              [
+                179.90348346989492,
+                338.17219627512446
+              ],
+              [
+                180.9802149985728,
+                363.1826074929005
+              ],
+              [
+                183.36901619664866,
+                390.5749626361792
+              ],
+              [
+                100.94237152566126,
+                423.87748879085376
+              ],
+              [
+                100.07879554400289,
+                404.7431118772693
+              ],
+              [
+                97.50284362350247,
+                385.9361294577278
+              ],
+              [
+                93.25859101570855,
+                367.77833421570824
+              ],
+              [
+                87.41865805946962,
+                350.58041106209356
+              ],
+              [
+                80.08296762680223,
+                334.6366212302071
+              ],
+              [
+                71.37703541484694,
+                320.2197673845261
+              ],
+              [
+                61.449822337490744,
+                307.5765258914573
+              ],
+              [
+                50.47118576283064,
+                296.9232261183158
+              ],
+              [
+                38.62897320651216,
+                288.4421489778729
+              ],
+              [
+                26.125808208655528,
+                282.2784080514002
+              ],
+              [
+                13.175623388906336,
+                278.5374666550616
+              ],
+              [
+                0.0,
+                277.2833333333333
+              ]
+            ],
+            "closed": true
+          }
+        }
+      },
+      "run": {
+        "id": 8,
+        "name": "neckline scoop 3.5\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 9,
+      "source": "typed",
+      "raw": "neckline scoop 3.5\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 1,
+          "attrs": {
+            "seams": {
+              "text": "waist:0 side:1 dart:2 side:4 armhole:6 shoulder:18 neck:19 centre:31"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 8,
+        "name": "neckline scoop 3.5\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 10,
+      "source": "typed",
+      "raw": "neckline scoop 3.5\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "set_geometry",
+          "id": 7,
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                393.69999999999993,
+                0.0
+              ],
+              [
+                565.1499999999999,
+                0.0
+              ],
+              [
+                622.3,
+                165.1
+              ],
+              [
+                622.3,
+                219.075
+              ],
+              [
+                614.2458391960843,
+                220.10333223412763
+              ],
+              [
+                607.0166901176708,
+                223.1883289365106
+              ],
+              [
+                600.6125527647594,
+                228.32999010714883
+              ],
+              [
+                595.03342713735,
+                235.52831574604244
+              ],
+              [
+                590.2793132354428,
+                244.78330585319125
+              ],
+              [
+                586.3502110590377,
+                256.0949604285954
+              ],
+              [
+                583.2461206081347,
+                269.46327947225484
+              ],
+              [
+                580.9670418827338,
+                284.8882629841696
+              ],
+              [
+                579.5129748828349,
+                302.3699109643397
+              ],
+              [
+                578.8839196084382,
+                321.90822341276504
+              ],
+              [
+                579.0798760595436,
+                343.5032003294456
+              ],
+              [
+                580.100844236151,
+                367.15484171438163
+              ],
+              [
+                495.55191993751197,
+                394.62645251431445
+              ],
+              [
+                494.680562643103,
+                382.07290638638835
+              ],
+              [
+                492.08139992476924,
+                369.7341549132116
+              ],
+              [
+                487.79890417724556,
+                357.8213175534385
+              ],
+              [
+                481.9063500901041,
+                346.5382262571572
+              ],
+              [
+                474.50456089750054,
+                336.07793784471096
+              ],
+              [
+                465.720183264684,
+                326.6194307509767
+              ],
+              [
+                455.7035203284416,
+                318.32454265472165
+              ],
+              [
+                444.625959968756,
+                311.3352013910503
+              ],
+              [
+                432.6770423146614,
+                305.77099652679556
+              ],
+              [
+                420.06121666008517,
+                301.72713314987385
+              ],
+              [
+                406.99434327974495,
+                299.272802883835
+              ],
+              [
+                393.69999999999993,
+                298.44999999999993
+              ]
+            ],
+            "closed": true
+          }
+        }
+      },
+      "run": {
+        "id": 8,
+        "name": "neckline scoop 3.5\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 11,
+      "source": "typed",
+      "raw": "neckline scoop 3.5\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 7,
+          "attrs": {
+            "seams": {
+              "text": "waist:0 side:1 armhole:3 shoulder:15 neck:16 centre:28"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 8,
+        "name": "neckline scoop 3.5\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 12,
+      "source": "typed",
+      "raw": "armhole strap 3/8\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "set_geometry",
+          "id": 1,
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                142.6543734168403,
+                -15.004555071330742
+              ],
+              [
+                229.35043799662657,
+                125.60268198756918
+              ],
+              [
+                119.64706053032985,
+                173.907932894091
+              ],
+              [
+                238.1842718790128,
+                156.09900765048152
+              ],
+              [
+                241.29999999999998,
+                165.1
+              ],
+              [
+                241.29999999999998,
+                219.075
+              ],
+              [
+                220.29234269464877,
+                220.47246084019835
+              ],
+              [
+                201.1114381984586,
+                224.66484336079355
+              ],
+              [
+                183.75728651142933,
+                231.65214756178545
+              ],
+              [
+                168.22988763356108,
+                241.43437344317414
+              ],
+              [
+                154.52924156485375,
+                254.01152100495955
+              ],
+              [
+                142.65534830530743,
+                269.3835902471418
+              ],
+              [
+                132.60820785492206,
+                287.5505811697208
+              ],
+              [
+                124.3878202136977,
+                308.51249377269653
+              ],
+              [
+                117.99418538163428,
+                332.26932805606907
+              ],
+              [
+                113.42730335873185,
+                358.82108401983834
+              ],
+              [
+                110.6871741449904,
+                388.1677616640044
+              ],
+              [
+                109.7737977404099,
+                420.3093609885672
+              ],
+              [
+                100.94237152566126,
+                423.87748879085376
+              ],
+              [
+                100.07879554400289,
+                404.7431118772693
+              ],
+              [
+                97.50284362350247,
+                385.9361294577278
+              ],
+              [
+                93.25859101570855,
+                367.77833421570824
+              ],
+              [
+                87.41865805946962,
+                350.58041106209356
+              ],
+              [
+                80.08296762680223,
+                334.6366212302071
+              ],
+              [
+                71.37703541484694,
+                320.2197673845261
+              ],
+              [
+                61.449822337490744,
+                307.5765258914573
+              ],
+              [
+                50.47118576283064,
+                296.9232261183158
+              ],
+              [
+                38.62897320651216,
+                288.4421489778729
+              ],
+              [
+                26.125808208655528,
+                282.2784080514002
+              ],
+              [
+                13.175623388906336,
+                278.5374666550616
+              ],
+              [
+                0.0,
+                277.2833333333333
+              ]
+            ],
+            "closed": true
+          }
+        }
+      },
+      "run": {
+        "id": 12,
+        "name": "armhole strap 3/8\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 13,
+      "source": "typed",
+      "raw": "armhole strap 3/8\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 1,
+          "attrs": {
+            "seams": {
+              "text": "waist:0 side:1 dart:2 side:4 armhole:6 shoulder:18 neck:19 centre:31"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 12,
+        "name": "armhole strap 3/8\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 14,
+      "source": "typed",
+      "raw": "armhole strap 3/8\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "set_geometry",
+          "id": 5,
+          "geometry": {
+            "kind": "line",
+            "a": [
+              153.42151144564377,
+              255.44560026792215
+            ],
+            "b": [
+              158.44688666844152,
+              259.32736582886093
+            ]
+          }
+        }
+      },
+      "run": {
+        "id": 12,
+        "name": "armhole strap 3/8\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 15,
+      "source": "typed",
+      "raw": "armhole strap 3/8\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "set_geometry",
+          "id": 7,
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                393.69999999999993,
+                0.0
+              ],
+              [
+                565.1499999999999,
+                0.0
+              ],
+              [
+                622.3,
+                165.1
+              ],
+              [
+                622.3,
+                219.075
+              ],
+              [
+                603.5024087838203,
+                220.27366712252004
+              ],
+              [
+                586.3393907168739,
+                223.8696684900804
+              ],
+              [
+                570.8109457991602,
+                229.8630041026808
+              ],
+              [
+                556.9170740306797,
+                238.25367396032146
+              ],
+              [
+                544.657775411432,
+                249.04167806300225
+              ],
+              [
+                534.0330499414174,
+                262.22701641072325
+              ],
+              [
+                525.0428976206359,
+                277.80968900348444
+              ],
+              [
+                517.6873184490873,
+                295.78969584128583
+              ],
+              [
+                511.9663124267719,
+                316.16703692412733
+              ],
+              [
+                507.8798795536893,
+                338.9417122520091
+              ],
+              [
+                505.4280198298398,
+                364.11372182493096
+              ],
+              [
+                504.6107332552233,
+                391.6830656428931
+              ],
+              [
+                495.55191993751197,
+                394.62645251431445
+              ],
+              [
+                494.680562643103,
+                382.07290638638835
+              ],
+              [
+                492.08139992476924,
+                369.7341549132116
+              ],
+              [
+                487.79890417724556,
+                357.8213175534385
+              ],
+              [
+                481.9063500901041,
+                346.5382262571572
+              ],
+              [
+                474.50456089750054,
+                336.07793784471096
+              ],
+              [
+                465.720183264684,
+                326.6194307509767
+              ],
+              [
+                455.7035203284416,
+                318.32454265472165
+              ],
+              [
+                444.625959968756,
+                311.3352013910503
+              ],
+              [
+                432.6770423146614,
+                305.77099652679556
+              ],
+              [
+                420.06121666008517,
+                301.72713314987385
+              ],
+              [
+                406.99434327974495,
+                299.272802883835
+              ],
+              [
+                393.69999999999993,
+                298.44999999999993
+              ]
+            ],
+            "closed": true
+          }
+        }
+      },
+      "run": {
+        "id": 12,
+        "name": "armhole strap 3/8\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 16,
+      "source": "typed",
+      "raw": "armhole strap 3/8\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 7,
+          "attrs": {
+            "seams": {
+              "text": "waist:0 side:1 armhole:3 shoulder:15 neck:16 centre:28"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 12,
+        "name": "armhole strap 3/8\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 17,
+      "source": "typed",
+      "raw": "armhole strap 3/8\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "set_geometry",
+          "id": 9,
+          "geometry": {
+            "kind": "line",
+            "a": [
+              541.7314997700187,
+              252.67320101760677
+            ],
+            "b": [
+              546.6760002633147,
+              256.6574719511397
+            ]
+          }
+        }
+      },
+      "run": {
+        "id": 12,
+        "name": "armhole strap 3/8\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 18,
+      "source": "typed",
+      "raw": "armhole strap 3/8\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 1,
+          "op": "set_geometry",
+          "id": 10,
+          "geometry": {
+            "kind": "line",
+            "a": [
+              557.624893289253,
+              237.82621372342464
+            ],
+            "b": [
+              560.9075617013051,
+              243.26189105900252
+            ]
+          }
+        }
+      },
+      "run": {
+        "id": 12,
+        "name": "armhole strap 3/8\"",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 19,
+      "source": "typed",
+      "raw": "block skirt a-line 0,-28\"",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 29,
+          "op": "draft_skirt",
+          "measurements": {
+            "bust": 863.5999999999999,
+            "waist": 685.8,
+            "hip": 914.4,
+            "neck": 355.59999999999997,
+            "shoulder": 127.0,
+            "back_waist": 406.4,
+            "front_waist": 438.15,
+            "across_back": 355.59999999999997,
+            "across_chest": 330.2,
+            "bust_span": 190.5,
+            "arm_length": 584.1999999999999,
+            "upper_arm": 279.4,
+            "wrist": 165.1,
+            "waist_to_hip": 203.2,
+            "skirt_length": 609.5999999999999
+          },
+          "at": [
+            0.0,
+            -711.2
+          ],
+          "style": "a_line"
+        }
+      }
+    },
+    {
+      "seq": 20,
+      "source": "typed",
+      "raw": "fabric all silk charmeuse",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 1,
+          "attrs": {
+            "fabric": {
+              "choice": "Silk charmeuse"
+            },
+            "fabric_width": {
+              "length": 0.0
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 20,
+        "name": "fabric all silk charmeuse",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 21,
+      "source": "typed",
+      "raw": "fabric all silk charmeuse",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 7,
+          "attrs": {
+            "fabric": {
+              "choice": "Silk charmeuse"
+            },
+            "fabric_width": {
+              "length": 0.0
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 20,
+        "name": "fabric all silk charmeuse",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 22,
+      "source": "typed",
+      "raw": "fabric all silk charmeuse",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 12,
+          "attrs": {
+            "fabric": {
+              "choice": "Silk charmeuse"
+            },
+            "fabric_width": {
+              "length": 0.0
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 20,
+        "name": "fabric all silk charmeuse",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 23,
+      "source": "typed",
+      "raw": "fabric all silk charmeuse",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 15,
+          "attrs": {
+            "fabric": {
+              "choice": "Silk charmeuse"
+            },
+            "fabric_width": {
+              "length": 0.0
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 20,
+        "name": "fabric all silk charmeuse",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 24,
+      "source": "typed",
+      "raw": "fabric all color blush",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 1,
+          "attrs": {
+            "fabric_color": {
+              "text": "blush"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 24,
+        "name": "fabric all color blush",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 25,
+      "source": "typed",
+      "raw": "fabric all color blush",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 7,
+          "attrs": {
+            "fabric_color": {
+              "text": "blush"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 24,
+        "name": "fabric all color blush",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 26,
+      "source": "typed",
+      "raw": "fabric all color blush",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 12,
+          "attrs": {
+            "fabric_color": {
+              "text": "blush"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 24,
+        "name": "fabric all color blush",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 27,
+      "source": "typed",
+      "raw": "fabric all color blush",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 15,
+          "attrs": {
+            "fabric_color": {
+              "text": "blush"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 24,
+        "name": "fabric all color blush",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 28,
+      "source": "typed",
+      "raw": "fabric all print floral small blush rose green",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 1,
+          "attrs": {
+            "print": {
+              "text": "floral small blush rose green"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 28,
+        "name": "fabric all print floral small blush rose green",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 29,
+      "source": "typed",
+      "raw": "fabric all print floral small blush rose green",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 7,
+          "attrs": {
+            "print": {
+              "text": "floral small blush rose green"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 28,
+        "name": "fabric all print floral small blush rose green",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 30,
+      "source": "typed",
+      "raw": "fabric all print floral small blush rose green",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 12,
+          "attrs": {
+            "print": {
+              "text": "floral small blush rose green"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 28,
+        "name": "fabric all print floral small blush rose green",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 31,
+      "source": "typed",
+      "raw": "fabric all print floral small blush rose green",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 15,
+          "attrs": {
+            "print": {
+              "text": "floral small blush rose green"
+            }
+          }
+        }
+      },
+      "run": {
+        "id": 28,
+        "name": "fabric all print floral small blush rose green",
+        "grouped": true
+      }
+    },
+    {
+      "seq": 32,
+      "source": "script",
+      "actor": "Antigravity",
+      "action": {
+        "apply": {
+          "v": 2610281400,
+          "op": "post_feed",
+          "item": {
+            "id": 2,
+            "at_seq": 31,
+            "agent": "Antigravity",
+            "tone": "result",
+            "text": "Applied pink floral silk charmeuse fabric and showed it on the 3D dress form",
+            "objects": [
+              1,
+              7,
+              12,
+              15
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seq": 33,
+      "source": "typed",
+      "raw": "place bow 0\",10.917\"",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "add_object",
+          "geometry": {
+            "kind": "polyline",
+            "points": [
+              [
+                -19.049999999999997,
+                265.0998
+              ],
+              [
+                -3.0479999999999996,
+                274.2438
+              ],
+              [
+                3.0479999999999996,
+                274.2438
+              ],
+              [
+                19.049999999999997,
+                265.0998
+              ],
+              [
+                19.049999999999997,
+                289.48380000000003
+              ],
+              [
+                3.0479999999999996,
+                280.3398
+              ],
+              [
+                -3.0479999999999996,
+                280.3398
+              ],
+              [
+                -19.049999999999997,
+                289.48380000000003
+              ]
+            ],
+            "closed": true
+          },
+          "kind": "bow",
+          "attrs": {
+            "colour": {
+              "choice": "Red"
+            },
+            "host": {
+              "number": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 34,
+      "source": "typed",
+      "raw": "set 19 colour Pink",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 3,
+          "op": "set_attributes",
+          "id": 19,
+          "attrs": {
+            "colour": {
+              "choice": "Pink"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 35,
+      "source": "script",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2610281400,
+          "op": "post_feed",
+          "item": {
+            "id": 6,
+            "at_seq": 34,
+            "agent": "claude-code",
+            "tone": "result",
+            "text": "Placed a small pink silk bow at the center-front neckline",
+            "objects": [
+              19
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "view": {
+    "camera": {
+      "center": [
+        453.33315182161,
+        -141.2358121558231
+      ],
+      "px_per_mm": 0.4802457478112409
+    },
+    "fit_on_load": false,
+    "selection": [],
+    "tool": "select",
+    "pending": [],
+    "cursor": null,
+    "units": "imperial",
+    "snap_grid": true,
+    "snap_endpoint": true,
+    "tools_open": true,
+    "props_open": true,
+    "log_open": false,
+    "command_text": "",
+    "command_error": null,
+    "command_echo": null,
+    "batch_note": "Claude Code is connected through a different CadYam build than this window, so some of its tools may not match. Restart Claude Code's CadYam connection (in Claude Code, run /mcp and reconnect cadyam).",
+    "feed": [
+      {
+        "id": 3,
+        "at_seq": 32,
+        "agent": "",
+        "text": "Antigravity disconnected before you decided. Nothing was applied.",
+        "kind": "batch_outcome"
+      },
+      {
+        "id": 4,
+        "at_seq": 32,
+        "agent": "",
+        "text": "Claude Code is connected through a different CadYam build than this window, so some of its tools may not match. Restart Claude Code's CadYam connection (in Claude Code, run /mcp and reconnect cadyam).",
+        "kind": "batch_outcome"
+      },
+      {
+        "id": 7,
+        "at_seq": 35,
+        "agent": "claude-code",
+        "tone": "result",
+        "text": "Exported floral-dress.html"
+      },
+      {
+        "id": 8,
+        "at_seq": 35,
+        "agent": "claude-code",
+        "tone": "result",
+        "text": "Exported floral-dress.html"
+      }
+    ],
+    "guide_card": 1,
+    "form_fabric": true,
+    "orbit": {
+      "yaw": 336.140625,
+      "pitch": 6.8296875,
+      "zoom": 1.0
+    },
+    "render_quality": "high"
+  },
+  "kinds": "fashion"
+}

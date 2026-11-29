@@ -1,0 +1,35 @@
+app fashion
+form body male
+block jacket 0,0
+block sleeve 40",0
+block trousers slim 60",-30"
+fabric all wool crepe
+fabric all print stripe 25mm 6% navy #cbb68a
+collar notched
+fabric last-2 velvet
+fabric last-2 color #6e1a2a
+buttons 3 3/4 0,4" 0,-4"
+buttons 4 1/2" 49",1-1/2" 51",1-1/2"
+set last colour Gold
+set last-1 colour Gold
+set last-2 colour Gold
+set last-3 colour Gold
+set last-4 colour Gold
+set last-5 colour Gold
+set last-6 colour Gold
+line 2-3/4",-3-1/2" 9",-3-1/2"
+trim piping #6e1a2a
+line 64-1/4",12-3/4" 66",6-3/4"
+trim piping #1f2a44
+line 77-3/4",8" 83-1/4",8"
+trim piping #1f2a44
+polyline 150mm,216mm 215mm,228mm 212mm,250mm 197mm,238mm 183mm,254mm 168mm,236mm 153mm,242mm close
+detail silk charmeuse #c8963e left
+place flower 80mm,370mm
+set last colour #f3efe6
+set last side Left
+piece Pocket bag 2700mm,0 2870mm,0 2870mm,-250mm 2700mm,-250mm
+set last cut_count 4
+set last placement Inside
+fabric last lining
+fabric last color #6e1a2a
