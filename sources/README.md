@@ -20,7 +20,7 @@ reopened in CadYam, improved and re-exported.
 | willow-creek-farm.html | `willow-creek-farm/` |
 | walnut-bookcase.html | `walnut-bookcase/` |
 | shaker-rocking-chair.html | `shaker-rocking-chair/gen_chair.py` (Woodworking) |
-| ridgeline-house.html | `ridgeline-house/gen_house.py` (Architecture; `python3 gen_house.py`, then `cadyam render house.txt --export html`) |
+| ridgeline-house.html | `ridgeline-house/gen_house.py` (Architecture; `python3 gen_house.py` writes `ridgeline-house.txt`, then `cadyam render ridgeline-house.txt --export html`; paintings in `art/`) |
 | brookline-tall-case-clock.html | `brookline-tall-case-clock/gen_clock.py` (Woodworking; `python3 gen_clock.py clock.txt`, then `cadyam render clock.txt --export html`) |
 | staunton-chess-set.html | `staunton-chess-set/gen_chess.py` |
 | shorai-an-tea-garden.html | `shorai-an-tea-garden/gen_tea.py` (Landscape) |
@@ -39,6 +39,14 @@ were made before sources were kept. Their pages hold what they show, but not
 an editable drawing.
 
 ## Art
+
+The Ridgeline House paintings in `ridgeline-house/art/` are public-domain works
+from the Art Institute of Chicago (CC0): Vasily Kandinsky, *Improvisation No. 30
+(Cannons)* and *Landscape with Two Poplars*; Paul Gauguin, *Mahana no atua (Day of
+the God)*; Vincent van Gogh, *Grapes, Lemons, Pears, and Apples*; Paul Cézanne,
+*The Basket of Apples*; Claude Monet, *Stacks of Wheat (End of Summer)*;
+Henri de Toulouse-Lautrec, *At the Moulin Rouge*.
+
 
 The Loon Lake Cabin paintings in `loon-lake-cabin/art/` are public-domain
 works from the Art Institute of Chicago (CC0): Winslow Homer, *North Woods

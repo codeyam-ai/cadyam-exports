@@ -31,6 +31,13 @@ def note(s):
 
 
 FRAME = "frame Black aluminum"
+# Public-domain paintings from the Art Institute of Chicago (CC0), in ./art
+# beside this script; their paths are written into the picture lines when it runs.
+ART = os.path.abspath(os.environ.get("ART", os.path.join(os.path.dirname(os.path.abspath(__file__)), "art")))
+
+
+def pic(name):
+    return f' picture "{os.path.join(ART, name + ".jpg")}"'
 
 c("app architecture")
 c("units imperial")
@@ -176,7 +183,7 @@ finish("floor", "oak", "Closet")
 # =============================================================== furniture
 note("Living, by the glass: a sectional round a marble fireplace on the west wall")
 c("place marble fireplace 0'9\",9' facing east")
-c("place large framed art above marble fireplace")
+c("place large framed art above marble fireplace" + pic("kandinsky-improvisation-30"))
 c("place rug, 9×12′ 9',9'")
 c("place sectional with left chaise 12',9' facing west")
 c("place coffee table 7',9'")
@@ -229,6 +236,7 @@ c("place desk chair in Study at desk")
 c("place bookcase in Study against north wall")
 c("place armchair in Study near 49',16'")
 c("place table lamp on desk")
+c("place framed art in Study on west wall" + pic("lautrec-moulin-rouge"))
 
 if not GROUND:
     c("level 10'")
@@ -256,19 +264,19 @@ if not GROUND:
     c("place utility sink in Laundry against north wall")
     c("place sofa in Hall near 41',6' facing north")
     c("place bookcase in Hall against west wall")
-    c("place framed art in Primary on east wall")
+    c("place framed art in Primary on east wall" + pic("gauguin-day-of-the-god"))
     c("place floor lamp in Primary near 16',11'")
-    c("place framed art in Bedroom 2 on south wall")
+    c("place framed art in Bedroom 2 on south wall" + pic("van-gogh-grapes-lemons"))
     c("place table lamp on desk")
     c("place round mirror in Bath on east wall")
     c("place wall sconce in Primary bath on east wall")
     c("place snake plant in Primary bath near 28',11'")
-    c("place framed art in Bedroom 3 on west wall")
+    c("place framed art in Bedroom 3 on west wall" + pic("cezanne-basket-of-apples"))
     c("place floor lamp in Bedroom 3 near 23',30'")
     c("place arc floor lamp in Hall near 44',8'")
     c("place monstera in Hall near 37',2'")
-    c("place framed art in Hall on north wall left")
-    c("place framed art in Hall on north wall right")
+    c("place framed art in Hall on north wall left" + pic("monet-stacks-of-wheat"))
+    c("place framed art in Hall on north wall right" + pic("kandinsky-two-poplars"))
 
 # =============================================================== outside
 c("level 0")
@@ -322,13 +330,14 @@ c("set last material Ipe")
 c("rect 6',-23' 36',-15'")
 c("extrude last 1\" from 6\"")
 c("set last material Water")
-c("place dining table 8',-6' facing east")
+# Between the balcony's posts (2' and 10' along its outer edge), not on one
+c("place dining table 6',-6' facing east")
 c("place dining chairs around it")
-c("place chaise 14',-11' facing south")
-c("place side table 17',-11'")
+c("place chaise 12'6\",-11' facing south")
+c("place side table 16'3\",-11'")
 c("place chaise 20',-11' facing south")
-c("place side table 23',-11'")
-c("place chaise 26',-11' facing south")
+c("place side table 23'9\",-11'")
+c("place chaise 27'6\",-11' facing south")
 c("place snake plant 38',-8'")
 c("place olive tree in a pot 38',-12'")
 c("place snake plant 38',-16'")
