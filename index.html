@@ -110,6 +110,10 @@ main {
   .export-list:not(.filtered) .export-item.featured.left { grid-column: 1 / span 2; }
   .export-list:not(.filtered) .export-item.featured.right { grid-column: 2 / span 2; }
   .export-list:not(.filtered) .export-item.featured .export-thumb { aspect-ratio: auto; flex: 1; min-height: 0; }
+  /* Framed, so a big picture sits on the card instead of running edge to edge. */
+  .export-list:not(.filtered) .export-item.featured .export-thumb { padding: 22px; background: #fff; display: flex; align-items: center; justify-content: center; }
+  /* The whole picture, centred in the frame: a slide or a tall clock isn't cropped. */
+  .export-list:not(.filtered) .export-item.featured .export-thumb img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
   .export-list:not(.filtered) .export-item.featured .export-title { font-size: 19px; }
   .export-list:not(.filtered) .export-item.featured .export-body { flex: 0 0 auto; }
 }
@@ -302,6 +306,19 @@ main {
         </div>
       </a>
     </li>
+    <li class="export-item" data-cat="objects">
+      <a href="meridian-pocket-watch.html">
+        <div class="export-thumb"><img src="thumbnails/meridian-pocket-watch.jpg?v=1c3f45fb" alt="The Meridian Pocket Watch preview" loading="lazy"></div>
+        <div class="export-body">
+          <div class="export-info">
+            <span class="export-kind" style="--c:#7c4dff">3D Objects &amp; Jewellery</span>
+            <h3 class="export-title">The Meridian Pocket Watch</h3>
+            <p class="export-meta">Forms · Exported 29 November 2026</p>
+          </div>
+          <span class="export-action">Open &rarr;</span>
+        </div>
+      </a>
+    </li>
     <li class="export-item" data-cat="landscapes">
       <a href="shorai-an-tea-garden.html">
         <div class="export-thumb"><img src="thumbnails/shorai-an-tea-garden.jpg?v=9785c478" alt="Shōrai-an Tea Garden preview" loading="lazy"></div>
@@ -341,14 +358,14 @@ main {
         </div>
       </a>
     </li>
-    <li class="export-item featured right" data-cat="objects">
-      <a href="meridian-pocket-watch.html">
-        <div class="export-thumb"><img src="thumbnails/meridian-pocket-watch.jpg?v=1c3f45fb" alt="The Meridian Pocket Watch preview" loading="lazy"></div>
+    <li class="export-item featured right" data-cat="data">
+      <a href="vaccines-deck.html">
+        <div class="export-thumb"><img src="thumbnails/vaccines-deck.jpg?v=97cadbf4" alt="Twenty-Five Years of New Vaccines preview" loading="lazy"></div>
         <div class="export-body">
           <div class="export-info">
-            <span class="export-kind" style="--c:#7c4dff">3D Objects &amp; Jewellery</span>
-            <h3 class="export-title">The Meridian Pocket Watch</h3>
-            <p class="export-meta">Forms · Exported 29 November 2026</p>
+            <span class="export-kind" style="--c:#1c7ed6">Data Stories</span>
+            <h3 class="export-title">Twenty-Five Years of New Vaccines</h3>
+            <p class="export-meta">Data Stories · Exported 6 November 2026</p>
           </div>
           <span class="export-action">Open &rarr;</span>
         </div>
@@ -471,19 +488,6 @@ main {
         </div>
       </a>
     </li>
-    <li class="export-item" data-cat="furniture">
-      <a href="brookline-tall-case-clock.html">
-        <div class="export-thumb"><img src="thumbnails/brookline-tall-case-clock.jpg?v=91645c7b" alt="The Brookline Tall-Case Clock — a Federal grandfather clock with a moon-phase dial preview" loading="lazy"></div>
-        <div class="export-body">
-          <div class="export-info">
-            <span class="export-kind" style="--c:#b7791f">Furniture</span>
-            <h3 class="export-title">The Brookline Tall-Case Clock — a Federal grandfather clock with a moon-phase dial</h3>
-            <p class="export-meta">Woodworking &amp; Furniture · Exported 29 November 2026</p>
-          </div>
-          <span class="export-action">Open &rarr;</span>
-        </div>
-      </a>
-    </li>
     <li class="export-item" data-cat="landscapes">
       <a href="willow-creek-farm.html">
         <div class="export-thumb"><img src="thumbnails/willow-creek-farm.jpg?v=12a8b23b" alt="Willow Creek Farm preview" loading="lazy"></div>
@@ -510,6 +514,19 @@ main {
         </div>
       </a>
     </li>
+    <li class="export-item featured right" data-cat="furniture">
+      <a href="brookline-tall-case-clock.html">
+        <div class="export-thumb"><img src="thumbnails/brookline-tall-case-clock.jpg?v=91645c7b" alt="The Brookline Tall-Case Clock — a Federal grandfather clock with a moon-phase dial preview" loading="lazy"></div>
+        <div class="export-body">
+          <div class="export-info">
+            <span class="export-kind" style="--c:#b7791f">Furniture</span>
+            <h3 class="export-title">The Brookline Tall-Case Clock — a Federal grandfather clock with a moon-phase dial</h3>
+            <p class="export-meta">Woodworking &amp; Furniture · Exported 29 November 2026</p>
+          </div>
+          <span class="export-action">Open &rarr;</span>
+        </div>
+      </a>
+    </li>
     <li class="export-item" data-cat="data">
       <a href="chicago-dashboard.html">
         <div class="export-thumb"><img src="thumbnails/chicago-dashboard.jpg?v=edc84db2" alt="Chicago After Dark · Who Takes a Taxi preview" loading="lazy"></div>
@@ -523,7 +540,7 @@ main {
         </div>
       </a>
     </li>
-    <li class="export-item featured right" data-cat="landscapes">
+    <li class="export-item" data-cat="landscapes">
       <a href="loon-lake-cabin.html">
         <div class="export-thumb"><img src="thumbnails/loon-lake-cabin.jpg?v=e719b1db" alt="Loon Lake Cabin — walk in from the lake at dusk, up to the loft preview" loading="lazy"></div>
         <div class="export-body">
@@ -544,19 +561,6 @@ main {
             <span class="export-kind" style="--c:#2f9e44">Landscapes &amp; Homes</span>
             <h3 class="export-title">Town Center</h3>
             <p class="export-meta">Landscape &amp; Garden · Exported 5 November 2026</p>
-          </div>
-          <span class="export-action">Open &rarr;</span>
-        </div>
-      </a>
-    </li>
-    <li class="export-item" data-cat="data">
-      <a href="vaccines-deck.html">
-        <div class="export-thumb"><img src="thumbnails/vaccines-deck.jpg?v=97cadbf4" alt="Twenty-Five Years of New Vaccines preview" loading="lazy"></div>
-        <div class="export-body">
-          <div class="export-info">
-            <span class="export-kind" style="--c:#1c7ed6">Data Stories</span>
-            <h3 class="export-title">Twenty-Five Years of New Vaccines</h3>
-            <p class="export-meta">Data Stories · Exported 6 November 2026</p>
           </div>
           <span class="export-action">Open &rarr;</span>
         </div>

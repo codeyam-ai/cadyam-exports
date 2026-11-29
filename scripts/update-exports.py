@@ -411,10 +411,11 @@ PREFERRED_ORDER = [
     # interleaved so the first screen shows the range.
     "aurora-bridal-set.html",
     "brass-zephyr-airship.html",
+    "meridian-pocket-watch.html",
     "shorai-an-tea-garden.html",
     "staunton-chess-set.html",
     "quake-explorer.html",
-    "meridian-pocket-watch.html",
+    "vaccines-deck.html",
     "gull-rock-lighthouse.html",
     "couture-evening-gown.html",
     "nadia-field-notes-before-after.html",
@@ -424,13 +425,12 @@ PREFERRED_ORDER = [
     "pecking-bird-automaton.html",
     "film-article.html",
     "shaker-rocking-chair.html",
-    "brookline-tall-case-clock.html",
     "willow-creek-farm.html",
     "bichito-lila-en-la-colina.html",
+    "brookline-tall-case-clock.html",
     "chicago-dashboard.html",
     "loon-lake-cabin.html",
     "town-center.html",
-    "vaccines-deck.html",
     "hillside-vineyard-estate.html",
     "trees-exhibit.html",
     "tweed-sport-coat.html",
@@ -451,9 +451,9 @@ PREFERRED_ORDER = [
 # break the grid up rather than stacking. The rest flow round them.
 FEATURED = {
     "aurora-bridal-set.html": "left",
-    "meridian-pocket-watch.html": "right",
+    "vaccines-deck.html": "right",
     "ridgeline-house.html": "left",
-    "loon-lake-cabin.html": "right",
+    "brookline-tall-case-clock.html": "right",
 }
 
 
@@ -791,6 +791,10 @@ main {{
   .export-list:not(.filtered) .export-item.featured.left {{ grid-column: 1 / span 2; }}
   .export-list:not(.filtered) .export-item.featured.right {{ grid-column: 2 / span 2; }}
   .export-list:not(.filtered) .export-item.featured .export-thumb {{ aspect-ratio: auto; flex: 1; min-height: 0; }}
+  /* Framed, so a big picture sits on the card instead of running edge to edge. */
+  .export-list:not(.filtered) .export-item.featured .export-thumb {{ padding: 22px; background: #fff; display: flex; align-items: center; justify-content: center; }}
+  /* The whole picture, centred in the frame: a slide or a tall clock isn't cropped. */
+  .export-list:not(.filtered) .export-item.featured .export-thumb img {{ width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }}
   .export-list:not(.filtered) .export-item.featured .export-title {{ font-size: 19px; }}
   .export-list:not(.filtered) .export-item.featured .export-body {{ flex: 0 0 auto; }}
 }}
