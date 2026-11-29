@@ -385,19 +385,39 @@ def ensure_thumbnail(export_path: Path) -> str:
 
 
 PREFERRED_ORDER = [
-    "film-article.html",
-    "hillside-vineyard-estate.html",
+    # The launch order: the most striking, detailed pieces first, kinds
+    # interleaved so the first screen shows the range.
+    "aurora-bridal-set.html",
+    "brass-zephyr-airship.html",
+    "meridian-pocket-watch.html",
+    "shorai-an-tea-garden.html",
+    "staunton-chess-set.html",
     "quake-explorer.html",
+    "gull-rock-lighthouse.html",
     "couture-evening-gown.html",
-    "vaccines-deck.html",
-    "chicago-dashboard.html",
-    "heirloom-craftsman-sideboard.html",
-    "trees-exhibit.html",
-    "luxuryhousepond.html",
+    "nadia-field-notes-before-after.html",
+    "aurora-pendant.html",
     "architectural-loft-renovation.html",
-    "floral-dress.html",
-    "bikes-deck.html",
+    "pecking-bird-automaton.html",
+    "film-article.html",
+    "shaker-rocking-chair.html",
+    "willow-creek-farm.html",
+    "bichito-lila-en-la-colina.html",
+    "chicago-dashboard.html",
+    "loon-lake-cabin.html",
+    "heirloom-craftsman-sideboard.html",
     "town-center.html",
+    "vaccines-deck.html",
+    "walnut-bookcase.html",
+    "hillside-vineyard-estate.html",
+    "trees-exhibit.html",
+    "tweed-sport-coat.html",
+    "nube-cloud-pavilion.html",
+    "bikes-deck.html",
+    "live-edge-coffee-table.html",
+    "chalk-stripe-suit.html",
+    "floral-dress.html",
+    "luxuryhousepond.html",
     "american-economy-story.html",
 ]
 
@@ -543,8 +563,15 @@ def build_index():
             first_social_thumb = social_thumb_rel
             first_social_mime = social_mime
             first_dims = (w, h)
+        replay_rel = f"thumbnails/{exp.stem}-replay.gif"
+        replay_attr = (
+            f' data-replay="{html.escape(replay_rel)}?v={short_file_hash(ROOT / replay_rel)}"'
+            if (ROOT / replay_rel).exists()
+            else ""
+        )
+        replay_badge = '<span class="replay-badge">&#9654; Watch it being made</span>' if replay_attr else ""
         thumb_markup = (
-            f'<div class="export-thumb"><img src="{html.escape(card_thumb_rel)}" alt="{html.escape(title)} preview" loading="lazy"></div>'
+            f'<div class="export-thumb"{replay_attr}><img src="{html.escape(card_thumb_rel)}" alt="{html.escape(title)} preview" loading="lazy">{replay_badge}</div>'
             if (ROOT / png_rel).exists() or (ROOT / jpg_rel).exists()
             else ""
         )
@@ -560,7 +587,7 @@ def build_index():
             <h3 class="export-title">{html.escape(title)}</h3>
             <p class="export-meta">{html.escape(byline)}</p>
           </div>
-          <span class="export-action">Open export &rarr;</span>
+          <span class="export-action">Open &rarr;</span>
         </div>
       </a>
     </li>"""
@@ -601,6 +628,7 @@ def build_index():
     if (!chips.some(function (c) { return c.dataset.filter === slug; })) slug = 'all';
     chips.forEach(function (c) { var on = c.dataset.filter === slug; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
     items.forEach(function (li) { li.hidden = slug !== 'all' && li.dataset.cat !== slug; });
+    document.querySelector('.export-list').classList.toggle('filtered', slug !== 'all');
   }
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
@@ -611,12 +639,18 @@ def build_index():
   });
   window.addEventListener('hashchange', function () { pick(location.hash.slice(1) || 'all'); });
   pick(location.hash.slice(1) || 'all');
+  // A card with a build replay plays it while pointed at.
+  [].slice.call(document.querySelectorAll('.export-thumb[data-replay]')).forEach(function (t) {
+    var img = t.querySelector('img'), still = img.getAttribute('src'), a = t.closest('a');
+    a.addEventListener('mouseenter', function () { img.src = t.dataset.replay; });
+    a.addEventListener('mouseleave', function () { img.src = still; });
+  });
 })();
 </script>"""
 
     index_meta = build_social_meta(
-        "CadYam Exports",
-        "Interactive 3D models & 2D plans exported from CadYam",
+        "Made with CadYam",
+        "Jewellery, airships, gardens, garments, furniture and data stories designed in CadYam. Every one opens in your browser: turn it, take it apart, walk through it.",
         f"{SITE_BASE_URL}/",
         f"{SITE_BASE_URL}/{first_social_thumb}",
         first_social_mime,
@@ -630,7 +664,7 @@ def build_index():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="CadYam">
-<title>CadYam Exports</title>
+<title>Made with CadYam</title>
 {index_meta}
 <style>
 :root {{
@@ -711,6 +745,32 @@ main {{
   display: flex;
   min-width: 0;
 }}
+/* The first piece leads, twice the size. */
+@media (min-width: 981px) {{
+  .export-list:not(.filtered) .export-item:first-child {{ grid-column: span 2; grid-row: span 2; }}
+  .export-list:not(.filtered) .export-item:first-child .export-thumb {{ aspect-ratio: auto; flex: 1; min-height: 0; }}
+  .export-list:not(.filtered) .export-item:first-child .export-title {{ font-size: 19px; }}
+  .export-list:not(.filtered) .export-item:first-child .export-body {{ flex: 0 0 auto; }}
+}}
+.export-thumb {{ position: relative; }}
+.replay-badge {{
+  position: absolute; left: 10px; bottom: 10px; padding: 5px 9px; border-radius: 99px;
+  background: rgba(20,20,24,.72); color: #fff; font-size: 12px; font-weight: 600;
+  opacity: 0; transition: opacity .15s ease;
+}}
+.export-item a:hover .replay-badge, .export-item a:focus-visible .replay-badge {{ opacity: 1; }}
+.hero {{
+  display: block;
+  padding: 56px 24px 40px;
+  background: radial-gradient(1200px 400px at 50% -10%, #e8f1fc 0%, #fff 60%);
+}}
+.hero-inner {{ max-width: 1320px; margin: 0 auto; }}
+.eyebrow {{ margin: 0 0 10px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }}
+.hero h1 {{ margin: 0; font-size: clamp(32px, 5vw, 54px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; }}
+.lede {{ max-width: 720px; margin: 14px 0 0; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.5; color: #3a3a44; }}
+.cta {{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 0; color: var(--muted); font-size: 13px; }}
+.cta .button {{ display: inline-block; padding: 11px 18px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14.5px; text-decoration: none; }}
+.cta .button:hover {{ background: var(--accent); }}
 .export-item a {{
   display: flex;
   flex-direction: column;
@@ -820,16 +880,15 @@ main {{
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <h1>CadYam Exports</h1>
-    <p class="byline">Interactive 2D plans &amp; 3D models made in CadYam, a free design app for macOS, Windows and Linux. <a href="https://codeyam.com/apps/cadyam">Download CadYam</a></p>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">CadYam gallery</p>
+    <h1>Made with CadYam</h1>
+    <p class="lede">Jewellery, airships, gardens, garments, furniture and data stories, each designed in CadYam, many with an AI agent at the keyboard. Every piece opens right here in your browser: turn it, take it apart, walk through it.</p>
+    <p class="cta"><a class="button" href="https://codeyam.com/apps/cadyam">Download CadYam, free</a><span>macOS, Windows and Linux</span></p>
   </div>
 </header>
 <main>
-  <div class="section-header">
-    <h2>Exports</h2>
-  </div>
 {chips_html}
   <ul class="export-list">
 {chr(10).join(items_html)}
