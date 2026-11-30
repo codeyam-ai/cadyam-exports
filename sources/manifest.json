@@ -4,45 +4,63 @@
     "aurora-bridal-set": {
       "title": "The Aurora Bridal Set",
       "drawing": "aurora/The Aurora Bridal Set.cadyam",
-      "generator": ["aurora/gen_rings3.py"],
-      "hold": "gems lose their facets in the compact web download (plan: Gems and fine jewellery survive the compact web download)"
+      "generator": [
+        "aurora/gen_rings3.py"
+      ],
+      "hold": "the centre diamond and pavé still render flat grey after the gem fix (2026-11-30 rebuild)"
     },
     "aurora-pendant": {
       "title": "The Aurora Pendant",
-      "generator": ["aurora/gen_necklace3.py"],
-      "hold": "gems lose their facets in the compact web download"
+      "generator": [
+        "aurora/gen_necklace3.py"
+      ]
     },
     "brass-zephyr-airship": {
       "title": "The Brass Zephyr — Steampunk Airship",
       "drawing": "brass-zephyr-airship/The Brass Zephyr.cadyam",
-      "generator": ["brass-zephyr-airship/gen_airship.py"]
+      "generator": [
+        "brass-zephyr-airship/gen_airship.py"
+      ]
     },
     "brookline-tall-case-clock": {
       "title": "The Brookline Tall-Case Clock — a Federal grandfather clock with a moon-phase dial",
-      "generator": ["brookline-tall-case-clock/gen_clock.py"]
+      "generator": [
+        "brookline-tall-case-clock/gen_clock.py"
+      ]
     },
     "gull-rock-lighthouse": {
       "title": "Gull Rock Light — Lighthouse Islet Diorama",
       "drawing": "gull-rock-lighthouse/Gull Rock Light.cadyam",
-      "generator": ["gull-rock-lighthouse/gen_lighthouse.py"]
+      "generator": [
+        "gull-rock-lighthouse/gen_lighthouse.py"
+      ]
     },
     "meridian-pocket-watch": {
       "title": "The Meridian Pocket Watch",
-      "generator": ["meridian-pocket-watch/gen_watch.py"]
+      "generator": [
+        "meridian-pocket-watch/gen_watch.py"
+      ]
     },
     "staunton-chess-set": {
       "title": "The Staunton Chess Set",
-      "generator": ["staunton-chess-set/gen_chess.py"],
+      "generator": [
+        "staunton-chess-set/gen_chess.py"
+      ],
       "card": "keep"
     },
     "shaker-rocking-chair": {
       "title": "The Mount Lebanon Rocker — Shaker Ladder-Back Rocking Chair",
-      "generator": ["shaker-rocking-chair/gen_chair.py"]
+      "generator": [
+        "shaker-rocking-chair/gen_chair.py"
+      ]
     },
     "walnut-bookcase": {
       "title": "Walnut Arts & Crafts Bookcase — through-tenons and an arched kick rail",
       "drawing": "walnut-bookcase/bookcase.cadyam",
-      "generator": ["walnut-bookcase/gen_bookcase.py", "walnut"]
+      "generator": [
+        "walnut-bookcase/gen_bookcase.py",
+        "walnut"
+      ]
     },
     "heirloom-craftsman-sideboard": {
       "title": "Heirloom Walnut & White Oak Craftsman Sideboard",
@@ -59,30 +77,37 @@
     },
     "ridgeline-house": {
       "title": "Ridgeline House — a modern two-storey home with a switchback stair, lap pool and hot tub",
-      "generator": ["ridgeline-house/gen_house.py"],
+      "generator": [
+        "ridgeline-house/gen_house.py"
+      ],
       "output": "ridgeline-house/ridgeline-house.txt",
       "card": "keep"
     },
     "architectural-loft-renovation": {
       "title": "Grand Courtyard Residence — an opened-up plan hung with Monet, Seurat, Hokusai and Cassatt",
       "drawing": "grand-courtyard-residence/Grand Courtyard Residence.cadyam",
-      "generator": ["grand-courtyard-residence/gen_residence.py"]
+      "generator": [
+        "grand-courtyard-residence/gen_residence.py"
+      ]
     },
     "loon-lake-cabin": {
       "title": "Loon Lake Cabin — walk in from the lake at dusk, up to the loft",
       "drawing": "loon-lake-cabin/Loon Lake Cabin two-storey.cadyam",
-      "card": "keep"
+      "card": "keep",
+      "hold": "whole-site opening makes the cabin tiny; the live opening on the cabin reads better"
     },
     "shorai-an-tea-garden": {
       "title": "Shōrai-an Tea Garden",
-      "generator": ["shorai-an-tea-garden/gen_tea.py"],
-      "hold": "the opening shot crops the garden to the tea house (plan: Garden and site pages open on the whole design)"
+      "generator": [
+        "shorai-an-tea-garden/gen_tea.py"
+      ]
     },
     "willow-creek-farm": {
       "title": "Willow Creek Farm",
       "drawing": "willow-creek-farm/Willow Creek Farm.cadyam",
-      "generator": ["willow-creek-farm/gen_farm5.py"],
-      "hold": "the opening shot crops the farm to its buildings"
+      "generator": [
+        "willow-creek-farm/gen_farm5.py"
+      ]
     },
     "hillside-vineyard-estate": {
       "title": "Hillside Vineyard & Winery Estate",
@@ -92,31 +117,36 @@
     "luxuryhousepond": {
       "title": "Luxury House Pond",
       "drawing": "luxuryhousepond/luxuryhousepond.cadyam",
-      "hold": "the opening shot crops the site to its buildings"
+      "card": "keep"
     },
     "town-center": {
       "title": "Town Center",
       "drawing": "town-center/town-center.cadyam",
-      "hold": "the opening shot crops the town to its buildings"
+      "card": "keep"
     },
     "floral-dress": {
       "title": "Floral Dress",
-      "drawing": "floral-dress/floral-dress.cadyam"
+      "drawing": "floral-dress/floral-dress.cadyam",
+      "drape": true,
+      "hold": "draped garments crumple or narrow (2026-11-30 rebuild); the live page keeps the fitted shell"
     },
     "couture-evening-gown": {
       "title": "Couture Botanical Evening Gown",
-      "drawing": "couture-evening-gown/couture-evening-gown.cadyam"
+      "drawing": "couture-evening-gown/couture-evening-gown.cadyam",
+      "drape": true,
+      "hold": "draped garments crumple or narrow (2026-11-30 rebuild); the live page keeps the fitted shell"
     },
     "chalk-stripe-suit": {
       "title": "Navy Chalk-Stripe Suit",
       "drawing": "chalk-stripe-suit/chalk-stripe-suit.cadyam",
-      "card": "keep"
+      "card": "keep",
+      "drape": true,
+      "hold": "draped garments crumple or narrow (2026-11-30 rebuild); the live page keeps the fitted shell"
     },
     "tweed-sport-coat": {
       "title": "Tweed Sport Coat — elbow patches, navy gabardine trousers",
       "commands": "menswear/tweed-sport-coat.txt",
-      "app": "fashion",
-      "hold": "its fabric lines name piece numbers that moved (plan: Fashion drawings save as scripts that replay)"
+      "app": "fashion"
     },
     "american-economy-story": {
       "title": "The American Macro-Economy in 3D & Motion",

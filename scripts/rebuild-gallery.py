@@ -59,6 +59,22 @@ def build(stem, entry, cadyam, work):
         shutil.rmtree(d)
     d.mkdir(parents=True)
     tried = []
+    if "drawing" in entry and entry.get("drape"):
+        # A garment to drape: save the drawing as command lines, add the
+        # settle, and render that.
+        src = d / "drawing.cadyam"
+        shutil.copy(SOURCES / entry["drawing"], src)
+        r = run([str(cadyam), "render", str(src), "--out", str(d), "--export", "script", "--no-answers"])
+        saved = next(iter(sorted(d.glob("drawing*.txt"))), None)
+        if saved:
+            script = d / "script.txt"
+            script.write_text(saved.read_text().rstrip("\n") + "\ndrape quality final\n")
+            page, why = render(cadyam, script, d)
+            if page:
+                return page, "drawing, draped", ""
+            tried.append(f"draped: {why}")
+        else:
+            tried.append(f"saving as a script: {(r.stdout + r.stderr).strip()[-200:]}")
     if "drawing" in entry:
         src = d / "drawing.cadyam"
         shutil.copy(SOURCES / entry["drawing"], src)

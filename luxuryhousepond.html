@@ -6,22 +6,22 @@
 <meta name="generator" content="CadYam">
 <title>Luxury House Pond</title>
 <!-- cadyam-social-meta:start -->
-<meta name="description" content="Interactive 3D model &amp; 2D plan — Landscape &amp; Garden · Exported 5 November 2026">
+<meta name="description" content="Interactive 3D model &amp; 2D plan — Landscape &amp; Garden · Exported 30 November 2026">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CadYam Exports">
 <meta property="og:title" content="Luxury House Pond">
-<meta property="og:description" content="Interactive 3D model &amp; 2D plan — Landscape &amp; Garden · Exported 5 November 2026">
+<meta property="og:description" content="Interactive 3D model &amp; 2D plan — Landscape &amp; Garden · Exported 30 November 2026">
 <meta property="og:url" content="https://codeyam-ai.github.io/cadyam-exports/luxuryhousepond.html">
-<meta property="og:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/luxuryhousepond.jpg?v=65e100ff">
-<meta property="og:image:secure_url" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/luxuryhousepond.jpg?v=65e100ff">
+<meta property="og:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/luxuryhousepond.jpg?v=5ca43233">
+<meta property="og:image:secure_url" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/luxuryhousepond.jpg?v=5ca43233">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="840">
 <meta property="og:image:alt" content="Luxury House Pond — 3D model preview">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Luxury House Pond">
-<meta name="twitter:description" content="Interactive 3D model &amp; 2D plan — Landscape &amp; Garden · Exported 5 November 2026">
-<meta name="twitter:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/luxuryhousepond.jpg?v=65e100ff">
+<meta name="twitter:description" content="Interactive 3D model &amp; 2D plan — Landscape &amp; Garden · Exported 30 November 2026">
+<meta name="twitter:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/luxuryhousepond.jpg?v=5ca43233">
 <meta name="twitter:image:alt" content="Luxury House Pond — 3D model preview">
 <!-- cadyam-social-meta:end -->
 <style>
@@ -144,12 +144,29 @@ aside .pins button div { margin-top: 2px; font-size: 12px; line-height: 1.35; co
 aside .pins button:hover { background: var(--accent-soft); }
 aside .pins li.picked button { background: rgba(232,137,43,.14); }
 aside .pins li.done strong { text-decoration: line-through; color: var(--muted); }
+aside .pins button.walk-here { display: inline-block; width: auto; margin: 0 0 6px 8px; padding: 3px 10px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 600; font-size: 12px; }
+aside .pins button.walk-here:hover, aside .pins li.picked button.walk-here { background: var(--accent); color: #fff; }
+aside .pins button.walk-here:hover { filter: brightness(1.1); }
 aside .pins .where { display: block; font-size: 12px; color: var(--muted); }
 aside .pin-at { color: var(--muted); margin: 0 0 8px; }
 aside .note { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: break-word; max-height: 110px; overflow-y: auto; }
 #model-view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
-.empty[hidden] { display: none; }
+/* The Floors switch, in the model's Options row and centred over the view (the row stands 10px down). */
+#floor-switch { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); display: flex; padding: 3px; background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 99px; box-shadow: 0 2px 8px rgba(0,0,0,.12); z-index: 3; }
+#floor-switch button { border: 0; border-radius: 99px; padding: 6px 14px; font: 600 13px system-ui, sans-serif; cursor: pointer; background: none; color: var(--ink); }
+#floor-switch button.on { background: var(--accent); color: #fff; }.empty[hidden] { display: none; }
 .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); margin: 0; }
+/* While the model downloads: the export's own picture of it, and a quiet line under it. The viewer fades it out on its first frame. */
+.loading { position: absolute; inset: 0; z-index: 1; background: var(--panel); pointer-events: none; transition: opacity .2s ease-out; }
+.loading img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.loading-line { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); margin: 0; padding: 4px 12px; border-radius: 99px; background: rgba(255,255,255,.88); box-shadow: 0 1px 4px rgba(29,29,31,.12); color: var(--muted); font-size: 13px; white-space: nowrap; }
+.loading .dots::after { content: "…"; display: inline-block; animation: cadyam-dots 1.2s steps(4, end) infinite; overflow: hidden; vertical-align: bottom; width: 1.1em; }
+@keyframes cadyam-dots { 0% { width: 0; } 100% { width: 1.1em; } }
+.loading.text-only .loading-line { top: 50%; bottom: auto; transform: translate(-50%, -50%); background: none; box-shadow: none; }
+.loading.done { opacity: 0; }
+.loading.failed .loading-line { color: var(--ink); }
+.loading.failed .dots { display: none; }
+@media (prefers-reduced-motion: reduce) { .loading { transition: none; } .loading .dots::after { animation: none; } }
 aside { position: absolute; right: 14px; bottom: 56px; width: 280px; max-height: calc(100% - 110px); overflow-y: auto; overflow-x: hidden; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(29,29,31,.16); z-index: 3; }
 aside[hidden] { display: none; }
 aside .close { position: absolute; top: 8px; right: 8px; height: 26px; border: 0; padding: 0 6px; font-size: 18px; line-height: 1.2; color: var(--muted); background: none; }
@@ -172,6 +189,16 @@ body.touch.walking #walk-pad { display: block; }
 /* A view's first-touch gesture hint, top centre under its tools; an open Options list drops over it. */
 .touch-hint { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); z-index: 1; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 24px); padding: 6px 6px 6px 12px; background: rgba(29,29,31,.86); color: #fff; border-radius: 8px; font-size: 13px; box-shadow: 0 4px 14px rgba(29,29,31,.2); }
 .touch-hint .close { height: 28px; min-width: 28px; padding: 0 6px; border: 0; background: none; color: #fff; font-size: 18px; }
+/* A credit line the page was given (a gallery's paintings): bottom left, wrapping short of the zoom pill. */
+.credits { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 240px); z-index: 2; }
+body[data-mode="split"] .credits { max-width: calc(50% - 240px); }
+.credits-text { margin: 0; padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,.88); color: var(--muted); font-size: 12px; line-height: 1.35; box-shadow: 0 1px 4px rgba(29,29,31,.1); }
+.credits-toggle { display: none; }
+body.touch.walking .credits { display: none; }
+/* The pins chip, a phone's stand-in for the open list: bottom left of the views. */
+.pins-chip { position: absolute; left: calc(12px + env(safe-area-inset-left)); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 3; border-radius: 99px; padding: 0 14px; font-weight: 600; box-shadow: 0 2px 8px rgba(29,29,31,.14); }
+.pins-chip::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pin); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--pin); }
+.pins-chip[hidden], body.no-pins .pins-chip, body.touch.walking .pins-chip { display: none; }
 /* A touch screen: controls big enough for a finger. */
 @media (pointer: coarse) {
   button, select, summary { height: 40px; }
@@ -184,22 +211,36 @@ body.touch.walking #walk-pad { display: block; }
   main, body[data-mode] main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
   body[data-mode="2d"] main, body[data-mode="3d"] main { grid-template-rows: 1fr; }
   #plan { border-right: 0; border-bottom: 1px solid var(--line); }
-  aside { left: 10px; right: 10px; bottom: 52px; width: auto; max-height: 45%; }
+  /* The inspector as a bottom sheet: full width, at most 40% of the view, clear of the home bar; a grabber says it swipes down. */
+  aside { left: 0; right: 0; bottom: 0; width: auto; max-height: 40%; border-radius: 14px 14px 0 0; border-bottom: 0; padding: 18px calc(16px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
+  aside::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--line-strong); }
+  aside .pins { max-height: none; }
+  /* One row of controls up top: Options and the Floors switch side by side, the switch wrapping under (and scrolling sideways) when there's no room. */
+  .tools { left: calc(10px + env(safe-area-inset-left)); right: calc(10px + env(safe-area-inset-right)); }
+  #floor-switch { position: static; transform: none; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  #floor-switch button { flex: none; padding: 6px 12px; }
+  .zoom-controls { right: calc(12px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); }
+  /* Credits fold into a chip over the zoom pill; a tap shows them above it. */
+  .credits { left: auto; right: calc(12px + env(safe-area-inset-right)); bottom: calc(54px + env(safe-area-inset-bottom)); max-width: none; }
+  body[data-mode="split"] .credits { max-width: none; }
+  .credits-toggle { display: inline-flex; height: 28px; border-radius: 99px; padding: 0 10px; font-size: 12px; color: var(--muted); background: rgba(255,255,255,.92); box-shadow: 0 1px 4px rgba(29,29,31,.12); }
+  .credits-text { display: none; position: absolute; right: 0; bottom: calc(100% + 6px); width: min(300px, calc(100vw - 24px)); padding: 8px 10px; background: var(--panel); }
+  .credits.open .credits-text { display: block; }
   /* A narrow header: one line, the title truncating and the modes kept whole ("Split", not "Split (2D + 3D)"). */
   header { gap: 10px; padding: 8px calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left)); }
   header h1 { font-size: 15px; }
   .modes { flex-wrap: nowrap; flex-shrink: 0; }
   .modes .wide { display: none; }
   .show span { display: none; }
-  @media (pointer: coarse) { aside { bottom: 64px; } }
+  @media (pointer: coarse) { .credits { bottom: calc(66px + env(safe-area-inset-bottom)); } .credits-toggle { height: 36px; } }
 }
 </style>
 </head>
 <body data-mode="split">
 <header>
 <a data-back-to-demos href="./" title="All CadYam demos" style="flex:none;align-self:center;margin-right:10px;padding:5px 10px;border-radius:99px;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;text-decoration:none;white-space:nowrap;color:inherit;border:1px solid color-mix(in srgb,currentColor 22%,transparent)">← <span>All demos</span></a><style data-back-to-demos>@media (max-width: 560px) {[data-back-to-demos] span { display: none; } }</style>
-<a class="logo" href="https://codeyam.com/cadyam" target="_blank" rel="noopener" title="Made with CadYam" aria-label="CadYam"><svg viewBox="64 64 896 896" width="34" height="34" aria-hidden="true"><defs><linearGradient id="cadyam-logo-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8BF5"/><stop offset="1" stop-color="#0D66D0"/></linearGradient></defs><rect x="64" y="64" width="896" height="896" rx="200" fill="url(#cadyam-logo-bg)"/><path d="M300 742V462L512 302L724 462V742Z" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="30" stroke-linejoin="round"/><g fill="#FF9A3C" stroke="#fff" stroke-width="16"><circle cx="300" cy="742" r="40"/><circle cx="724" cy="742" r="40"/><circle cx="512" cy="302" r="40"/></g></svg></a>
-<div class="brand"><h1>Luxury House Pond</h1><p class="byline">CadYam · Landscape &amp; Garden · Exported 5 November 2026</p></div>
+<a class="logo" href="https://codeyam.com/apps/cadyam" target="_blank" rel="noopener" title="Made with CadYam" aria-label="CadYam"><svg viewBox="64 64 896 896" width="34" height="34" aria-hidden="true"><defs><linearGradient id="cadyam-logo-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8BF5"/><stop offset="1" stop-color="#0D66D0"/></linearGradient></defs><rect x="64" y="64" width="896" height="896" rx="200" fill="url(#cadyam-logo-bg)"/><path d="M300 742V462L512 302L724 462V742Z" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="30" stroke-linejoin="round"/><g fill="#FF9A3C" stroke="#fff" stroke-width="16"><circle cx="300" cy="742" r="40"/><circle cx="724" cy="742" r="40"/><circle cx="512" cy="302" r="40"/></g></svg></a>
+<div class="brand"><h1>Luxury House Pond</h1><p class="byline">CadYam · Landscape &amp; Garden · Exported 30 November 2026</p></div>
 <nav class="modes"><button data-mode="2d">2D</button><button data-mode="3d">3D</button><button data-mode="split">Split<span class="wide"> (2D + 3D)</span></button></nav>
 </header>
 <main>
@@ -210,145 +251,27 @@ body.touch.walking #walk-pad { display: block; }
 <section id="model">
 <div class="tools" id="model-tools"></div>
 <canvas id="model-view"></canvas>
+<div class="loading" role="status"><img src="thumbnails/luxuryhousepond.jpg?v=5ca43233" alt="" decoding="async"><p class="loading-line"><span class="loading-text">Loading the 3D model</span><span class="dots" aria-hidden="true"></span></p></div>
 <p class="empty" hidden>This drawing has no 3D model.</p>
 </section>
 <aside id="inspector" hidden></aside>
 </main>
-<script src="assets/luxuryhousepond-data.js?v=ab6ca5a8"></script>
+<script src="assets/luxuryhousepond-data.js?v=97b7f496"></script>
 <script>
-var FINISH_GLSL = "// Surface finishes, as CadYam's own 3D view works them out per pixel\n// (crates/app/src/ui/view3d/finish.rs): the same patterns, sizes and hash\n// noise, from the world point (mm) and the face's normal alone. `pattern`\n// is the face's Pattern::code (crates/cad-core/src/finish_pattern.rs).\nfloat hash(int x, int y){\n uint h=(uint(x)*0x9E3779B1u)^(uint(y)*0x85EBCA77u);\n h^=h>>15u; h*=0x2C1B3C6Du; h^=h>>12u; h*=0x297A2D39u; h^=h>>15u;\n return float(h>>8u)/16777216.0; }\nfloat noise(float x, float y){\n float fx=floor(x), fy=floor(y); int ix=int(fx), iy=int(fy);\n float u=x-fx, v=y-fy; u=u*u*(3.0-2.0*u); v=v*v*(3.0-2.0*v);\n float top=hash(ix,iy)+(hash(ix+1,iy)-hash(ix,iy))*u;\n float bottom=hash(ix,iy+1)+(hash(ix+1,iy+1)-hash(ix,iy+1))*u;\n return top+(bottom-top)*v; }\nfloat joint(float at, float size, float gap, float dark){\n float d=max(min(at,size-at),0.0); return dark+(1.0-dark)*clamp((d-gap/2.0)/gap,0.0,1.0); }\nfloat running_bond(float s, float t, float w, float h, float gap){\n float row=floor(t/h); s+=mod(row,2.0)<0.5 ? 0.0 : w/2.0; float col=floor(s/w);\n float tone=1.0+0.10*(hash(int(col),int(row))-0.5);\n return tone*joint(s-col*w,w,gap,0.72)*joint(t-row*h,h,gap,0.72); }\nconst float BOARD=140.0; const float BOARD_RUN=2400.0;\n// A sloped face's (along the eave, up the slope) coordinates; x and y on a\n// level face.\nvec2 slope_frame(vec3 p, vec3 n){\n float h=length(n.xy); if (h<1e-3) return p.xy;\n return vec2((-n.y*p.x+n.x*p.y)/h, -(n.x*p.x+n.y*p.y)*n.z/h+p.z*h); }\nfloat pattern_light(int pattern, vec3 p, vec3 n){\n bool flat_=abs(n.z)>0.7;\n float s=flat_ ? p.x : p.x*abs(n.y)+p.y*abs(n.x); float t=flat_ ? p.y : p.z;\n if (pattern==1) {\n  float grain=1.0+0.05*(noise(s/600.0,t/25.0)-0.5); if (!flat_) return grain;\n  float row=floor(t/BOARD); float across=t-row*BOARD;\n  float along=s+hash(int(row),7)*BOARD_RUN; float run=floor(along/BOARD_RUN); float end=along-run*BOARD_RUN;\n  float tone=1.0+0.10*(hash(int(row),int(run))-0.5);\n  return grain*tone*joint(across,BOARD,5.0,0.62)*joint(end,BOARD_RUN,4.0,0.75); }\n if (pattern==2) return 1.0+0.16*(noise(s/900.0,t/900.0)-0.5)+0.10*(noise(s/140.0,t/140.0)-0.5)+0.08*(noise(s/30.0,t/30.0)-0.5);\n if (pattern==3) {\n  float clump=noise(p.x/300.0+p.z/500.0,p.y/300.0-p.z/400.0);\n  return (0.72+0.28*smoothstep(0.25,0.6,clump))*(1.0+0.14*(noise(s/60.0,t/60.0)-0.5)); }\n if (pattern==4) return running_bond(s,t,400.0,200.0,6.0);\n if (pattern==5) return running_bond(s,t,215.0,75.0,5.0);\n if (pattern==6) return joint(mod(s,300.0),300.0,2.5,0.84)*joint(mod(t,300.0),300.0,2.5,0.84);\n if (pattern==7) return 1.0+0.08*(noise(s/90.0,t/90.0)-0.5)+0.08*(noise(s/18.0,t/18.0)-0.5);\n if (pattern==8) {\n  vec2 st=slope_frame(p,n); s=st.x; t=st.y;\n  float course=floor(t/127.0); float up=t-course*127.0; float off=mod(course,2.0)<0.5 ? 0.0 : 152.0;\n  float tab=floor((s+off)/305.0); float across=mod(s+off,305.0);\n  float tone=1.0+0.14*(hash(int(course),int(tab))-0.5);\n  return tone*joint(up,127.0,9.0,0.66)*joint(across,305.0,4.0,0.8); }\n if (pattern==9) {\n  float wave=sin((s*0.8+t*0.6)/140.0+3.0*noise(s/700.0,t/700.0));\n  return wave>0.82 ? 1.13 : (wave< -0.5 ? 0.95 : 1.0); }\n if (pattern==11) return 1.0+0.06*(noise(s/12.0,t/12.0)-0.5);\n if (pattern==12) {\n  float cs=floor(s/2.5), ct=floor(t/2.5); int ci=int(cs), cj=int(ct); float h=hash(ci,cj);\n  if (h<0.66) return 1.0+0.03*(noise(s/9.0,t/9.0)-0.5);\n  float ox=hash(ci,cj+7)*1.2+0.65, oy=hash(ci+7,cj)*1.2+0.65; float dx=s-cs*2.5-ox, dy=t-ct*2.5-oy;\n  float r=0.45+0.35*hash(cj,ci); if (dx*dx+dy*dy>r*r) return 1.0; return h<0.85 ? 0.62 : 0.82; }\n if (pattern==13) {\n  float u=abs(s/3.0-trunc(s/3.0))-0.5, v=abs(t/3.0-trunc(t/3.0))-0.5;\n  return sqrt(u*u+v*v)*3.0<0.85 ? 0.3 : 1.0; }\n if (pattern>=16) {\n  int a=min(pattern-16,2); float along=p[a]; float across=p[(a+1)%3]+p[(a+2)%3];\n  if (abs(n[a])>0.7) return 0.84+0.06*(noise(across/4.0,along/4.0)-0.5);\n  float wobble=2.0*noise(along/900.0,across/60.0);\n  return 1.0+0.09*(noise(along/500.0,across/2.5+wobble)-0.5)+0.04*(noise(along/80.0,across/12.0)-0.5); }\n return 1.0; }\n// Up to a fifth darker at a wall's foot, easing out by knee height.\nfloat contact_light(vec3 p, vec3 n){\n if (uHasFloor==0 || abs(n.z)>0.5) return 1.0;\n return 1.0-0.2*(1.0-smoothstep(0.0,450.0,max(p.z-uFloor,0.0))); }\n";
-// The exported viewer's walk-through, apart from the page so it can be
-// run on its own: the floor under a spot and the app's `Walk::advance`.
-// Lengths are mm, angles degrees, times seconds.
-var CadYamWalk = (function () {
+var FINISH_GLSL = "// Surface finishes, as CadYam's own 3D view works them out per pixel\n// (crates/app/src/ui/view3d/finish.rs): the same patterns, sizes and hash\n// noise, from the world point (mm) and the face's normal alone. `pattern`\n// is the face's Pattern::code (crates/cad-core/src/finish_pattern.rs).\nfloat hash(int x, int y){\n uint h=(uint(x)*0x9E3779B1u)^(uint(y)*0x85EBCA77u);\n h^=h>>15u; h*=0x2C1B3C6Du; h^=h>>12u; h*=0x297A2D39u; h^=h>>15u;\n return float(h>>8u)/16777216.0; }\nfloat noise(float x, float y){\n float fx=floor(x), fy=floor(y); int ix=int(fx), iy=int(fy);\n float u=x-fx, v=y-fy; u=u*u*(3.0-2.0*u); v=v*v*(3.0-2.0*v);\n float top=hash(ix,iy)+(hash(ix+1,iy)-hash(ix,iy))*u;\n float bottom=hash(ix,iy+1)+(hash(ix+1,iy+1)-hash(ix,iy+1))*u;\n return top+(bottom-top)*v; }\n// How many millimetres one screen pixel spans along x, y and z here\n// (fwidth of the world point), set by the viewer at the top of main, where\n// derivatives are defined. Zero (a lone point, as the app's parity tests\n// work the finishes out) draws every line at full sharpness.\nvec3 gFw=vec3(0.0);\n// How much of a feature `size` mm across still shows when a pixel spans\n// `fw` mm: all of it down to four to a pixel... none by two.\nfloat keep(float fw, float size){ return 1.0-smoothstep(0.25*size,0.5*size,fw); }\n// A joint line `gap` wide, `dark` at its middle, at each end of a unit\n// `size` long, `at` along it — band-limited to the pixel's footprint `fw`:\n// a line thinner than a pixel widens to one with its darkness scaled to\n// match, so the average tone holds, and once a whole unit is under about\n// two pixels the lines fade to the pattern's mean instead of shimmering.\nfloat joint_fw(float at, float size, float gap, float dark, float fw){\n float d=max(min(at,size-at),0.0); float w=max(gap,fw); float k=gap/w;\n float sharp=1.0-(1.0-dark)*k*(1.0-clamp((d-w/2.0)/w,0.0,1.0));\n float mean=1.0-(1.0-dark)*min(2.0*gap/size,1.0);\n return mix(mean,sharp,keep(fw,size)); }\nfloat joint(float at, float size, float gap, float dark){ return joint_fw(at,size,gap,dark,0.0); }\nfloat running_bond(float s, float t, float w, float h, float gap, float fs, float ft){\n float row=floor(t/h); s+=mod(row,2.0)<0.5 ? 0.0 : w/2.0; float col=floor(s/w);\n float tone=1.0+0.10*(hash(int(col),int(row))-0.5)*min(keep(fs,w),keep(ft,h));\n return tone*joint_fw(s-col*w,w,gap,0.72,fs)*joint_fw(t-row*h,h,gap,0.72,ft); }\nconst float BOARD=140.0; const float BOARD_RUN=2400.0;\n// A sloped face's (along the eave, up the slope) coordinates; x and y on a\n// level face.\nvec2 slope_frame(vec3 p, vec3 n){\n float h=length(n.xy); if (h<1e-3) return p.xy;\n return vec2((-n.y*p.x+n.x*p.y)/h, -(n.x*p.x+n.y*p.y)*n.z/h+p.z*h); }\n// Patterned wood floors' planks: 3.5\" wide, five times as long; parquet\n// squares of four.\nconst float PLANK=90.0; const float PLANK_RUN=5.0; const float PARQUET=4.0;\n// `fa` and `fc`: the pixel's footprint along and across the plank.\nfloat plank(float along, float across, float len, float i, float j, float fa, float fc){\n float tone=1.0+0.12*(hash(int(i),int(j)+11)-0.5)*min(keep(fa,len),keep(fc,PLANK));\n float grain=1.0+0.05*(noise(along/300.0,across/12.0)-0.5)*keep(fc,12.0);\n return tone*grain*joint_fw(along,len,3.0,0.66,fa)*joint_fw(across,PLANK,3.0,0.66,fc); }\n// Herringbone's and chevron's planks run on the diagonals, so the\n// footprint along either is `fd`.\nfloat herringbone(float s, float t, float fd){\n float k=0.70710677/PLANK; float a=(s+t)*k, b=(t-s)*k; float x=floor(a), y=floor(b);\n float n=PLANK_RUN; float r=mod(x-y,2.0*n);\n if (r<n) { float x0=x-r; return plank((a-x0)*PLANK,(b-y)*PLANK,n*PLANK,x0,y,fd,fd); }\n float y0=y-(2.0*n-1.0-r); return plank((b-y0)*PLANK,(a-x)*PLANK,n*PLANK,x,y0+500.0,fd,fd); }\nfloat chevron(float s, float t, float fd){\n float half_=PLANK_RUN*PLANK*0.70710677; float col=floor(s/(2.0*half_)); float x=s-col*2.0*half_;\n float xl=x<half_ ? x : 2.0*half_-x; float side=x<half_ ? 0.0 : 1.0;\n float w=(t-xl)*0.70710677; float row=floor(w/PLANK);\n return plank(xl*1.4142135,w-row*PLANK,PLANK_RUN*PLANK,row,col*2.0+side,fd,fd); }\nfloat parquet(float s, float t, float fs, float ft){\n float side=PARQUET*PLANK; float i=floor(s/side), j=floor(t/side); float u=s-i*side, v=t-j*side;\n bool turned=mod(i+j,2.0)>=1.0; float along=turned ? v : u; float across=turned ? u : v;\n float row=floor(across/PLANK);\n return plank(along,across-row*PLANK,side,i*7.0+row,j,turned ? ft : fs,turned ? fs : ft); }\n// Subway tile at its real size (crates/cad-core/src/tile_layout.rs):\n// `code` is size*4+bond — sizes 3x6, 2x8, 4x12 inches; bonds running,\n// stack, herringbone, vertical — with 1/16\" light grout and a bevel.\nfloat subway(int code, float s, float t, float fs, float ft){\n int sz=code/4; int bond=code-sz*4;\n float l=sz==0 ? 152.4 : (sz==1 ? 203.2 : 304.8); float w=sz==0 ? 76.2 : (sz==1 ? 50.8 : 101.6);\n float u, ul, v, vl; int i, j; float fu=fs, fv=ft;\n if (bond==2) {\n  fu=(fs+ft)*0.70710677; fv=fu;\n  float nn=floor(l/w+0.5); float k=0.70710677/w; float a=(s+t)*k, b=(t-s)*k; float x=floor(a), y=floor(b);\n  float r=mod(x-y,2.0*nn);\n  if (r<nn) { float x0=x-r; u=(a-x0)*w; ul=nn*w; v=(b-y)*w; vl=w; i=int(x0); j=int(y); }\n  else { float y0=y-(2.0*nn-1.0-r); u=(a-x)*w; ul=w; v=(b-y0)*w; vl=nn*w; i=int(x); j=int(y0)+500; }\n } else {\n  float cw=bond==3 ? w : l; float ch=bond==3 ? l : w;\n  if (bond==0 && mod(floor(t/w),2.0)>=0.5) s+=l/2.0;\n  float col=floor(s/cw), row=floor(t/ch); u=s-col*cw; ul=cw; v=t-row*ch; vl=ch; i=int(col); j=int(row);\n }\n float grout=joint_fw(u,ul,1.5875,0.8,fu)*joint_fw(v,vl,1.5875,0.8,fv);\n float bevel=mix(1.0,vl-v<3.0 ? 1.06 : (v<3.0 ? 0.93 : 1.0),keep(fv,6.0));\n return (1.0+0.04*(hash(i,j)-0.5)*min(keep(fu,ul),keep(fv,vl)))*bevel*grout; }\n// Fabric's flecks: one 2.5 mm cell in three holds a dark dot.\nfloat flecks(float s, float t){\n float cs=floor(s/2.5), ct=floor(t/2.5); int ci=int(cs), cj=int(ct); float h=hash(ci,cj);\n if (h<0.66) return 1.0+0.03*(noise(s/9.0,t/9.0)-0.5);\n float ox=hash(ci,cj+7)*1.2+0.65, oy=hash(ci+7,cj)*1.2+0.65; float dx=s-cs*2.5-ox, dy=t-ct*2.5-oy;\n float r=0.45+0.35*hash(cj,ci); if (dx*dx+dy*dy>r*r) return 1.0; return h<0.85 ? 0.62 : 0.82; }\n// A screen's mesh: a dark dot in every 3 mm cell.\nfloat mesh(float s, float t){\n float u=abs(s/3.0-trunc(s/3.0))-0.5, v=abs(t/3.0-trunc(t/3.0))-0.5;\n return sqrt(u*u+v*v)*3.0<0.85 ? 0.3 : 1.0; }\nfloat pattern_light(int pattern, vec3 p, vec3 n){\n bool flat_=abs(n.z)>0.7;\n float s=flat_ ? p.x : p.x*abs(n.y)+p.y*abs(n.x); float t=flat_ ? p.y : p.z;\n // The pixel's footprint (mm) along s and t, along their diagonal, and\n // either way.\n float fs=flat_ ? gFw.x : gFw.x*abs(n.y)+gFw.y*abs(n.x); float ft=flat_ ? gFw.y : gFw.z;\n float fd=(fs+ft)*0.70710677; float f=max(fs,ft);\n if (pattern==1) {\n  float grain=1.0+0.05*(noise(s/600.0,t/25.0)-0.5)*keep(ft,25.0); if (!flat_) return grain;\n  float row=floor(t/BOARD); float across=t-row*BOARD;\n  float along=s+hash(int(row),7)*BOARD_RUN; float run=floor(along/BOARD_RUN); float end=along-run*BOARD_RUN;\n  float tone=1.0+0.10*(hash(int(row),int(run))-0.5)*keep(ft,BOARD);\n  return grain*tone*joint_fw(across,BOARD,5.0,0.62,ft)*joint_fw(end,BOARD_RUN,4.0,0.75,fs); }\n if (pattern==2) return 1.0+0.16*(noise(s/900.0,t/900.0)-0.5)+0.10*(noise(s/140.0,t/140.0)-0.5)*keep(f,140.0)+0.08*(noise(s/30.0,t/30.0)-0.5)*keep(f,30.0);\n if (pattern==3) {\n  float clump=noise(p.x/300.0+p.z/500.0,p.y/300.0-p.z/400.0);\n  return (0.72+0.28*smoothstep(0.25,0.6,clump))*(1.0+0.14*(noise(s/60.0,t/60.0)-0.5)*keep(f,60.0)); }\n if (pattern==4) return running_bond(s,t,400.0,200.0,6.0,fs,ft);\n if (pattern==5) return running_bond(s,t,215.0,75.0,5.0,fs,ft);\n if (pattern==6) return joint_fw(mod(s,300.0),300.0,2.5,0.84,fs)*joint_fw(mod(t,300.0),300.0,2.5,0.84,ft);\n if (pattern==7) return 1.0+0.08*(noise(s/90.0,t/90.0)-0.5)*keep(f,90.0)+0.08*(noise(s/18.0,t/18.0)-0.5)*keep(f,18.0);\n if (pattern==8) {\n  vec2 st=slope_frame(p,n); s=st.x; t=st.y;\n  // The footprint along the eave and up the slope, from slope_frame's own terms.\n  float h=length(n.xy); float fa=fs, fu=ft;\n  if (h>=1e-3) { fa=(gFw.x*abs(n.y)+gFw.y*abs(n.x))/h; fu=(gFw.x*abs(n.x)+gFw.y*abs(n.y))*abs(n.z)/h+gFw.z*h; }\n  float course=floor(t/127.0); float up=t-course*127.0; float off=mod(course,2.0)<0.5 ? 0.0 : 152.0;\n  float tab=floor((s+off)/305.0); float across=mod(s+off,305.0);\n  float tone=1.0+0.14*(hash(int(course),int(tab))-0.5)*min(keep(fu,127.0),keep(fa,305.0));\n  return tone*joint_fw(up,127.0,9.0,0.66,fu)*joint_fw(across,305.0,4.0,0.8,fa); }\n if (pattern==9) {\n  float wave=sin((s*0.8+t*0.6)/140.0+3.0*noise(s/700.0,t/700.0));\n  return wave>0.82 ? 1.13 : (wave< -0.5 ? 0.95 : 1.0); }\n if (pattern==11) return 1.0+0.06*(noise(s/12.0,t/12.0)-0.5)*keep(f,12.0);\n if (pattern==12) return mix(0.98,flecks(s,t),keep(f,2.5));\n if (pattern==13) return mix(0.8235,mesh(s,t),keep(f,3.0));\n if (pattern>=48 && pattern<=59) return subway(pattern-48,s,t,fs,ft);\n if (pattern>=20 && pattern<=22) {\n  if (!flat_) return 1.0+0.05*(noise(s/600.0,t/25.0)-0.5)*keep(ft,25.0);\n  if (pattern==20) return herringbone(s,t,fd);\n  if (pattern==21) return chevron(s,t,fd);\n  return parquet(s,t,fs,ft); }\n if (pattern>=16) {\n  int a=min(pattern-16,2); float along=p[a]; float across=p[(a+1)%3]+p[(a+2)%3];\n  float fa=gFw[a], fc=gFw[(a+1)%3]+gFw[(a+2)%3];\n  if (abs(n[a])>0.7) return 0.84+0.06*(noise(across/4.0,along/4.0)-0.5)*keep(max(fa,fc),4.0);\n  float wobble=2.0*noise(along/900.0,across/60.0);\n  return 1.0+0.09*(noise(along/500.0,across/2.5+wobble)-0.5)*keep(fc,2.5)+0.04*(noise(along/80.0,across/12.0)-0.5)*keep(fc,12.0); }\n return 1.0; }\n// Up to a fifth darker at a wall's foot, easing out by knee height.\nfloat contact_light(vec3 p, vec3 n){\n if (uHasFloor==0 || abs(n.z)>0.5) return 1.0;\n return 1.0-0.2*(1.0-smoothstep(0.0,450.0,max(p.z-uFloor,0.0))); }\n";
+var JEWEL_GLSL = "// Jewellery under a jeweller's studio light: polished metal (finish codes\n// 30 to 39, mirror to matte) and cut stones (40), as export/html_jewel.rs\n// codes them. Read by the model's fragment shader (html_viewer_3d.js) as\n// JEWEL_GLSL; it uses that shader's vWorld and uSun.\n//\n// A jeweller's studio, as a polished metal or a cut stone reflects it: a\n// white sweep with three soft boxes, and a few black cards and a dark\n// horizon that draw the crisp dark lines polished metal needs to read as\n// metal. A facet flashes bright or dark as it turns.\nvec3 studio(vec3 r){ float up=r.z; float az=atan(r.y,r.x);\n vec3 c=mix(vec3(0.62,0.62,0.64),vec3(1.05,1.05,1.07),smoothstep(-0.6,0.6,up));\n c+=vec3(2.4)*smoothstep(0.90,0.98,dot(r,normalize(vec3(0.55,-0.6,0.62))));\n c+=vec3(1.9)*smoothstep(0.88,0.97,dot(r,normalize(vec3(-0.75,-0.25,0.45))));\n c+=vec3(1.5)*smoothstep(0.86,0.96,dot(r,normalize(vec3(0.1,0.85,0.55))));\n float card=smoothstep(0.16,0.04,abs(sin(az*1.5+0.7)))*smoothstep(-0.35,0.0,up)*smoothstep(0.65,0.35,up);\n c*=1.0-0.65*card;\n c*=1.0-0.85*exp(-pow((up+0.08)*11.0,2.0));\n return c; }\nvec3 tonemap(vec3 c){ return vec3(1.0)-exp(-c*1.6); }\n// A stone's body colour from its base: a coloured stone (ruby, sapphire)\n// holds its colour deeply, as light that travels through it is tinted\n// twice over; a near-white diamond stays white.\nvec3 gemBody(vec3 base){\n float white=smoothstep(0.75,0.9,min(base.r,min(base.g,base.b)));\n return mix(pow(base,vec3(1.7))*1.25,base,white); }\nvec3 jewel(int pat, vec3 base, vec3 n, vec3 v, float lit){\n float nv=clamp(dot(n,v),0.0,1.0); vec3 r=reflect(-v,n);\n if (pat==40) {\n// A stone: its facets mirror the studio (more at grazing angles), and\n// light bounced inside through the pavilion comes back out of each facet\n// as one bright or dark flat — with a little fire.\n  float fr=0.17+0.83*pow(1.0-nv,5.0);\n  vec3 t=refract(-v,n,1.0/2.42); if (dot(t,t)<1e-4) t=r;\n// Each facet sends its light back out along its own two paths through the\n// pavilion (from the facet's orientation, so it stays put as the stone\n// turns and flashes as the view does). Keyed on the facet's plane (its\n// normal and its distance along it), which is the same all across one\n// facet and differs stone to stone.\n  vec3 nq=floor(n*48.0+0.5)/48.0; float po=floor(dot(n,vWorld)*6.0+0.5);\n  vec3 h3=fract(sin(vec3(dot(nq,vec3(12.99,78.23,37.72))+po*1.7,dot(nq,vec3(39.35,11.13,83.11))+po*2.3,dot(nq,vec3(73.16,52.27,9.41))+po*3.1))*43758.55)-0.5;\n  vec3 b1=normalize(reflect(t,normalize(n+1.1*h3)));\n  vec3 b2=normalize(reflect(t,normalize(n-0.9*h3.zxy)));\n  vec3 inner=0.5*(studio(b1)+studio(b2)); inner=pow(inner*0.6,vec3(1.8))*2.2+0.12;\n// A cut stone is a mosaic: some facets send back the bright studio, others\n// the dark of the camera and the setting.\n  float lightFacet=max(step(0.4,fract(h3.x*7.13+h3.y*3.7+0.5)),smoothstep(0.62,0.9,nv));\n  inner*=mix(0.2,1.45,lightFacet);\n  float h=fract(dot(nq,vec3(12.9898,78.233,37.719))*43.7+dot(v,n)*2.3);\n  vec3 fire=0.5+0.5*cos(6.2832*(h+vec3(0.0,0.33,0.67)));\n  float tableish=smoothstep(0.8,0.95,nv);\n  vec3 body=gemBody(base);\n  vec3 c=inner*mix(body,body*fire*1.6,(0.07+0.1*lightFacet)*(1.0-tableish))*1.1+studio(r)*fr*0.9;\n  return tonemap(c); }\n// A metal: the studio in its own colour, the edge whitening toward grazing\n// (Schlick), softened by its roughness, with the sun's glint.\n float rough=float(pat-30)/9.0;\n vec3 F=base+(vec3(1.0)-base)*pow(1.0-nv,5.0);\n vec3 env=mix(studio(r),studio(normalize(r+n)),rough*0.85);\n vec3 c=env*F*(0.7+0.3*lit);\n c+=F*pow(max(dot(r,uSun),0.0),mix(600.0,24.0,rough))*2.5*lit;\n return tonemap(c); }\n";
+var DAYLIGHT_GLSL = "// Daylight as the app's HD view draws it, for a walk through a room: glass\n// (pattern 20, as export/html_scene.rs codes it) and the day's share of the\n// sky. Read by the model's fragment shader (html_viewer_3d.js) as\n// DAYLIGHT_GLSL; it uses that shader's uSun, uSkyCol, uLit, uMood and vGlow.\n//\n// How far into the day the sky's light is: none at dusk and night, all by\n// full day. By day a lit room is never darker than daylight leaves an unlit\n// one indoors; only from dusk does its baked sky share darken it.\nfloat day_share(vec3 mood){ return clamp((mood.x-0.3)/0.7,0.0,1.0); }\n// A pane of glass seen from v: a dim body tint with the sky and ground\n// mirrored in it, weakly face on and strongly at a glance (Schlick, 4% head\n// on), and the sun's glint. A lit room's pane still glows as the sky darkens.\n// Its alpha is how much it hides of what lies beyond.\nvec4 glass(vec3 base, vec3 n, vec3 v, float lit, float open){\n vec3 r=reflect(-v,n);\n float f=0.04+0.96*pow(1.0-max(dot(n,v),0.0),5.0);\n vec3 env=mix(vec3(0.17,0.19,0.15),uSkyCol,smoothstep(-0.15,0.35,r.z));\n vec3 g=mix(base*0.45*(0.6+0.4*open),env,clamp(f*2.5+0.12,0.0,1.0));\n g+=vec3(1.0,0.97,0.92)*pow(max(dot(n,normalize(uSun+v)),0.0),200.0)*0.8*lit;\n float a=clamp(0.55+f*0.4,0.0,1.0);\n if (uLit==1 && vGlow.a>0.5) { float k=clamp(uMood.z-uMood.x,0.0,1.0); g+=vGlow.rgb*k; a=max(a,k); }\n return vec4(g,a); }\n";
+// The exported viewer's ray grid, apart from the walk so it can be run on
+// its own: every triangle of a model bucketed into a 3D grid, built in one
+// go or a slice at a time between frames. Lengths are mm.
+var CadYamRays = (function () {
   "use strict";
-  // The highest step up a walker takes without climbing onto a roof.
-  var STEP_UP = 600;
-
-  function approach(v, target, by) { return Math.abs(target - v) <= by ? target : v + by * Math.sign(target - v); }
-
-  // The walkable surfaces of a model (`pos`: each triangle's corners, Z-up):
-  // triangles facing up, bucketed by plan cell so following the floor
-  // stays cheap on a large site.
-  function ground(pos, size) {
-    var cell = Math.max(1000, size / 128), grid = {};
-    for (var g = 0; g < pos.length / 9; g++) {
-      var q = g * 9;
-      var ux = pos[q + 3] - pos[q], uy = pos[q + 4] - pos[q + 1], uz = pos[q + 5] - pos[q + 2];
-      var vx = pos[q + 6] - pos[q], vy = pos[q + 7] - pos[q + 1], vz = pos[q + 8] - pos[q + 2];
-      var nz = ux * vy - uy * vx, l = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, nz);
-      if (!l || Math.abs(nz / l) < 0.6) continue;
-      var x0 = Math.floor(Math.min(pos[q], pos[q + 3], pos[q + 6]) / cell), x1 = Math.floor(Math.max(pos[q], pos[q + 3], pos[q + 6]) / cell);
-      var y0 = Math.floor(Math.min(pos[q + 1], pos[q + 4], pos[q + 7]) / cell), y1 = Math.floor(Math.max(pos[q + 1], pos[q + 4], pos[q + 7]) / cell);
-      for (var gx = x0; gx <= x1; gx++) for (var gy = y0; gy <= y1; gy++) (grid[gx + "," + gy] = grid[gx + "," + gy] || []).push(g);
-    }
-    // Heights of the surfaces at plan point (x, y), up to the cutaway.
-    function surfaces(x, y, cut) {
-      var out = [], list = grid[Math.floor(x / cell) + "," + Math.floor(y / cell)] || [];
-      list.forEach(function (g) {
-        var q = g * 9;
-        var ax = pos[q], ay = pos[q + 1], bx = pos[q + 3], by = pos[q + 4], cx = pos[q + 6], cy = pos[q + 7];
-        var d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
-        if (!d) return;
-        var l1 = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / d;
-        var l2 = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / d;
-        var l3 = 1 - l1 - l2;
-        if (l1 < -1e-6 || l2 < -1e-6 || l3 < -1e-6) return;
-        var z = l1 * pos[q + 2] + l2 * pos[q + 5] + l3 * pos[q + 8];
-        if (z <= cut) out.push(z);
-      });
-      return out;
-    }
-    // The floor someone standing at `from` would stand on at (x, y): the
-    // highest surface no more than a step above it, so a slope or a deck
-    // carries them up but a roof or a ceiling doesn't.
-    function floorAt(x, y, from, cut) {
-      var best = null;
-      surfaces(x, y, cut).forEach(function (z) { if (z <= from + STEP_UP && (best === null || z > best)) best = z; });
-      return best === null ? from : best;
-    }
-    return { surfaces: surfaces, floorAt: floorAt };
-  }
-
-  // Move `walk` `ahead` mm forward and `aside` mm right, stepping onto the
-  // floor there (`floorAt(x, y, from)`): up a slope or a deck's step, down
-  // off an edge.
-  // Off the floor, the feet keep their height: the floor beneath is found
-  // from them, so they land on whatever is below (a deck, a roof, the ground).
-  function step(walk, ahead, aside, floorAt) {
-    var x = walk.at[0] + Math.cos(walk.yaw) * ahead + Math.sin(walk.yaw) * aside;
-    var y = walk.at[1] + Math.sin(walk.yaw) * ahead - Math.cos(walk.yaw) * aside;
-    var lift = walk.lift || 0, feet = walk.floor + lift;
-    walk.floor = floorAt(x, y, feet);
-    if (lift > 0 || walk.flying) walk.lift = Math.max(0, feet - walk.floor);
-    walk.at[0] = x; walk.at[1] = y;
-  }
-
-  // Whether the walker's feet are off the floor.
-  function airborne(walk) { return (walk.lift || 0) > 0 || !!walk.flying; }
-
-  // Back on the floor, the gaze no steeper than standing allows.
-  function land(walk, W) {
-    var lim = W.max_pitch * Math.PI / 180;
-    walk.lift = 0; walk.rise = 0; walk.flying = false;
-    walk.pitch = Math.max(-lim, Math.min(lim, walk.pitch));
-  }
-
-  // The app's `Walk::climb`: a tap of Space (`keys.jump`) hops, holding it
-  // (`keys.rise` 1) flies upward, letting go hovers, Shift+Space (`rise`
-  // -1) sinks, and a double-tap while flying drops back to the floor.
-  function climb(walk, keys, dt, W) {
-    dt = Math.max(0, Math.min(W.max_dt, dt));
-    var rise = keys.rise || 0;
-    walk.lift = walk.lift || 0; walk.rise = walk.rise || 0; walk.heldFor = walk.heldFor || 0;
-    walk.sinceTap = (walk.sinceTap === undefined ? Infinity : walk.sinceTap) + dt;
-    if (keys.jump) {
-      if (walk.flying && walk.sinceTap < W.double_tap) {
-        walk.flying = false;
-        walk.heldFor = -W.hold_to_fly;
-      } else {
-        if (!airborne(walk) && rise > 0) walk.rise = W.jump_speed;
-        walk.heldFor = 0;
-      }
-      walk.sinceTap = 0;
-    } else if (rise) {
-      walk.heldFor += dt;
-    } else {
-      walk.heldFor = 0;
-    }
-    if (!walk.flying && rise > 0 && walk.heldFor >= W.hold_to_fly) walk.flying = true;
-    var r0 = walk.rise;
-    if (walk.flying) walk.rise = approach(r0, W.fly_rise * rise, W.fly_rise / W.ease * dt);
-    else if (airborne(walk) || r0 > 0) walk.rise = r0 - W.gravity * dt;
-    walk.lift += (r0 + walk.rise) / 2 * dt;
-    if (walk.lift >= W.max_lift) { walk.lift = W.max_lift; walk.rise = Math.min(walk.rise, 0); }
-    if (walk.lift <= 0 && walk.rise <= 0) land(walk, W);
-  }
-
-  // Whether the walker is still rising, falling or easing in the air.
-  function inAir(walk) { return !!walk.rise || ((walk.lift || 0) > 0 && !walk.flying); }
-
-  // The app's `Walk::advance` (pace `W`): ease the walking and turning
-  // speeds toward what the keys ask for over real time, then move. `pace`
-  // scales the walking speed (and how fast it is reached) for a big site.
-  function advance(walk, keys, dt, W, pace, floorAt) {
-    climb(walk, keys, dt, W);
-    dt = Math.max(0, Math.min(W.max_dt, dt));
-    var speed = (keys.slow ? W.slow_speed : W.speed) * pace, rate = keys.slow ? W.fine_turn_rate : W.turn_rate;
-    var len = Math.hypot(keys.ahead, keys.aside), k = len > 1 ? speed / len : speed;
-    var accel = W.speed * pace / W.ease * dt;
-    var v0 = walk.velocity;
-    walk.velocity = [approach(v0[0], keys.ahead * k, accel), approach(v0[1], keys.aside * k, accel)];
-    var spin0 = walk.spin;
-    walk.spin = approach(spin0, keys.turn * rate, W.turn_rate / W.ease * dt);
-    walk.yaw -= (spin0 + walk.spin) / 2 * dt * Math.PI / 180;
-    step(walk, (v0[0] + walk.velocity[0]) * dt / 2, (v0[1] + walk.velocity[1]) * dt / 2, floorAt);
-  }
 
   // The first and last grid cell along axis `e` (cells `k` wide from
   // `from`, the last numbered `top`) each triangle of `pos` reaches.
-  function spanAxis(pos, span, count, e, from, k, top) {
-    for (var s = 0; s < count; s++) {
+  // Triangles `first` to before `last` (all of them when not given).
+  function spanAxis(pos, span, count, e, from, k, top, first, last) {
+    for (var s = first || 0, end = last === undefined ? count : last; s < end; s++) {
       var q = s * 9 + e, v0 = pos[q], v1 = pos[q + 3], v2 = pos[q + 6];
       var a = v0 < v1 ? (v0 < v2 ? v0 : v2) : (v1 < v2 ? v1 : v2);
       var b = v0 > v1 ? (v0 > v2 ? v0 : v2) : (v1 > v2 ? v1 : v2);
@@ -360,51 +283,134 @@ var CadYamWalk = (function () {
 
   // Every triangle of a model (`pos`: each triangle's corners) bucketed into
   // a 3D grid, so a ray tests only the triangles in the cells it crosses
-  // rather than all of them: zooming toward the pointer, a double-click and
-  // whether a pin is hidden all stay quick on a large site.
+  // rather than all of them: zooming toward the pointer, a double-click,
+  // whether a pin is hidden and the walk's indoors test all stay quick on
+  // a large site.
   function rays(pos) {
-    var count = Math.floor(pos.length / 9);
-    var lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
-    for (var i = 0; i < count * 9; i += 3) {
-      for (var a = 0; a < 3; a++) {
-        if (pos[i + a] < lo[a]) lo[a] = pos[i + a];
-        if (pos[i + a] > hi[a]) hi[a] = pos[i + a];
-      }
-    }
-    if (!count) return { nearest: function () { return Infinity; } };
-    // A hair of room so a ray grazing the outermost faces still enters.
+    var b = raysBuild(pos);
+    while (!b.work(Infinity));
+    return b.grid();
+  }
+
+  // A hair of room on every side of the box `lo`..`hi` (in place), so a ray
+  // grazing the outermost faces still enters.
+  function padBox(lo, hi) {
     var pad = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], 1) * 1e-6;
     for (var p = 0; p < 3; p++) { lo[p] -= pad; hi[p] += pad; }
-    // About two triangles a cell, at most 128 cells along any side; a flat
-    // side (a plan with no height) gets one layer.
+  }
+
+  // The cells of a grid over the box `lo`..`hi` holding `count` triangles:
+  // about two triangles a cell, at most 128 cells along any side; a flat
+  // side (a plan with no height) gets one layer. `dim` is the cells along
+  // each axis, `step` their size.
+  function rayCells(lo, hi, count) {
     var ext = [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]];
     var big = Math.max(ext[0], ext[1], ext[2]) || 1, floor = big / 128;
     var cell = Math.cbrt(Math.max(ext[0], floor) * Math.max(ext[1], floor) * Math.max(ext[2], floor) / Math.max(1, count / 2));
     cell = Math.max(cell, floor);
     var dim = ext.map(function (e) { return Math.max(1, Math.min(128, Math.ceil(e / cell))); });
     var step = ext.map(function (e, a) { return (e || 1) / dim[a]; });
+    return { dim: dim, step: step, nx: dim[0], nxy: dim[0] * dim[1], cells: dim[0] * dim[1] * dim[2] };
+  }
+
+  // How many triangles a slice of the build takes before checking the clock.
+  var RAYS_CHUNK = 20000;
+  // The ray grid's build, done a slice at a time: `work(until)` carries it
+  // on until the clock (`Date.now()`) passes `until` and says whether it is
+  // finished; `grid()` is the finished grid.
+  function raysBuild(pos) {
+    var count = Math.floor(pos.length / 9);
+    var lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    var dim, step, span, nx, nxy, cells, start, list, fill;
+    // Each phase runs over the triangles from `next`, a chunk at a time.
+    var phase = 0, next = 0, done = null;
+    var phases = [
+      // The model's box.
+      function (from, to) {
+        for (var i = from * 9; i < to * 9; i += 3) {
+          for (var a = 0; a < 3; a++) {
+            if (pos[i + a] < lo[a]) lo[a] = pos[i + a];
+            if (pos[i + a] > hi[a]) hi[a] = pos[i + a];
+          }
+        }
+      },
+      // Each triangle's span of cells, once: [x0, x1, y0, y1, z0, z1].
+      function (from, to) {
+        if (!from) size();
+        for (var e = 0; e < 3; e++) spanAxis(pos, span, count, e, lo[e], 1 / step[e], dim[e] - 1, from, to);
+      },
+      // Two passes: count each cell's triangles, then fill one flat list.
+      function (from, to) {
+        for (var g = from; g < to; g++) {
+          var h = g * 6;
+          for (var z = span[h + 4]; z <= span[h + 5]; z++)
+            for (var y = span[h + 2]; y <= span[h + 3]; y++)
+              for (var x = span[h]; x <= span[h + 1]; x++) start[z * nxy + y * nx + x + 1]++;
+        }
+      },
+      function (from, to) {
+        if (!from) {
+          for (var c = 0; c < cells; c++) start[c + 1] += start[c];
+          list = new Int32Array(start[cells]); fill = start.slice(0, cells);
+        }
+        for (var t = from; t < to; t++) {
+          var j = t * 6;
+          for (var zz = span[j + 4]; zz <= span[j + 5]; zz++)
+            for (var yy = span[j + 2]; yy <= span[j + 3]; yy++)
+              for (var xx = span[j]; xx <= span[j + 1]; xx++) list[fill[zz * nxy + yy * nx + xx]++] = t;
+        }
+      }
+    ];
+    // The grid's cells, once the box is known.
+    function size() {
+      padBox(lo, hi);
+      var g = rayCells(lo, hi, count);
+      dim = g.dim; step = g.step; nx = g.nx; nxy = g.nxy; cells = g.cells;
+      span = new Int32Array(count * 6);
+      start = new Int32Array(cells + 1);
+    }
+    function work(until) {
+      if (done) return true;
+      if (!count) { done = { nearest: function () { return Infinity; } }; return true; }
+      while (phase < phases.length) {
+        var to = Math.min(count, next + RAYS_CHUNK);
+        phases[phase](next, to);
+        next = to;
+        if (next >= count) { phase++; next = 0; }
+        if (phase < phases.length && Date.now() >= until) return false;
+      }
+      span = null; fill = null;
+      done = searcher(pos, count, lo, hi, dim, step, start, list);
+      return true;
+    }
+    return { work: work, grid: function () { return done; } };
+  }
+
+  // The ray grid built a slice at a time between frames (about `ms` ms
+  // each), starting at once, so a large model never holds the page up
+  // building it in one go; `done(grid)` gets it when it is finished, and
+  // `now()` finishes it there and then for a ray that can't wait.
+  function raysLater(pos, done, ms) {
+    var b = raysBuild(pos), timer = 0, slice = ms || 8;
+    function go() {
+      timer = 0;
+      if (b.work(Date.now() + slice)) done(b.grid());
+      else timer = setTimeout(go, 0);
+    }
+    timer = setTimeout(go, 0);
+    return {
+      now: function () {
+        if (timer) { clearTimeout(timer); timer = 0; }
+        if (!b.grid()) { b.work(Infinity); done(b.grid()); }
+        return b.grid();
+      },
+      cancel: function () { if (timer) clearTimeout(timer); timer = 0; }
+    };
+  }
+
+  // The finished ray grid's search.
+  function searcher(pos, count, lo, hi, dim, step, start, list) {
     function at(v, a) { return Math.max(0, Math.min(dim[a] - 1, Math.floor((v - lo[a]) / step[a]))); }
-    // Each triangle's span of cells, once: [x0, x1, y0, y1, z0, z1].
-    var span = new Int32Array(count * 6);
-    for (var e = 0; e < 3; e++) spanAxis(pos, span, count, e, lo[e], 1 / step[e], dim[e] - 1);
-    // Two passes: count each cell's triangles, then fill one flat list.
-    var nx = dim[0], nxy = dim[0] * dim[1];
-    var cells = nxy * dim[2], start = new Int32Array(cells + 1);
-    for (var g = 0; g < count; g++) {
-      var h = g * 6;
-      for (var z = span[h + 4]; z <= span[h + 5]; z++)
-        for (var y = span[h + 2]; y <= span[h + 3]; y++)
-          for (var x = span[h]; x <= span[h + 1]; x++) start[z * nxy + y * nx + x + 1]++;
-    }
-    for (var c = 0; c < cells; c++) start[c + 1] += start[c];
-    var list = new Int32Array(start[cells]), fill = start.slice(0, cells);
-    for (var t = 0; t < count; t++) {
-      var j = t * 6;
-      for (var zz = span[j + 4]; zz <= span[j + 5]; zz++)
-        for (var yy = span[j + 2]; yy <= span[j + 3]; yy++)
-          for (var xx = span[j]; xx <= span[j + 1]; xx++) list[fill[zz * nxy + yy * nx + xx]++] = t;
-    }
-    span = null;
     // Each triangle is tested once a ray, however many cells it spans.
     var seen = new Int32Array(count), stamp = 0;
 
@@ -476,6 +482,209 @@ var CadYamWalk = (function () {
     return { nearest: nearest };
   }
 
+  return { rays: rays, raysLater: raysLater, raysBuild: raysBuild, rayCells: rayCells, padBox: padBox, RAYS_CHUNK: RAYS_CHUNK };
+})();
+// The exported viewer's walk-through, apart from the page so it can be
+// run on its own: the floor under a spot and the app's `Walk::advance`.
+// Lengths are mm, angles degrees, times seconds.
+var CadYamWalk = (function () {
+  "use strict";
+  // The highest step up a walker takes without climbing onto a roof.
+  var STEP_UP = 600;
+
+  function approach(v, target, by) { return Math.abs(target - v) <= by ? target : v + by * Math.sign(target - v); }
+
+  // The walkable surfaces of a model (`pos`: each triangle's corners, Z-up):
+  // triangles facing up, bucketed by plan cell (one flat list of numbers,
+  // no strings or arrays per cell) so following the floor stays cheap
+  // every frame on a large site.
+  function ground(pos, size) {
+    var cell = Math.max(1000, size / 128);
+    var box = upSpans(pos, cell), b = planBuckets(box);
+    var gx0 = box.gx0, gy0 = box.gy0, nx = box.nx, ny = box.ny, start = b.start, list = b.list;
+    // The height of triangle `g` over plan point (x, y), or NaN where the
+    // point is outside it.
+    function heightOn(g, x, y) {
+      var q = g * 9;
+      var ax = pos[q], ay = pos[q + 1], bx = pos[q + 3], by = pos[q + 4], cx = pos[q + 6], cy = pos[q + 7];
+      var d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+      if (!d) return NaN;
+      var l1 = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / d;
+      var l2 = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / d;
+      var l3 = 1 - l1 - l2;
+      if (l1 < -1e-6 || l2 < -1e-6 || l3 < -1e-6) return NaN;
+      return l1 * pos[q + 2] + l2 * pos[q + 5] + l3 * pos[q + 8];
+    }
+    // The cell holding plan point (x, y), or -1 off the grid.
+    function cellAt(x, y) {
+      var cx = Math.floor(x / cell) - gx0, cy = Math.floor(y / cell) - gy0;
+      return cx < 0 || cy < 0 || cx >= nx || cy >= ny ? -1 : cy * nx + cx;
+    }
+    // Heights of the surfaces at plan point (x, y), up to the cutaway.
+    function surfaces(x, y, cut) {
+      var out = [], id = cellAt(x, y);
+      if (id < 0) return out;
+      for (var k = start[id]; k < start[id + 1]; k++) {
+        var z = heightOn(list[k], x, y);
+        if (z <= cut) out.push(z);
+      }
+      return out;
+    }
+    // The floor someone standing at `from` would stand on at (x, y): the
+    // highest surface no more than a step above it, so a slope or a deck
+    // carries them up but a roof or a ceiling doesn't. Called every frame
+    // of a walk, so it builds no list on the way.
+    function floorAt(x, y, from, cut) {
+      var best = null, id = cellAt(x, y);
+      if (id < 0) return from;
+      for (var k = start[id]; k < start[id + 1]; k++) {
+        var z = heightOn(list[k], x, y);
+        if (z <= cut && z <= from + STEP_UP && (best === null || z > best)) best = z;
+      }
+      return best === null ? from : best;
+    }
+    return { surfaces: surfaces, floorAt: floorAt };
+  }
+
+  // The triangles of `pos` facing up (within about 53° of level), each with
+  // the plan cells (`cell` mm square) it reaches: `up` holds
+  // [triangle, x0, x1, y0, y1] in turn; `gx0`, `gy0` is the lowest cell and
+  // `nx` by `ny` the cells from there that any of them reach (0 by 0 when
+  // none faces up).
+  function upSpans(pos, cell) {
+    var count = Math.floor(pos.length / 9);
+    var up = [], gx0 = Infinity, gy0 = Infinity, gx1 = -Infinity, gy1 = -Infinity;
+    for (var g = 0; g < count; g++) {
+      var q = g * 9;
+      var ux = pos[q + 3] - pos[q], uy = pos[q + 4] - pos[q + 1], uz = pos[q + 5] - pos[q + 2];
+      var vx = pos[q + 6] - pos[q], vy = pos[q + 7] - pos[q + 1], vz = pos[q + 8] - pos[q + 2];
+      var nz = ux * vy - uy * vx, l = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, nz);
+      if (!l || Math.abs(nz / l) < 0.6) continue;
+      var x0 = Math.floor(Math.min(pos[q], pos[q + 3], pos[q + 6]) / cell), x1 = Math.floor(Math.max(pos[q], pos[q + 3], pos[q + 6]) / cell);
+      var y0 = Math.floor(Math.min(pos[q + 1], pos[q + 4], pos[q + 7]) / cell), y1 = Math.floor(Math.max(pos[q + 1], pos[q + 4], pos[q + 7]) / cell);
+      up.push(g, x0, x1, y0, y1);
+      if (x0 < gx0) gx0 = x0; if (x1 > gx1) gx1 = x1;
+      if (y0 < gy0) gy0 = y0; if (y1 > gy1) gy1 = y1;
+    }
+    var nx = up.length ? gx1 - gx0 + 1 : 0, ny = up.length ? gy1 - gy0 + 1 : 0;
+    return { up: up, gx0: gx0, gy0: gy0, nx: nx, ny: ny };
+  }
+
+  // The triangles of `upSpans`' answer bucketed by cell in two passes, as
+  // the ray grid does: count each cell's triangles, then fill one flat list.
+  // Cell `c`'s triangles are `list[start[c]]` to before `list[start[c + 1]]`.
+  function planBuckets(box) {
+    var up = box.up, gx0 = box.gx0, gy0 = box.gy0, nx = box.nx, cells = box.nx * box.ny;
+    var start = new Int32Array(cells + 1);
+    for (var i = 0; i < up.length; i += 5)
+      for (var cy = up[i + 3]; cy <= up[i + 4]; cy++)
+        for (var cx = up[i + 1]; cx <= up[i + 2]; cx++) start[(cy - gy0) * nx + (cx - gx0) + 1]++;
+    for (var c = 0; c < cells; c++) start[c + 1] += start[c];
+    var list = new Int32Array(start[cells]), fill = start.slice(0, cells);
+    for (var j = 0; j < up.length; j += 5)
+      for (var yy = up[j + 3]; yy <= up[j + 4]; yy++)
+        for (var xx = up[j + 1]; xx <= up[j + 2]; xx++) list[fill[(yy - gy0) * nx + (xx - gx0)]++] = up[j];
+    return { start: start, list: list };
+  }
+
+  // Move `walk` `ahead` mm forward and `aside` mm right, stepping onto the
+  // floor there (`floorAt(x, y, from)`): up a slope or a deck's step, down
+  // off an edge.
+  // Off the floor, the feet keep their height: the floor beneath is found
+  // from them, so they land on whatever is below (a deck, a roof, the ground).
+  function step(walk, ahead, aside, floorAt) {
+    var x = walk.at[0] + Math.cos(walk.yaw) * ahead + Math.sin(walk.yaw) * aside;
+    var y = walk.at[1] + Math.sin(walk.yaw) * ahead - Math.cos(walk.yaw) * aside;
+    var lift = walk.lift || 0, feet = walk.floor + lift;
+    walk.floor = floorAt(x, y, feet);
+    if (lift > 0 || walk.flying) walk.lift = Math.max(0, feet - walk.floor);
+    walk.at[0] = x; walk.at[1] = y;
+  }
+
+  // Whether the walker's feet are off the floor.
+  function airborne(walk) { return (walk.lift || 0) > 0 || !!walk.flying; }
+
+  // Back on the floor, the gaze no steeper than standing allows.
+  function land(walk, W) {
+    var lim = W.max_pitch * Math.PI / 180;
+    walk.lift = 0; walk.rise = 0; walk.flying = false;
+    walk.pitch = Math.max(-lim, Math.min(lim, walk.pitch));
+  }
+
+  // The app's `Walk::climb`: a tap of Space (`keys.jump`) hops, holding it
+  // (`keys.rise` 1) flies upward, letting go hovers, Shift+Space (`rise`
+  // -1) sinks, and a double-tap while flying drops back to the floor.
+  function climb(walk, keys, dt, W) {
+    dt = Math.max(0, Math.min(W.max_dt, dt));
+    var rise = keys.rise || 0;
+    walk.lift = walk.lift || 0; walk.rise = walk.rise || 0; walk.heldFor = walk.heldFor || 0;
+    walk.sinceTap = (walk.sinceTap === undefined ? Infinity : walk.sinceTap) + dt;
+    if (keys.jump) {
+      if (walk.flying && walk.sinceTap < W.double_tap) {
+        walk.flying = false;
+        walk.heldFor = -W.hold_to_fly;
+      } else {
+        if (!airborne(walk) && rise > 0) walk.rise = W.jump_speed;
+        walk.heldFor = 0;
+      }
+      walk.sinceTap = 0;
+    } else if (rise) {
+      walk.heldFor += dt;
+    } else {
+      walk.heldFor = 0;
+    }
+    if (!walk.flying && rise > 0 && walk.heldFor >= W.hold_to_fly) walk.flying = true;
+    var r0 = walk.rise;
+    if (walk.flying) walk.rise = approach(r0, W.fly_rise * rise, W.fly_rise / W.ease * dt);
+    else if (airborne(walk) || r0 > 0) walk.rise = r0 - W.gravity * dt;
+    walk.lift += (r0 + walk.rise) / 2 * dt;
+    if (walk.lift >= W.max_lift) { walk.lift = W.max_lift; walk.rise = Math.min(walk.rise, 0); }
+    if (walk.lift <= 0 && walk.rise <= 0) land(walk, W);
+  }
+
+  // Whether the walker is still rising, falling or easing in the air.
+  function inAir(walk) { return !!walk.rise || ((walk.lift || 0) > 0 && !walk.flying); }
+
+  // The app's `Walk::advance` (pace `W`): ease the walking and turning
+  // speeds toward what the keys ask for over real time, then move. `pace`
+  // scales the walking speed (and how fast it is reached) for a big site.
+  // A frame slower than the app's longest step (`W.max_dt`) is taken as
+  // several steps, so a hitch covers the ground its time would have and
+  // the walker goes the same distance a second at any frame rate. Only a
+  // real stall (a background tab) past `CATCH_UP` s is let go.
+  function advance(walk, keys, dt, W, pace, floorAt) {
+    dt = Math.max(0, Math.min(CATCH_UP, dt));
+    var first = true;
+    do {
+      var part = Math.min(W.max_dt, dt);
+      advanceOnce(walk, first ? keys : again(keys), part, W, pace, floorAt);
+      dt -= part;
+      first = false;
+    } while (dt > 1e-9);
+  }
+  // How long a stalled frame is still caught up, s.
+  var CATCH_UP = 0.5;
+  // The keys a catch-up step holds: the same, but a tap of Space is read once.
+  function again(keys) {
+    var k = {};
+    for (var name in keys) k[name] = keys[name];
+    k.jump = false;
+    return k;
+  }
+  function advanceOnce(walk, keys, dt, W, pace, floorAt) {
+    climb(walk, keys, dt, W);
+    dt = Math.max(0, Math.min(W.max_dt, dt));
+    var speed = (keys.slow ? W.slow_speed : W.speed) * pace, rate = keys.slow ? W.fine_turn_rate : W.turn_rate;
+    var len = Math.hypot(keys.ahead, keys.aside), k = len > 1 ? speed / len : speed;
+    var accel = W.speed * pace / W.ease * dt;
+    var v0 = walk.velocity;
+    walk.velocity = [approach(v0[0], keys.ahead * k, accel), approach(v0[1], keys.aside * k, accel)];
+    var spin0 = walk.spin;
+    walk.spin = approach(spin0, keys.turn * rate, W.turn_rate / W.ease * dt);
+    walk.yaw -= (spin0 + walk.spin) / 2 * dt * Math.PI / 180;
+    step(walk, (v0[0] + walk.velocity[0]) * dt / 2, (v0[1] + walk.velocity[1]) * dt / 2, floorAt);
+  }
+
   // Corners to fit a camera to: every vertex of a small model; of a large
   // one, the vertices furthest out along 26 directions (the box's faces,
   // edges and corners) and an even sample of the rest, so framing the
@@ -503,7 +712,90 @@ var CadYamWalk = (function () {
     return out;
   }
 
-  return { STEP_UP: STEP_UP, approach: approach, ground: ground, rays: rays, outline: outline, step: step, advance: advance, climb: climb, airborne: airborne, inAir: inAir, land: land };
+  // Where a walk picked on a roof at height `z` starts: from the lowest of
+  // `heights` (the surfaces at that spot) more than a step below it — the
+  // house's ground floor, so the walker stands inside, not on the roof.
+  // `null` when nothing is below.
+  function underRoof(z, heights) {
+    var below = heights.filter(function (h) { return h < z - STEP_UP; });
+    return below.length ? Math.min.apply(null, below) : null;
+  }
+
+  // The height a walk picked at height `z` starts from: under the roof
+  // when the pick landed `onRoof` and there is a floor below (`heights`,
+  // the surfaces at that spot), else where it landed.
+  function startHeight(z, onRoof, heights) {
+    if (!onRoof) return z;
+    var low = underRoof(z, heights);
+    return low === null ? z : low;
+  }
+
+  // How far overhead a roof or a ceiling still makes a room of where the
+  // walker stands: one storey.
+  var SHELTER_REACH = 6000;
+  // Whether something stands overhead within a storey of eye point `o`
+  // (`nearest(o, d, far)`: how far along a ray it first meets the model):
+  // under a roof or a ceiling, where a room is lit by bounced light, not by
+  // open sky.
+  function sheltered(o, nearest) {
+    return nearest(o, [0, 0, 1], SHELTER_REACH) < SHELTER_REACH;
+  }
+  // `sheltered`, cast again only when the eye or the cutaway has moved:
+  // once per spot the walker stands, not once per frame.
+  function shelterCache() {
+    var key = null, last = false;
+    return function (o, cut, nearest) {
+      var k = o[0] + "," + o[1] + "," + o[2] + "," + cut;
+      if (k !== key) { key = k; last = sheltered(o, nearest); }
+      return last;
+    };
+  }
+
+  // How long the bounced-light fill takes to come up stepping indoors, or
+  // to fade stepping out, s.
+  var FILL_EASE = 0.4;
+  // The indoor fill `dt` s on from `fill`: easing toward 1 indoors and 0
+  // outside, so a doorway is not a sudden switch.
+  function fillToward(fill, indoors, dt) {
+    return approach(fill, indoors ? 1 : 0, dt / FILL_EASE);
+  }
+
+  // How far over a tour stop's own height the floor under it is looked
+  // for, so a pin on a floor (or a little above it) stands on that floor.
+  var STOP_REACH = 300;
+  // Where a tour stop at pin `p` stands the walker: `at` its spot on the
+  // plan, the floor looked for from `from` down, and the way it faces —
+  // along its first stroke when it has one, else toward `centre` (the
+  // middle of the model). Null for a pin with no spot.
+  function tourStop(p, centre) {
+    if (!p || !p.spot) return null;
+    var s = p.spot;
+    var st = (p.strokes || []).filter(function (k) { return k && k.length >= 2; })[0];
+    var face = st
+      ? [st[st.length - 1][0] - st[0][0], st[st.length - 1][1] - st[0][1]]
+      : [centre[0] - s[0], centre[1] - s[1]];
+    return { at: [s[0], s[1], 0], from: (s[2] || 0) + STOP_REACH, yaw: Math.atan2(face[1], face[0]) };
+  }
+
+  // The line that says how to move once walking starts, for a touch
+  // screen or a keyboard.
+  function hintText(touch) {
+    return touch
+      ? "Drag to look · use the pad to walk"
+      : "Arrow keys or W A S D to walk · drag to look · Space to climb · Esc for the dollhouse";
+  }
+
+  // What the Options menu calls start `s`, one of `count`: plain "Start
+  // inside" for a site with one building to go into, else that building's
+  // name too.
+  function startLabel(s, count) {
+    return count > 1 ? "Start inside " + s.name : "Start inside";
+  }
+
+  // The ray grid lives in html_walk_rays.js (written in just ahead of this).
+  return { STEP_UP: STEP_UP, approach: approach, ground: ground, upSpans: upSpans, planBuckets: planBuckets, rays: CadYamRays.rays, raysLater: CadYamRays.raysLater, outline: outline, step: step, advance: advance, CATCH_UP: CATCH_UP, climb: climb, airborne: airborne, inAir: inAir, land: land,
+    underRoof: underRoof, startHeight: startHeight, SHELTER_REACH: SHELTER_REACH, sheltered: sheltered, shelterCache: shelterCache, FILL_EASE: FILL_EASE, fillToward: fillToward,
+    STOP_REACH: STOP_REACH, tourStop: tourStop, hintText: hintText, startLabel: startLabel };
 })();
 // The exported viewer's pin geometry, apart from the page so it can be run
 // on its own: what a pin covers, and its paths in the plan and over the
@@ -575,7 +867,18 @@ var CadYamPins = (function () {
     return closed && all ? d + "Z" : d;
   }
 
-  return { points: points, planPoints: planPoints, bounds: bounds, planPath: planPath, fit: fit, project: project, screenPath: screenPath };
+  // The page's narrow breakpoint (the CSS's `max-width: 760px`): a screen
+  // this wide or less is a phone's, where the pins start tucked away.
+  var NARROW = 760;
+  function startsCollapsed(width) { return width <= NARROW; }
+
+  // The chip that stands for `n` tucked-away pins.
+  function chipLabel(n) { return "Pins · " + n; }
+
+  // Whether a finger dragged `dy` px down the pins sheet closes it.
+  function swipeCloses(dy) { return dy > 60; }
+
+  return { points: points, planPoints: planPoints, bounds: bounds, planPath: planPath, fit: fit, project: project, screenPath: screenPath, startsCollapsed: startsCollapsed, chipLabel: chipLabel, swipeCloses: swipeCloses };
 })();
 // The exported viewer's sun, apart from the page so it can be run on its
 // own: the app's solar model (crates/cad-core/src/sun.rs) for the Sun date
@@ -1033,10 +1336,30 @@ var CadYamModelView = (function () {
     return nrm;
   }
 
+  // The pattern code of a cut gemstone (export/html_jewel.rs GEM_FINISH).
+  var GEM_FINISH = 40;
+
+  // The unit normal of the triangle whose corners start at `pos[p]`, by
+  // the right-hand rule; zero length stays zero rather than NaN.
+  function flatNormal(pos, p) {
+    var ux = pos[p + 3] - pos[p], uy = pos[p + 4] - pos[p + 1], uz = pos[p + 5] - pos[p + 2];
+    var vx = pos[p + 6] - pos[p], vy = pos[p + 7] - pos[p + 1], vz = pos[p + 8] - pos[p + 2];
+    var fx = uy * vz - uz * vy, fy = uz * vx - ux * vz, fz = ux * vy - uy * vx;
+    var fl = Math.hypot(fx, fy, fz) || 1;
+    return [fx / fl, fy / fl, fz / fl];
+  }
+
+  // Writes the RGB bytes at `from` in `src` into `rgb` at `to`, as 0 to 1.
+  function cornerRgb(rgb, to, src, from) {
+    for (var c = 0; c < 3; c++) rgb[to + c] = src[from + c] / 255;
+  }
+
   // What each corner carries to the shader, from the scene's per-triangle
   // data: its smoothed normal, colour (0 to 1), owner (plus one, so 0 is no
-  // object), pattern, phase and print.
-  function corners(pos, col, own, pat, tph, prn) {
+  // object), pattern, phase and print. With `cc` (9 bytes a triangle), each
+  // corner takes its own colour, so a weathered picture blends smoothly
+  // across the triangle rather than one flat colour.
+  function corners(pos, col, own, pat, tph, prn, cc) {
     var n = pos.length / 3;
     var nrm = smoothNormals(pos), rgb = new Float32Array(n * 3), ids = new Float32Array(n);
     var pats = new Float32Array(n), phs = new Float32Array(n), prs = new Float32Array(n);
@@ -1044,15 +1367,13 @@ var CadYamModelView = (function () {
       var p = t * 9;
       // A gemstone's facets stay flat, each one its own mirror, as a cut
       // stone's are: no smoothing across them.
-      if (pat[t] === 40) {
-        var ux = pos[p + 3] - pos[p], uy = pos[p + 4] - pos[p + 1], uz = pos[p + 5] - pos[p + 2];
-        var vx = pos[p + 6] - pos[p], vy = pos[p + 7] - pos[p + 1], vz = pos[p + 8] - pos[p + 2];
-        var fx = uy * vz - uz * vy, fy = uz * vx - ux * vz, fz = ux * vy - uy * vx;
-        var fl = Math.hypot(fx, fy, fz) || 1;
-        for (var q = 0; q < 3; q++) { nrm[p + q * 3] = fx / fl; nrm[p + q * 3 + 1] = fy / fl; nrm[p + q * 3 + 2] = fz / fl; }
+      if (pat[t] === GEM_FINISH) {
+        var f = flatNormal(pos, p);
+        for (var q = 0; q < 3; q++) { nrm[p + q * 3] = f[0]; nrm[p + q * 3 + 1] = f[1]; nrm[p + q * 3 + 2] = f[2]; }
       }
       for (var k = 0; k < 3; k++) {
-        rgb[p + k * 3] = col[t * 3] / 255; rgb[p + k * 3 + 1] = col[t * 3 + 1] / 255; rgb[p + k * 3 + 2] = col[t * 3 + 2] / 255;
+        if (cc) cornerRgb(rgb, p + k * 3, cc, p + k * 3);
+        else cornerRgb(rgb, p + k * 3, col, t * 3);
         ids[t * 3 + k] = own[t] + 1;
         pats[t * 3 + k] = pat[t];
         phs[t * 3 + k] = tph[t];
@@ -1060,6 +1381,32 @@ var CadYamModelView = (function () {
       }
     }
     return { nrm: nrm, rgb: rgb, ids: ids, pats: pats, phs: phs, prs: prs };
+  }
+
+  // The stretches of triangles whose pattern is `code`, as [first corner,
+  // corner count] pairs to draw: a pass for one finish (the page's glass)
+  // draws just those, not the whole model.
+  function runsOf(pat, code) {
+    var runs = [], start = -1;
+    for (var t = 0; t <= pat.length; t++) {
+      var hit = t < pat.length && pat[t] === code;
+      if (hit && start < 0) start = t;
+      if (!hit && start >= 0) { runs.push([start * 3, (t - start) * 3]); start = -1; }
+    }
+    return runs;
+  }
+
+  // Added to a corner's phase to keep it whole through the cutaway: the
+  // shaders read a phase of WHOLE or more as uncut.
+  var WHOLE = 4;
+
+  // Marks the corners of `mesh` (from `corners`) whose owner `isWhole(id)`
+  // says stands whole — a tree, a plant — so the cutaway leaves it uncut.
+  function keepWhole(mesh, isWhole) {
+    for (var v = 0; v < mesh.ids.length; v++) {
+      if (mesh.ids[v] > 0 && isWhole(mesh.ids[v] - 1)) mesh.phs[v] += WHOLE;
+    }
+    return mesh;
   }
 
   // ── Cameras ─────────────────────────────────────────────────────────
@@ -1274,6 +1621,27 @@ var CadYamModelView = (function () {
     return [0, 1, -1, 2, -2, 3, -3, 4].map(function (k) { return yaw + k * Math.PI / 4; });
   }
 
+  // A cue walk's pose angles (heading degrees clockwise from +y, pitch
+  // degrees up; crate::cues::Pose) as the walker's yaw and pitch, radians
+  // anticlockwise from +x.
+  function walkAngles(heading, pitch) {
+    return { yaw: (90 - heading) * Math.PI / 180, pitch: pitch * Math.PI / 180 };
+  }
+
+  // Number list `a` part way to `b` by `k` (0 to 1).
+  function mixList(a, b, k) { return a.map(function (x, i) { return x + (b[i] - x) * k; }); }
+
+  // A time of day's sky (colour lists and the lamp knee, a number) part
+  // way to another's by `k`, for a cue's lighting change fading in.
+  function blendSky(from, to, k) {
+    var out = {};
+    Object.keys(to).forEach(function (key) {
+      var a = from[key], b = to[key];
+      out[key] = typeof b === "number" ? a + (b - a) * k : mixList(a, b, k);
+    });
+    return out;
+  }
+
   // ── The site ────────────────────────────────────────────────────────
   // A model wider than 60 m is a site: walking starts at a run.
   function isSite(lo, hi) {
@@ -1298,6 +1666,78 @@ var CadYamModelView = (function () {
     return on ? floor + Math.min(1200, (top - floor) * 0.45) : top + 1;
   }
 
+  // ── Floors ──────────────────────────────────────────────────────────
+  // The floors a building inside the drawing has, when the page was not
+  // told them: the lowest point of each part that is not one of the site's
+  // own objects (`ents`; a building's rooms come in as their own pieces),
+  // gathered into levels at least 1.5 m apart. Pieces whose bases lie
+  // within 15 cm share a floor, and a floor is one many pieces stand on,
+  // so hung lamps and wall art (whose lowest point is high) make none.
+  function floorLevels(own, pos, ents) {
+    var lows = {};
+    for (var t = 0; t < own.length; t++) {
+      var id = own[t];
+      if (id < 0 || ents[id]) continue;
+      var z = Math.min(pos[t * 9 + 2], pos[t * 9 + 5], pos[t * 9 + 8]);
+      if (!(id in lows) || z < lows[id]) lows[id] = z;
+    }
+    var zs = Object.keys(lows).map(function (k) { return lows[k]; }).sort(function (a, b) { return a - b; });
+    var groups = [];
+    zs.forEach(function (z) {
+      var g = groups[groups.length - 1];
+      if (g && z - g.z0 < 150) g.n++; else groups.push({ z0: z, n: 1 });
+    });
+    var most = groups.reduce(function (m, g) { return Math.max(m, g.n); }, 0);
+    var levels = [];
+    groups.forEach(function (g) {
+      if (g.n < Math.max(3, most * 0.25)) return;
+      if (!levels.length || g.z0 - levels[levels.length - 1] > 1500) levels.push(g.z0);
+    });
+    return levels;
+  }
+
+  // The Floors switch's buttons: Outside, then each floor by name —
+  // Inside for a one-storey house, Ground floor and Upstairs for two,
+  // Floor N past that.
+  function floorNames(levels) {
+    return ["Outside"].concat(levels.map(function (z, i) {
+      if (levels.length === 1) return "Inside";
+      return i === 0 ? "Ground floor" : levels.length === 2 ? "Upstairs" : "Floor " + (i + 1);
+    }));
+  }
+
+  // Where floor `i` of `levels` is cut: about head high over it (walls
+  // stand, the ceiling goes), never into the floor above.
+  function floorCut(levels, i) {
+    var z = levels[i] + 2100;
+    return i + 1 < levels.length ? Math.min(z, levels[i + 1] - 50) : z;
+  }
+
+  // The plan box [x0, y0, x1, y1] of the parts that are not the site's
+  // own objects (`ents`): the building, for framing a floor. Null when
+  // every part is the site's.
+  function planBox(own, pos, ents) {
+    var b = null;
+    for (var t = 0; t < own.length; t++) {
+      if (own[t] < 0 || ents[own[t]]) continue;
+      for (var k = 0; k < 3; k++) {
+        var x = pos[t * 9 + k * 3], y = pos[t * 9 + k * 3 + 1];
+        b = b ? [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)] : [x, y, x, y];
+      }
+    }
+    return b;
+  }
+
+  // Plan box `b` as a pin at height `z` the view can frame: its middle,
+  // and the box grown by `margin` all round.
+  function boxPin(b, z, margin) {
+    var m = margin;
+    return {
+      spot: [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, z],
+      region: [[b[0] - m, b[1] - m, z], [b[2] + m, b[1] - m, z], [b[2] + m, b[3] + m, z], [b[0] - m, b[3] + m, z]]
+    };
+  }
+
   // The Show switch's view as the shader's uniforms: per phase whether it
   // shows and is tinted, and its tint (0 to 1, nine numbers).
   function phaseUniforms(view) {
@@ -1312,22 +1752,369 @@ var CadYamModelView = (function () {
 
   return {
     sub: sub, cross: cross, norm: norm, dot: dot, basis: basis,
-    bounds: bounds, corners: corners, smoothNormals: smoothNormals,
+    bounds: bounds, corners: corners, runsOf: runsOf, cornerRgb: cornerRgb, WHOLE: WHOLE, keepWhole: keepWhole, smoothNormals: smoothNormals, flatNormal: flatNormal,
     home: home, orbitDir: orbitDir, eye: eye, forward: forward, lens: lens, clip: clip,
     viewMatrix: viewMatrix, lightMatrix: lightMatrix, frame: frame,
     rayDir: rayDir, depthAnchor: depthAnchor, clearance: clearance, pickPixel: pickPixel, pickedId: pickedId,
     zoomAbout: zoomAbout, spin: spin, panTarget: panTarget, flyDist: flyDist,
     wheelPx: wheelPx, wheelZoom: wheelZoom, look: look,
-    pinView: pinView, pinYaws: pinYaws,
+    pinView: pinView, pinYaws: pinYaws, walkAngles: walkAngles, mixList: mixList, blendSky: blendSky,
     isSite: isSite, walkStart: walkStart, hasCutaway: hasCutaway, cutHeight: cutHeight,
+    floorLevels: floorLevels, floorNames: floorNames, floorCut: floorCut, planBox: planBox, boxPin: boxPin,
     phaseUniforms: phaseUniforms
   };
+})();
+// Which floor each corner of a house's model is on, packed into its phase
+// float, so a floor tab hides every floor above it whole. Kept apart from
+// the model view so the floor packing reads (and is tested) on its own.
+var CadYamFloorPhase = (function () {
+  // A corner's phase (0-3) plus WHOLE when the cutaway keeps it whole
+  // (CadYamModelView.keepWhole), plus FLOOR_STEP times one more than its
+  // floor's index; none for the site's parts.
+  var WHOLE = 4;
+  var FLOOR_STEP = 8;
+
+  // Marks the corners of `mesh` with the floor their owner is on, from
+  // the export's `floorOf` (owner id to floor index), so a floor tab hides
+  // every floor above it whole — an upstairs balcony's posts too, which a
+  // cut at head height would leave standing on the terrace.
+  function onFloors(mesh, floorOf) {
+    if (!floorOf) return mesh;
+    for (var v = 0; v < mesh.ids.length; v++) {
+      var f = mesh.ids[v] > 0 ? floorOf[String(mesh.ids[v] - 1)] : undefined;
+      if (f !== undefined) mesh.phs[v] += (f + 1) * FLOOR_STEP;
+    }
+    return mesh;
+  }
+
+  // A corner's packed phase `p` read back: its phase (0-3), whether it
+  // stands whole through the cutaway, and its floor's index (-1 for none).
+  function phaseParts(p) {
+    return { phase: p % WHOLE, whole: Math.floor(p / WHOLE) % 2 === 1, floor: Math.floor(p / FLOOR_STEP) - 1 };
+  }
+
+  return { FLOOR_STEP: FLOOR_STEP, onFloors: onFloors, phaseParts: phaseParts };
+})();
+// How a 3D page opens (html_opening.rs writes `scene.opening`): on the
+// subject the export chose, turning slowly until the visitor touches it,
+// and — for an object — standing on a soft studio floor: a gradient
+// backdrop behind it and a blurred contact shadow under it
+// (html_studio_shadow.js).
+var CadYamOpening = (function () {
+  // The turntable's pace: about 6° a second, a full turn a minute.
+  var TURN_RATE = 6 * Math.PI / 180;
+  // The longest step one frame may take, so a tab coming back from the
+  // background doesn't jump the model round.
+  var MAX_STEP = 0.1;
+  // The studio's backdrop: light at the top, a soft grey floor below.
+  var STUDIO_BACKDROP = "radial-gradient(ellipse 120% 90% at 50% 30%, #fdfdfe 0%, #eef0f3 48%, #d6dae0 100%)";
+  // The colour the dim of a cue's highlight leans toward on a studio page.
+  var STUDIO_SKY = [0.93, 0.94, 0.95];
+
+  // The box `opening.focus` names ([[lo], [hi]]) as the corners framing
+  // weighs, its middle and its largest side; null when there is none.
+  function focus(opening) {
+    var f = opening && opening.focus;
+    if (!f || f.length !== 2) return null;
+    var lo = f[0], hi = f[1], corners = [];
+    for (var i = 0; i < 8; i++) {
+      corners.push(i & 1 ? hi[0] : lo[0], i & 2 ? hi[1] : lo[1], i & 4 ? hi[2] : lo[2]);
+    }
+    return {
+      corners: corners,
+      centre: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2],
+      size: Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) || 1
+    };
+  }
+
+  function isStudio(opening) { return !!opening && opening.look === "studio"; }
+
+  // How far the turntable turns in `dt` seconds.
+  function turnStep(dt) { return TURN_RATE * Math.min(Math.max(dt, 0), MAX_STEP); }
+
+  // Whether the visitor asked their system for less motion.
+  function reducedMotion(win) {
+    return !!(win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  // A slow orbit that starts with the first frame and stops for good at
+  // the visitor's first pointer, touch, wheel or key. `host.canTurn()`
+  // says whether it may turn now (not walking, no cue tour, the view not
+  // yet moved); `host.turn(radians)` turns the view. Never runs under
+  // reduced motion; pauses while the tab is hidden.
+  function turntable(win, host) {
+    var stopped = false, last = 0;
+    var events = ["pointerdown", "wheel", "keydown", "touchstart"];
+    function stop() {
+      if (stopped) return;
+      stopped = true;
+      events.forEach(function (t) { win.removeEventListener(t, stop, true); });
+    }
+    if (reducedMotion(win)) return { stop: stop, running: function () { return false; } };
+    events.forEach(function (t) { win.addEventListener(t, stop, true); });
+    function tick(now) {
+      if (stopped) return;
+      var dt = last ? (now - last) / 1000 : 0;
+      last = now;
+      var hidden = win.document && win.document.hidden;
+      if (!host.canTurn()) { stop(); return; }
+      if (!hidden && dt > 0) host.turn(turnStep(dt));
+      win.requestAnimationFrame(tick);
+    }
+    win.requestAnimationFrame(tick);
+    return { stop: stop, running: function () { return !stopped; } };
+  }
+
+  // The page's opening (`data.scene.opening`; {} when the export wrote
+  // none) and whether it stands on the studio floor. A studio page's
+  // canvas gets the backdrop behind it.
+  function setUp(data, canvas) {
+    var opening = (data && data.scene && data.scene.opening) || {};
+    var studio = isStudio(opening);
+    if (studio) canvas.style.background = STUDIO_BACKDROP;
+    return { opening: opening, studio: studio };
+  }
+
+  return {
+    TURN_RATE: TURN_RATE, STUDIO_BACKDROP: STUDIO_BACKDROP, STUDIO_SKY: STUDIO_SKY,
+    focus: focus, isStudio: isStudio, turnStep: turnStep, reducedMotion: reducedMotion,
+    turntable: turntable, setUp: setUp
+  };
+})();
+// The studio floor's contact shadow under an object on a 3D page (see
+// html_opening.js): a blurred ellipse the model stands on.
+var CadYamStudioShadow = (function () {
+  // How dark the contact shadow is at its heart (0 to 1), and how far it
+  // spreads past the model's footprint each way, as a share of it.
+  var SHADOW_DARK = 0.38, SHADOW_SPREAD = 0.35;
+
+  // The shadow's quad under a model spanning `lo`..`hi` (mm, Z up): its
+  // middle, its radii each way and its height just under the lowest point.
+  function extent(lo, hi) {
+    var w = hi[0] - lo[0], d = hi[1] - lo[1];
+    return {
+      cx: (lo[0] + hi[0]) / 2,
+      cy: (lo[1] + hi[1]) / 2,
+      rx: Math.max(w, d * 0.35) / 2 * (1 + SHADOW_SPREAD),
+      ry: Math.max(d, w * 0.35) / 2 * (1 + SHADOW_SPREAD),
+      z: lo[2] - Math.max(w, d, hi[2] - lo[2]) * 0.002
+    };
+  }
+
+  // The contact shadow under a model spanning `lo`..`hi` (mm, Z up): one
+  // quad just under its lowest point, a soft ellipse falling off from the
+  // middle of its footprint. `draw(mvp)` lays it over the backdrop before
+  // the model is drawn, blended, writing no depth.
+  function contactShadow(gl, lo, hi) {
+    var e = extent(lo, hi), cx = e.cx, cy = e.cy, rx = e.rx, ry = e.ry, z = e.z;
+    var quad = new Float32Array([
+      cx - rx, cy - ry, z, -1, -1, cx + rx, cy - ry, z, 1, -1, cx + rx, cy + ry, z, 1, 1,
+      cx - rx, cy - ry, z, -1, -1, cx + rx, cy + ry, z, 1, 1, cx - rx, cy + ry, z, -1, 1
+    ]);
+    function shader(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER,
+      "#version 300 es\nin vec3 aPos; in vec2 aUv; uniform mat4 uMvp; out vec2 vUv;\n" +
+      "void main(){ vUv=aUv; gl_Position=uMvp*vec4(aPos,1.0); }"));
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER,
+      "#version 300 es\nprecision mediump float; in vec2 vUv; uniform float uDark; out vec4 o;\n" +
+      "void main(){ float r=length(vUv); float a=uDark*pow(1.0-smoothstep(0.0,1.0,r),1.6); o=vec4(0.0,0.0,0.0,a); }"));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return { draw: function () {} };
+    var vao = gl.createVertexArray(), buf = gl.createBuffer();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW);
+    var aPos = gl.getAttribLocation(prog, "aPos"), aUv = gl.getAttribLocation(prog, "aUv");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 20, 0);
+    gl.enableVertexAttribArray(aUv);
+    gl.vertexAttribPointer(aUv, 2, gl.FLOAT, false, 20, 12);
+    gl.bindVertexArray(null);
+    var uMvp = gl.getUniformLocation(prog, "uMvp"), uDark = gl.getUniformLocation(prog, "uDark");
+    return {
+      draw: function (mvp) {
+        var was = gl.getParameter(gl.CURRENT_PROGRAM), vaoWas = gl.getParameter(gl.VERTEX_ARRAY_BINDING);
+        gl.useProgram(prog);
+        gl.uniformMatrix4fv(uMvp, false, mvp);
+        gl.uniform1f(uDark, SHADOW_DARK);
+        gl.bindVertexArray(vao);
+        gl.enable(gl.BLEND);
+        gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+        gl.bindVertexArray(vaoWas);
+        gl.useProgram(was);
+      }
+    };
+  }
+
+  return { SHADOW_DARK: SHADOW_DARK, extent: extent, contactShadow: contactShadow };
+})();
+// A Forms page's Loadout switch: the scene each loadout shows, rebuilt
+// from its delta against the page's own scene where it stores only what
+// differs (`html_loadout_delta.rs`), and base64 decoding shared with the
+// viewer.
+var CadYamLoadoutView = (function () {
+  "use strict";
+
+  // Each per-triangle array a packed scene carries, with its bytes per
+  // triangle (as `html_loadout_delta.rs` writes them).
+  var PER_TRIANGLE = [["positions", 36], ["colors", 3], ["owners", 4], ["patterns", 1],
+    ["phases", 1], ["prints", 1], ["cornerColors", 9], ["forms", 1]];
+
+  // The scene the Loadout switch shows for the loadout named `name`: built
+  // from its `delta` against `page` when it has one, else its own scene,
+  // else `page` (the page's scene, which the shown loadout and "As drawn"
+  // carry as null).
+  function loadoutScene(list, name, page) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].name !== name) continue;
+      if (list[i].delta) return deltaScene(list[i].delta, page);
+      return list[i].scene || page;
+    }
+    return page;
+  }
+
+  // A loadout's scene from its delta: the page's triangles in each `keep`
+  // run, then its own (`add`), every array as decoded bytes; the rest
+  // (sun, floor, print tiles) is the loadout's own.
+  function deltaScene(delta, page) {
+    var add = delta.add, out = {};
+    Object.keys(add).forEach(function (k) { out[k] = add[k]; });
+    PER_TRIANGLE.forEach(function (f) {
+      var name = f[0];
+      if (add[name] == null || page[name] == null) return;
+      out[name] = spliceRuns(unpack64(page[name]), delta.keep, unpack64(add[name]), f[1]);
+    });
+    return out;
+  }
+
+  // How many triangles the half-open `keep` runs cover.
+  function keptCount(keep) {
+    var n = 0;
+    keep.forEach(function (r) { n += r[1] - r[0]; });
+    return n;
+  }
+
+  // The `w`-byte triangles of `from` in each `keep` run, in order, then
+  // `own`'s bytes, as one array.
+  function spliceRuns(from, keep, own, w) {
+    var bytes = new Uint8Array(keptCount(keep) * w + own.length), at = 0;
+    keep.forEach(function (r) {
+      bytes.set(from.subarray(r[0] * w, r[1] * w), at);
+      at += (r[1] - r[0]) * w;
+    });
+    bytes.set(own, at);
+    return bytes;
+  }
+
+  // Base64 text as bytes; bytes already decoded (a loadout's rebuilt
+  // arrays) pass through.
+  function unpack64(b64) {
+    if (typeof b64 !== "string") return b64;
+    var s = atob(b64), out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  }
+
+  return {
+    loadoutScene: loadoutScene, deltaScene: deltaScene, keptCount: keptCount,
+    spliceRuns: spliceRuns, unpack64: unpack64
+  };
+})();
+// A shared page's model arrives compact (`html_compact_scene.rs`): shared
+// corners as u16s within each chunk's box, and the owner, colour, pattern
+// and phase stored once per run of triangles. `expand` turns it back into
+// the one-entry-per-corner arrays every reader of a packed scene expects,
+// as bytes (which `CadYamLoadoutView.unpack64` passes through).
+var CadYamCompactScene = (function () {
+  "use strict";
+
+  function unpack(b64) {
+    var s = atob(b64), out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  }
+
+  // `scene` with `compact` expanded into positions, colors, owners,
+  // patterns and phases; a scene without it is returned as it is.
+  function expand(scene) {
+    var c = scene && scene.compact;
+    if (!c) return scene;
+    var n = c.count;
+    var chunks = new DataView(unpack(c.chunks).buffer);
+    var vb = unpack(c.verts), ib = unpack(c.index);
+    // The next base-128 varint in `b` from `at` (see push_varint).
+    function vint(b, at) {
+      var v = 0, shift = 0, x;
+      do { x = b[at.i++]; v += (x & 127) * Math.pow(2, shift); shift += 7; } while (x & 128);
+      return v;
+    }
+    var vAt = { i: 0 }, iAt = { i: 0 };
+    var pos = new Float32Array(n * 9), q = new Uint16Array(65535 * 3);
+    var t = 0;
+    for (var at = 0; at + 32 <= chunks.byteLength; at += 32) {
+      var tris = chunks.getUint32(at, true), nv = chunks.getUint32(at + 4, true);
+      var x0 = chunks.getFloat32(at + 8, true), y0 = chunks.getFloat32(at + 12, true),
+        z0 = chunks.getFloat32(at + 16, true), sx = chunks.getFloat32(at + 20, true),
+        sy = chunks.getFloat32(at + 24, true), sz = chunks.getFloat32(at + 28, true);
+      // The chunk's vertices, each axis a zigzagged step from the last.
+      var px = 0, py = 0, pz = 0, d;
+      for (var v = 0; v < nv; v++) {
+        d = vint(vb, vAt); px += (d & 1) ? -((d + 1) / 2) : d / 2;
+        d = vint(vb, vAt); py += (d & 1) ? -((d + 1) / 2) : d / 2;
+        d = vint(vb, vAt); pz += (d & 1) ? -((d + 1) / 2) : d / 2;
+        q[v * 3] = px; q[v * 3 + 1] = py; q[v * 3 + 2] = pz;
+      }
+      // Each corner: how far back from the next new vertex (0 is new).
+      var next = 0;
+      for (var end = t + tris; t < end; t++) {
+        for (var k = 0; k < 3; k++) {
+          var back = vint(ib, iAt), i = (next - back) * 3, o = t * 9 + k * 3;
+          if (back === 0) next++;
+          pos[o] = x0 + q[i] * sx;
+          pos[o + 1] = y0 + q[i + 1] * sy;
+          pos[o + 2] = z0 + q[i + 2] * sz;
+        }
+      }
+    }
+    var runs = new DataView(unpack(c.runs).buffer);
+    var col = new Uint8Array(n * 3), own = new Int32Array(n),
+      pat = new Uint8Array(n), tph = new Uint8Array(n);
+    t = 0;
+    for (var r = 0; r + 13 <= runs.byteLength; r += 13) {
+      var count = runs.getUint32(r, true), owner = runs.getInt32(r + 4, true);
+      var cr = runs.getUint8(r + 8), cg = runs.getUint8(r + 9), cb = runs.getUint8(r + 10);
+      var p = runs.getUint8(r + 11), ph = runs.getUint8(r + 12);
+      for (var e = t + count; t < e; t++) {
+        col[t * 3] = cr; col[t * 3 + 1] = cg; col[t * 3 + 2] = cb;
+        own[t] = owner; pat[t] = p; tph[t] = ph;
+      }
+    }
+    scene.positions = new Uint8Array(pos.buffer);
+    scene.colors = col;
+    scene.owners = new Uint8Array(own.buffer);
+    scene.patterns = pat;
+    scene.phases = tph;
+    delete scene.compact;
+    return scene;
+  }
+
+  return { expand: expand };
 })();
 // CadYam's shared WebGL2 pieces for 3D on a web page, used by both the
 // architecture viewer (html_viewer_3d.js) and Data Stories' 3D views
 // (vizkit_3d.js): linking a program, the sun's shadow-map target, and the
 // lighting every lit surface is shaded with — a sky term, the sun's
-// diffuse, and a 3×3 filtered shadow lookup — so a data surface and a
+// diffuse, and a disc-filtered shadow lookup — so a data surface and a
 // house are lit the same way. The camera arithmetic they share lives in
 // html_model_view.js (CadYamModelView).
 var CadYamGl3d = (function () {
@@ -1381,16 +2168,27 @@ var CadYamGl3d = (function () {
   }
 
   // GLSL: how much of the sun reaches a point whose place in the sun's
-  // clip space is `at`, filtered over 3×3 texels of `map`, with a bias
+  // clip space is `at`, filtered over a disc of texels of `map`, with a bias
   // that grows as normal `n` turns from the sun `sun`; and `shade`, a
   // colour lit by the sky (brighter facing up) and the sun's diffuse,
   // scaled by `lit`.
   var LIGHT_GLSL =
-    "float sunlit_at(highp sampler2DShadow map, vec4 at, vec3 n, vec3 sun){\n" +
+    // `sunlit_wide` widens the filter to `px`, how many shadow texels one
+    // screen pixel spans there (fwidth of the shadow coordinate, worked
+    // out by the caller in uniform control flow): a far-off shadow's edge
+    // is then averaged over the whole pixel instead of stair-steps and
+    // thin casters flickering in and out as the camera turns. The twelve
+    // taps lie on a Vogel disc fixed in shadow space, so they don't crawl,
+    // and the bias grows with the disc on surfaces sloped to the sun.
+    "float sunlit_wide(highp sampler2DShadow map, vec4 at, vec3 n, vec3 sun, float px){\n" +
     " vec3 p=at.xyz*0.5+0.5; if (p.x<0.0||p.x>1.0||p.y<0.0||p.y>1.0) return 1.0;\n" +
-    " float bias=0.0006+0.0015*(1.0-max(dot(n,sun),0.0)); float k=0.0; vec2 t=1.0/vec2(textureSize(map,0));\n" +
-    " for (int i=-1;i<=1;i++) for (int j=-1;j<=1;j++) k+=texture(map,vec3(p.xy+vec2(i,j)*t,p.z-bias));\n" +
-    " return k/9.0; }\n" +
+    " float ndl=max(dot(n,sun),0.0); vec2 t=1.0/vec2(textureSize(map,0));\n" +
+    " float r=clamp(px,1.0,6.0)*1.25; float slope=min(sqrt(1.0-ndl*ndl)/max(ndl,0.05),4.0);\n" +
+    " float bias=0.0006+0.0015*(1.0-ndl)+(r-1.25)*t.x*slope; float k=0.0;\n" +
+    " for (int i=0;i<12;i++){ float a=float(i)*2.3999632; float q=sqrt((float(i)+0.5)/12.0)*r;\n" +
+    "  k+=texture(map,vec3(p.xy+vec2(cos(a),sin(a))*q*t,p.z-bias)); }\n" +
+    " return k/12.0; }\n" +
+    "float sunlit_at(highp sampler2DShadow map, vec4 at, vec3 n, vec3 sun){ return sunlit_wide(map,at,n,sun,0.0); }\n" +
     "vec3 shade(vec3 base, vec3 n, vec3 sun, float lit){\n" +
     " float d=max(dot(n,sun),0.0); float sky=0.5+0.5*n.z;\n" +
     " return base*(0.38+0.22*sky+0.55*d*(sun.z>0.0 ? lit : 0.0)); }\n";
@@ -1534,7 +2332,170 @@ var CadYamGl3d = (function () {
     };
   }
 
-  return { program: program, shadowTarget: shadowTarget, LIGHT_GLSL: LIGHT_GLSL, ao: ao };
+  return { program: program, shadowTarget: shadowTarget, LIGHT_GLSL: LIGHT_GLSL, ao: ao, invert: invert };
+})();
+// The light map a lit page's big faces read their baked light from
+// (crates/cad-core/src/domains/rooms3d/lighting/atlas.rs): where each
+// covered triangle's corners lie on it, and its picture uploaded as a
+// texture — lamplight in the top half, the sky seen in the bottom half.
+var CadYamLightMap = (function () {
+  "use strict";
+
+  // Each of `n` vertices' place on the map (two per vertex, -1 for those
+  // off it) from `m`, the map's packed uv bytes: per covered triangle its
+  // index (u32), then each corner's u and v (u16, 65535 for 1).
+  function uvs(m, n) {
+    var map = new Float32Array(n * 2).fill(-1);
+    for (var at = 0; m && at + 16 <= m.length; at += 16) {
+      var t = (m[at] | (m[at + 1] << 8) | (m[at + 2] << 16) | (m[at + 3] << 24)) >>> 0;
+      if (t * 3 + 2 >= n) continue;
+      for (var q = 0; q < 6; q++) map[t * 6 + q] = (m[at + 4 + q * 2] | (m[at + 5 + q * 2] << 8)) / 65535;
+    }
+    return map;
+  }
+
+  // The map's picture (`M.png`, base64) decoded and bound to texture
+  // unit `unit`, unflipped and smoothly sampled; `ready()` once it is.
+  // Skipped when `still()` says by then the page has moved on to another.
+  // With `mip`, sampled from a mip chain, so a fine picture (a Forms
+  // model's paint) seen from afar averages instead of shimmering.
+  function upload(gl, M, unit, still, ready, mip) {
+    var img = new Image();
+    img.onload = function () {
+      if (!still()) return;
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, img);
+      if (mip) gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.activeTexture(gl.TEXTURE0);
+      ready();
+    };
+    img.src = "data:image/png;base64," + M.png;
+  }
+
+  // A loader for a Forms model's photo or scheme paint (`P`: `{ png }`,
+  // or none) on texture unit `unit`, mip-mapped: `show(false)` at once
+  // while a new picture decodes or when there is none, `show(true)` once
+  // it is bound. The same picture again is left as it is, and a picture
+  // replaced before it decoded is never bound.
+  function paintUploader(gl, unit, show) {
+    var current = { png: null };
+    return function (P) {
+      if (P && P.png === current.png) return;
+      var mine = (current = { png: P ? P.png : null });
+      show(false);
+      if (!P) return;
+      upload(gl, P, unit, function () { return current === mine; }, function () { show(true); }, true);
+    };
+  }
+
+  return { uvs: uvs, upload: upload, paintUploader: paintUploader };
+})();
+// Prints on the 3D model: each repeating print's baked tile a layer of one
+// texture array on unit 2 (one blank layer when there are none, so the
+// sampler is whole), with each one's period and turn in uPrintAt. Pictures
+// (a custom print's own image: a painting) come as JPEGs at their own
+// resolution and go in a second array on unit 6, every layer the size of
+// the largest; they decode off the main thread, a quiet grey until they
+// land, then `done` redraws. CadYamPrints.ready settles once they have.
+var CadYamPrintUpload = (function () {
+  "use strict";
+
+  // How many times prints have been uploaded: a picture decode that lands
+  // after a newer scene's prints replaced it is dropped.
+  var made = 0;
+
+  function bytes(b64) { return CadYamLoadoutView.unpack64(b64); }
+
+  // Where each of `tiles` goes, without touching WebGL: the pattern tiles'
+  // side (`tpx`), each tile's period and turn (`printAt`, four per tile),
+  // which picture layer each reads (`printPic`, -1 for a pattern; only the
+  // first 16 tiles can be pictures), the pictures in layer order, and the
+  // picture array's layer size (`pw` × `ph`, the largest picture's).
+  function layout(tiles) {
+    var pats = tiles.filter(function (t) { return t.rgba; });
+    var out = { tpx: pats.length ? pats[0].px : 1, printAt: new Float32Array(64),
+      printPic: new Float32Array(16).fill(-1), pics: [], pw: 1, ph: 1 };
+    tiles.forEach(function (tile, i) {
+      if (!tile.rgba && tile.jpeg && i < 16) {
+        out.printPic[i] = out.pics.length;
+        out.pics.push(tile);
+        out.pw = Math.max(out.pw, tile.px);
+        out.ph = Math.max(out.ph, tile.py || tile.px);
+      }
+      if (i < 16) out.printAt.set([tile.along, tile.across, tile.cos, tile.sin], i * 4);
+    });
+    return out;
+  }
+
+  // Each picture's decoded image, `pw` × `ph`, its colours as baked — the
+  // way the RGBA tiles arrive: no colour management on the way in.
+  function decode(pics, pw, ph) {
+    return Promise.all(pics.map(function (tile) {
+      var blob = new Blob([bytes(tile.jpeg)], { type: "image/jpeg" });
+      return createImageBitmap(blob, { resizeWidth: pw, resizeHeight: ph, resizeQuality: "high",
+        colorSpaceConversion: "none", premultiplyAlpha: "none" });
+    }));
+  }
+
+  function upload(gl, tiles, U, done) {
+    var mine = ++made;
+    var L = layout(tiles), tpx = L.tpx, pw = L.pw, ph = L.ph;
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture());
+    gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, tpx, tpx, Math.max(tiles.length, 1), 0, gl.RGBA,
+      gl.UNSIGNED_BYTE, null);
+    tiles.forEach(function (tile, i) {
+      if (tile.rgba) {
+        gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, tpx, tpx, 1, gl.RGBA, gl.UNSIGNED_BYTE, bytes(tile.rgba));
+      }
+    });
+    mipmapped(gl);
+    var pictures = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE6);
+    gl.bindTexture(gl.TEXTURE_2D_ARRAY, pictures);
+    var layers = Math.max(L.pics.length, 1);
+    gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, pw, ph, layers, 0, gl.RGBA, gl.UNSIGNED_BYTE,
+      new Uint8Array(pw * ph * layers * 4).fill(150));
+    mipmapped(gl);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.uniform1i(U.uPrints, 2);
+    gl.uniform1i(U.uPictures, 6);
+    gl.uniform4fv(U.uPrintAt, L.printAt);
+    gl.uniform1fv(U.uPrintPic, L.printPic);
+    var ready = !L.pics.length || typeof createImageBitmap !== "function" ? Promise.resolve() :
+      decode(L.pics, pw, ph).then(function (images) {
+        // A newer scene's prints replaced these while they decoded.
+        if (mine !== made) return;
+        gl.activeTexture(gl.TEXTURE6);
+        gl.bindTexture(gl.TEXTURE_2D_ARRAY, pictures);
+        images.forEach(function (img, k) {
+          gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, k, pw, ph, 1, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          if (img.close) img.close();
+        });
+        mipmapped(gl);
+        gl.activeTexture(gl.TEXTURE0);
+        if (done) done();
+      }, function () { /* an undecodable picture stays grey */ });
+    window.CadYamPrints = { ready: ready };
+  }
+
+  // A mip chain for the texture array bound to the active unit, so a fine
+  // weave seen from afar averages to its colour instead of aliasing into
+  // moiré ripples, and a painting across the room doesn't sparkle.
+  function mipmapped(gl) {
+    gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  }
+
+  return { layout: layout, upload: upload, mipmapped: mipmapped };
 })();
 // The exported viewer's dress form, apart from the page so it can be run on
 // its own: a Fashion scene's triangles with or without the form, and what
@@ -1554,18 +2515,24 @@ var CadYamFashion = (function () {
     var pat = sc.patterns ? bytes(sc.patterns) : new Uint8Array(t);
     var tph = sc.phases ? bytes(sc.phases) : new Uint8Array(t);
     var prn = sc.prints ? bytes(sc.prints) : new Uint8Array(t);
-    var all = { pos: pos, col: col, own: own, pat: pat, tph: tph, prn: prn };
+    // Each corner's own colour (9 bytes a triangle), when a weathered
+    // surface's picture is blended across its triangles; null otherwise.
+    var cc = sc.cornerColors ? bytes(sc.cornerColors) : null;
+    if (cc && cc.length !== t * 9) cc = null;
+    var all = { pos: pos, col: col, own: own, pat: pat, tph: tph, prn: prn, cc: cc };
     if (formShown || !sc.forms) return all;
     var forms = bytes(sc.forms), keep = [];
     for (var i = 0; i < t; i++) if (!forms[i]) keep.push(i);
     var out = {
       pos: new Float32Array(keep.length * 9), col: new Uint8Array(keep.length * 3),
       own: new Int32Array(keep.length), pat: new Uint8Array(keep.length),
-      tph: new Uint8Array(keep.length), prn: new Uint8Array(keep.length)
+      tph: new Uint8Array(keep.length), prn: new Uint8Array(keep.length),
+      cc: cc ? new Uint8Array(keep.length * 9) : null
     };
     keep.forEach(function (src, k) {
       for (var a = 0; a < 9; a++) out.pos[k * 9 + a] = pos[src * 9 + a];
       for (var c = 0; c < 3; c++) out.col[k * 3 + c] = col[src * 3 + c];
+      if (cc) for (var b = 0; b < 9; b++) out.cc[k * 9 + b] = cc[src * 9 + b];
       out.own[k] = own[src]; out.pat[k] = pat[src]; out.tph[k] = tph[src]; out.prn[k] = prn[src];
     });
     return out;
@@ -1608,12 +2575,165 @@ var CadYamFashion = (function () {
     sizeEntry: sizeEntry, sizeOptions: sizeOptions
   };
 })();
+// A Laser & CNC job's assembly on the page: an Assembled | Kit switch, an
+// Explode slider that pulls the parts apart (the way it goes together),
+// and, when the job has a mechanism, a "Turn the crank" slider and a Play
+// button. The export writes each part's moves from where it rests in the
+// scene (crates/cad-core/src/export/html_scene.rs `assembly_moves`): a
+// 3×4 matrix by rows at each crank step, one to its place in the kit, and
+// its pull at full explode. `posed` is pure, so node can check it.
+var CadYamAssembly = (function () {
+  "use strict";
+
+  // The scene's corners `pos0` (9 floats a triangle, each triangle owned
+  // by `own`) with every part moved as `s` says: { kit, crank (degrees),
+  // explode (0 to 1) }. Triangles no part owns (the bench) stay put.
+  function posed(pos0, own, A, s) {
+    var out = new Float32Array(pos0.length);
+    var steps = A.steps || 1;
+    var step = ((Math.round((s.crank || 0) / 360 * steps) % steps) + steps) % steps;
+    var e = s.kit ? 0 : (s.explode || 0);
+    for (var t = 0; t < own.length; t++) {
+      var p = A.parts[String(own[t])];
+      var m = p ? (s.kit ? p.kit : (p.frames ? p.frames[step] : null)) : null;
+      for (var k = 0; k < 9; k += 3) {
+        var i = t * 9 + k, x = pos0[i], y = pos0[i + 1], z = pos0[i + 2];
+        if (m) {
+          var X = m[0] * x + m[1] * y + m[2] * z + m[3];
+          var Y = m[4] * x + m[5] * y + m[6] * z + m[7];
+          var Z = m[8] * x + m[9] * y + m[10] * z + m[11];
+          x = X; y = Y; z = Z;
+        }
+        if (p && e) {
+          x += p.explode[0] * e; y += p.explode[1] * e; z += p.explode[2] * e;
+        }
+        out[i] = x; out[i + 1] = y; out[i + 2] = z;
+      }
+    }
+    return out;
+  }
+
+  // A Forms model's parts as an assembly `posed` can pull apart: each
+  // object in `parts` (entity number to part name) moves with its part,
+  // straight out from the model's middle, as far again as the part's own
+  // middle stands from it at full explode. Objects in no part stay put.
+  function partsAssembly(pos0, own, parts) {
+    var sums = {}, all = [0, 0, 0, 0];
+    for (var t = 0; t < own.length; t++) {
+      var name = parts[String(own[t])];
+      for (var k = 0; k < 9; k += 3) {
+        var i = t * 9 + k;
+        all[0] += pos0[i]; all[1] += pos0[i + 1]; all[2] += pos0[i + 2]; all[3]++;
+        if (name == null) continue;
+        var s = sums[name] || (sums[name] = [0, 0, 0, 0]);
+        s[0] += pos0[i]; s[1] += pos0[i + 1]; s[2] += pos0[i + 2]; s[3]++;
+      }
+    }
+    var mid = all[3] ? [all[0] / all[3], all[1] / all[3], all[2] / all[3]] : [0, 0, 0];
+    var A = { steps: 1, cranks: false, parts: {} };
+    Object.keys(parts).forEach(function (id) {
+      var s = sums[parts[id]];
+      if (!s || !s[3]) return;
+      A.parts[id] = { explode: [s[0] / s[3] - mid[0], s[1] / s[3] - mid[1], s[2] / s[3] - mid[2]] };
+    });
+    return A;
+  }
+
+  function node(tag, attrs, text) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  // The controls, under the model in `section`; `model.setPositions`
+  // draws the moved corners. `pos0` and `own` are the scene as exported.
+  function attach(model, A, pos0, own, section) {
+    var s = { kit: false, crank: 0, explode: 0 };
+    var bar = node("div", {
+      id: "assembly-bar",
+      style: "position:absolute;left:12px;bottom:12px;display:flex;gap:10px;align-items:center;" +
+        "flex-wrap:wrap;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.92);" +
+        "font:600 13px system-ui,sans-serif;color:#222;box-shadow:0 1px 4px rgba(0,0,0,0.15)"
+    });
+    function show() { model.setPositions(posed(pos0, own, A, s)); }
+    var views = node("nav", { class: "modes assembly-views" });
+    var buttons = [["Assembled", false], ["Kit", true]].map(function (v) {
+      var b = node("button", { type: "button", "data-kit": String(v[1]) }, v[0]);
+      b.addEventListener("click", function () {
+        s.kit = v[1];
+        buttons.forEach(function (o) { o.classList.toggle("on", o === b); });
+        moving.forEach(function (c) { c.disabled = s.kit; });
+        show();
+      });
+      views.appendChild(b);
+      return b;
+    });
+    buttons[0].classList.add("on");
+    bar.appendChild(views);
+    var moving = [];
+    function slider(label, max, step, onInput) {
+      var wrap = node("label", { style: "display:flex;gap:6px;align-items:center" });
+      var caption = node("span", null, label);
+      var input = node("input", { type: "range", min: "0", max: String(max), step: String(step), value: "0", "aria-label": label });
+      input.addEventListener("input", function () { onInput(Number(input.value)); show(); });
+      wrap.appendChild(caption);
+      wrap.appendChild(input);
+      bar.appendChild(wrap);
+      moving.push(input);
+      return input;
+    }
+    slider("Explode", 1, 0.02, function (v) { s.explode = v; });
+    if (A.cranks) {
+      var crank = slider("Turn the crank", 360, 360 / (A.steps || 24), function (v) { s.crank = v; });
+      var timer = 0;
+      var play = node("button", { type: "button", id: "assembly-play" }, "Play");
+      play.addEventListener("click", function () {
+        if (timer) { clearInterval(timer); timer = 0; play.textContent = "Play"; return; }
+        play.textContent = "Pause";
+        timer = setInterval(function () {
+          if (s.kit) return;
+          s.crank = (s.crank + 360 / (A.steps || 24)) % 360;
+          crank.value = String(s.crank);
+          show();
+        }, 90);
+      });
+      bar.appendChild(play);
+      moving.push(play);
+    }
+    section.appendChild(bar);
+    // From a cue track: the parts `explode` apart and the crank at `crank`
+    // degrees, the sliders following.
+    function set(next) {
+      s.kit = false;
+      s.explode = next.explode || 0;
+      s.crank = next.crank || 0;
+      buttons.forEach(function (o, i) { o.classList.toggle("on", i === 0); });
+      moving.forEach(function (c) {
+        c.disabled = false;
+        if (c.getAttribute("aria-label") === "Explode") c.value = String(s.explode);
+        else if (c.getAttribute("aria-label") === "Turn the crank") c.value = String(s.crank);
+      });
+      show();
+    }
+    return { state: s, show: show, set: set };
+  }
+
+  // The crank's angle, degrees, `seconds` into a mechanism of `steps` steps
+  // a turn, at the Play button's pace (a step every 90 ms).
+  function crankAt(seconds, steps) {
+    return ((seconds / 0.09) * (360 / (steps || 24))) % 360;
+  }
+
+  return { posed: posed, attach: attach, partsAssembly: partsAssembly, crankAt: crankAt };
+})();
 // CadYam's exported web viewer: the plan (inline SVG) with pan, zoom and
 // layer switches; the model (WebGL2) with orbit, walk-through, cutaway and
 // sun; a renovation's Show switch driving both; and an inspector both
 // views pick into.
-// One script in six files, joined in order by html_page.rs: this one (page
-// set-up, menus, touch, pan, zoom pill and inspector), html_viewer_plan.js,
+// One script in seven files, joined in order by html_page.rs: this one (page
+// set-up, menus, touch, pan, zoom pill and inspector), html_viewer_phone.js
+// (the pins' phone sheet and page credits), html_viewer_plan.js,
 // then the 3D model in html_viewer_3d.js, html_viewer_3d_view.js,
 // html_viewer_3d_input.js and html_viewer_3d_options.js, which closes the
 // function opened here.
@@ -1623,13 +2743,32 @@ var CadYamFashion = (function () {
   // (which sets this global); a page made in one piece carries them inline.
   var external = window.__CADYAM_EXPORT_DATA__;
   var inline = document.getElementById("drawing");
+  // The 3D pane's picture and "Loading the 3D model…" line, shown while
+  // the data downloads: faded out on the model's first frame, or turned
+  // into a short failure line so it never sits there for good.
+  var loadingEl = document.querySelector("#model .loading");
+  function loadingDone(failure) {
+    var l = loadingEl;
+    if (!l) return;
+    loadingEl = null;
+    if (failure) {
+      l.classList.add("failed");
+      l.querySelector(".loading-text").textContent = failure;
+      return;
+    }
+    l.classList.add("done");
+    setTimeout(function () { if (l.parentNode) l.parentNode.removeChild(l); }, 250);
+  }
   if (!external && !inline) {
+    loadingDone("Couldn't load the 3D model");
     document.getElementById("plan-view").textContent =
       "This page's drawing data didn't load. Keep the -data.js file " +
       "that was saved with it in the same folder.";
     return;
   }
   var data = external ? external.drawing : JSON.parse(inline.textContent);
+  // A downloaded model comes compact; every reader below wants it per corner.
+  if (typeof CadYamCompactScene !== "undefined") CadYamCompactScene.expand(data.scene);
   if (external && external.planSvg) {
     document.getElementById("plan-view").innerHTML = external.planSvg;
   }
@@ -1641,7 +2780,15 @@ var CadYamFashion = (function () {
   function setMode(mode) {
     document.body.dataset.mode = mode;
     modeButtons.forEach(function (b) { b.classList.toggle("on", b.dataset.mode === mode); });
+    // One Floors switch for both views: on the plan in 2D, where the 3D
+    // view is hidden; on the model otherwise.
+    placeFloorSwitch();
     window.dispatchEvent(new Event("resize"));
+  }
+  function placeFloorSwitch() {
+    var fs = document.getElementById("floor-switch");
+    var to = document.getElementById(document.body.dataset.mode === "2d" ? "plan-tools" : "model-tools");
+    if (fs && to && fs.parentNode !== to) to.appendChild(fs);
   }
   modeButtons.forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
   setMode(data.scene ? "split" : "2d");
@@ -1677,6 +2824,26 @@ var CadYamFashion = (function () {
     b.addEventListener("click", function () { run(b); });
     parent.appendChild(b);
     return b;
+  }
+  // The Floors switch, on the view itself rather than in a menu so a
+  // visitor sees at once that they can look inside: a pill of `names`
+  // (Outside first), the picked one lit. Picking button k calls
+  // `pick(k - 1)` (-1 for Outside); button `start` (Outside, 0, unless
+  // told) starts picked.
+  function floorSwitch(names, pick, start) {
+    var box = el("div", { id: "floor-switch", role: "group", "aria-label": "See inside one floor" });
+    var buttons = names.map(function (name, k) {
+      var b = el("button", { type: "button", "data-floor": String(k - 1) }, name);
+      b.addEventListener("click", function () { choose(k); });
+      box.appendChild(b);
+      return b;
+    });
+    function choose(k) {
+      buttons.forEach(function (b, j) { b.classList.toggle("on", j === k); });
+      pick(k - 1);
+    }
+    choose(start || 0);
+    return box;
   }
   // Each view's one Options button, opening a list of its settings.
   function optionsMenu(tools) {
@@ -1836,10 +3003,22 @@ var CadYamFashion = (function () {
       if (p.note) b.appendChild(el("div", null, p.note));
       b.addEventListener("click", function () { showPin(p.number); });
       li.appendChild(b);
+      if (isTourStop(p)) li.appendChild(walkHereButton(p));
       ul.appendChild(li);
     });
     box.appendChild(ul);
     return box;
+  }
+  // A pin with a spot, on a page with a model to walk, is also a tour stop.
+  function isTourStop(p) {
+    return !!(p.spot && data.scene && model && model.walkTo);
+  }
+  // Its Walk here button: stands the visitor at the pin, without also
+  // picking the pin as a click on its row does.
+  function walkHereButton(p) {
+    var go = el("button", { class: "walk-here", title: "Stand here and walk around" }, "Walk here");
+    go.addEventListener("click", function (ev) { ev.stopPropagation(); model.walkTo(p); });
+    return go;
   }
   // The pin's markers in both views, highlighted when it is the one picked.
   function markPins() {
@@ -1902,12 +3081,75 @@ var CadYamFashion = (function () {
     if (pins) inspector.appendChild(pins);
     inspector.hidden = !e && !pin && (!pins || pinsClosed);
     if (!e && !pin && pins) pinsClosed = true;
+    if (pinsTab) pinsTab.hidden = !inspector.hidden;
     var pickedLi = inspector.querySelector(".pins li.picked");
     if (pickedLi && pickedLi.scrollIntoView) pickedLi.scrollIntoView({ block: "nearest" });
   }
-  var pinsClosed = false;
+  // The pins' phone sheet and its state (`narrow`, `pinsClosed`,
+  // `pinsTab`) are in html_viewer_phone.js, joined next.
 
-  // (Viewer script, part 2 of 6: the 2D plan — follows html_viewer_controls.js.)
+  // (Viewer script, part 2 of 7: the page on a small screen — follows
+  // html_viewer_controls.js, inside the same function, so the inspector and
+  // its render are in reach.)
+  // On a phone the model gets the screen: the pins start tucked behind a
+  // "Pins · N" chip at the bottom, which opens them as a sheet (closed with
+  // × or a swipe down); a pin tapped on the model opens the sheet at it. A
+  // wide screen opens on the list as before.
+  var narrow = CadYamPins.startsCollapsed(window.innerWidth);
+  var pinsClosed = narrow;
+  var pinsTab = null;
+  if (narrow && data.pins.length) {
+    pinsTab = el("button", { class: "pins-chip", type: "button", "aria-label": "Show the pins" },
+      CadYamPins.chipLabel(data.pins.length));
+    pinsTab.addEventListener("click", function () { pinsClosed = false; inspect(null); });
+    inspector.parentNode.appendChild(pinsTab);
+  }
+  // A swipe down on the sheet, from its top or with its list scrolled to
+  // the top, closes it.
+  (function () {
+    var y0 = null;
+    inspector.addEventListener("touchstart", function (ev) {
+      var list = inspector.querySelector(".pins");
+      var atTop = inspector.scrollTop <= 0 && (!list || !list.contains(ev.target) || list.scrollTop <= 0);
+      y0 = atTop && ev.touches.length === 1 ? ev.touches[0].clientY : null;
+    }, { passive: true });
+    inspector.addEventListener("touchend", function (ev) {
+      if (y0 == null || !narrow) return;
+      var dy = ev.changedTouches[0].clientY - y0;
+      y0 = null;
+      if (CadYamPins.swipeCloses(dy)) inspect(null);
+    }, { passive: true });
+  })();
+  // A credit line pasted after the page's views (the gallery adds its
+  // paintings' credits so) is taken into the page: it sits above the zoom
+  // pill, wrapping rather than running under it, and on a phone folds into
+  // an "ⓘ Credits" chip that shows it on a tap. It is pasted after this
+  // script, so it is looked for once the page has been read.
+  function adoptCredits() {
+    var main = document.querySelector("main");
+    var notes = Array.prototype.filter.call(document.body.children, function (n) {
+      return n.tagName === "P" || (n.classList && n.classList.contains("credits"));
+    });
+    notes.forEach(function (n) {
+      var box = el("div", { class: "credits" });
+      var toggle = el("button", { class: "credits-toggle", type: "button", "aria-expanded": "false" }, "ⓘ Credits");
+      var text = el("p", { class: "credits-text" });
+      text.innerHTML = n.innerHTML;
+      toggle.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var open = box.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+      box.appendChild(toggle);
+      box.appendChild(text);
+      n.parentNode.removeChild(n);
+      main.appendChild(box);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", adoptCredits);
+  else adoptCredits();
+
+  // (Viewer script, part 3 of 7: the 2D plan — follows html_viewer_phone.js.)
   // ── 2D plan ─────────────────────────────────────────────────────────
   var planView = document.getElementById("plan-view");
   var svg = planView.querySelector("svg");
@@ -1930,7 +3172,18 @@ var CadYamFashion = (function () {
   // stay their canvas size at any zoom, as the canvas's do.
   var art = svg.querySelector(":scope > g.art");
   var artPx = art ? Number(art.getAttribute("data-px-per-mm")) : 0;
-  var labels = art ? art.querySelectorAll("g.label > text") : [];
+  var labels = art ? svg.querySelectorAll(":scope > g.art g.label > text") : [];
+  // A house of two or more floors has a painting per floor (data-floor),
+  // the ground floor's shown: the Floors switch shows the one it is on,
+  // Outside the ground floor's.
+  var floorArts = svg.querySelectorAll(":scope > g.art[data-floor]");
+  function showPlanFloor(i) {
+    var k = Math.max(0, Math.min(i, floorArts.length - 1));
+    floorArts.forEach(function (g, j) {
+      if (j === k) g.removeAttribute("display");
+      else g.setAttribute("display", "none");
+    });
+  }
   // Where the plan sits on screen, measured once and again only when the
   // page changes size: measuring on every pointer move forces the browser
   // to lay the page out again mid-drag.
@@ -2184,7 +3437,7 @@ var CadYamFashion = (function () {
   pinsChip(planOptions);
   if (planLayers) planOptions.appendChild(planLayers);
 
-  // (Viewer script, part 3 of 6: the 3D model's start, the Show switch, the
+  // (Viewer script, part 4 of 7: the 3D model's start, the Show switch, the
   // model's WebGL resources and make3d's scene, camera and rays — follows
   // html_viewer_plan.js. make3d opens here and runs on through
   // html_viewer_3d_view.js and html_viewer_3d_input.js; html_viewer_3d_options.js
@@ -2193,6 +3446,19 @@ var CadYamFashion = (function () {
   // Surface finishes: the GLSL in html_viewer_finish.glsl, which the page
   // writes into FINISH_GLSL ahead of this script.
   var FINISH = FINISH_GLSL;
+  // Jewellery's studio light: html_viewer_jewel.glsl, written into
+  // JEWEL_GLSL the same way.
+  var JEWEL = JEWEL_GLSL;
+  // Glass and the day's share of the sky, as the app's HD walk draws them:
+  // html_viewer_daylight.glsl, written into DAYLIGHT_GLSL the same way.
+  var DAYLIGHT = DAYLIGHT_GLSL;
+  // The pattern byte html_scene.rs gives glass (GLASS_CODE).
+  var GLASS_PAT = 29;
+  // A vertex shader's last line: the corner at `pos` while `keep` holds,
+  // else past the far plane, so the triangle is wholly clipped.
+  function clipUnless(keep, pos) {
+    return " gl_Position=(" + keep + ") ? " + pos + " : vec4(2.0,2.0,2.0,1.0); }";
+  }
   var model = make3d();
 
   // ── Show (renovations) ──────────────────────────────────────────────
@@ -2247,18 +3513,16 @@ var CadYamFashion = (function () {
     showView(data.phases.views.filter(function (v) { return v.name === data.phases.view; })[0] || data.phases.views[0]);
   }
 
-  function bytes(b64) {
-    var s = atob(b64), out = new Uint8Array(s.length);
-    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
-    return out;
-  }
+  // Base64 text as bytes; a loadout's rebuilt arrays pass through.
+  // (A declaration, so `make3d` above can call it as the page loads.)
+  function bytes(b64) { return CadYamLoadoutView.unpack64(b64); }
 
   // ── The model's WebGL resources ─────────────────────────────────────
   // A linked WebGL2 program from vertex and fragment GLSL bodies (see
   // gl3d_shared.js, shared with Data Stories' 3D views). Every program
   // reads its corners from location 0 and phases from 1.
   function glProgram(gl, vs, fs) {
-    return CadYamGl3d.program(gl, vs, fs, { aPos: 0, aPh: 1 });
+    return CadYamGl3d.program(gl, vs, fs, { aPos: 0, aPh: 1, aPat: 2 });
   }
 
   // The model's two programs: `prog` draws it lit, shadowed, tinted and
@@ -2267,16 +3531,40 @@ var CadYamFashion = (function () {
   function modelPrograms(gl) {
     var prog = glProgram(gl,
       "in vec3 aPos; in vec3 aNrm; in vec3 aCol; in float aId; in float aPat; in float aPh; in float aPrint;\n" +
-      "uniform mat4 uMvp; uniform mat4 uLight; uniform vec3 uSun; uniform float uTexel;\n" +
+      "in float aSky; in vec3 aLamp; in vec4 aGlow; in vec2 aMap; in vec2 aPaint;\n" +
+      "uniform mat4 uMvp; uniform mat4 uLight; uniform vec3 uSun; uniform float uTexel; uniform int uGlass;\n" +
       "out vec3 vNrm; out vec3 vCol; out float vId; out vec3 vWorld; out vec4 vShadow; flat out int vPat; flat out int vPh;\n" +
-      "flat out int vPrint;\n" +
-      "void main(){ vNrm=aNrm; vCol=aCol; vId=aId; vWorld=aPos; vPat=int(aPat+0.5); vPh=int(aPh+0.5); vPrint=int(aPrint+0.5);\n" +
+      "flat out int vPrint; flat out int vWhole; flat out int vOnFloor; out float vSky; out vec3 vLamp; out vec4 vGlow; out vec2 vMap; out vec2 vPaint;\n" +
+      // A phase's 4s bit is a plant's: kept whole by the cutaway, which
+      // cuts buildings. Its 8s say which floor it is on, one up (none: 0).
+      "void main(){ vNrm=aNrm; vCol=aCol; vId=aId; vWorld=aPos; vPat=int(aPat+0.5); int p=int(aPh+0.5); vPh=p-4*(p/4); vWhole=(p/4)-2*(p/8); vOnFloor=p/8-1; vPrint=int(aPrint+0.5);\n" +
+      " vSky=aSky; vLamp=aLamp; vGlow=aGlow; vMap=aMap; vPaint=aPaint;\n" +
       // Looked up a texel or two off the face toward the sun, so a face doesn't shadow itself.
       " vec3 toward=aNrm*(dot(aNrm,uSun)<0.0 ? -1.0 : 1.0);\n" +
       " vShadow=uLight*vec4(aPos+toward*uTexel*1.5,1.0);\n" +
-      " gl_Position=uMvp*vec4(aPos,1.0); }",
-      "in vec3 vNrm; in vec3 vCol; in float vId; in vec3 vWorld; in vec4 vShadow; flat in int vPat; flat in int vPh;\n" +
-      "uniform vec3 uSun; uniform float uCut; uniform float uSel; uniform int uPick; uniform float uFill;\n" +
+      // Glass (pattern 20) is drawn on its own, see-through, once the rest
+      // is down (uGlass 1); every other pass leaves it out.
+      clipUnless("(vPat==" + GLASS_PAT + ")==(uGlass==1)", "uMvp*vec4(aPos,1.0)"),
+      "in vec3 vNrm; in vec3 vCol; in float vId; in vec3 vWorld; in vec4 vShadow; flat in int vPat; flat in int vPh; flat in int vWhole; flat in int vOnFloor;\n" +
+      // uTopFloor: the floor tab shown; every part of a floor above it is hidden whole.
+      "uniform int uTopFloor;\n" +
+      "uniform vec3 uSun; uniform float uCut; uniform float uSel; uniform int uPick; uniform float uFill; uniform vec4 uSec;\n" +
+      // Baked interior light (html_scene.rs): how much sky each point sees,
+      // its lamplight and a lit shade's or window's glow (w 1 for a
+      // window), mixed by the time of day; the sky's and sun's colour then,
+      // and the moon's cool fill at night.
+      "in float vSky; in vec3 vLamp; in vec4 vGlow; uniform int uLit; uniform vec3 uMood;\n" +
+      "uniform vec3 uSkyTint; uniform vec3 uSunTint; uniform vec3 uMoon; uniform float uLampKnee; uniform vec3 uSkyCol;\n" +
+      // A big face's baked light comes from the light map instead, a
+      // picture laid over it (lighting/atlas.rs): lamplight in its top
+      // half, the sky seen in its bottom half; vMap.x < 0 off the map.
+      "in vec2 vMap; uniform sampler2D uLightMap; uniform int uMapOn; uniform float uLampScale;\n" +
+      // The lamps' light as the time of day shows it, as Lighting::lamp_seen
+      // (view/lighting.rs): faint lamplight reads near white once the eye
+      // has adjusted to it (uLampKnee > 0, dusk); strong lamplight keeps
+      // its warmth.
+      "vec3 lampSeen(vec3 lp){ if (uLampKnee<=0.0) return lp;\n" +
+      " float lu=dot(lp,vec3(0.2126,0.7152,0.0722)); return mix(vec3(lu),lp,lu/(lu+uLampKnee)); }\n" +
       // How open each pixel is to the sky, from the occlusion pass
       // (CadYamGl3d.ao), and the canvas size to look it up by.
       "uniform sampler2D uAo; uniform int uAoOn; uniform vec2 uView;\n" +
@@ -2288,81 +3576,65 @@ var CadYamFashion = (function () {
       // A printed face's colour from its print's baked picture, laid as
       // the app lays a print: up an upright face, along x on a level one,
       // turned and repeated in real millimetres (along, across, cos, sin).
+      // A picture (a painting) is a layer of its own array at its own
+      // resolution, uPrintPic its layer there (-1 for a repeating print);
+      // both are sampled, so neither lookup sits in a branch.
       "flat in int vPrint; uniform highp sampler2DArray uPrints; uniform vec4 uPrintAt[16];\n" +
+      "uniform highp sampler2DArray uPictures; uniform float uPrintPic[16];\n" +
       "vec3 print_colour(vec3 w, vec3 n, vec3 c){ if (vPrint==0) return c;\n" +
       " vec4 q=uPrintAt[vPrint-1]; vec3 a=abs(n);\n" +
       " vec2 p=a.z>=max(a.x,a.y) ? w.xy : (a.x>=a.y ? w.zy : w.zx);\n" +
       " vec2 u=vec2(p.x*q.z-p.y*q.w, p.x*q.w+p.y*q.z);\n" +
-      " return texture(uPrints, vec3(u.x/q.x, -u.y/q.y, float(vPrint-1))).rgb; }\n" +
+      " vec2 t=vec2(u.x/q.x, -u.y/q.y); float l=uPrintPic[vPrint-1];\n" +
+      " vec3 pat=texture(uPrints, vec3(t, float(vPrint-1))).rgb;\n" +
+      " vec3 pic=texture(uPictures, vec3(t, max(l, 0.0))).rgb;\n" +
+      " return l<0.0 ? pat : pic; }\n" +
+      // A Forms solid painted from photos or a paint scheme wears its
+      // texture, laid on as the app lays it (photo_atlas.rs; v up, the
+      // picture's top row first); vPaint.x < 0 off it.
+      "in vec2 vPaint; uniform sampler2D uPaint; uniform int uPaintOn;\n" +
+      "vec3 own_colour(){ if (uPaintOn==1 && vPaint.x>=0.0) return texture(uPaint, vec2(vPaint.x, 1.0-vPaint.y)).rgb;\n" +
+      " return vCol; }\n" +
       "out vec4 o;\n" + FINISH + CadYamGl3d.LIGHT_GLSL +
-      "float sunlit(vec3 n){ if (uShadows==0) return 1.0; return sunlit_at(uShadowMap, vShadow, n, uSun); }\n" +
-      // A jeweller's studio, as a polished metal or a cut stone reflects
-      // it: a white sweep with three soft boxes, and a few black cards and
-      // a dark horizon that draw the crisp dark lines polished metal needs
-      // to read as metal. A facet flashes bright or dark as it turns.
-      "uniform vec3 uEye;\n" +
-      "vec3 studio(vec3 r){ float up=r.z; float az=atan(r.y,r.x);\n" +
-      " vec3 c=mix(vec3(0.62,0.62,0.64),vec3(1.05,1.05,1.07),smoothstep(-0.6,0.6,up));\n" +
-      " c+=vec3(2.4)*smoothstep(0.90,0.98,dot(r,normalize(vec3(0.55,-0.6,0.62))));\n" +
-      " c+=vec3(1.9)*smoothstep(0.88,0.97,dot(r,normalize(vec3(-0.75,-0.25,0.45))));\n" +
-      " c+=vec3(1.5)*smoothstep(0.86,0.96,dot(r,normalize(vec3(0.1,0.85,0.55))));\n" +
-      " float card=smoothstep(0.16,0.04,abs(sin(az*1.5+0.7)))*smoothstep(-0.35,0.0,up)*smoothstep(0.65,0.35,up);\n" +
-      " c*=1.0-0.65*card;\n" +
-      " c*=1.0-0.85*exp(-pow((up+0.08)*11.0,2.0));\n" +
-      " return c; }\n" +
-      "vec3 tonemap(vec3 c){ return vec3(1.0)-exp(-c*1.6); }\n" +
-      "vec3 jewel(int pat, vec3 base, vec3 n, vec3 v, float lit){\n" +
-      " float nv=clamp(dot(n,v),0.0,1.0); vec3 r=reflect(-v,n);\n" +
-      " if (pat==40) {\n" +
-      // A stone: its facets mirror the studio (more at grazing angles),
-      // and light bounced inside through the pavilion comes back out of
-      // each facet as one bright or dark flat — with a little fire.
-      "  float fr=0.17+0.83*pow(1.0-nv,5.0);\n" +
-      "  vec3 t=refract(-v,n,1.0/2.42); if (dot(t,t)<1e-4) t=r;\n" +
-      // Each facet sends its light back out along its own two paths
-      // through the pavilion (from the facet's orientation, so it stays
-      // put as the stone turns and flashes as the view does).
-      // Keyed on the facet's plane (its normal and its distance along it),
-      // which is the same all across one facet and differs stone to stone.
-      "  vec3 nq=floor(n*48.0+0.5)/48.0; float po=floor(dot(n,vWorld)*6.0+0.5);\n" +
-      "  vec3 h3=fract(sin(vec3(dot(nq,vec3(12.99,78.23,37.72))+po*1.7,dot(nq,vec3(39.35,11.13,83.11))+po*2.3,dot(nq,vec3(73.16,52.27,9.41))+po*3.1))*43758.55)-0.5;\n" +
-      "  vec3 b1=normalize(reflect(t,normalize(n+1.1*h3)));\n" +
-      "  vec3 b2=normalize(reflect(t,normalize(n-0.9*h3.zxy)));\n" +
-      "  vec3 inner=0.5*(studio(b1)+studio(b2)); inner=pow(inner*0.6,vec3(1.8))*2.2+0.12;\n" +
-      // A cut stone is a mosaic: some facets send back the bright studio,
-      // others the dark of the camera and the setting.
-      "  float lightFacet=max(step(0.4,fract(h3.x*7.13+h3.y*3.7+0.5)),smoothstep(0.62,0.9,nv));\n" +
-      "  inner*=mix(0.2,1.45,lightFacet);\n" +
-      "  float h=fract(dot(nq,vec3(12.9898,78.233,37.719))*43.7+dot(v,n)*2.3);\n" +
-      "  vec3 fire=0.5+0.5*cos(6.2832*(h+vec3(0.0,0.33,0.67)));\n" +
-      "  float tableish=smoothstep(0.8,0.95,nv);\n" +
-      // A coloured stone (ruby, sapphire) holds its colour deeply: light
-      // that travels through it is tinted twice over. A diamond stays white.
-      "  float white=smoothstep(0.75,0.9,min(base.r,min(base.g,base.b)));\n" +
-      "  vec3 body=mix(pow(base,vec3(1.7))*1.25,base,white);\n" +
-      "  vec3 c=inner*mix(body,body*fire*1.6,(0.07+0.1*lightFacet)*(1.0-tableish))*1.1+studio(r)*fr*0.9;\n" +
-      "  return tonemap(c); }\n" +
-      // A metal: the studio in its own colour, the edge whitening toward
-      // grazing (Schlick), softened by its roughness, with the sun's glint.
-      " float rough=float(pat-30)/9.0;\n" +
-      " vec3 F=base+(vec3(1.0)-base)*pow(1.0-nv,5.0);\n" +
-      " vec3 env=mix(studio(r),studio(normalize(r+n)),rough*0.85);\n" +
-      " vec3 c=env*F*(0.7+0.3*lit);\n" +
-      " c+=F*pow(max(dot(r,uSun),0.0),mix(600.0,24.0,rough))*2.5*lit;\n" +
-      " return tonemap(c); }\n" +
-      "void main(){ if (vWorld.z > uCut || uShow[vPh] < 0.5) discard;\n" +
+      // How many shadow texels one pixel spans here, found at the top of
+      // main (derivatives need uniform control flow) like the finishes' gFw.
+      "float gShadowPx=0.0;\n" +
+      "float sunlit(vec3 n){ if (uShadows==0) return 1.0; return sunlit_wide(uShadowMap, vShadow, n, uSun, gShadowPx); }\n" +
+      // Where the camera is, for jewellery's reflections and cloth's sheen;
+      // then jewellery's studio light (html_viewer_jewel.glsl), and glass
+      // and the day's share of the sky (html_viewer_daylight.glsl).
+      "uniform vec3 uEye;\n" + JEWEL + DAYLIGHT +
+      // A cue's highlight (html_cues.js): the picked objects (uHi, ids + 1)
+      // lifted a little, the rest greyed toward the sky, faded in by uDim.
+      "uniform vec4 uHi; uniform float uDim;\n" +
+      "vec3 highlit(vec3 c){ if (uDim<=0.0) return c;\n" +
+      " if (any(lessThan(abs(vec4(vId)-uHi),vec4(0.5)))) return mix(c,c*1.12+vec3(0.07,0.05,0.0),uDim);\n" +
+      " return mix(c,mix(vec3(dot(c,vec3(0.3,0.59,0.11))),uSkyCol,0.35),uDim*0.6); }\n" +
+      "void main(){ gFw=fwidth(vWorld); vec2 sfw=fwidth(vShadow.xy)*0.5; gShadowPx=max(sfw.x,sfw.y)*float(textureSize(uShadowMap,0).x);\n" +
+      " if (vOnFloor > uTopFloor || (vWorld.z > uCut && vWhole==0) || uShow[vPh] < 0.5 || dot(vWorld,uSec.xyz) > uSec.w) discard;\n" +
       " if (uPick==1) { float i=vId; o=vec4(mod(i,256.0),mod(floor(i/256.0),256.0),floor(i/65536.0),255.0)/255.0; return; }\n" +
       " vec3 n=normalize(gl_FrontFacing ? vNrm : -vNrm);\n" +
       " float lit=uSun.z>0.0 && dot(n,uSun)>0.0 ? sunlit(n) : 0.0;\n" +
-      " vec3 base=mix(print_colour(vWorld,vNrm,vCol),uTint[vPh],uTintOn[vPh]*uTintK);\n" +
+      " vec3 base=mix(print_colour(vWorld,vNrm,own_colour()),uTint[vPh],uTintOn[vPh]*uTintK);\n" +
       " float open=openness();\n" +
       " if (vPat>=30 && vPat<=40) { vec3 j=jewel(vPat,base,n,normalize(uEye-vWorld),lit)*mix(0.55,1.0,open);\n" +
       "  if (uSel>0.0 && abs(vId-uSel)<0.5) j=mix(j,vec3(1.0,0.48,0.0),0.55);\n" +
-      "  o=vec4(j,1.0); return; }\n" +
-      " vec3 c=shade(base,n,uSun,lit);\n" +
+      "  o=vec4(highlit(j),1.0); return; }\n" +
+      // Glass, as the app's HD view draws it (html_viewer_daylight.glsl).
+      " if (vPat==" + GLASS_PAT + ") { o=glass(base,n,normalize(uEye-vWorld),lit,open); return; }\n" +
+      " vec3 c=shade(base,n,uSun,lit); float skyK=1.0; float dayK=day_share(uMood);\n" +
+      // Lit rooms: the sky's share as much as each point sees of it, the
+      // sun as the time of day lets it, each in its colour then, the lamps'
+      // own light, and at night the moon's faint fill on what sees the sky.
+      " float bSky=vSky; vec3 bLamp=vLamp;\n" +
+      " if (uMapOn==1 && vMap.x>=0.0) { bLamp=texture(uLightMap, vec2(vMap.x, vMap.y*0.5)).rgb*(255.0/uLampScale);\n" +
+      "  bSky=texture(uLightMap, vec2(vMap.x, 0.5+vMap.y*0.5)).r; }\n" +
+      " if (uLit==1) { skyK=max(bSky,uFill*dayK)*uMood.x; float d=max(dot(n,uSun),0.0); float up=0.5+0.5*n.z;\n" +
+      "  c=base*((0.38+0.22*up)*skyK*uSkyTint+0.55*d*(uSun.z>0.0 ? lit : 0.0)*uMood.y*uSunTint)+base*lampSeen(bLamp*uMood.z)\n" +
+      "   +base*uMoon*bSky*(0.6+0.4*up); }\n" +
       // The sky's fill reaches less into folds, creases and corners
       // (most of the darkening), and a little less sun gets in there too.
-      " c-=base*(0.38+0.22*(0.5+0.5*n.z))*(1.0-open)*0.85;\n" +
+      " c-=base*(0.38+0.22*(0.5+0.5*n.z))*(1.0-open)*0.85*skyK;\n" +
       " c*=mix(0.82,1.0,open);\n" +
       // Cloth glows softly toward its silhouette in its own colour, as
       // fibres catch light edge-on (the app's FABRIC sheen), and its
@@ -2372,15 +3644,26 @@ var CadYamFashion = (function () {
       // Indoors (walking under a roof or ceiling) the sun and sky reach
       // only through openings; light bounced round the room fills it,
       // most on the ceiling, which only bounced light reaches.
-      " c+=base*uFill*(0.34-0.12*(0.5+0.5*n.z));\n" +
+      // (Baked light holds that bounce, so a lit room takes it only by day.)
+      " c+=base*uFill*(uLit==0 ? 1.0 : dayK)*(0.34-0.12*(0.5+0.5*n.z));\n" +
       " c*=pattern_light(vPat,vWorld,vNrm)*contact_light(vWorld,vNrm);\n" +
+      // A lit lamp's shade glows: faint by day, full at night. A lit
+      // room's window glows as the sky darkens past its lamps: not by day.
+      " if (uLit==1 && max(vGlow.r,max(vGlow.g,vGlow.b))>0.0) {\n" +
+      "  if (vGlow.a>0.5) c+=vGlow.rgb*clamp(uMood.z-uMood.x,0.0,1.0);\n" +
+      "  else c=mix(c,vGlow.rgb,clamp(uMood.z,0.0,1.0)*0.85); }\n" +
       " if (uSel>0.0 && abs(vId-uSel)<0.5) c=mix(c,vec3(1.0,0.48,0.0),0.55);\n" +
-      " o=vec4(c,1.0); }");
+      " o=vec4(highlit(c),1.0); }");
     var depthProg = glProgram(gl,
-      "in vec3 aPos; in float aPh; uniform mat4 uLight; out float vZ; flat out int vPh;\n" +
-      "void main(){ vZ=aPos.z; vPh=int(aPh+0.5); gl_Position=uLight*vec4(aPos,1.0); }",
-      "in float vZ; flat in int vPh; uniform float uCut; uniform vec3 uShow; out vec4 o;\n" +
-      "void main(){ if (vZ > uCut || uShow[vPh] < 0.5) discard; o=vec4(1.0); }");
+      // A phase of 4 or more is a plant's, kept whole by the cutaway.
+      // Glass (pattern 20) casts no shadow and hides nothing from the sky,
+      // as in the app's HD view: the sun reaches the floor through a window.
+      // A floor above the one shown casts no shadow either.
+      "in vec3 aPos; in float aPh; in float aPat; uniform mat4 uLight; out float vZ; flat out int vPh; flat out int vOnFloor;\n" +
+      "void main(){ int p=int(aPh+0.5); vZ=(p/4)-2*(p/8)==1 ? -1e9 : aPos.z; vPh=p-4*(p/4); vOnFloor=p/8-1;\n" +
+      clipUnless("int(aPat+0.5)!=" + GLASS_PAT, "uLight*vec4(aPos,1.0)"),
+      "in float vZ; flat in int vPh; flat in int vOnFloor; uniform float uCut; uniform vec3 uShow; uniform int uTopFloor; out vec4 o;\n" +
+      "void main(){ if (vOnFloor > uTopFloor || vZ > uCut || uShow[vPh] < 0.5) discard; o=vec4(1.0); }");
     return { prog: prog, depthProg: depthProg };
   }
 
@@ -2398,26 +3681,8 @@ var CadYamFashion = (function () {
     return b;
   }
 
-  // Prints: each baked picture a layer of one repeating texture array on
-  // unit 2 (one blank layer when there are none, so the sampler is whole),
-  // with each one's period and turn in uPrintAt.
-  function uploadPrints(gl, tiles, U) {
-    var tpx = tiles.length ? tiles[0].px : 1;
-    gl.activeTexture(gl.TEXTURE2);
-    gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture());
-    gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, tpx, tpx, Math.max(tiles.length, 1), 0, gl.RGBA,
-      gl.UNSIGNED_BYTE, null);
-    var printAt = new Float32Array(64);
-    tiles.forEach(function (tile, i) {
-      gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, tpx, tpx, 1, gl.RGBA, gl.UNSIGNED_BYTE, bytes(tile.rgba));
-      printAt.set([tile.along, tile.across, tile.cos, tile.sin], i * 4);
-    });
-    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.uniform1i(U.uPrints, 2);
-    gl.uniform4fv(U.uPrintAt, printAt);
-  }
+  // Prints and pictures on the model (see html_print_upload.js).
+  function uploadPrints(gl, tiles, U, done) { CadYamPrintUpload.upload(gl, tiles, U, done); }
 
   // The shadow map's framebuffer: a `px` square depth texture on unit 1
   // (see gl3d_shared.js).
@@ -2431,6 +3696,7 @@ var CadYamFashion = (function () {
     var empty = section.querySelector(".empty");
     var gl = data.scene && canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
     if (!gl) {
+      loadingDone();
       canvas.hidden = true;
       empty.hidden = false;
       if (data.scene) empty.textContent = "This browser can't show 3D (WebGL2 is off).";
@@ -2438,14 +3704,87 @@ var CadYamFashion = (function () {
     }
     // The scene drawn: the page's own, or a Fashion size the Size switch
     // picked; a dress form's body and stand left out while it is hidden.
-    var pos, col, own, pat, tph, prn, n, mesh;
+    // `glass`: the stretches of glass triangles, drawn in a pass of their own.
+    var pos, col, own, pat, tph, prn, cc, n, mesh, baked, glass, paintUv;
     var shownScene = data.scene, formShown = true;
     function unpack(sc) {
       var t = CadYamFashion.triangles(sc, bytes, formShown);
-      pos = t.pos; col = t.col; own = t.own; pat = t.pat; tph = t.tph; prn = t.prn;
+      pos = t.pos; col = t.col; own = t.own; pat = t.pat; tph = t.tph; prn = t.prn; cc = t.cc;
       n = pos.length / 3;
-      mesh = V.corners(pos, col, own, pat, tph, prn);
+      glass = V.runsOf(pat, GLASS_PAT);
+      // Trees and plants stand whole through the cutaway (see the shaders).
+      mesh = V.keepWhole(V.corners(pos, col, own, pat, tph, prn, cc), function (id) {
+        var whose = entities[String(id)];
+        return !!whose && whose.kindId === "plant";
+      });
+      CadYamFloorPhase.onFloors(mesh, sc && sc.floorOf);
+      baked = unpackLight(sc && sc.light, n);
+      // Where each painted corner lies on the paint (packed as the light
+      // map's places are); -1 off it.
+      paintUv = CadYamLightMap.uvs(sc && sc.paint ? bytes(sc.paint.uv) : null, n);
     }
+    // The floors a building inside the drawing has: the storeys the
+    // export wrote, else found from the model. Two or more make a Floors
+    // switch.
+    function floorLevels() {
+      var told = shownScene && shownScene.floors;
+      return told && told.length ? told : V.floorLevels(own, pos, data.entities || {});
+    }
+    // Each corner's baked sky, lamplight and glow, as the shader reads
+    // them; `on` false (open sky, no lamps) when the scene has none.
+    function unpackLight(L, n) {
+      var sky = new Float32Array(n), lamp = new Float32Array(n * 3), glow = new Float32Array(n * 4);
+      var s = L ? bytes(L.sky) : null;
+      if (!s || s.length !== n) {
+        sky.fill(1);
+        return { on: false, sky: sky, lamp: lamp, glow: glow, map: CadYamLightMap.uvs(null, n) };
+      }
+      var l = bytes(L.lamp), g = bytes(L.glow);
+      for (var v = 0; v < n; v++) {
+        sky[v] = s[v] / 255;
+        for (var c = 0; c < 3; c++) lamp[v * 3 + c] = l[v * 3 + c] / 64;
+      }
+      // Only the glowing triangles are listed: index (u32), RGB, and 1 for
+      // a lit window's pane (else 0).
+      for (var at = 0; at + 8 <= g.length; at += 8) {
+        var t = g[at] | (g[at + 1] << 8) | (g[at + 2] << 16) | (g[at + 3] << 24);
+        for (var k = 0; k < 3; k++) {
+          for (var c2 = 0; c2 < 3; c2++) glow[(t * 3 + k) * 4 + c2] = g[at + 4 + c2] / 160;
+          glow[(t * 3 + k) * 4 + 3] = g[at + 7] ? 1 : 0;
+        }
+      }
+      var map = CadYamLightMap.uvs(L.map ? bytes(L.map.uv) : null, n);
+      return { on: true, sky: sky, lamp: lamp, glow: glow, map: map };
+    }
+    // The light map's picture on unit 3 once it has decoded (until then,
+    // and with none, big faces keep their corners' light).
+    var lightMap = { ready: false, png: null };
+    function uploadLightMap(L) {
+      var M = L && L.map;
+      gl.useProgram(prog);
+      gl.uniform1i(U.uLightMap, 3);
+      if (!M || M.png === lightMap.png) return;
+      lightMap = { ready: false, png: M.png };
+      var mine = lightMap;
+      CadYamLightMap.upload(gl, M, 3, function () { return lightMap === mine; }, function () {
+        gl.useProgram(prog);
+        gl.uniform1f(U.uLampScale, M.lampScale || 200);
+        mine.ready = true;
+        redraw();
+      });
+    }
+    // A Forms model's photo or scheme paint on unit 4 once it has decoded
+    // (until then, and with none, its triangles keep their colours).
+    var uploadPaint = CadYamLightMap.paintUploader(gl, 4, function (on) {
+      gl.useProgram(prog);
+      gl.uniform1i(U.uPaint, 4);
+      gl.uniform1i(U.uPaintOn, on ? 1 : 0);
+      if (on) redraw();
+    });
+    // The time of day the rooms are lit at, as the app's `lighting` sets
+    // it: how much sky, sun and lamplight (crates/cad-core/src/view/lighting.rs).
+    var MOODS = { day: [1.0, 1.0, 0.3], dusk: [0.3, 0.25, 0.85], night: [0.04, 0.0, 1.0] };
+    var mood = (data.scene && data.scene.light && data.scene.light.lighting) || "day";
     unpack(shownScene);
     var box = V.bounds(pos), lo = box.lo, hi = box.hi;
     var progs = modelPrograms(gl), prog = progs.prog, depthProg = progs.depthProg;
@@ -2454,7 +3793,9 @@ var CadYamFashion = (function () {
     function upload() {
       buffers.forEach(function (b) { gl.deleteBuffer(b); });
       buffers = [["aPos", pos, 3], ["aNrm", mesh.nrm, 3], ["aCol", mesh.rgb, 3], ["aId", mesh.ids, 1],
-        ["aPat", mesh.pats, 1], ["aPh", mesh.phs, 1], ["aPrint", mesh.prs, 1]].map(function (a) {
+        ["aPat", mesh.pats, 1], ["aPh", mesh.phs, 1], ["aPrint", mesh.prs, 1],
+        ["aSky", baked.sky, 1], ["aLamp", baked.lamp, 3], ["aGlow", baked.glow, 4], ["aMap", baked.map, 2],
+        ["aPaint", paintUv, 2]].map(function (a) {
         return glAttr(gl, prog, a[0], a[1], a[2]);
       });
     }
@@ -2466,8 +3807,10 @@ var CadYamFashion = (function () {
       unpack(sc);
       gl.useProgram(prog);
       upload();
-      uploadPrints(gl, (sc && sc.printTiles) || data.scene.printTiles || [], U);
-      rayGrid = null;
+      uploadPrints(gl, (sc && sc.printTiles) || data.scene.printTiles || [], U, function () { redraw(); });
+      uploadLightMap(sc && sc.light);
+      uploadPaint(sc && sc.paint);
+      buildRays();
       shadowKey = null;
       redraw();
     }
@@ -2475,10 +3818,11 @@ var CadYamFashion = (function () {
     // posed character): normals worked out again, shadows recast.
     function setPositions(p) {
       pos = p;
-      mesh = V.corners(pos, col, own, pat, tph, prn);
+      mesh = V.corners(pos, col, own, pat, tph, prn, cc);
       gl.useProgram(prog);
       upload();
-      rayGrid = null;
+      // A pose a frame: the grid is built again only when a ray needs it.
+      dropRays();
       shadowKey = null;
       redraw();
     }
@@ -2517,18 +3861,41 @@ var CadYamFashion = (function () {
         formBox.addEventListener("change", function () { onFormShown(formBox.checked); });
       }
     }
+    // A Forms model's Loadout switch: each saved loadout's scene (the
+    // page's own for the one it opens on), flipped live with the same
+    // camera; nothing when there is one loadout or none.
+    function loadoutTools(L) {
+      var list = (L && L.loadouts) || [];
+      if (list.length < 2) return;
+      var sel = el("select", {
+        id: "loadout", "aria-label": "Loadout",
+        title: "See the model in another loadout"
+      });
+      list.forEach(function (l) { sel.appendChild(el("option", { value: l.name }, l.name)); });
+      sel.value = L.shown;
+      sel.addEventListener("change", function () {
+        reload(CadYamLoadoutView.loadoutScene(list, sel.value, data.scene));
+        sel.blur();
+      });
+      document.getElementById("model-tools").appendChild(sel);
+    }
     var U = {};
-    ["uMvp", "uSun", "uCut", "uSel", "uPick", "uLight", "uTexel", "uShadows", "uShadowMap", "uFloor", "uHasFloor",
-      "uShow", "uTintOn", "uTint", "uTintK", "uPrints", "uPrintAt", "uFill", "uEye", "uAo", "uAoOn", "uView"].forEach(function (u) {
+    ["uMvp", "uSun", "uCut", "uTopFloor", "uSel", "uPick", "uLight", "uTexel", "uShadows", "uShadowMap", "uFloor", "uHasFloor",
+      "uShow", "uTintOn", "uTint", "uTintK", "uPrints", "uPrintAt", "uPictures", "uPrintPic", "uFill", "uEye", "uAo", "uAoOn", "uView",
+      "uLit", "uMood", "uSkyTint", "uSunTint", "uMoon", "uLampKnee", "uLightMap", "uMapOn", "uLampScale", "uGlass", "uSkyCol", "uHi", "uDim", "uSec",
+      "uPaint", "uPaintOn"].forEach(function (u) {
       U[u] = gl.getUniformLocation(prog, u);
     });
     var D = {
       uLight: gl.getUniformLocation(depthProg, "uLight"),
       uCut: gl.getUniformLocation(depthProg, "uCut"),
+      uTopFloor: gl.getUniformLocation(depthProg, "uTopFloor"),
       uShow: gl.getUniformLocation(depthProg, "uShow")
     };
     gl.uniform1i(U.uShadowMap, 1);
-    uploadPrints(gl, data.scene.printTiles || [], U);
+    uploadPrints(gl, data.scene.printTiles || [], U, function () { redraw(); });
+    uploadLightMap(data.scene.light);
+    uploadPaint(data.scene.paint);
     gl.uniform1f(U.uFloor, data.scene.floor == null ? 0 : data.scene.floor);
     gl.uniform1i(U.uHasFloor, data.scene.floor == null ? 0 : 1);
     gl.enable(gl.DEPTH_TEST);
@@ -2554,8 +3921,23 @@ var CadYamFashion = (function () {
     var SPEEDS = [["Walk", 1], ["Run", 4], ["Fly", 12]];
     var pace = site ? 4 : 1;
     var cam = V.home(size, centre, box);
+    // How the page opens (html_opening.js), set before anything draws. Not
+    // `opening`: the Floors switch's flag (html_viewer_3d_options.js) shares this scope.
+    var opened = CadYamOpening.setUp(data, canvas), pageOpening = opened.opening, studio = opened.studio;
+    var studioShadow = studio ? CadYamStudioShadow.contactShadow(gl, lo, hi) : null;
     var walk = { on: false, at: [0, 0, 0], yaw: Math.PI / 2, pitch: 0, floor: floor, velocity: [0, 0], spin: 0, lift: 0, rise: 0, flying: false };
     var cut = V.cutHeight(false, floor, hi[2]), sel = 0, shadows = true;
+    // The floor tab shown (its index), every floor above it hidden whole;
+    // ALL_FLOORS from outside.
+    var ALL_FLOORS = 999, topFloor = ALL_FLOORS;
+    // A cue track's highlight (ids + 1, -100 unused) and how far it has
+    // faded in; the time of day it is blending from and how far; and the
+    // quality step a slow device has been stepped down to (1 no shadows,
+    // 2 no occlusion, 3 fewer pixels).
+    var hiIds = new Float32Array([-100, -100, -100, -100]), hiDim = 0;
+    // A cue's cutaway plane: what's past dot(p, xyz) > w is taken away.
+    var secPlane = new Float32Array([0, 0, 0, 1]);
+    var moodFrom = null, moodK = 1, quality = 0;
     // Where and when the sun stands: the site, and the day of the year and
     // clock hour the Sun date and time pick, as the app's view options do.
     var S = data.scene.sunConfig || { lat: 40, lon: 0, onMap: false, bearing: 0, day: 265, hour: 15 };
@@ -2563,29 +3945,33 @@ var CadYamFashion = (function () {
     // The drawing's own sun until the date or time moves it.
     var sunMoved = !data.scene.sun;
     function sunDir() {
-      if (!sunMoved) return V.norm(data.scene.sun);
+      if (!sunMoved) return moodSun(V.norm(data.scene.sun));
       return V.norm(CadYamSun.inPlan(S, sunDay, sunHour));
     }
     // The sun's camera: square on to the sun, framing the whole model.
     var radius = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2 || 1;
     function drawShadows(sun, light) {
       // A phase the Show switch hides casts no shadow.
-      var key = sun.join() + "|" + cut + "|" + phaseShow.join();
+      var key = sun.join() + "|" + cut + "|" + topFloor + "|" + phaseShow.join();
+      // The sun stands still while the camera moves, so a walk or an orbit
+      // draws this once, not once a frame.
       if (key === shadowKey) return;
       shadowKey = key;
+      var bound = gl.getParameter(gl.FRAMEBUFFER_BINDING);
       gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFb);
       gl.viewport(0, 0, SHADOW, SHADOW);
       gl.clear(gl.DEPTH_BUFFER_BIT);
       gl.useProgram(depthProg);
       gl.uniformMatrix4fv(D.uLight, false, light);
       gl.uniform1f(D.uCut, cut);
+      gl.uniform1i(D.uTopFloor, topFloor);
       gl.uniform3fv(D.uShow, phaseShow);
       gl.enable(gl.POLYGON_OFFSET_FILL);
       gl.polygonOffset(2, 4);
       gl.drawArrays(gl.TRIANGLES, 0, n);
       gl.disable(gl.POLYGON_OFFSET_FILL);
       gl.useProgram(prog);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bound);
     }
 
     // Walking sees W.fov side to side; the dollhouse 45° across the narrower side.
@@ -2595,13 +3981,18 @@ var CadYamFashion = (function () {
     var hull = null;
     // Every corner of the model (not its box, so a sloping site fills the
     // view) within 85% of it (see html_model_view.js).
+    // Until the visitor moves it, the view opens on the subject the export
+    // chose (opening.focus: a site's buildings with some yard round them);
+    // 100% on the zoom pill stays the whole model's framing.
     function frame(w, h) {
       if (!hull) hull = CadYamWalk.outline(pos, 8000);
       var f = V.frame(hull, orbitDir(), lens(w, h), centre, size);
+      homeDist = f.dist;
+      var focus = !cam.moved && CadYamOpening.focus(pageOpening);
+      if (focus) f = V.frame(focus.corners, orbitDir(), lens(w, h), focus.centre, focus.size);
       cam.target = f.target;
       cam.dist = f.dist;
       cam.framed = true;
-      homeDist = cam.dist;
     }
     // How far the framed view stands off: the zoom pill's 100%.
     var homeDist = 0;
@@ -2644,18 +4035,46 @@ var CadYamFashion = (function () {
     // the model below the cutaway (Infinity if it never does).
     // Only the triangles in the cells the ray crosses are tried (see
     // html_walk.js); `far` stops the search past that distance.
-    var rayGrid = null;
+    // The grid is built a slice at a time between frames from soon after
+    // the first picture (buildRays), so walking never waits on it; a ray
+    // wanted before then finishes it at once.
+    var rayGrid = null, rayBuild = null;
+    function buildRays() {
+      dropRays();
+      rayBuild = CadYamWalk.raysLater(pos, function (g) { rayGrid = g; });
+    }
+    function dropRays() {
+      if (rayBuild) rayBuild.cancel();
+      rayBuild = null;
+      rayGrid = null;
+    }
     function nearest(o, d, far) {
-      if (!rayGrid) rayGrid = CadYamWalk.rays(pos);
+      if (!rayGrid) {
+        if (!rayBuild) buildRays();
+        rayGrid = rayBuild.now();
+      }
       return rayGrid.nearest(o, d, cut, far);
     }
     // Walking with something overhead within a storey: under a roof or a
-    // ceiling, where the room is lit by bounced light, not open sky.
-    function indoors() {
-      if (!walk.on) return false;
-      var STOREY = 6000;
-      return nearest(eye(), [0, 0, 1], STOREY) < STOREY;
-    }
+    // ceiling, where the room is lit by bounced light, not open sky. The
+    // ray is cast once per spot (CadYamWalk.shelterCache). A page with
+    // baked light already holds that bounce at dusk and night, so its rooms
+    // need no fill then: no ray, and no frames easing a fill the shader
+    // would skip. By day a baked room takes the fill (day_share), so it is
+    // never darker than daylight leaves an unbaked one.
+    var shelter = CadYamWalk.shelterCache();
+    function indoors() { return walk.on && (!baked.on || mood === "day") && shelter(eye(), cut, nearest); }
+    // The bounced-light fill the model is drawn with: 0 outside, 1 indoors,
+    // eased between by the walk's frames (see tick in html_viewer_3d_input.js).
+    // The dollhouse has none. With the roof on, its orbit never sees inside.
+    // Its roof toggles (Cutaway, Floors) cut the roof from the shadow pass
+    // too, so the rooms they open stand in the sun and sky; a fill would
+    // over-light them.
+    var fill = 0;
+    // Whether the walk's frames are still coming (set by tick in
+    // html_viewer_3d_input.js): the view is drawn lighter until it stops.
+    var walkMoving = false;
+    function fillSettled() { return fill === (indoors() ? 1 : 0); }
     // True when the model hides world point `at` from `from`: something
     // stands clearly nearer along the line between them.
     function blocked(from, at) {
@@ -2665,7 +4084,7 @@ var CadYamFashion = (function () {
       return clear > 0 && nearest(from, V.norm(v), clear) < clear;
     }
 
-    // (Viewer script, part 4 of 6: make3d's pins over the model, drawing and
+    // (Viewer script, part 5 of 7: make3d's pins over the model, drawing and
     // picking — follows html_viewer_3d.js, inside the make3d it opened.)
     // Pins over the model: an SVG laid on the canvas, each pin's area,
     // strokes and numbered marker projected from the camera on every draw,
@@ -2700,7 +4119,12 @@ var CadYamFashion = (function () {
       function path(pts, closed) { return CadYamPins.screenPath(pts, closed, project); }
       pinNodes.forEach(function (n) {
         if (n.area) n.area.setAttribute("d", path(n.pin.region, true));
-        n.strokes.forEach(function (s, i) { s.setAttribute("d", path(n.pin.strokes[i], false)); });
+        // Walking, a pin's strokes (a tour stop's facing) would read as
+        // lines drawn across the room: only its numbered marker shows.
+        n.strokes.forEach(function (s, i) {
+          s.setAttribute("d", path(n.pin.strokes[i], false));
+          s.style.display = walk.on ? "none" : "";
+        });
         var s = project(n.pin.spot);
         n.dot.style.display = n.label.style.display = s ? "" : "none";
         if (s) {
@@ -2717,11 +4141,38 @@ var CadYamFashion = (function () {
       }, 120);
     }
     var hideTimer = 0;
+    // The dollhouse target and distance that frame what pin `p` covers.
+    function pinViewOf(p) {
+      var box = CadYamPins.bounds(CadYamPins.points(p));
+      return V.pinView(box[0], box[1], size);
+    }
+    // Swing the camera round from `yaw` to the first side pin `p`'s spot is
+    // seen from, staying at `yaw` when it is hidden from every side.
+    function swingToSee(p, yaw) {
+      var yaws = V.pinYaws(yaw);
+      cam.yaw = yaw;
+      for (var i = 0; i < yaws.length; i++) {
+        cam.yaw = yaws[i];
+        if (!blocked(eye(), p.spot)) break;
+        if (i === yaws.length - 1) cam.yaw = yaw;
+      }
+    }
+    // Where framePin would put the dollhouse camera for `p`, seen from
+    // `yaw` round, without moving it: a cue glides there (html_cues.js).
+    function pinPose(p, yaw) {
+      var keep = { target: cam.target, dist: cam.dist, yaw: cam.yaw };
+      var view = pinViewOf(p);
+      cam.target = view.target; cam.dist = view.dist;
+      swingToSee(p, yaw);
+      var out = { target: cam.target.slice(), dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch };
+      cam.target = keep.target; cam.dist = keep.dist; cam.yaw = keep.yaw;
+      return out;
+    }
     // Turn the dollhouse to look at pin `p` from about where it is, close
     // enough that what it covers fills the middle of the view, swinging
     // round the model when the pin is hidden from this side.
     function framePin(p) {
-      var box = CadYamPins.bounds(CadYamPins.points(p)), view = V.pinView(box[0], box[1], size);
+      var view = pinViewOf(p);
       var c = view.target;
       if (walk.on) {
         walk.yaw = Math.atan2(c[1] - walk.at[1], c[0] - walk.at[0]);
@@ -2731,56 +4182,102 @@ var CadYamFashion = (function () {
       }
       cam.target = c;
       cam.dist = view.dist;
-      var yaw = cam.yaw, yaws = V.pinYaws(yaw);
-      for (var i = 0; i < yaws.length; i++) {
-        cam.yaw = yaws[i];
-        if (!blocked(eye(), p.spot)) break;
-        if (i === yaws.length - 1) cam.yaw = yaw;
-      }
+      swingToSee(p, cam.yaw);
       cam.moved = true;
       cam.framed = true;
       redraw();
     }
     var fb = null, fbTex = null, fbDepth = null, fbW = 0, fbH = 0;
+    // How open each pixel is to the sky, from this view's depth (`mvp`),
+    // about 4% of the model across (a ring's gaps, a gown's folds, a
+    // room's corners alike), left on texture unit 5 for the surface
+    // program; false when the pass could not run.
+    function renderAo(mvp) {
+      var e = eye(), f = forward();
+      var on = aoPass.render(canvas.width, canvas.height, mvp, [e[0], e[1], e[2], 1], f, size * 0.04,
+        function (m) {
+          gl.useProgram(depthProg);
+          gl.uniformMatrix4fv(D.uLight, false, m);
+          gl.uniform1f(D.uCut, cut);
+          gl.uniform1i(D.uTopFloor, topFloor);
+          gl.uniform3fv(D.uShow, phaseShow);
+          gl.drawArrays(gl.TRIANGLES, 0, n);
+        });
+      gl.useProgram(prog);
+      return on;
+    }
+    // The whole scene at each time of day as lit rooms show it — the sky
+    // behind the model, the colour of the sky's light and the sun's, and
+    // the moon's fill — always day's when the rooms aren't lit. `lampKnee`
+    // is how strong lamplight is where it keeps half its warm colour (0:
+    // all of it), as Lighting::lamp_seen: at dusk a room keeps its own
+    // colours away from its lamps (crates/cad-core/src/view/lighting.rs).
+    // While a cue's lighting change fades in, the sky blends from the time
+    // of day it leaves (V.blendSky).
+    function skyNow() {
+      var to = skyOf(mood);
+      return moodFrom && moodK < 1 ? V.blendSky(skyOf(moodFrom), to, moodK) : to;
+    }
+    // The mood uniform, blended while a cue's lighting change fades in.
+    function moodNow() {
+      var to = MOODS[mood] || MOODS.day;
+      return moodFrom && moodK < 1 ? V.mixList(MOODS[moodFrom] || MOODS.day, to, moodK) : to;
+    }
+    function skyOf(m) {
+      var SKIES = {
+        day: { sky: [0.86, 0.91, 0.96], skyTint: [1, 1, 1], sunTint: [1, 1, 1], moon: [0, 0, 0], lampKnee: 0 },
+        dusk: { sky: [0.88, 0.64, 0.52], skyTint: [1.45, 1.52, 1.66], sunTint: [2.4, 1.3, 0.65], moon: [0, 0, 0], lampKnee: 0.6 },
+        night: { sky: [0.05, 0.07, 0.15], skyTint: [0.7, 0.8, 1.0], sunTint: [1, 1, 1], moon: [0.07, 0.09, 0.16], lampKnee: 0 }
+      };
+      return (baked.on && SKIES[m]) || SKIES.day;
+    }
+    // The drawing's own sun `s` as the time of day shows it: for lit rooms
+    // at dusk, low in the same quarter, so it rakes in warm and long.
+    function moodSun(s) {
+      if (!(baked.on && mood === "dusk")) return s;
+      var h = Math.hypot(s[0], s[1]) || 1, low = 0.14;
+      return [s[0] / h * Math.cos(low), s[1] / h * Math.cos(low), Math.sin(low)];
+    }
+    // The glass over the rest once it is down, see-through: blended, hiding
+    // nothing behind it, the canvas kept opaque. Only the glass triangles
+    // are drawn, so a walked frame costs barely more than the model.
+    function drawGlass() {
+      gl.uniform1i(U.uGlass, 1);
+      gl.enable(gl.BLEND);
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
+      gl.depthMask(false);
+      glass.forEach(function (r) { gl.drawArrays(gl.TRIANGLES, r[0], r[1]); });
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
+    }
     function draw(pick) {
       var w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
       if (!cam.framed) frame(w, h);
       var sun = sunDir();
       // A sun below the horizon casts nothing.
-      var casting = shadows && sun[2] > 0;
+      var casting = shadows && quality < 1 && sun[2] > 0;
       var light = new Float32Array(V.lightMatrix(sun, centre, radius));
-      if (casting && !pick) {
-        var bound = gl.getParameter(gl.FRAMEBUFFER_BINDING);
-        drawShadows(sun, light);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, bound);
-      }
-      var dpr = window.devicePixelRatio || 1;
+      if (casting && !pick) drawShadows(sun, light);
+      var dpr = (window.devicePixelRatio || 1) * (quality >= 3 ? 0.6 : 1);
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       }
       var mvp = new Float32Array(matrix(w, h));
-      var aoOn = false;
-      if (!pick) {
-        // How open each pixel is to the sky, from this view's depth, about
-        // 4% of the model across (a ring's gaps, a gown's folds, a room's
-        // corners alike).
-        var e = eye(), f = forward();
-        aoOn = aoPass.render(canvas.width, canvas.height, mvp, [e[0], e[1], e[2], 1], f, size * 0.04,
-          function (m) {
-            gl.useProgram(depthProg);
-            gl.uniformMatrix4fv(D.uLight, false, m);
-            gl.uniform1f(D.uCut, cut);
-            gl.uniform3fv(D.uShow, phaseShow);
-            gl.drawArrays(gl.TRIANGLES, 0, n);
-          });
-        gl.useProgram(prog);
-      }
+      // Mid-walk the occlusion is left out: it is a second pass over every
+      // triangle each frame, and the walk's last, still frame puts it back.
+      var aoOn = !pick && !walkMoving && quality < 2 && renderAo(mvp);
       gl.uniform1i(U.uAoOn, aoOn ? 1 : 0);
       gl.uniform2f(U.uView, canvas.width, canvas.height);
       gl.viewport(0, 0, canvas.width, canvas.height);
-      if (pick) gl.clearColor(0, 0, 0, 1); else gl.clearColor(0.86, 0.91, 0.96, 1);
+      var skies = skyNow(), bg = studio ? CadYamOpening.STUDIO_SKY : skies.sky;
+      // A studio page clears to clear, so the backdrop's gradient behind
+      // the canvas shows, then lays the contact shadow on it.
+      if (pick) gl.clearColor(0, 0, 0, 1);
+      else if (studio) gl.clearColor(0, 0, 0, 0);
+      else gl.clearColor(bg[0], bg[1], bg[2], 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      if (studio && !pick) studioShadow.draw(mvp);
       gl.uniformMatrix4fv(U.uMvp, false, mvp);
       gl.uniformMatrix4fv(U.uLight, false, light);
       gl.uniform1f(U.uTexel, 2 * radius / SHADOW);
@@ -2788,17 +4285,37 @@ var CadYamFashion = (function () {
       gl.uniform3fv(U.uSun, sun);
       gl.uniform3fv(U.uEye, eye());
       gl.uniform1f(U.uCut, cut);
+      gl.uniform1i(U.uTopFloor, topFloor);
       gl.uniform1f(U.uSel, sel);
       gl.uniform1i(U.uPick, pick ? 1 : 0);
-      gl.uniform1f(U.uFill, indoors() ? 1 : 0);
+      // Out of the walk the dollhouse has no fill; walking, a fill still
+      // easing keeps the walk's frames coming until it settles.
+      if (!walk.on) fill = 0;
+      else if (!pick && !fillSettled()) startWalking();
+      gl.uniform1f(U.uFill, fill);
+      gl.uniform1i(U.uLit, baked.on ? 1 : 0);
+      gl.uniform1i(U.uMapOn, baked.on && lightMap.ready ? 1 : 0);
+      gl.uniform3fv(U.uMood, moodNow());
+      gl.uniform4fv(U.uHi, hiIds);
+      gl.uniform4fv(U.uSec, secPlane);
+      gl.uniform1f(U.uDim, pick ? 0 : hiDim);
+      gl.uniform3fv(U.uSkyTint, skies.skyTint);
+      gl.uniform3fv(U.uSunTint, skies.sunTint);
+      gl.uniform3fv(U.uMoon, skies.moon);
+      gl.uniform1f(U.uLampKnee, skies.lampKnee);
       gl.uniform3fv(U.uShow, phaseShow);
       gl.uniform3fv(U.uTintOn, tintOn);
       gl.uniform3fv(U.uTint, tints);
       gl.uniform1f(U.uTintK, tintK);
+      gl.uniform3fv(U.uSkyCol, bg);
+      gl.uniform1i(U.uGlass, 0);
       gl.drawArrays(gl.TRIANGLES, 0, n);
+      // A pick goes through glass to what's beyond.
+      if (glass.length && !pick) drawGlass();
       if (!pick) {
         placePins(w, h);
         modelZoom.update();
+        loadingDone();
       }
     }
     var queued = false;
@@ -2808,7 +4325,8 @@ var CadYamFashion = (function () {
       requestAnimationFrame(function () { queued = false; draw(false); });
     }
     function pickAt(cx, cy) {
-      var r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      // The canvas's own pixels per CSS pixel: a slow device draws fewer.
+      var r = canvas.getBoundingClientRect(), dpr = canvas.width / (r.width || 1);
       var w = canvas.width, h = canvas.height;
       if (!fb || fbW !== w || fbH !== h) {
         fb = gl.createFramebuffer(); fbTex = gl.createTexture(); fbDepth = gl.createRenderbuffer();
@@ -2830,7 +4348,7 @@ var CadYamFashion = (function () {
       return V.pickedId(px);
     }
 
-    // (Viewer script, part 5 of 6: make3d's pointer, wheel, keys and walk pad
+    // (Viewer script, part 6 of 7: make3d's pointer, wheel, keys and walk pad
     // — follows html_viewer_3d_view.js, inside the same make3d.)
     // Orbit (drag), pan (right or shift drag), zoom toward the pointer
     // (wheel, trackpad pinch, + and -), double-click to fly to a spot; in
@@ -3077,21 +4595,31 @@ var CadYamFashion = (function () {
     pad.addEventListener("pointercancel", padRelease);
     window.addEventListener("keyup", function (ev) { delete held[ev.key.toLowerCase()]; if (ev.key === "Shift") delete held.shift; });
     window.addEventListener("blur", function () { held = {}; });
+    // Whether the walk wants another frame: a key held, or the walker (or
+    // the indoor light) still easing toward rest.
+    function walkGoing(keys) {
+      var moving = walk.velocity[0] || walk.velocity[1] || walk.spin || CadYamWalk.inAir(walk) || !fillSettled();
+      return walk.on && !!(keys.ahead || keys.aside || keys.turn || keys.rise || moving);
+    }
     function tick(now) {
       var dt = last ? (now - last) / 1000 : 0;
       last = now;
       var keys = keysHeld();
       advance(keys, dt);
+      fill = CadYamWalk.fillToward(fill, indoors(), dt);
+      var going = walkGoing(keys);
+      // Frames still to come are drawn without the occlusion pass; the last
+      // one, standing still, with it.
+      walkMoving = going;
       draw(false);
-      var moving = walk.velocity[0] || walk.velocity[1] || walk.spin || CadYamWalk.inAir(walk);
-      if (walk.on && (keys.ahead || keys.aside || keys.turn || keys.rise || moving)) {
+      if (going) {
         requestAnimationFrame(tick);
       } else {
         looping = false;
       }
     }
 
-    // (Viewer script, part 6 of 6: make3d's Options menu, zoom pill and the
+    // (Viewer script, part 7 of 7: make3d's Options menu, zoom pill and the
     // handle it returns, then start-up — follows html_viewer_3d_input.js and
     // closes both make3d and the function html_viewer_controls.js opened.)
     // The model's Options: walking, cutaway, sun and shadows, pins, reset.
@@ -3128,17 +4656,44 @@ var CadYamFashion = (function () {
         return false;
       }
       walk.at = [at[0], at[1], 0];
-      walk.floor = floorAt(at[0], at[1], at[2]);
-      walk.yaw = cam.yaw + Math.PI; walk.pitch = 0; walk.velocity = [0, 0]; walk.spin = 0;
+      // A start picked on a roof is inside the house under it, on its
+      // ground floor, not up on the roof.
+      var id = pickAt(cx, cy);
+      var onRoof = !!id && !!entities[id] && entities[id].kindId === "roof";
+      var from = CadYamWalk.startHeight(at[2], onRoof, onRoof ? ground.surfaces(at[0], at[1], cut) : []);
+      standAt(walk.at, floorAt(at[0], at[1], from), cam.yaw + Math.PI);
+      return true;
+    }
+    // Start walking at plan spot `at` on `floor`, facing `yaw`: standing
+    // still and level, and told how to move.
+    function standAt(at, floor, yaw) {
+      walk.at = at; walk.floor = floor; walk.yaw = yaw;
+      walk.pitch = 0; walk.velocity = [0, 0]; walk.spin = 0; walk.lift = 0; walk.flying = false;
       CadYamWalk.land(walk, W);
       walk.on = true; spaceFlies = true;
+      walkCut();
       setPlacing(false);
+      hint();
       redraw();
-      return true;
+    }
+    // A tour stop: stand at pin `p`'s spot, on the floor at its height (so
+    // a pin upstairs puts you upstairs), facing as CadYamWalk.tourStop says.
+    function walkTo(p) {
+      var stop = CadYamWalk.tourStop(p, centre);
+      if (stop) standAt(stop.at, floorAt(stop.at[0], stop.at[1], stop.from), stop.yaw);
+    }
+    // While walking, a line on how to move, gone after a few seconds.
+    var hintTimer = 0;
+    function hint() {
+      prompt.textContent = CadYamWalk.hintText(touchy());
+      prompt.style.display = "";
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(function () { if (!placing) prompt.style.display = "none"; }, 6000);
     }
     var walkButton = action(tools, "Walk through", function (b) {
       if (walk.on) {
         walk.on = false; spaceFlies = false;
+        walkCut();
         showWalkButton();
         redraw();
         return;
@@ -3147,14 +4702,78 @@ var CadYamFashion = (function () {
       // Out of the way of the click that places the walker.
       if (placing) b.closest("details").open = false;
     });
+    // Start inside: in through a building's front door, so a walk can
+    // begin in rooms the roof hides from a click (one per building with a
+    // floor plan, named when there are several).
+    var starts = data.starts || [];
+    starts.forEach(function (s) {
+      action(tools, CadYamWalk.startLabel(s, starts.length), function (b) {
+        standAt([s.at[0], s.at[1], 0], floorAt(s.at[0], s.at[1], s.from), s.yaw);
+        b.closest("details").open = false;
+      });
+    });
     // How fast walking goes: the app's pace, or quicker across a big site.
     var speed = el("select", { title: "Walking speed (hold Shift to go slow; Space jumps, hold it to fly upward)" });
     SPEEDS.forEach(function (s) { speed.appendChild(el("option", { value: s[1] }, s[0])); });
     speed.value = pace;
     speed.addEventListener("change", function () { pace = Number(speed.value); speed.blur(); });
     field(tools, "Speed", speed);
+    // A building with two or more floors gets a Floors switch: Outside, or
+    // one floor at a time — the roof and everything above that floor taken
+    // off the building (trees stay whole) and the view brought in on it —
+    // so its rooms show without walking. It stands in for the cutaway. A
+    // one-storey house the export says has a roof or ceilings over it gets
+    // Outside | Inside; an interior's page opens on Inside, looking in.
+    var levels = floorLevels();
+    var toldFloors = !!(shownScene && shownScene.floors && shownScene.floors.length);
+    var oneStorey = levels.length === 1 && toldFloors;
+    var floorShown = -1, opening = true;
+    var startFloor = oneStorey && shownScene.opensInside ? 1 : 0;
+    var floorPick = levels.length >= 2 || oneStorey
+      ? floorSwitch(V.floorNames(levels), showFloor, startFloor) : null;
+    opening = false;
+    if (floorPick) {
+      // In the Options row, so on a phone it sits beside Options (or wraps
+      // under it) rather than on top of it; a wide view still centres it.
+      document.getElementById("model-tools").appendChild(floorPick);
+      // The walk prompt sits under the switch rather than on it.
+      prompt.style.top = "52px";
+    }
+    // The height the model is cut at for the floor shown: walking through
+    // a one-storey house keeps its ceiling, which Inside lifts off to look
+    // in from above.
+    function floorCutNow() {
+      if (floorShown < 0 || (walk.on && oneStorey)) return V.cutHeight(false, floor, hi[2]);
+      return V.floorCut(levels, floorShown);
+    }
+    // Show floor `i` of `levels` with everything above it cut away and the
+    // view brought in over the building at a downward angle; or, for -1,
+    // the whole model from outside. The page opening on a floor keeps its
+    // own framing, the whole house in view.
+    function showFloor(i) {
+      floorShown = i;
+      topFloor = i < 0 || oneStorey ? ALL_FLOORS : i;
+      showPlanFloor(i);
+      cut = floorCutNow();
+      if (i >= 0 && !opening) {
+        var b = V.planBox(own, pos, data.entities || {});
+        if (b && !walk.on) {
+          framePin(V.boxPin(b, levels[i], 900));
+          cam.pitch = Math.max(cam.pitch, 0.75);
+        }
+      }
+      shadowKey = null;
+      redraw();
+    }
+    // Walking in or out of a one-storey house puts its ceiling back or
+    // lifts it off again.
+    function walkCut() {
+      if (!floorPick) return;
+      cut = floorCutNow();
+      shadowKey = null;
+    }
     // Only a model with storeys to see into has a cutaway worth offering.
-    if (V.hasCutaway(floor, hi[2])) {
+    if (!floorPick && V.hasCutaway(floor, hi[2])) {
       var cutBox = chip(tools, "Cutaway", el("input", { type: "checkbox" }));
       cutBox.addEventListener("change", function () {
         cut = V.cutHeight(cutBox.checked, floor, hi[2]);
@@ -3184,6 +4803,17 @@ var CadYamFashion = (function () {
       sunMoved = true;
       redraw();
     });
+    // Rooms baked with their lamps and daylight can be shown at day, dusk
+    // or night.
+    if (baked.on) {
+      var moodSel = el("select", { "aria-label": "Lighting" });
+      [["day", "Day"], ["dusk", "Dusk"], ["night", "Night"]].forEach(function (m) {
+        moodSel.appendChild(el("option", { value: m[0] }, m[1]));
+      });
+      moodSel.value = mood;
+      moodSel.addEventListener("change", function () { mood = moodSel.value; moodSel.blur(); redraw(); });
+      field(tools, "Lighting", moodSel);
+    }
     var shadowBox = chip(tools, "Shadows", el("input", { type: "checkbox" }));
     shadowBox.checked = shadows;
     shadowBox.addEventListener("change", function () { shadows = shadowBox.checked; redraw(); });
@@ -3191,11 +4821,13 @@ var CadYamFashion = (function () {
       formTools(tools, data.fashion, function (entry) { reload(entry.scene || data.scene); },
         function (shown) { formShown = shown; reload(shownScene); });
     }
+    if (data.loadouts) loadoutTools(data.loadouts);
     pinsChip(tools);
     action(tools, "Reset view", function (b) {
       cam = V.home(size, centre, box);
       placeWalker();
       walk.on = false; spaceFlies = false; setPlacing(false);
+      walkCut();
       b.closest("details").open = false;
       redraw();
     });
@@ -3220,9 +4852,24 @@ var CadYamFashion = (function () {
     // Until the visitor moves it, the view stays framed as the canvas changes.
     window.addEventListener("resize", function () { if (!cam.moved) cam.framed = false; redraw(); });
     redraw();
-    // Bucket the triangles for rays once the first picture is up, so the
-    // first zoom toward the pointer doesn't wait on it.
-    setTimeout(function () { if (!rayGrid) rayGrid = CadYamWalk.rays(pos); }, 400);
+    // The opening turntable (html_opening.js): a slow orbit until the
+    // visitor touches the page. Never walking, on a cue tour's page, or once
+    // anything (a pin, a cue, Reset) has moved the view.
+    var cueTour = !!document.getElementById("cue-video");
+    CadYamOpening.turntable(window, {
+      canTurn: function () { return !walk.on && !cam.moved && !cueTour; },
+      turn: function (a) { cam.yaw += a; redraw(); }
+    });
+    // Bucket the triangles for rays once the first picture is up, a slice
+    // at a time between frames, so neither the first zoom toward the
+    // pointer nor the first step of a walk waits on it.
+    setTimeout(function () { if (!rayGrid && !rayBuild) buildRays(); }, 400);
+    // A Laser & CNC job: Assembled | Kit, Explode and the crank move its
+    // parts (html_viewer_3d_assembly.js).
+    var assembly = null, restPos = null, restParts = null;
+    if (data.scene && data.scene.assembly && typeof CadYamAssembly !== "undefined") {
+      assembly = CadYamAssembly.attach({ setPositions: setPositions }, data.scene.assembly, pos, own, section);
+    }
     // A live puppet page: the camera panel moves the character.
     if (data.puppet && typeof CadYamPuppetCamera !== "undefined") {
       CadYamPuppetCamera.attach({ setPositions: setPositions }, data.puppet, bytes, section);
@@ -3230,6 +4877,85 @@ var CadYamFashion = (function () {
     return {
       select: function (id) { sel = id != null ? Number(id) + 1 : 0; redraw(); },
       frame: framePin,
+      walkTo: walkTo,
+      // A cue track's camera moves (html_cues.js): where the dollhouse
+      // camera is, where it would frame a pin from, put it there exactly,
+      // or stand the walker at a pose of a baked walk (eye in mm, heading
+      // degrees clockwise from +y, pitch degrees up).
+      pose: function () { return { target: cam.target.slice(), dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch }; },
+      pinPose: function (p) { return pinPose(p, V.home(size, centre, box).yaw); },
+      setPose: function (q) {
+        if (walk.on) { walk.on = false; spaceFlies = false; walkCut(); }
+        cam.target = q.target.slice(); cam.dist = q.dist; cam.yaw = q.yaw; cam.pitch = q.pitch;
+        cam.moved = true; cam.framed = true;
+        redraw();
+      },
+      walkPose: function (q) {
+        walk.at = [q.eye[0], q.eye[1], 0];
+        walk.floor = q.eye[2] - W.eye; walk.lift = 0; walk.rise = 0; walk.flying = false;
+        var a = V.walkAngles(q.heading, q.pitch);
+        walk.yaw = a.yaw; walk.pitch = a.pitch;
+        walk.velocity = [0, 0]; walk.spin = 0;
+        if (!walk.on) { walk.on = true; spaceFlies = true; walkCut(); }
+        redraw();
+      },
+      // Pick out up to four entities (numbers), the rest dimmed by `k`.
+      highlight: function (ids, k) {
+        for (var i = 0; i < 4; i++) hiIds[i] = ids[i] != null ? Number(ids[i]) + 1 : -100;
+        hiDim = ids.length ? k : 0;
+        redraw();
+      },
+      // A slow device's step down: 0 full, 1 no shadows, 2 no occlusion,
+      // 3 fewer pixels.
+      quality: function (q) { if (q !== quality) { quality = q; redraw(); } },
+      // The rooms' time of day, from outside (a cue track): day, dusk or
+      // night, blending from `from` by `k` (0 to 1) while it changes.
+      lighting: function (m, from, k) {
+        mood = m;
+        moodFrom = from && from !== m ? from : null;
+        moodK = k == null ? 1 : k;
+        if (typeof moodSel !== "undefined" && moodSel) moodSel.value = m;
+        redraw();
+      },
+      // A cue track's object moves (html_cues.js): the parts `e` apart (0
+      // to 1) and the mechanism `seconds` in — a Laser & CNC assembly's own
+      // moves, else the Forms parts `parts` (entity to part name) pushed
+      // out from the middle.
+      assemble: function (e, seconds, parts) {
+        var A = data.scene && data.scene.assembly;
+        if (assembly && A) { assembly.set({ explode: e, crank: CadYamAssembly.crankAt(seconds || 0, A.steps) }); return; }
+        if (!parts) return;
+        if (!restPos) { restPos = pos; restParts = CadYamAssembly.partsAssembly(pos, own, parts); }
+        setPositions(e ? CadYamAssembly.posed(restPos, own, restParts, { explode: e }) : restPos);
+      },
+      // A cutaway square to `axis` ("x", "y" or "z"), `along` of the way
+      // through the model (0 its low side), the far side taken away; no
+      // axis closes it.
+      section: function (axis, along) {
+        var a = { x: 0, y: 1, z: 2 }[axis];
+        secPlane = new Float32Array([0, 0, 0, 1]);
+        if (a != null) {
+          secPlane[a] = 1;
+          secPlane[3] = lo[a] + (hi[a] - lo[a]) * along;
+        }
+        shadowKey = null;
+        redraw();
+      },
+      // Show saved loadout `name`, as the Loadout switch does.
+      loadout: function (name) {
+        var list = (data.loadouts && data.loadouts.loadouts) || [];
+        if (!list.some(function (l) { return l.name === name; })) return;
+        restPos = null; restParts = null;
+        reload(CadYamLoadoutView.loadoutScene(list, name, data.scene));
+        var pick = document.getElementById("loadout");
+        if (pick) pick.value = name;
+      },
+      // Where world point `q` (mm) is on the canvas, CSS pixels; null
+      // behind the camera.
+      project: function (q) {
+        var w = canvas.clientWidth, h = canvas.clientHeight;
+        return CadYamPins.project(matrix(w, h), w, h, q);
+      },
       show: function (view, k) {
         var u = V.phaseUniforms(view);
         phaseShow = u.show;
@@ -3248,6 +4974,9 @@ var CadYamFashion = (function () {
   // plan is on screen while its box and labels are measured above (a hidden
   // plan measures 0 × 0); switching only now keeps 2D and Split framed.
   if (data.scene) setMode("3d");
+  // What a cue track (html_cues.js) drives: the model, the Show switch and
+  // the page's data.
+  window.CadYamPage = { model: model, showView: showView, data: data, setMode: setMode };
 })();
 </script>
 </body>
