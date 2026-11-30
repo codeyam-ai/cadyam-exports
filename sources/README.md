@@ -14,7 +14,7 @@ reopened in CadYam, improved and re-exported.
 | Page | Source |
 |---|---|
 | brass-zephyr-airship.html | `brass-zephyr-airship/` (drawing + generator) |
-| aurora-bridal-set.html, aurora-pendant.html | `aurora/` (drawing + ring and necklace generators) |
+| aurora-bridal-set.html, aurora-pendant.html | `aurora/` (`gen_rings3.py` and `gen_necklace3.py` are the sources; the saved `The Aurora Bridal Set.cadyam` is an older drawing whose materials no longer match — it renders grey stones) |
 | gull-rock-lighthouse.html | `gull-rock-lighthouse/` |
 | loon-lake-cabin.html | `loon-lake-cabin/` (drawing; paintings in `art/`) |
 | willow-creek-farm.html | `willow-creek-farm/` |

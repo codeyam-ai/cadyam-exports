@@ -3,11 +3,9 @@
   "pages": {
     "aurora-bridal-set": {
       "title": "The Aurora Bridal Set",
-      "drawing": "aurora/The Aurora Bridal Set.cadyam",
       "generator": [
         "aurora/gen_rings3.py"
-      ],
-      "hold": "the centre diamond and pavé still render flat grey after the gem fix (2026-11-30 rebuild)"
+      ]
     },
     "aurora-pendant": {
       "title": "The Aurora Pendant",
