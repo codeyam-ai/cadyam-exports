@@ -472,6 +472,7 @@ NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 # fly round and share, in this order. Each one also gets a link back to the
 # page at its foot.
 COOL_MAPS = [
+    "live-earthquakes.html",
     "encinitas-street-trees.html",
     "quake-explorer.html",
 ]

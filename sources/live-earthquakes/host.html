@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earthquakes right now</title>
+<style>
+body{margin:0;background:#0d1217;color:#e8edf1;font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 20px}
+h1{margin:0;font-size:clamp(28px,4vw,44px);letter-spacing:-.02em}
+.dek{margin:6px 0 18px;color:#a9b4bd;max-width:720px}
+.live{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 inherit;color:#c9d2d9}
+.dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:p 2s infinite}
+.live.stale .dot{background:#f2a93b;animation:none}
+@keyframes p{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.stats{display:flex;gap:28px;margin:14px 0}
+.stats b{display:block;font-size:28px}
+.stats span{font-size:12px;color:#93a0ab;text-transform:uppercase;letter-spacing:.06em}
+cadyam-viz{display:block;border-radius:14px;overflow:hidden;background:#0d1217}
+</style></head><body><main>
+<h1>Earthquakes right now</h1>
+<p class="dek">Every earthquake the U.S. Geological Survey has recorded in the past 24 hours. This page checks for new ones every minute; a new quake lands with a ring.</p>
+<div class="live" id="live"><span class="dot"></span><span id="when">Live</span></div>
+<div class="stats"><div><b id="n">–</b><span>quakes, past day</span></div><div><b id="h">–</b><span>in the past hour</span></div><div><b id="big">–</b><span id="bigp">largest</span></div></div>
+<script src="cadyam-viz.js"></script>
+<cadyam-viz id="viz" src="live-quakes.viz.html" aspect="16/10" theme="dark"></cadyam-viz>
+<p class="dek">Source: <a style="color:#8fc3ff" href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php">USGS real-time earthquake feed</a>. Made with CadYam.</p>
+</main><script>
+var viz=document.getElementById('viz'),last=null,err=null;
+viz.addEventListener('viz:data',function(e){var d=e.detail||{};if(d.asOf)last=d.asOf;err=d.error||null;tick();});
+viz.addEventListener('viz:story',function(e){var s=e.detail||{};n.textContent=s.count;h.textContent=s.lastHour;if(s.biggest){big.textContent='M'+s.biggest.mag.toFixed(1);bigp.textContent='largest: '+s.biggest.place;}});
+function tick(){var el=document.getElementById('live'),w=document.getElementById('when');
+ if(!last){w.textContent='Live';return;}
+ var s=Math.round((Date.now()-last)/1000),ago=s<60?s+' s ago':Math.round(s/60)+' min ago';
+ el.classList.toggle('stale',!!err);
+ w.textContent=err?'Live feed unavailable, showing data from '+new Date(last).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'Live · updated '+ago;}
+setInterval(tick,1000);
+</script></body></html>
