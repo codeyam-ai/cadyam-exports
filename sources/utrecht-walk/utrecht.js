@@ -14,7 +14,7 @@
 var SIZE = 700, HALF = 350, EYE = 1.7;
 
 vizkit.define({
-  maxDpr: 1.5,
+  maxDpr: 1.25,
   params: {
     mode: { value: 'fly', options: ['fly', 'walk'], label: 'Fly over the city, or walk at eye height' },
     year: { value: 2026, min: 1000, max: 2026, label: 'Show only buildings built by this year (others stand as ghosts)' },
@@ -58,7 +58,7 @@ vizkit.define({
   },
   // trees: a trunk and a lumpy crown of three or four blobs, one mesh for all
   readTrees: function (T) {
-    var pos = [], nor = [], col = [], self = this;
+    var pos = [], nor = [], col = [], self = this; this.treeDetail = 2;
     // an icosahedron subdivided once: 80 faces
     var t = (1 + Math.sqrt(5)) / 2, V = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(function (v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; });
     var F = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
@@ -66,7 +66,7 @@ vizkit.define({
     F.forEach(function (f) {
       var a = V[f[0]], b = V[f[1]], c = V[f[2]], m = function (p, q) { var x = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2], l = Math.hypot(x[0], x[1], x[2]); return [x[0] / l, x[1] / l, x[2] / l]; };
       var ab = m(a, b), bc = m(b, c), ca = m(c, a);
-      sph.push([a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]);
+      if (self.treeDetail > 1) sph.push([a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]); else sph.push([a, b, c]);
     });
     var tri = function (p, n, c) { for (var k = 0; k < 3; k++) { pos.push(p[k][0], p[k][1], p[k][2]); nor.push(n[k][0], n[k][1], n[k][2]); col.push(c[0], c[1], c[2]); } };
     var hash = function (n) { var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
@@ -232,9 +232,10 @@ vizkit.define({
       'float shadowAt(vec3 p, vec3 n) {',
       '  vec4 q = u_svp * vec4(p + n * 0.25, 1.0); vec3 s = q.xyz / q.w * 0.5 + 0.5;',
       '  if (s.x < 0.0 || s.x > 1.0 || s.y < 0.0 || s.y > 1.0) return 1.0;',
-      '  float k = 0.0; vec2 t = vec2(1.0 / 4096.0);',
-      '  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) k += texture(u_shadow, vec3(s.xy + vec2(i, j) * t, s.z - 0.0012));',
-      '  return k / 9.0;',
+      // the hardware filters each lookup over 2×2 texels: four lookups half a texel apart near the eye, one far away
+      '  float z = s.z - 0.0012; if (length(p - u_eye) > 140.0) return texture(u_shadow, vec3(s.xy, z));',
+      '  vec2 t = vec2(0.5 / 4096.0);',
+      '  return 0.25 * (texture(u_shadow, vec3(s.xy + vec2(-t.x, -t.y), z)) + texture(u_shadow, vec3(s.xy + vec2(t.x, -t.y), z)) + texture(u_shadow, vec3(s.xy + vec2(-t.x, t.y), z)) + texture(u_shadow, vec3(s.xy + t, z)));',
       '}',
       'vec3 light(vec3 albedo, vec3 n, vec3 p, float ao) {',
       '  float d = max(dot(n, u_sun), 0.0) * u_sunUp; float sh = d > 0.0 ? shadowAt(p, n) : 0.0;',
@@ -252,8 +253,10 @@ vizkit.define({
     var VS_B = [
       '#version 300 es',
       'layout(location=0) in vec3 a_pos; layout(location=1) in vec3 a_nor; layout(location=2) in vec4 a_b1; layout(location=3) in vec4 a_b2;',
-      'uniform mat4 u_vp; out vec3 v_pos; out vec3 v_nor; out vec4 v_b1; out vec4 v_b2;',
-      'void main() { v_pos = a_pos; v_nor = a_nor; v_b1 = a_b1; v_b2 = a_b2; gl_Position = u_vp * vec4(a_pos, 1.0); }',
+      'uniform mat4 u_vp; uniform float u_year; uniform float u_ghost; out vec3 v_pos; out vec3 v_nor; out vec4 v_b1; out vec4 v_b2;',
+      // a building not in this pass (later than the year, or not a ghost) leaves the screen whole: no pixel of it is shaded
+      'void main() { v_pos = a_pos; v_nor = a_nor; v_b1 = a_b1; v_b2 = a_b2; bool later = a_b1.x > u_year && a_b1.x > 0.0;',
+      '  gl_Position = (u_ghost < 0.5) == later ? vec4(2.0, 2.0, 2.0, 1.0) : u_vp * vec4(a_pos, 1.0); }',
     ].join('\n');
     var FS_B = [
       '#version 300 es', 'precision highp float;',
@@ -269,8 +272,6 @@ vizkit.define({
       'void main() {',
       '  float year = v_b1.x, floors = v_b1.y, eave = v_b1.z, ground = v_b1.w, top = v_b2.x, seed = v_b2.y, roof = v_b2.z;',
       '  bool later = year > u_year && year > 0.0;',
-      '  if (u_ghost < 0.5 && later) discard;',
-      '  if (u_ghost > 0.5 && !later) discard;',
       '  vec3 n = normalize(v_nor); if (!gl_FrontFacing) n = -n;',
       '  if (u_ghost > 0.5) { float e = pow(1.0 - abs(dot(n, normalize(u_eye - v_pos))), 2.0); o = vec4(vec3(0.95, 0.97, 1.0), 0.06 + 0.22 * e); return; }',
       '  vec3 col;',
@@ -373,7 +374,7 @@ vizkit.define({
     var FS_S = ['#version 300 es', 'precision mediump float;', 'void main() {}'].join('\n');
     var VS_SKY = [
       '#version 300 es', 'uniform mat4 u_ivp; out vec3 v_dir;',
-      'void main() { vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)) * 2.0 - 1.0; vec4 a = u_ivp * vec4(p, 1.0, 1.0); v_dir = a.xyz / a.w; gl_Position = vec4(p, 0.9999, 1.0); }',
+      'void main() { vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)) * 2.0 - 1.0; vec4 a = u_ivp * vec4(p, 1.0, 1.0); v_dir = a.xyz / a.w; gl_Position = vec4(p, 1.0, 1.0); }',
     ].join('\n');
     var FS_SKY = [
       '#version 300 es', 'precision highp float;', 'in vec3 v_dir; uniform vec3 u_sky; uniform vec3 u_haze; uniform vec3 u_sun; uniform vec3 u_eye; out vec4 o;',
@@ -618,36 +619,39 @@ vizkit.define({
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
     var common = function (p) {
       gl.useProgram(p);
-      var u = function (n) { return gl.getUniformLocation(p, n); };
+      var cache = p.__u || (p.__u = {}), u = function (n) { return n in cache ? cache[n] : (cache[n] = gl.getUniformLocation(p, n)); };
       gl.uniformMatrix4fv(u('u_vp'), false, V.VP); gl.uniformMatrix4fv(u('u_svp'), false, SVP);
       gl.uniform3fv(u('u_sun'), sun); gl.uniform3fv(u('u_eye'), V.eye); gl.uniform3fv(u('u_sky'), sky); gl.uniform3fv(u('u_haze'), haze); gl.uniform1f(u('u_sunUp'), sunUp);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, self.photo); gl.uniform1i(u('u_photo'), 0);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, self.sTex); gl.uniform1i(u('u_shadow'), 1);
       return u;
     };
-    // sky
-    gl.useProgram(this.pSky); gl.depthMask(false);
-    gl.uniformMatrix4fv(gl.getUniformLocation(this.pSky, 'u_ivp'), false, M.inv(V.VP));
-    ['u_sky', 'u_haze', 'u_sun', 'u_eye'].forEach(function (n, i) { gl.uniform3fv(gl.getUniformLocation(self.pSky, n), [sky, haze, sun, V.eye][i]); });
-    gl.bindVertexArray(this.emptyVao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true);
-    // ground
-    var ug = common(this.pG);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.outer); gl.uniform1f(ug('u_span'), 4000);
-    gl.bindVertexArray(this.outerMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, 6);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.photo); gl.uniform1f(ug('u_span'), 700);
-    gl.bindVertexArray(this.ground.vao); gl.drawElements(gl.TRIANGLES, this.ground.index, gl.UNSIGNED_INT, 0);
-    // water
-    var uw = common(this.pW); gl.uniform1f(uw('u_t'), now / 1000); gl.bindVertexArray(this.water.vao); gl.drawArrays(gl.TRIANGLES, 0, this.water.count);
-    // quay walls
-    common(this.pQ); gl.bindVertexArray(this.quay.vao); gl.drawArrays(gl.TRIANGLES, 0, this.quay.count);
-    // trees
-    common(this.pT); gl.bindVertexArray(this.treeMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.treeMesh.count);
-    // buildings
-    var ub = common(this.pB); gl.uniform1f(ub('u_year'), this.yearNow); gl.uniform1f(ub('u_ghost'), 0); gl.uniform1f(ub('u_tint'), +P.tint || 0); gl.uniform1f(ub('u_pick'), this.pickIndex == null ? -1 : this.pickIndex);
-    gl.bindVertexArray(this.bmesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count);
+    var D = String(P.dbg || ''), on = function (k) { return D.indexOf(k) < 0; };
+    var ub = common(this.pB);
+    gl.uniform1f(ub('u_year'), this.yearNow); gl.uniform1f(ub('u_ghost'), 0); gl.uniform1f(ub('u_tint'), +P.tint || 0); gl.uniform1f(ub('u_pick'), this.pickIndex == null ? -1 : this.pickIndex);
+    if (on('b')) { gl.bindVertexArray(this.bmesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count); }
+    if (on('t')) { common(this.pT); gl.bindVertexArray(this.treeMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.treeMesh.count); }
+    if (on('q')) { common(this.pQ); gl.bindVertexArray(this.quay.vao); gl.drawArrays(gl.TRIANGLES, 0, this.quay.count); }
+    if (on('w')) { var uw = common(this.pW); gl.uniform1f(uw('u_t'), now / 1000); gl.bindVertexArray(this.water.vao); gl.drawArrays(gl.TRIANGLES, 0, this.water.count); }
+    if (on('g')) {
+      var ug = common(this.pG);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.photo); gl.uniform1f(ug('u_span'), 700);
+      gl.bindVertexArray(this.ground.vao); gl.drawElements(gl.TRIANGLES, this.ground.index, gl.UNSIGNED_INT, 0);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.outer); gl.uniform1f(ug('u_span'), 4000);
+      gl.bindVertexArray(this.outerMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
+    if (on('s')) {
+      gl.useProgram(this.pSky); gl.depthMask(false);
+      var sc = this.pSky.__u || (this.pSky.__u = {}), su = function (n) { return n in sc ? sc[n] : (sc[n] = gl.getUniformLocation(self.pSky, n)); };
+      gl.uniformMatrix4fv(su('u_ivp'), false, M.inv(V.VP));
+      gl.uniform3fv(su('u_sky'), sky); gl.uniform3fv(su('u_haze'), haze); gl.uniform3fv(su('u_sun'), sun); gl.uniform3fv(su('u_eye'), V.eye);
+      gl.bindVertexArray(this.emptyVao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true);
+    }
+        // the year's ghosts: later buildings as faint glass, over everything
     if (this.yearNow < 2026) {
+      ub = common(this.pB); gl.uniform1f(ub('u_ghost'), 1);
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-      gl.uniform1f(ub('u_ghost'), 1); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count);
+      gl.bindVertexArray(this.bmesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count);
       gl.depthMask(true); gl.disable(gl.BLEND);
     }
     gl.bindVertexArray(null);
