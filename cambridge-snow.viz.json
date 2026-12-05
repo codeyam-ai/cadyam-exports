@@ -1,0 +1,112 @@
+{
+  "api": {
+    "attributes": {
+      "aspect": "width/height of the box, e.g. 16/10; or size the element with CSS",
+      "mode": "frame | inline (default frame); inline needs vizkit-runtime.js and the .viz-data.json beside the page",
+      "src": "the .viz.html page",
+      "state": "the state to show (an id from `states`); changing it animates there",
+      "theme": "light | dark | auto (default auto, following the reader)"
+    },
+    "css": {
+      "--viz-bg": "the frame's background (default transparent: the host's shows through)",
+      "--viz-font": "font family for in-chart text"
+    },
+    "declared": "unknown: module snow-map hasn't been run since it was written — run check_viz on this view once (or preview the story) and export again",
+    "events": {
+      "viz:error": "detail: {kind: 'unknown-state', state, states} — asked for a state id that isn't in `states`; the view stays where it was and setState's promise rejects",
+      "viz:ready": "detail: {states, state, params}",
+      "viz:state": "detail: {state, index} — after any state change, including the reader's"
+    },
+    "methods": {
+      "setParams(values)": "set any of `params` by name, e.g. {minMag: 6}; the module redraws",
+      "setState(id, {instant})": "animate (or jump) to a state; returns a promise that resolves when it is shown",
+      "states": "the states, as in this manifest, once ready"
+    },
+    "params": {}
+  },
+  "cadyamViz": "1.0",
+  "credit": "Source: addresses.csv",
+  "data": {
+    "fields": [
+      "address",
+      "barrel",
+      "barrel_m",
+      "block_on_route",
+      "lat",
+      "lon",
+      "lot",
+      "lot_m",
+      "number",
+      "street",
+      "tow_side",
+      "tow_type",
+      "towed"
+    ],
+    "notes": [],
+    "rows": 20877
+  },
+  "embed": {
+    "html": "<script src=\"cadyam-viz.js\"></script>\n<cadyam-viz src=\"snow.viz.html\" aspect=\"16/10\"></cadyam-viz>",
+    "inline": {
+      "data": "snow.viz-data.json",
+      "html": "<script src=\"cadyam-viz.js\"></script>\n<cadyam-viz src=\"snow.viz.html\" mode=\"inline\" aspect=\"16/10\"></cadyam-viz>",
+      "note": "Draws in the page itself (a shadow root) instead of a frame: shares the page's fonts, sizing, scroll and print, one runtime for every chart. A module that throws still blanks only its own chart, but inline charts share the page's main thread; the frame stays the safer default.",
+      "runtime": "vizkit-runtime.js"
+    },
+    "page": "snow.viz.html",
+    "script": "cadyam-viz.js"
+  },
+  "layout": {
+    "aspect": "16/10",
+    "minHeight": 260,
+    "minWidth": 360,
+    "note": "Fills whatever box it is given; text inside is axes, labels and annotations only — headline, prose and captions belong to the host page."
+  },
+  "name": "snow",
+  "sources": [
+    {
+      "covers": "Every address, its snow-emergency tow-route side, and nearest free garage and salt barrel (Address Points; Snow Emergency Tow Routes, last modified 2 Feb 2023; Snow Emergency Parking; Salt Barrels)",
+      "publisher": "City of Cambridge GIS",
+      "retrieved": null,
+      "url": "https://github.com/cambridgegis/cambridgegis_data"
+    },
+    {
+      "covers": "Free snow-emergency garages and salt barrels",
+      "publisher": "City of Cambridge",
+      "retrieved": null,
+      "url": "https://www.cambridgema.gov/snow"
+    },
+    {
+      "covers": "Neighborhood boundaries",
+      "publisher": "Cambridge Community Development",
+      "retrieved": null,
+      "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Boundary"
+    },
+    {
+      "covers": "Building footprints and heights",
+      "publisher": "City of Cambridge GIS",
+      "retrieved": null,
+      "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Basemap/Buildings"
+    },
+    {
+      "covers": "Street centrelines",
+      "publisher": "City of Cambridge GIS",
+      "retrieved": null,
+      "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/Trans/Street_Centerlines"
+    },
+    {
+      "covers": "Snow emergency tow routes, by side of the street",
+      "publisher": "Cambridge Public Works",
+      "retrieved": null,
+      "url": "https://github.com/cambridgegis/cambridgegis_data/tree/main/DPW/Snow_Emergency_Tow_Routes"
+    }
+  ],
+  "states": [
+    {
+      "description": "Is your side of the street a snow-emergency tow route?",
+      "id": "city",
+      "title": "snow"
+    }
+  ],
+  "title": "snow"
+}

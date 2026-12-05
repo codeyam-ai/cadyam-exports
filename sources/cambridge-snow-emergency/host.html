@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow emergency in Cambridge: do you have to move your car?</title>
+<meta name="description" content="Type a Cambridge address: see whether that side of the street is a snow-emergency tow route, and the nearest free garage and salt barrel, on a 3D map of the city.">
+<style>
+  :root {
+    --night: #0a1422; --panel: #0f1d30; --line: #22344d; --ink: #eef5ff; --muted: #9fb3cc; --ice: #bfe3ff;
+    --primary: #ff4d4d; --secondary: #ff8a3d; --tertiary: #ffc23d; --lot: #4da3ff; --barrel: #ff9f43; --safe: #7ee0b5;
+    --slab: Rockwell, "Rockwell Nova", "Roboto Slab", "Museo Slab", "Courier New", serif;
+    --text: "Gill Sans", "Gill Sans MT", Seravek, "Trebuchet MS", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--night); color: var(--ink); }
+  body { font: 17px/1.5 var(--text); }
+  .stage { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; --viz-inset-top: 250px; }
+  cadyam-viz { position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+    --viz-bg: radial-gradient(ellipse at 50% 30%, #12253d 0%, #0a1422 70%); --viz-font: var(--text); --viz-ink: var(--ink); --viz-muted: var(--muted); --viz-accent: var(--ice); }
+  /* the notice: title, search, answer */
+  .stage::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 330px; pointer-events: none; background: linear-gradient(180deg, rgba(10,20,34,.96) 0%, rgba(10,20,34,.82) 55%, rgba(10,20,34,0) 100%); }
+  .notice { position: absolute; z-index: 3; left: 50%; top: 22px; transform: translateX(-50%); width: min(620px, calc(100% - 32px)); text-align: center; }
+  .eyebrow { display: inline-block; font: 700 12px/1 var(--text); letter-spacing: .22em; text-transform: uppercase; color: var(--night); background: var(--ice); padding: 6px 12px 5px; border-radius: 3px; }
+  h1 { font: 700 clamp(28px, 4vw, 44px)/1.08 var(--slab); margin: 12px 0 6px; text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+  .dek { margin: 0 auto 14px; max-width: 520px; color: var(--muted); font-size: 16px; text-shadow: 0 1px 8px rgba(0,0,0,.9); }
+  .search { position: relative; text-align: left; }
+  .search input { width: 100%; font: 19px/1.3 var(--text); padding: 15px 18px 15px 50px; border-radius: 999px; border: 2px solid var(--line); background: rgba(10,20,34,.92); color: var(--ink); box-shadow: 0 12px 34px rgba(0,0,0,.5); }
+  .search input:focus { outline: none; border-color: var(--ice); }
+  .search::before { content: ""; position: absolute; left: 20px; top: 50%; width: 14px; height: 14px; margin-top: -9px; border: 2.5px solid var(--muted); border-radius: 50%; }
+  .search::after { content: ""; position: absolute; left: 33px; top: 50%; width: 8px; height: 2.5px; margin-top: 5px; background: var(--muted); transform: rotate(45deg); }
+  #hits { position: absolute; z-index: 4; left: 12px; right: 12px; top: calc(100% + 6px); list-style: none; margin: 0; padding: 6px 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.55); max-height: 300px; overflow: auto; }
+  #hits:empty { display: none; }
+  #hits button { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; font: 16px/1.3 var(--text); color: var(--ink); background: none; border: 0; padding: 9px 16px; cursor: pointer; }
+  #hits button[aria-selected="true"], #hits button:hover { background: rgba(191,227,255,.1); }
+  #hits .tag { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  #hits .tag.t { color: var(--primary); }
+  .try { margin: 10px 0 0; font-size: 14px; color: var(--muted); text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+  .try button { font: inherit; color: var(--ice); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  /* the verdict */
+  .verdict { position: absolute; z-index: 3; right: 22px; bottom: 22px; width: 380px; background: rgba(15,29,48,.95); border: 1px solid var(--line); border-top: 6px solid var(--v, var(--line)); border-radius: 14px; padding: 18px 20px 16px; box-shadow: 0 18px 44px rgba(0,0,0,.55); }
+  .verdict[hidden] { display: none; }
+  .verdict .addr { font-size: 14px; color: var(--muted); letter-spacing: .04em; }
+  .verdict .big { font: 700 30px/1.1 var(--slab); margin: 4px 0 8px; color: var(--v); }
+  .verdict p { margin: 0 0 10px; font-size: 15.5px; }
+  .verdict dl { margin: 12px 0 0; display: grid; grid-template-columns: 22px 1fr; gap: 8px 10px; font-size: 15px; }
+  .verdict dt { margin-top: 4px; width: 14px; height: 14px; border-radius: 3px; background: var(--c); }
+  .verdict dd { margin: 0; }
+  .verdict dd small { color: var(--muted); font-size: 13.5px; }
+  .verdict .fine { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
+  /* key and controls */
+  .key { position: absolute; z-index: 3; left: 22px; bottom: 70px; list-style: none; margin: 0; padding: 10px 14px; background: rgba(15,29,48,.88); border: 1px solid var(--line); border-radius: 12px; font-size: 13.5px; }
+  .key li { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+  .key i { display: inline-block; width: 22px; height: 5px; border-radius: 3px; background: var(--c); }
+  .key i.pin { width: 10px; height: 12px; border-radius: 2px 2px 5px 5px; margin: 0 6px; }
+  .ctl { position: absolute; z-index: 3; left: 22px; bottom: 22px; display: flex; gap: 8px; font: 600 14px/1 var(--text); }
+  .ctl .grp { display: flex; background: rgba(15,29,48,.92); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .ctl button { -webkit-user-select: none; user-select: none; touch-action: manipulation; font: inherit; color: var(--ink); background: none; border: 0; min-width: 38px; height: 38px; padding: 0 13px; cursor: pointer; }
+  .ctl button + button { border-left: 1px solid var(--line); }
+  .ctl button:hover { background: rgba(191,227,255,.1); }
+  .ctl button:focus-visible { outline: 2px solid var(--ice); outline-offset: -2px; }
+  .ctl .seg button[aria-pressed="true"] { background: var(--ice); color: var(--night); }
+  .ctl #reset[data-moved="true"] { background: var(--ice); color: var(--night); }
+  .ctl .tg[aria-pressed="false"] { color: var(--muted); }
+  footer { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; font-size: 15px; line-height: 1.65; color: var(--muted); }
+  footer h2 { font: 700 22px/1.2 var(--slab); color: var(--ink); margin: 28px 0 8px; }
+  footer a { color: var(--ice); }
+  @media (max-width: 860px) {
+    .stage::before { display: none; }
+    .stage { height: auto; min-height: 0; overflow: visible; display: flex; flex-direction: column; --viz-inset-top: 0px; }
+    .notice { position: relative; left: auto; top: auto; transform: none; width: auto; margin: 18px 14px 12px; z-index: 5; }
+    .mapwrap { position: relative; height: 62vh; }
+    .verdict { position: relative; right: auto; bottom: auto; width: auto; margin: 12px 12px 0; }
+    .key { left: 8px; bottom: 56px; font-size: 12px; padding: 7px 10px; }
+    .ctl { left: 8px; bottom: 8px; }
+    .ctl button { min-width: 34px; height: 36px; padding: 0 11px; }
+  }
+  @media (min-width: 861px) { .mapwrap { position: absolute; inset: 0; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="notice">
+    <span class="eyebrow">Snow emergency · Cambridge, MA</span>
+    <h1>Do you have to move your car?</h1>
+    <p class="dek">When the city declares a snow emergency, cars on signed tow routes are ticketed and towed. Find your address.</p>
+    <div class="search" role="combobox" aria-haspopup="listbox" aria-owns="hits" aria-expanded="false">
+      <label for="q" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your Cambridge address</label>
+      <input id="q" type="search" placeholder="Your address, e.g. 18 Clary St" autocomplete="off" aria-autocomplete="list" aria-controls="hits">
+      <ul id="hits" role="listbox"></ul>
+    </div>
+    <p class="try">Try <button type="button" data-try="1350 Massachusetts Ave">1350 Massachusetts Ave</button> · <button type="button" data-try="77 Putnam Ave">77 Putnam Ave</button> · <button type="button" data-try="76 Putnam Ave">76 Putnam Ave</button> · <button type="button" data-try="18 Clary St">18 Clary St</button></p>
+  </div>
+  <div class="mapwrap">
+    <script src="cadyam-viz.js"></script>
+    <cadyam-viz id="viz" src="snow.viz.html" state="city" theme="dark" aria-label="3D map of Cambridge at night with snow-emergency tow routes, free garages and salt barrels"></cadyam-viz>
+    <ul class="key" aria-label="Key">
+      <li><i style="--c: var(--primary)"></i>Tow route, towed first</li>
+      <li><i style="--c: var(--secondary)"></i>Tow route, second</li>
+      <li><i style="--c: var(--tertiary)"></i>Tow route, third</li>
+      <li><i class="pin" style="--c: var(--lot)"></i>Free resident garage</li>
+      <li><i class="pin" style="--c: var(--barrel)"></i>Salt barrel</li>
+    </ul>
+    <div class="ctl" id="ctl">
+      <div class="grp seg" role="group" aria-label="What dragging does">
+        <button type="button" data-mode="rotate" aria-pressed="true">Turn</button>
+        <button type="button" data-mode="pan" aria-pressed="false">Pan</button>
+      </div>
+      <div class="grp">
+        <button type="button" data-n="out" aria-label="Zoom out">−</button>
+        <button type="button" data-n="in" aria-label="Zoom in">+</button>
+      </div>
+      <div class="grp"><button type="button" id="reset" data-n="reset" aria-label="Back to the starting view">Reset</button></div>
+      <div class="grp"><button type="button" class="tg" id="snowtog" aria-pressed="true">Snow</button></div>
+    </div>
+  </div>
+  <div class="verdict" id="verdict" hidden aria-live="polite"></div>
+</div>
+
+<footer>
+  <h2>How this works</h2>
+  <p>The tow routes are the City of Cambridge’s own “Snow Emergency Tow Routes” map layer, maintained by Public Works. Some routes cover both sides of a street; others only the odd- or even-numbered side. This page matches each address to its block of street and its number to the side. <strong>The signs on the street are the legal rule</strong>: the city says its map is for general information, so check the signs on your block, and call Traffic, Parking and Transportation at 617-349-4700 if they differ.</p>
+  <p>During a declared snow emergency, the city offers free parking in the garages shown, for Cambridge residents with a Resident Parking Permit. If an emergency begins overnight (after 6 PM and before 7 AM), the garages are free from 6 PM. Green Street Garage has a 6′8″ height limit. Salt barrels are free sand-and-salt for sidewalks and steps. Distances here are straight-line, not walking routes.</p>
+  <p>Get snow emergency alerts by text, email or phone from <a href="https://www.cambridgema.gov/snow">the city’s Snow Center</a>.</p>
+  <p>This is an independent map made with CadYam from the City of Cambridge’s open GIS data. The City of Cambridge did not make it.</p>
+  <h2>Sources</h2>
+  <ul data-f="sources"><li><a href="https://github.com/cambridgegis/cambridgegis_data">City of Cambridge GIS data</a></li></ul>
+</footer>
+
+<script>
+(function () {
+  var viz = document.getElementById('viz'), q = document.getElementById('q'), hits = document.getElementById('hits'), verdict = document.getElementById('verdict');
+  var index = [], sel = -1, list = [];
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var dist = function (m) { var ft = m * 3.281; return ft < 1000 ? Math.round(ft / 10) * 10 + ' ft' : (ft / 5280).toFixed(ft < 5280 * 3 ? 1 : 0) + ' mi'; };
+  var walk = function (m) { var min = Math.max(1, Math.round(m / 80)); return 'about ' + min + ' min on foot'; };
+  viz.addEventListener('viz:index', function (e) { index = e.detail.addresses; });
+  function norm(s) { return s.toLowerCase().replace(/\bmass(achusetts)?\b\.?/g, 'massachusetts').replace(/\bave(nue)?\b\.?/g, 'ave').replace(/\bst(reet)?\b\.?/g, 'st').replace(/\s+/g, ' ').trim(); }
+  function search() {
+    var t = norm(q.value);
+    if (t.length < 2) { hits.innerHTML = ''; list = []; return; }
+    var words = t.split(' '), out = [];
+    for (var i = 0; i < index.length && out.length < 60; i++) {
+      var a = index[i][0].toLowerCase();
+      if (words.every(function (w) { return /^\d+$/.test(w) ? new RegExp('(^|\\s)' + w + '(\\s|-|[a-z]|$)').test(a) : a.indexOf(w) >= 0; })) out.push(index[i]);
+    }
+    var num = (t.match(/^\d+/) || [])[0];
+    out.sort(function (x, y) { var xs = num && x[0].indexOf(num + ' ') === 0 ? 0 : 1, ys = num && y[0].indexOf(num + ' ') === 0 ? 0 : 1; return xs - ys || x[0].length - y[0].length; });
+    list = out.slice(0, 12); sel = list.length ? 0 : -1;
+    draw();
+  }
+  function draw() {
+    hits.innerHTML = list.length ? list.map(function (r, i) {
+      return '<li><button type="button" role="option" aria-selected="' + (i === sel) + '" data-a="' + esc(r[0]) + '">' + esc(r[0]) + '<span class="tag' + (r[1] ? ' t' : '') + '">' + (r[1] ? 'tow route' : '') + '</span></button></li>';
+    }).join('') : (q.value.trim().length > 2 ? '<li style="padding:9px 16px;color:var(--muted)">No Cambridge address matches that.</li>' : '');
+    q.parentNode.setAttribute('aria-expanded', String(!!list.length));
+  }
+  function pick(a) { q.value = a; hits.innerHTML = ''; list = []; viz.setParams({ focus: a }); }
+  q.addEventListener('input', search);
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!list.length) return; e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length; draw(); }
+    else if (e.key === 'Enter') { if (list[sel]) { e.preventDefault(); pick(list[sel][0]); } }
+    else if (e.key === 'Escape') { hits.innerHTML = ''; list = []; }
+  });
+  hits.addEventListener('click', function (e) { var b = e.target.closest('button[data-a]'); if (b) pick(b.dataset.a); });
+  document.querySelectorAll('[data-try]').forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.try); }); });
+  viz.addEventListener('viz:answer', function (e) {
+    var a = e.detail;
+    if (!a) { verdict.hidden = true; return; }
+    var side = a.side === 'odd' ? 'odd-numbered' : a.side === 'even' ? 'even-numbered' : '';
+    var order = { primary: 'first', secondary: 'second', tertiary: 'third' }[a.type] || '';
+    var html = '<div class="addr">' + esc(a.address) + '</div>';
+    if (a.towed) {
+      verdict.style.setProperty('--v', 'var(--primary)');
+      html += '<div class="big">Move your car</div><p>This side of ' + esc(a.street) + ' is a snow-emergency tow route' + (side ? ' (the ' + side + ' side)' : ' (both sides)') + '. When an emergency is declared, cars parked here are ticketed and towed' + (order ? '. It is among the streets cleared ' + order : '') + '.</p>';
+    } else if (a.onRoute) {
+      verdict.style.setProperty('--v', 'var(--safe)');
+      html += '<div class="big">Not this side</div><p>' + esc(a.street) + ' is a tow route here only on the ' + side + ' side, across the street from this address. You can park on this side, but not across the street.</p>';
+    } else {
+      verdict.style.setProperty('--v', 'var(--safe)');
+      html += '<div class="big">Not a tow route</div><p>This block of ' + esc(a.street) + ' isn’t on the city’s snow-emergency tow map. Check the signs: if your block has “No Parking during Snow Emergency” signs, they rule.</p>';
+    }
+    html += '<dl>';
+    if (a.lot) html += '<dt style="--c:var(--lot)"></dt><dd>Nearest free garage: <b>' + esc(a.lot.name) + '</b>, ' + esc(a.lot.address) + '<br><small>' + dist(a.lot.metres) + ' away</small></dd>';
+    if (a.barrel) html += '<dt style="--c:var(--barrel)"></dt><dd>Nearest salt barrel: <b>' + esc(a.barrel.name) + '</b>, ' + esc(a.barrel.address) + '<br><small>' + dist(a.barrel.metres) + ' away</small></dd>';
+    html += '</dl><p class="fine">Straight-line distances. The free garages are for Resident Parking Permit holders.</p>';
+    verdict.innerHTML = html; verdict.hidden = false;
+  });
+  viz.addEventListener('viz:ready', function () {
+    fetch('snow.viz.json').then(function (r) { return r.json(); }).then(function (m) {
+      var ul = document.querySelector('[data-f="sources"]');
+      ul.innerHTML = m.sources.map(function (s) { return '<li><a href="' + s.url + '">' + esc(s.publisher) + '</a>: ' + esc(s.covers) + '</li>'; }).join('');
+    }).catch(function () {});
+  });
+  // moving the map
+  var ctl = document.getElementById('ctl'), presses = 0, segs = [].slice.call(ctl.querySelectorAll('.seg button'));
+  function send(cmd) { viz.setParams({ nudge: cmd + ':' + (++presses) }); }
+  segs.forEach(function (b) { b.addEventListener('click', function () { viz.setParams({ dragMode: b.dataset.mode }); segs.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); }); });
+  viz.addEventListener('viz:dragmode', function (e) { segs.forEach(function (o) { o.setAttribute('aria-pressed', String(o.dataset.mode === e.detail.mode)); }); });
+  viz.addEventListener('viz:moved', function (e) { document.getElementById('reset').dataset.moved = String(!!e.detail.moved); });
+  ctl.querySelectorAll('[data-n]').forEach(function (b) { b.addEventListener('click', function () { send(b.dataset.n); }); });
+  var tog = document.getElementById('snowtog');
+  tog.addEventListener('click', function () { var on = tog.getAttribute('aria-pressed') !== 'true'; tog.setAttribute('aria-pressed', String(on)); viz.setParams({ snow: on }); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { tog.setAttribute('aria-pressed', 'false'); viz.setParams({ snow: false }); }
+  var m0 = /#a=(.+)/.exec(location.hash); if (m0) setTimeout(function () { pick(decodeURIComponent(m0[1].replace(/\+/g, ' '))); }, 0);
+})();
+</script>
+</body>
+</html>

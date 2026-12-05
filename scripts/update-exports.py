@@ -424,6 +424,7 @@ PREFERRED_ORDER = [
     "quake-explorer.html",
     "sky-tonight.html",
     "somewhere-to-sit.html",
+    "cambridge-snow-emergency.html",
     "vaccines-deck.html",
     "gull-rock-lighthouse.html",
     "couture-evening-gown.html",
@@ -485,6 +486,7 @@ COOL_MAPS = [
     "live-earthquakes.html",
     "sky-tonight.html",
     "somewhere-to-sit.html",
+    "cambridge-snow-emergency.html",
     "encinitas-street-trees.html",
     "quake-explorer.html",
 ]
@@ -495,6 +497,7 @@ COOL_SCOPE = {
     "sky-tonight.html": "global",
     "quake-explorer.html": "global",
     "somewhere-to-sit.html": "local",
+    "cambridge-snow-emergency.html": "local",
     "encinitas-street-trees.html": "local",
 }
 COOL_SCOPES = [("global", "Global", "#1473e6"), ("local", "Local", "#e8590c")]
