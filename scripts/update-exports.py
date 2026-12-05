@@ -423,6 +423,7 @@ PREFERRED_ORDER = [
     "cool-maps.html",
     "quake-explorer.html",
     "sky-tonight.html",
+    "somewhere-to-sit.html",
     "vaccines-deck.html",
     "gull-rock-lighthouse.html",
     "couture-evening-gown.html",
@@ -483,9 +484,20 @@ NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 COOL_MAPS = [
     "live-earthquakes.html",
     "sky-tonight.html",
+    "somewhere-to-sit.html",
     "encinitas-street-trees.html",
     "quake-explorer.html",
 ]
+# Each map's reach, for the Global / Local filter on the Cool Maps page:
+# global works anywhere or covers the world; local is one place's own data.
+COOL_SCOPE = {
+    "live-earthquakes.html": "global",
+    "sky-tonight.html": "global",
+    "quake-explorer.html": "global",
+    "somewhere-to-sit.html": "local",
+    "encinitas-street-trees.html": "local",
+}
+COOL_SCOPES = [("global", "Global", "#1473e6"), ("local", "Local", "#e8590c")]
 COOL_MARK = "data-cool-maps-footer"
 COOL_FOOTER = (
     '<div ' + COOL_MARK + ' style="clear:both;position:relative;z-index:3;margin:56px auto 0;padding:28px 20px 40px;max-width:760px;'
@@ -1016,8 +1028,18 @@ def build_cool_maps(index_content: str, cards: dict):
     <p class="cta"><a class="button" href="https://codeyam.com/apps/cadyam">Make your own with CadYam: Download free</a><span>macOS, Windows and Linux</span></p>
   </div>
 </header>""" + page[hero.end():]
-    page = re.sub(r'  <nav class="filters".*?</nav>\n', "", page, flags=re.S)
-    page = re.sub(r'(<ul class="export-list">\n).*?(\n  </ul>)', lambda m: m.group(1) + "\n".join(picked) + m.group(2), page, flags=re.S)
+    # The index's category chips become Global / Local here: each card's
+    # data-cat is set to its map's scope, which the same filter script reads.
+    names = [n for n in COOL_MAPS if n in cards]
+    scoped = [re.sub(r'data-cat="[^"]*"', 'data-cat="' + COOL_SCOPE.get(n, "global") + '"', cards[n], count=1) for n in names]
+    counts = {k: sum(1 for n in names if COOL_SCOPE.get(n, "global") == k) for k, _, _ in COOL_SCOPES}
+    chips = ('  <nav class="filters" aria-label="Filter maps">\n'
+             f'    <button class="chip on" data-filter="all" aria-pressed="true">All <span>{len(names)}</span></button>\n'
+             + "".join(f'    <button class="chip" data-filter="{k}" style="--c:{c}" aria-pressed="false">{label} <span>{counts[k]}</span></button>\n'
+                       for k, label, c in COOL_SCOPES if counts[k])
+             + "  </nav>\n")
+    page = re.sub(r'  <nav class="filters".*?</nav>\n', lambda m: chips, page, flags=re.S)
+    page = re.sub(r'(<ul class="export-list">\n).*?(\n  </ul>)', lambda m: m.group(1) + "\n".join(scoped) + m.group(2), page, flags=re.S)
     title = "Cool Maps · Made with CadYam"
     desc = "Real places and real public data, made into maps you can fly round, walk through and share."
     # The card's title and kind on the index (extract_metadata reads both).

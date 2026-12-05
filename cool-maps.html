@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="CadYam">
 <title>Cool Maps</title>
-<meta name="cadyam:byline" content="Collection · 4 maps of real places and real data">
+<meta name="cadyam:byline" content="Collection · 5 maps of real places and real data">
 <!-- cadyam-social-meta:start -->
 <meta name="description" content="Real places and real public data, made into maps you can fly round, walk through and share.">
 <meta property="og:type" content="website">
@@ -269,8 +269,13 @@ main {
   </div>
 </header>
 <main>
+  <nav class="filters" aria-label="Filter maps">
+    <button class="chip on" data-filter="all" aria-pressed="true">All <span>5</span></button>
+    <button class="chip" data-filter="global" style="--c:#1473e6" aria-pressed="false">Global <span>3</span></button>
+    <button class="chip" data-filter="local" style="--c:#e8590c" aria-pressed="false">Local <span>2</span></button>
+  </nav>
   <ul class="export-list">
-    <li class="export-item" data-cat="data">
+    <li class="export-item" data-cat="global">
       <a href="live-earthquakes.html">
         <div class="export-thumb"><img src="thumbnails/live-earthquakes.jpg?v=0e030876" alt="Earthquakes right now preview" loading="lazy"></div>
         <div class="export-body">
@@ -283,7 +288,7 @@ main {
         </div>
       </a>
     </li>
-    <li class="export-item" data-cat="data">
+    <li class="export-item" data-cat="global">
       <a href="sky-tonight.html">
         <div class="export-thumb"><img src="thumbnails/sky-tonight.jpg?v=1c77519c" alt="What can you see tonight? A sky tour for where you are preview" loading="lazy"></div>
         <div class="export-body">
@@ -296,7 +301,20 @@ main {
         </div>
       </a>
     </li>
-    <li class="export-item" data-cat="data">
+    <li class="export-item" data-cat="local">
+      <a href="somewhere-to-sit.html">
+        <div class="export-thumb"><img src="thumbnails/somewhere-to-sit.jpg?v=60c5f171" alt="Somewhere to sit: Montgomery County’s bus stops preview" loading="lazy"></div>
+        <div class="export-body">
+          <div class="export-info">
+            <span class="export-kind" style="--c:#1c7ed6">Data Stories</span>
+            <h3 class="export-title">Somewhere to sit: Montgomery County’s bus stops</h3>
+            <p class="export-meta">Data Stories · Cool Maps · Every bus stop in Montgomery County, Maryland, and what you can sit on there</p>
+          </div>
+          <span class="export-action">Open &rarr;</span>
+        </div>
+      </a>
+    </li>
+    <li class="export-item" data-cat="local">
       <a href="encinitas-street-trees.html">
         <div class="export-thumb"><img src="thumbnails/encinitas-street-trees.jpg?v=bef52cb3" alt="Encinitas’ street trees: a palm city with room to grow preview" loading="lazy"></div>
         <div class="export-body">
@@ -309,7 +327,7 @@ main {
         </div>
       </a>
     </li>
-    <li class="export-item" data-cat="data">
+    <li class="export-item" data-cat="global">
       <a href="quake-explorer.html">
         <div class="export-thumb"><img src="thumbnails/quake-explorer.jpg?v=4f535673" alt="The Restless Year preview" loading="lazy"></div>
         <div class="export-body">

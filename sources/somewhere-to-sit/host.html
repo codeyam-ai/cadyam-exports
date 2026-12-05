@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somewhere to sit: Montgomery County’s bus stops</title>
+<meta name="description" content="Three in four of Montgomery County’s 5,245 bus stops have no bench or shelter, including many of the busiest. Find your stop and see what the county records there.">
+<style>
+  :root {
+    --paper: #f6f2e8; --ink: #1f2a2e; --muted: #5d676b; --rule: #d9d1bf;
+    --shelter: #188c7c; --bench: #ce8c18; --none: #d6402c; --site: #d6402c;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #14191c; --ink: #e9ecef; --muted: #a2acb3; --rule: #2c353b;
+      --shelter: #40c4b2; --bench: #f0b648; --none: #ff6852; --site: #ff6852; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font: 18px/1.6 var(--serif); }
+  header { max-width: 760px; margin: 0 auto; padding: 56px 24px 24px; }
+  .kicker { font: 600 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.08; margin: 10px 0 14px; font-weight: 600; letter-spacing: -.01em; }
+  .dek { font-size: 20px; color: var(--muted); margin: 0; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 22px 0 0; padding: 0; list-style: none; font: 13px/1.4 var(--sans); color: var(--muted); }
+  .key li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .story { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 0 32px; max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+  .steps { padding: 20vh 0 40vh; }
+  .step { min-height: 78vh; display: flex; align-items: center; }
+  .card { background: color-mix(in srgb, var(--paper) 92%, transparent); border-top: 3px solid var(--rule); padding: 16px 0 8px; transition: border-color .4s; }
+  .step.on .card { border-top-color: var(--ink); }
+  .card h2 { font-size: 26px; line-height: 1.2; margin: 0 0 10px; font-weight: 600; }
+  .card p { margin: 0 0 12px; }
+  .big { font: 700 15px/1.3 var(--sans); color: var(--muted); letter-spacing: .02em; }
+  .none { color: var(--none); font-weight: 600; } .shelter { color: var(--shelter); font-weight: 600; }
+  .find input { width: 100%; font: 16px/1.4 var(--sans); padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); margin-top: 6px; }
+  .find ul { list-style: none; margin: 6px 0 12px; padding: 0; font: 14px/1.35 var(--sans); max-height: 230px; overflow: auto; }
+  .find li button { display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 7px 2px; cursor: pointer; }
+  .find li button:hover, .find li button:focus-visible { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+  .find .sub { color: var(--muted); font-size: 12.5px; margin-left: auto; white-space: nowrap; }
+  .stopcard { font: 15px/1.5 var(--sans); border-left: 4px solid var(--c, var(--rule)); padding: 4px 0 4px 12px; margin: 8px 0 12px; }
+  .stopcard:empty { display: none; }
+  .stopcard b { font-size: 16px; }
+  table.bars .note { font-size: 12px; }
+  ol.rank { margin: 6px 0 12px; padding-left: 22px; font-size: 16px; }
+  table.bars { width: 100%; border-collapse: collapse; font: 14px/1.3 var(--sans); margin: 4px 0 12px; }
+  table.bars td { padding: 4px 0; }
+  table.bars td.n { width: 64px; text-align: right; font-variant-numeric: tabular-nums; padding-left: 8px; }
+  .bar { height: 8px; border-radius: 4px; background: var(--c); min-width: 2px; }
+  .stage { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
+  cadyam-viz { display: block; width: 100%; height: min(86vh, 860px);
+    --viz-font: var(--sans); --viz-ink: var(--ink); --viz-muted: var(--muted); --viz-accent: var(--site); }
+  .note { font: 13px/1.5 var(--sans); color: var(--muted); }
+  .mapbox { position: relative; width: 100%; }
+  .ctl { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: flex-end; gap: 8px; font: 13px/1 var(--sans); }
+  .ctl .grp { display: flex; background: color-mix(in srgb, var(--paper) 88%, transparent); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .ctl button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; font: inherit; color: var(--ink); background: none; border: 0; min-width: 34px; height: 34px; padding: 0 10px; cursor: pointer; }
+  .ctl button + button { border-left: 1px solid var(--rule); }
+  .ctl button:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  .ctl button:focus-visible { outline: 2px solid var(--site); outline-offset: -2px; }
+  .ctl .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .ctl .seg.held button[aria-pressed="true"] { background: var(--site); color: #fff; }
+  .ctl .pad { display: none; }
+  .ctl .pad button { min-width: 30px; padding: 0; }
+  .ctl .turn button { font-size: 18px; }
+  .ctl #reset[data-moved="true"] { background: var(--ink); color: var(--paper); }
+  .help { position: absolute; left: 12px; bottom: 54px; max-width: calc(100% - 24px); text-align: left; font: 12px/1.5 var(--sans); color: var(--muted); text-wrap: balance; margin: 0; padding: 4px 8px; border-radius: 6px; background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .help .ph { white-space: nowrap; }
+  .help .line { display: block; }
+  .help kbd { font: 600 11px/1 var(--sans); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; color: var(--ink); background: var(--paper); }
+  .coarse .ctl .pad { display: flex; }
+  .coarse .ctl .turn { display: none; }
+  footer { max-width: 760px; margin: 0 auto; padding: 24px 24px 80px; border-top: 1px solid var(--rule); font: 14px/1.6 var(--sans); color: var(--muted); }
+  footer h3 { font: 600 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin: 26px 0 8px; }
+  footer a { color: inherit; }
+  @media (max-width: 860px) {
+    body { font-size: 17px; }
+    .story { display: flex; flex-direction: column; padding: 0; }
+    .story .stage { order: -1; }
+    .stage { position: sticky; top: 0; height: 52vh; z-index: 2; background: var(--paper); box-shadow: 0 8px 16px -12px rgba(0,0,0,.35); }
+    cadyam-viz { height: 52vh; }
+    .steps { position: relative; z-index: 1; padding: 4vh 16px 30vh; }
+    .step { min-height: 70vh; align-items: flex-start; }
+    .card { padding: 14px 16px 8px; border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.08); background: var(--paper); }
+    .ctl { left: 8px; right: 8px; top: 8px; bottom: auto; gap: 6px; flex-wrap: wrap; }
+    .ctl button { min-width: 30px; height: 32px; padding: 0 9px; }
+    .help { left: 8px; right: 8px; bottom: 6px; max-width: none; text-align: left; font-size: 11.5px; }
+    .help:not(.open) .more { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Montgomery County, Maryland · county bus stop records</div>
+  <h1>Somewhere to sit</h1>
+  <p class="dek">Montgomery County has just published every bus stop it tracks, with what stands at each one: a shelter, a bench, or just the sign. Most bus stops in the county have nothing to sit on, and that includes many of the busiest.</p>
+  <ul class="key">
+    <li style="--c: var(--shelter)">Shelter</li>
+    <li style="--c: var(--bench)">Bench, no shelter</li>
+    <li style="--c: var(--none)">No bench or shelter</li>
+  </ul>
+</header>
+
+<section class="story">
+  <div class="steps">
+    <div class="step" data-state="all"><div class="card">
+      <div class="big">Every stop</div>
+      <h2><span class="none" data-f="nonePct">…</span> of the county’s <span data-f="stops">…</span> bus stops have nothing to sit on</h2>
+      <p>Each mark is one stop, coloured by what the county’s records list there. Ride On and Metrobus share these stops.</p>
+      <table class="bars" data-f="kinds"></table>
+    </div></div>
+
+    <div class="step" data-state="busy"><div class="card">
+      <div class="big">Weighted by buses</div>
+      <h2><span class="none" data-f="bareVisits">…</span> of the times a bus pulls in, there’s nowhere to sit</h2>
+      <p>Now each stop is raised by how many Ride On buses call there on a weekday. Across the county, a Ride On bus pulls in to a stop <span data-f="visits">…</span> times a day, and <span data-f="bareVisits">…</span> of those are at a stop with no bench or shelter. The tallest columns stand at the transit centres and on the big corridors.</p>
+      <p>Of the <span data-f="busy">…</span> stops served by <span data-f="busyThreshold">…</span> or more Ride On buses a weekday, <span class="none" data-f="busyBare">…</span> have no bench and no shelter.</p>
+    </div></div>
+
+    <div class="step" data-state="bare"><div class="card">
+      <div class="big">The busiest bare stops</div>
+      <h2>Up to <span data-f="maxBare">…</span> buses a day, and nothing to sit on</h2>
+      <p>Only the stops with no bench or shelter are raised here. The busiest of them, by weekday Ride On buses:</p>
+      <table class="bars" data-f="topBare"></table>
+      <p>At <span data-f="across">…</span> of the 20 busiest bare stops, the stop across the street has a shelter. Riders going one way wait under a roof; riders going the other way stand in the open.</p>
+    </div></div>
+
+    <div class="step" data-state="corridor"><div class="card">
+      <div class="big">One road up close</div>
+      <h2>Veirs Mill Road: <span data-f="vmBare">…</span> of its <span data-f="vmStops">…</span> stops have nothing</h2>
+      <p>Veirs Mill Road links Rockville and Wheaton and is one of the county’s busiest bus corridors, where Ride On buses pull in <span data-f="vmBuses">…</span> times each weekday. <span data-f="vmBareBuses">…</span> of those are at a stop with no bench or shelter.</p>
+      <p class="note">Columns here are drawn to a gentler height scale than the county view.</p>
+    </div></div>
+
+    <div class="step find" data-state="find"><div class="card">
+      <div class="big">Your stop</div>
+      <h2>What does your stop have?</h2>
+      <label for="q" class="note">Type a street name, or the stop number from the sign</label>
+      <input id="q" type="search" placeholder="e.g. Georgia Ave or 20594" autocomplete="off">
+      <ul id="hits" aria-live="polite"></ul>
+      <div class="stopcard" id="stopcard"></div>
+      <p class="note">Hover or tap any column on the map to see that stop.</p>
+    </div></div>
+  </div>
+  <div class="stage">
+    <script src="cadyam-viz.js"></script>
+    <div class="mapbox">
+      <cadyam-viz id="viz" src="bus-stops.viz.html" state="all" aria-label="3D map of Montgomery County bus stops, coloured by bench and shelter and raised by weekday buses"></cadyam-viz>
+      <div class="ctl" id="ctl">
+        <div class="grp seg" role="group" aria-label="What dragging does">
+          <button type="button" data-mode="rotate" aria-pressed="true" title="Drag turns the map">Turn</button>
+          <button type="button" data-mode="pan" aria-pressed="false" title="Drag moves across the map">Pan</button>
+        </div>
+        <div class="grp pad" role="group" aria-label="Move the map">
+          <button type="button" data-n="left" aria-label="Move left">◀</button>
+          <button type="button" data-n="up" aria-label="Move up the screen">▲</button>
+          <button type="button" data-n="down" aria-label="Move down the screen">▼</button>
+          <button type="button" data-n="right" aria-label="Move right">▶</button>
+        </div>
+        <div class="grp">
+          <button type="button" data-n="out" aria-label="Zoom out">−</button>
+          <button type="button" data-n="in" aria-label="Zoom in">+</button>
+        </div>
+        <div class="grp turn">
+          <button type="button" data-n="turnLeft" aria-label="Turn left">↺</button>
+          <button type="button" data-n="turnRight" aria-label="Turn right">↻</button>
+        </div>
+        <div class="grp"><button type="button" id="reset" data-n="reset" aria-label="Back to this step’s view" title="Back to this step’s view">Reset</button></div>
+      </div>
+      <p class="help" id="help" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h3>How this was made</h3>
+  <p>Stops, and the benches and shelters at each, come from Montgomery County DOT’s “Bus Stops” dataset, drawn from the county’s OneStop database, which covers stops maintained by the county and by municipalities. A stop counts as having “nothing to sit on” when its record lists no bench and no shelter. Records can lag what is on the street, so a stop may have gained or lost a bench since it was last updated.</p>
+  <p>Buses per stop come from the Ride On weekday schedule (the September 2026 to January 2027 timetable feed): every scheduled weekday trip that stops there, matched to the county’s stops by stop number. Metrobus buses are not counted, so stops served only by Metrobus show no Ride On buses, and stops served by both are busier than shown. “The stop across the street” means another stop within 120 metres. Route lines show each route’s most common pattern.</p>
+  <p>This is an independent visualization made with CadYam from Montgomery County’s open data. Montgomery County did not make it.</p>
+  <h3>Sources</h3>
+  <ul data-f="sources"><li><a href="https://data.montgomerycountymd.gov/d/m7bi-gqx6">dataMontgomery: Bus Stops</a></li></ul>
+</footer>
+
+<script>
+(function () {
+  var viz = document.getElementById('viz');
+  var fmt = function (n) { return Number(n).toLocaleString('en-US'); };
+  var pct = function (x) { return Math.round(x * 100) + '%'; };
+  var title = function (s) { return s.replace(/\b([A-Z])([A-Z]+)\b/g, function (m, a, b) { return a + b.toLowerCase(); }); };
+  var set = function (k, html) { document.querySelectorAll('[data-f="' + k + '"]').forEach(function (el) { el.innerHTML = html; }); };
+  var bars = function (rows) {
+    var max = Math.max.apply(null, rows.map(function (r) { return r.n; }));
+    return rows.map(function (r) {
+      return '<tr><td style="width:52%">' + r.name + '</td><td><div class="bar" style="--c:' + r.c + ';width:' + (r.n / max * 100).toFixed(1) + '%"></div></td><td class="n">' + fmt(r.n) + '</td></tr>';
+    }).join('');
+  };
+  var colorOf = { shelter: 'var(--shelter)', bench: 'var(--bench)', none: 'var(--none)' };
+  var whatAt = { shelter: 'A shelter', bench: 'A bench, no shelter', none: 'No bench or shelter' };
+  viz.addEventListener('viz:story', function (e) {
+    var f = e.detail;
+    set('stops', fmt(f.stops)); set('nonePct', pct(f.noneShare)); set('visits', fmt(f.visits)); set('bareVisits', pct(f.bareVisitShare));
+    set('busy', fmt(f.busy)); set('busyThreshold', f.busyThreshold); set('busyBare', fmt(f.busyBare));
+    set('kinds', bars([{ name: 'No bench or shelter', n: f.none, c: 'var(--none)' }, { name: 'Bench, no shelter', n: f.bench, c: 'var(--bench)' }, { name: 'Shelter', n: f.shelter, c: 'var(--shelter)' }]));
+    set('maxBare', fmt(f.topBare[0].buses));
+    set('topBare', bars(f.topBare.map(function (s) { return { name: s.name + ' <span class="note">' + s.heading.toLowerCase() + (s.shelterAcross ? ' · shelter across the street' : '') + '</span>', n: s.buses, c: 'var(--none)' }; })));
+    set('across', fmt(f.acrossOfTop20));
+    set('vmStops', fmt(f.corridor.stops)); set('vmBare', fmt(f.corridor.bare)); set('vmBuses', fmt(f.corridor.buses)); set('vmBareBuses', fmt(f.corridor.bareBuses));
+  });
+  // ---- find your stop -------------------------------------------------------
+  var index = [], q = document.getElementById('q'), hits = document.getElementById('hits'), card = document.getElementById('stopcard');
+  viz.addEventListener('viz:index', function (e) { index = e.detail.stops; });
+  function showCard(s) {
+    if (!s) return;
+    card.style.setProperty('--c', colorOf[s.amenity]);
+    card.innerHTML = '<b>' + s.name + '</b> · ' + s.heading + ' · stop ' + s.code + '<br>' + whatAt[s.amenity] + (s.benches > 1 ? ' (' + s.benches + ' benches)' : '') + '<br>' +
+      (s.buses ? fmt(s.buses) + ' Ride On buses a weekday' : 'Served by Metrobus only (not counted here)') + (s.routes ? '<br><span class="note">Ride On routes ' + s.routes + '</span>' : '');
+  }
+  viz.addEventListener('viz:select', function (e) { if (e.detail) showCard(e.detail); });
+  q.addEventListener('input', function () {
+    var t = q.value.trim().toLowerCase();
+    if (t.length < 2) { hits.innerHTML = ''; return; }
+    var words = t.split(/\s+/), out = [];
+    for (var i = 0; i < index.length && out.length < 40; i++) {
+      var r = index[i], hay = (r[0] + ' ' + r[1]).toLowerCase();
+      if (words.every(function (w) { return hay.indexOf(w) >= 0; })) out.push(r);
+    }
+    out.sort(function (a, b) { return b[4] - a[4]; });
+    hits.innerHTML = out.length ? out.map(function (r) {
+      return '<li><button type="button" data-code="' + r[0] + '"><span class="dot" style="--c:' + colorOf[r[3]] + '"></span><span>' + r[1] + ' <span class="note">' + r[2].toLowerCase() + '</span></span><span class="sub">' + (r[4] ? fmt(r[4]) + ' buses' : 'Metrobus') + '</span></button></li>';
+    }).join('') : '<li class="note">No stop matches that.</li>';
+  });
+  hits.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-code]'); if (!b) return;
+    viz.setParams({ focus: b.dataset.code });
+    viz.setAttribute('state', 'find');
+  });
+  viz.addEventListener('viz:ready', function (e) {
+    fetch('bus-stops.viz.json').then(function (r) { return r.json(); }).then(function (m) {
+      set('sources', m.sources.map(function (s) { return '<li><a href="' + s.url + '">' + s.publisher + '</a>: ' + s.covers + '</li>'; }).join(''));
+    }).catch(function () {});
+  });
+  var steps = [].slice.call(document.querySelectorAll('.step'));
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      steps.forEach(function (s) { s.classList.toggle('on', s === en.target); });
+      viz.setAttribute('state', en.target.dataset.state);
+    });
+  }, { rootMargin: matchMedia('(max-width: 860px)').matches ? '-66% 0px -30% 0px' : '-45% 0px -45% 0px' });
+  steps.forEach(function (s) { io.observe(s); });
+  // ---- moving the map: instructions for this device, Turn/Pan, Space, buttons --
+  var coarse = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+  var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  document.documentElement.classList.toggle('coarse', coarse);
+  var help = document.getElementById('help');
+  // Each phrase stays whole: lines break only between phrases.
+  var ph = function (list) { return '<span class="line">' + list.map(function (x) { return '<span class="ph">' + x + '</span>'; }).join(' · ') + '</span>'; };
+  help.innerHTML = coarse
+    ? ph(['Swipe sideways to turn', 'pinch to zoom', 'two fingers or the arrows to move', 'tap a stop']).replace(/<\/span>$/, '') + ' · <button type="button" class="tog" aria-expanded="false" style="font:inherit;color:inherit;background:none;border:0;text-decoration:underline;padding:0;cursor:pointer">more</button><span class="more"><br>Choose <b>Pan</b> to move with one finger; scroll the story beside or below the map. <b>Reset</b> returns to this step’s view.</span></span>'
+    : ph(['Drag to turn', 'hold <kbd>Space</kbd> or right-drag to pan', (mac ? '⌘' : 'Ctrl') + '-scroll or pinch to zoom', 'hover a stop']) +
+      ph(['Click the map, then: arrow keys move', '+ and − zoom', 'Q and E turn', '0 resets']);
+  var tog = help.querySelector('.tog');
+  if (tog) tog.addEventListener('click', function () { var o = help.classList.toggle('open'); tog.textContent = o ? 'less' : 'more'; tog.setAttribute('aria-expanded', String(o)); });
+  var ctl = document.getElementById('ctl'), seg = ctl.querySelector('.seg'), chosen = 'rotate', held = false, presses = 0;
+  var segs = [].slice.call(seg.querySelectorAll('button'));
+  function showMode(m) { segs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); }); }
+  segs.forEach(function (b) { b.addEventListener('click', function () { chosen = b.dataset.mode; viz.setParams({ dragMode: chosen }); showMode(chosen); }); });
+  viz.addEventListener('viz:dragmode', function (e) { showMode(e.detail.mode); seg.classList.toggle('held', e.detail.mode !== chosen); });
+  viz.addEventListener('viz:moved', function (e) { document.getElementById('reset').dataset.moved = String(!!e.detail.moved); });
+  // Pressing and holding an arrow, zoom or turn button glides; a click from
+  // the keyboard (Enter) steps once; Reset is always one step.
+  [].slice.call(ctl.querySelectorAll('[data-n]')).forEach(function (b) {
+    var n = b.dataset.n, down = false;
+    function send(cmd) { viz.setParams({ nudge: cmd + ':' + (++presses) }); }
+    var downAt = 0;
+    // The frame sees only the latest nudge each frame, so let a quick tap's
+    // start land before its stop.
+    function stop() { if (down) { down = false; setTimeout(function () { send(n + '-'); }, Math.max(0, 80 - (performance.now() - downAt))); } }
+    if (n !== 'reset') {
+      b.addEventListener('pointerdown', function (e) { if (e.button) return; down = true; downAt = performance.now(); try { b.setPointerCapture(e.pointerId); } catch (err) { /* not captured */ } send(n + '+'); });
+      b.addEventListener('pointerup', stop); b.addEventListener('pointercancel', stop); b.addEventListener('lostpointercapture', stop);
+      b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    }
+    b.addEventListener('click', function (e) { if (n === 'reset' || e.detail === 0) send(n); });
+  });
+  window.addEventListener('blur', function () { [].slice.call(ctl.querySelectorAll('[data-n]')).forEach(function (b) { b.dispatchEvent(new Event('pointercancel')); }); });
+  // Space pans only while the pointer is over the map: elsewhere it still
+  // scrolls the story.
+  var over = false, mapbox = viz.parentNode;
+  mapbox.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') over = true; });
+  mapbox.addEventListener('pointerleave', function () { over = false; hold(false); });
+  function hold(on) { if (held !== on) { held = on; viz.setParams({ hold: on }); } }
+  document.addEventListener('keydown', function (e) {
+    if (e.code !== 'Space' || !over || /INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)) return;
+    e.preventDefault(); if (!e.repeat) hold(true);
+  });
+  document.addEventListener('keyup', function (e) { if (e.code === 'Space') hold(false); });
+  window.addEventListener('blur', function () { hold(false); });
+
+  window.cadyamDeck = { count: steps.length, go: function (i) { steps[i].scrollIntoView({ block: 'center' }); viz.setAttribute('state', steps[i].dataset.state); } };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{
+  "api": {
+    "attributes": {
+      "aspect": "width/height of the box, e.g. 16/10; or size the element with CSS",
+      "mode": "frame | inline (default frame); inline needs vizkit-runtime.js and the .viz-data.json beside the page",
+      "src": "the .viz.html page",
+      "state": "the state to show (an id from `states`); changing it animates there",
+      "theme": "light | dark | auto (default auto, following the reader)"
+    },
+    "css": {
+      "--viz-bg": "the frame's background (default transparent: the host's shows through)",
+      "--viz-font": "font family for in-chart text"
+    },
+    "declared": "complete: what module bus-stops declares in vizkit.define({ params, events })",
+    "events": {
+      "viz:dragmode": "detail: when what a drag does changes: {mode: \"rotate\" | \"pan\"}",
+      "viz:error": "detail: {kind: 'unknown-state', state, states} — asked for a state id that isn't in `states`; the view stays where it was and setState's promise rejects",
+      "viz:index": "detail: every stop for the page’s search: {stops: [[code, name, heading, amenity, buses]]}, once",
+      "viz:moved": "detail: whether the reader has moved the camera away from the step’s own view: {moved}",
+      "viz:ready": "detail: {states, state, params}",
+      "viz:select": "detail: the stop under the pointer or the one found: {code, name, heading, amenity, benches, shelters, buses, routes}, or null",
+      "viz:state": "detail: {state, index} — after any state change, including the reader's",
+      "viz:story": "detail: the page’s numbers: stops; none, bench and shelter counts; weekday Ride On stop visits and the share at stops with nothing; busy stops (100+ buses) and how many have nothing; topBare [{code, name, heading, buses, routes, shelterAcross}]; acrossOfTop20; corridor {name, stops, bare, buses, bareBuses}"
+    },
+    "methods": {
+      "setParams(values)": "set any of `params` by name, e.g. {minMag: 6}; the module redraws",
+      "setState(id, {instant})": "animate (or jump) to a state; returns a promise that resolves when it is shown",
+      "states": "the states, as in this manifest, once ready"
+    },
+    "params": {
+      "dragMode": {
+        "label": "What a one-finger or mouse drag does: turn the map, or move across it",
+        "options": [
+          "rotate",
+          "pan"
+        ],
+        "value": "rotate"
+      },
+      "focus": {
+        "label": "The stop to fly to in the find step: a stop_code (empty: the busiest stop with nothing)",
+        "value": ""
+      },
+      "hold": {
+        "label": "True while the page holds the swap key (Space): a drag does the other thing",
+        "value": false
+      },
+      "nudge": {
+        "label": "A button press from the page, as \"<move>:<n>\" (n changes each press): left, right, up, down, in, out, turnLeft, turnRight, reset",
+        "value": ""
+      }
+    }
+  },
+  "cadyamViz": "1.0",
+  "credit": "Source: stops.csv",
+  "data": {
+    "fields": [
+      "amenity",
+      "benches",
+      "heading",
+      "lat",
+      "lon",
+      "name",
+      "rideon_routes",
+      "rideon_weekday_buses",
+      "routes",
+      "shelters",
+      "stop_code",
+      "trashcans"
+    ],
+    "notes": [],
+    "rows": 5245
+  },
+  "embed": {
+    "html": "<script src=\"cadyam-viz.js\"></script>\n<cadyam-viz src=\"bus-stops.viz.html\" aspect=\"16/10\"></cadyam-viz>",
+    "inline": {
+      "data": "bus-stops.viz-data.json",
+      "html": "<script src=\"cadyam-viz.js\"></script>\n<cadyam-viz src=\"bus-stops.viz.html\" mode=\"inline\" aspect=\"16/10\"></cadyam-viz>",
+      "note": "Draws in the page itself (a shadow root) instead of a frame: shares the page's fonts, sizing, scroll and print, one runtime for every chart. A module that throws still blanks only its own chart, but inline charts share the page's main thread; the frame stays the safer default.",
+      "runtime": "vizkit-runtime.js"
+    },
+    "page": "bus-stops.viz.html",
+    "script": "cadyam-viz.js"
+  },
+  "layout": {
+    "aspect": "16/10",
+    "minHeight": 260,
+    "minWidth": 360,
+    "note": "Fills whatever box it is given; text inside is axes, labels and annotations only — headline, prose and captions belong to the host page."
+  },
+  "name": "bus-stops",
+  "sources": [
+    {
+      "covers": "Every active bus stop: location, routes, benches and shelters (Bus Stops, created 10 Nov 2026)",
+      "publisher": "Montgomery County DOT, via dataMontgomery",
+      "retrieved": null,
+      "url": "https://data.montgomerycountymd.gov/d/m7bi-gqx6"
+    },
+    {
+      "covers": "Ride On weekday buses per stop and route lines (GTFS feed version 13, 6 Sep 2026 – 9 Jan 2027)",
+      "publisher": "Montgomery County Ride On",
+      "retrieved": null,
+      "url": "https://www.montgomerycountymd.gov/DOT-Transit/Resources/Files/GTFS/RideOnGTFS.zip"
+    },
+    {
+      "covers": "County outline (2023 cartographic boundary, 1:500k)",
+      "publisher": "US Census Bureau",
+      "retrieved": null,
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html"
+    }
+  ],
+  "states": [
+    {
+      "description": "Every stop",
+      "id": "all",
+      "title": "bus-stops"
+    },
+    {
+      "description": "Weighted by buses",
+      "id": "busy",
+      "title": "bus-stops"
+    },
+    {
+      "description": "The busiest bare stops",
+      "id": "bare",
+      "title": "bus-stops"
+    },
+    {
+      "description": "Veirs Mill Road",
+      "id": "corridor",
+      "title": "bus-stops"
+    },
+    {
+      "description": "Your stop",
+      "id": "find",
+      "title": "bus-stops"
+    }
+  ],
+  "title": "bus-stops"
+}
