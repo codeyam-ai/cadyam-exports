@@ -287,6 +287,92 @@ vizkit.define({
     this.extent = { x0: x0, x1: x1, z0: z0, z1: z1, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 };
   },
 
+  // ---- palms ----------------------------------------------------------------
+  // Crowns built from fronds, in local units (crown radius 1, the top of the
+  // trunk at y = 0). fan: pleated fan leaves on stalks round a core; feather:
+  // long fronds that arch and droop, their leaflets folded down in a V;
+  // date: the same, stiffer and denser, a round crown. `detail` 1 is the
+  // close-up mesh, 0 the light one drawn from afar; `rot` turns the crown.
+  palmCrown: function (kind, rot, detail) {
+    var out = [], hash = function (i) { var x = Math.sin(i * 127.1 + rot * 311.7) * 43758.5453; return x - Math.floor(x); };
+    var sub = function (a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; };
+    var tri = function (a, b, c) {
+      var u = sub(b, a), w = sub(c, a), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+      var l = Math.hypot(n[0], n[1], n[2]) || 1;
+      if (n[1] < 0) l = -l; // blades are lit as seen from above, whichever side faces the eye
+      n = [n[0] / l, n[1] / l, n[2] / l];
+      [a, b, c].forEach(function (p) { out.push(p[0], p[1], p[2], n[0], n[1], n[2]); });
+    };
+    var GA = 2.39996;
+    if (kind === 'fan') {
+      var nl = detail ? 20 : 10, wedges = detail ? 10 : 4;
+      for (var i = 0; i < nl; i++) {
+        var a = rot + i * GA, f = i / (nl - 1), e = 1.15 - 1.75 * f + (hash(i) - 0.5) * 0.25;
+        var d = [Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)], st = 0.42 + hash(i + 9) * 0.1;
+        var E = [d[0] * st, d[1] * st, d[2] * st], side = [-Math.sin(a), 0, Math.cos(a)];
+        // the fan opens across the stalk, tipped a little further out
+        var up = [d[0] * 0.75 + 0, d[1] * 0.75 + 0.35, d[2] * 0.75], ul = Math.hypot(up[0], up[1], up[2]);
+        up = [up[0] / ul, up[1] / ul, up[2] / ul];
+        var nrm = [side[1] * up[2] - side[2] * up[1], side[2] * up[0] - side[0] * up[2], side[0] * up[1] - side[1] * up[0]];
+        if (detail) out.push.apply(out, T.geometry.tube([0, 0, 0], E, 0.025, 0.018, 3));
+        var R = 0.6 + hash(i + 2) * 0.08, prev = null;
+        for (var k = 0; k <= wedges; k++) {
+          var ph = (-0.5 + k / wedges) * 2.6, rr = R * (k % 2 ? 0.95 : 1), pl = (k % 2 ? 0.06 : -0.06) * (detail ? 1 : 0);
+          var droop = -0.32 * Math.pow(Math.abs(Math.sin(ph)), 1.5); // the fan's sides sag
+          var pt = [E[0] + (side[0] * Math.sin(ph) + up[0] * Math.cos(ph)) * rr + nrm[0] * pl, E[1] + (side[1] * Math.sin(ph) + up[1] * Math.cos(ph)) * rr + nrm[1] * pl + droop * rr, E[2] + (side[2] * Math.sin(ph) + up[2] * Math.cos(ph)) * rr + nrm[2] * pl];
+          if (prev) tri(E, prev, pt);
+          prev = pt;
+        }
+      }
+      out.push.apply(out, T.geometry.blob(0.02, 0.2, 0.24, 0.2, { seg: detail ? 6 : 4 }));
+      return out;
+    }
+    var date = kind === 'date', n = date ? (detail ? 20 : 12) : (detail ? 12 : 8), segs = detail ? 8 : 3;
+    for (var j = 0; j < n; j++) {
+      var a2 = rot + j * GA, f2 = j / (n - 1), L = (date ? 1.0 : 1.05) * (0.82 + hash(j) * 0.28);
+      var e2 = (date ? 1.0 - 1.45 * f2 : 1.05 - 1.15 * f2) + (hash(j + 5) - 0.5) * 0.2;
+      var bend = date ? 0.55 : 1.35 + hash(j + 3) * 0.4, W = (date ? 0.11 : 0.15) * L;
+      var dir = [Math.cos(a2), Math.sin(a2)], sd = [-dir[1], dir[0]];
+      var P = [0, 0, 0], pts = [P];
+      for (var k2 = 1; k2 <= segs; k2++) {
+        var t2 = k2 / segs, th = e2 - bend * t2 * t2, ds = L / segs;
+        P = [P[0] + dir[0] * Math.cos(th) * ds, P[1] + Math.sin(th) * ds, P[2] + dir[1] * Math.cos(th) * ds];
+        pts.push(P);
+      }
+      for (var k3 = 0; k3 < segs; k3++) {
+        var t0 = k3 / segs, t1 = (k3 + 1) / segs;
+        var wd = function (t) { return W * Math.pow(Math.sin(Math.PI * Math.min(1, 0.12 + t * 0.95)), 0.6); };
+        var w0 = wd(t0), w1 = wd(t1), A0 = pts[k3], A1 = pts[k3 + 1], fold = date ? 0.25 : 0.55;
+        var l0 = [A0[0] + sd[0] * w0, A0[1] - w0 * fold, A0[2] + sd[1] * w0], l1 = [A1[0] + sd[0] * w1, A1[1] - w1 * fold, A1[2] + sd[1] * w1];
+        var r0 = [A0[0] - sd[0] * w0, A0[1] - w0 * fold, A0[2] - sd[1] * w0], r1 = [A1[0] - sd[0] * w1, A1[1] - w1 * fold, A1[2] - sd[1] * w1];
+        tri(A0, l0, l1); tri(A0, l1, A1); tri(A0, A1, r1); tri(A0, r1, r0);
+      }
+    }
+    out.push.apply(out, T.geometry.blob(0, 0.1, 0.16, 0.1, { seg: 4 }));
+    return out;
+  },
+  // Each palm's crown kind, trunk radius and crown radius (metres), from its
+  // species; a skirt of dead fronds for Mexican and California fan palms.
+  palmSpec: function (t) {
+    var nm = (t.name + ' ' + t.bot).toLowerCase(), h = (t.ft != null ? t.ft : 10) * FT;
+    var sp = { kind: 'feather', tr: 0.17, cr: 2.6, skirt: false };
+    if (/washingtonia/.test(nm)) sp = { kind: 'fan', tr: 0.24, cr: 1.9, skirt: true };
+    else if (/fan|chamaerops|brahea|trachycarpus|sabal|bismarck|livistona|cabbage/.test(nm)) sp = { kind: 'fan', tr: 0.2, cr: 1.5, skirt: false };
+    else if (/canariensis|jubaea/.test(nm)) sp = { kind: 'date', tr: 0.45, cr: 4.2, skirt: false };
+    else if (/phoenix/.test(nm)) sp = { kind: 'date', tr: /roebelenii/.test(nm) ? 0.09 : 0.25, cr: /roebelenii/.test(nm) ? 1.1 : 3.2, skirt: false };
+    else if (/syagrus|queen/.test(nm)) sp = { kind: 'feather', tr: 0.17, cr: 3.0, skirt: false };
+    else if (/archontophoenix|king/.test(nm)) sp = { kind: 'feather', tr: 0.13, cr: 2.6, skirt: false };
+    else if (/howea|paradise|ravenea|dypsis|areca/.test(nm)) sp = { kind: 'feather', tr: 0.11, cr: 2.1, skirt: false };
+    else if (/cycas|sago|beaucarnea|ponytail/.test(nm)) sp = { kind: 'date', tr: 0.16, cr: 0.9, skirt: false };
+    sp.cr = Math.min(sp.cr, 0.35 * h + 0.6);
+    // a slight lean, steady for each tree
+    var hh = Math.sin(t.x * 12.9898 + t.z * 78.233) * 43758.5453; hh -= Math.floor(hh);
+    var tilt = (sp.kind === 'fan' ? 0.09 : 0.06) * Math.pow(hh, 0.7), az = hh * 6283.18;
+    sp.up = [Math.sin(tilt) * Math.cos(az), Math.cos(tilt), Math.sin(tilt) * Math.sin(az)];
+    sp.v = Math.floor(((hh * 977) % 1) * 3);
+    return sp;
+  },
+
   // ---- marks ----------------------------------------------------------------
   build: function () {
     var ctx = this.ctx, n = this.trees.length, m = this.sites.length, np = 0, nc = 0;
@@ -294,13 +380,35 @@ vizkit.define({
     this.A = {
       trunkOff: new Float32Array(n * 3), trunkSc: new Float32Array(n * 3), trunkCol: new Uint8Array(n * 4),
       crownOff: new Float32Array(nc * 3), crownSc: new Float32Array(nc * 3), crownCol: new Uint8Array(nc * 4),
-      frondOff: new Float32Array(np * 3), frondSc: new Float32Array(np * 3), frondCol: new Uint8Array(np * 4),
+      trunkUp: new Float32Array(n * 3),
       siteOff: new Float32Array(m * 3), siteSc: new Float32Array(m * 3), siteCol: new Uint8Array(m * 4),
     };
     var A = this.A;
-    this.trunk = T.mesh.instanced(ctx, T.geometry.frustum(0, 1, 1, 0.7, { seg: 4 }), { offset: A.trunkOff, scale: A.trunkSc, color: A.trunkCol });
+    for (var u = 0; u < n; u++) A.trunkUp[u * 3 + 1] = 1;
+    this.trunk = T.mesh.instanced(ctx, T.geometry.frustum(0, 1, 1, 0.7, { seg: 5 }), { offset: A.trunkOff, scale: A.trunkSc, color: A.trunkCol, up: A.trunkUp });
+    // Palm crowns: a group per (kind, variant), each drawn near (detailed) or far (light).
+    var self = this, groups = {}, skirts = 0;
+    this.trees.forEach(function (t, i) {
+      if (t.g !== 'palm') return;
+      var sp = t.sp = self.palmSpec(t), key = sp.kind + sp.v;
+      var gr = groups[key] || (groups[key] = { kind: sp.kind, v: sp.v, n: 0 });
+      t.pg = gr; t.pj = gr.n++;
+      A.trunkUp.set(sp.up, i * 3);
+      if (sp.skirt) t.sj = skirts++;
+    });
+    this.palmGroups = Object.keys(groups).map(function (k) {
+      var gr = groups[k], rot = gr.v * 2.094 + (gr.kind === 'fan' ? 0.4 : 0);
+      gr.off = new Float32Array(gr.n * 3); gr.sc = new Float32Array(gr.n * 3); gr.col = new Uint8Array(gr.n * 4); gr.up = new Float32Array(gr.n * 3);
+      var at = { offset: gr.off, scale: gr.sc, color: gr.col, up: gr.up };
+      gr.near = T.mesh.instanced(ctx, self.palmCrown(gr.kind, rot, 1), at);
+      gr.far = T.mesh.instanced(ctx, self.palmCrown(gr.kind, rot, 0), at);
+      return gr;
+    });
+    A.skirtOff = new Float32Array(skirts * 3); A.skirtSc = new Float32Array(skirts * 3); A.skirtCol = new Uint8Array(skirts * 4); A.skirtUp = new Float32Array(skirts * 3);
+    // A shaggy skirt of dead fronds: two ragged layers, the outer shorter.
+    var skirtGeo = T.geometry.merge(T.geometry.frustum(-1, 0.72, 0, 0.95, { seg: 13, jag: 0.5, seed: 3 }), T.geometry.frustum(-0.62, 0.98, 0.02, 1.05, { seg: 11, jag: 0.6, seed: 11 }));
+    this.skirt = skirts ? T.mesh.instanced(ctx, skirtGeo, { offset: A.skirtOff, scale: A.skirtSc, color: A.skirtCol, up: A.skirtUp }) : null;
     this.crown = T.mesh.instanced(ctx, T.geometry.blob(0, 1, 1, 1, { seg: 4, lumpy: 0.2 }), { offset: A.crownOff, scale: A.crownSc, color: A.crownCol });
-    this.frond = T.mesh.instanced(ctx, T.geometry.star(8, 1, 0.3, -0.55, 0.3), { offset: A.frondOff, scale: A.frondSc, color: A.frondCol });
     this.pin = T.mesh.instanced(ctx, T.geometry.frustum(0, 1, 1, 0.15, { seg: 5, cap: true }), { offset: A.siteOff, scale: A.siteSc, color: A.siteCol });
     // Per tree: how lit it is (1 full, 0 lowered and grey), eased.
     this.lit = new Float32Array(n).fill(1); this.litTo = new Float32Array(n).fill(1);
@@ -320,6 +428,8 @@ vizkit.define({
     return {
       dark: dark,
       palm: dark ? [240, 184, 64] : [214, 150, 20],
+      frond: dark ? [226, 178, 70] : [196, 146, 36],
+      skirt: dark ? [168, 146, 112] : [186, 162, 124],
       broad: dark ? [96, 178, 104] : [52, 128, 70],
       conifer: dark ? [72, 160, 178] : [24, 96, 120],
       trunk: dark ? [150, 122, 96] : [112, 86, 62],
@@ -338,10 +448,16 @@ vizkit.define({
       var t = trees[i], k = this.lit[i], hM = (t.ft != null ? t.ft : 10) * FT, low = 0.28 + 0.72 * k;
       var H = hM * v * low, g = t.g, o = i * 3, q = i * 4, un = 1 - k;
       if (g === 'palm') {
-        var pr = Math.max(2.2, Math.min(4.5, hM * 0.2)) * s;
-        w3(A.trunkOff, o, t.x, 0, t.z); w3(A.trunkSc, o, 0.32 * s, H, 0.32 * s);
-        w3(A.frondOff, t.j * 3, t.x, H, t.z); w3(A.frondSc, t.j * 3, pr, pr * 0.8, pr);
-        w4(A.frondCol, t.j * 4, C[g], C.grey, un);
+        var sp = t.sp, gr = t.pg, pj = t.pj, U = sp.up, cr2 = sp.cr * s * (1 + 0.3 * (s - 1)), tr = Math.max(sp.tr, 0.12) * s;
+        w3(A.trunkOff, o, t.x, 0, t.z); w3(A.trunkSc, o, tr, H, tr);
+        var top = [t.x + U[0] * H, U[1] * H, t.z + U[2] * H];
+        w3(gr.off, pj * 3, top[0], top[1], top[2]); w3(gr.sc, pj * 3, cr2, cr2, cr2); w3(gr.up, pj * 3, U[0], U[1], U[2]);
+        w4(gr.col, pj * 4, C.frond, C.grey, un);
+        if (sp.skirt) {
+          var sk = Math.min(H * 0.3, 1.4 * v * low);
+          w3(A.skirtOff, t.sj * 3, top[0], top[1] - 0.1 * cr2, top[2]); w3(A.skirtSc, t.sj * 3, 0.5 * s, sk, 0.5 * s); w3(A.skirtUp, t.sj * 3, U[0], U[1], U[2]);
+          w4(A.skirtCol, t.sj * 4, C.skirt, C.grey, un);
+        }
       } else {
         var cr = Math.max(1.6, Math.min(8, hM * 0.32)) * s, cy = H * 0.6, ry = Math.max(H * 0.42, cr * 0.6);
         if (g === 'conifer') { cr *= 0.7; ry = H * 0.5; cy = H * 0.55; }
@@ -357,9 +473,12 @@ vizkit.define({
       w3(A.siteOff, oo, st.x, 0, st.z); w3(A.siteSc, oo, ph > 0 ? 3.2 * s : 0, ph * 9 * v, ph > 0 ? 3.2 * s : 0);
       w4(A.siteCol, j * 4, C.site, C.site, 0);
     }
-    this.trunk.set('offset', A.trunkOff); this.trunk.set('scale', A.trunkSc); this.trunk.set('color', A.trunkCol);
+    this.trunk.set('offset', A.trunkOff); this.trunk.set('scale', A.trunkSc); this.trunk.set('color', A.trunkCol); this.trunk.set('up', A.trunkUp);
+    this.palmGroups.forEach(function (gr) {
+      [gr.near, gr.far].forEach(function (m) { m.set('offset', gr.off); m.set('scale', gr.sc); m.set('color', gr.col); m.set('up', gr.up); });
+    });
+    if (this.skirt) { this.skirt.set('offset', A.skirtOff); this.skirt.set('scale', A.skirtSc); this.skirt.set('color', A.skirtCol); this.skirt.set('up', A.skirtUp); }
     this.crown.set('offset', A.crownOff); this.crown.set('scale', A.crownSc); this.crown.set('color', A.crownCol);
-    this.frond.set('offset', A.frondOff); this.frond.set('scale', A.frondSc); this.frond.set('color', A.frondCol);
     this.pin.set('offset', A.siteOff); this.pin.set('scale', A.siteSc); this.pin.set('color', A.siteCol);
   },
 
@@ -415,7 +534,9 @@ vizkit.define({
     var light = [-0.5, 0.85, 0.35];
     this.trunk.draw(M, { light: light });
     this.crown.draw(M, { light: light });
-    this.frond.draw(M, { light: light });
+    var near = this.cam.pose.distance < 2600;
+    this.palmGroups.forEach(function (gr) { (near ? gr.near : gr.far).draw(M, { light: light }); });
+    if (this.skirt) this.skirt.draw(M, { light: light });
     if (this.pinH > 0.01) this.pin.draw(M, { light: light });
     if (close || (this.anim.from && this.anim.to.v === 1)) {
       var lt = this.spot.lead;

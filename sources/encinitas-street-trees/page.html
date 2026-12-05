@@ -55,7 +55,9 @@
   .ctl .pad button { min-width: 30px; padding: 0; }
   .ctl .turn button { font-size: 18px; }
   .ctl #reset[data-moved="true"] { background: var(--ink); color: var(--paper); }
-  .help { position: absolute; right: 12px; bottom: 12px; max-width: 46%; text-align: right; font: 12px/1.45 var(--sans); color: var(--muted); }
+  .help { position: absolute; left: 12px; bottom: 54px; max-width: calc(100% - 24px); text-align: left; font: 12px/1.5 var(--sans); color: var(--muted); text-wrap: balance; margin: 0; padding: 4px 8px; border-radius: 6px; background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .help .ph { white-space: nowrap; }
+  .help .line { display: block; }
   .help kbd { font: 600 11px/1 var(--sans); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; color: var(--ink); background: var(--paper); }
   .coarse .ctl .pad { display: flex; }
   .coarse .ctl .turn { display: none; }
@@ -211,9 +213,12 @@
   var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   document.documentElement.classList.toggle('coarse', coarse);
   var help = document.getElementById('help');
+  // Each phrase stays whole: lines break only between phrases.
+  var ph = function (list) { return '<span class="line">' + list.map(function (x) { return '<span class="ph">' + x + '</span>'; }).join(' · ') + '</span>'; };
   help.innerHTML = coarse
-    ? 'Swipe sideways to turn · pinch to zoom · two fingers or the arrows to move · tap a tree · <button type="button" class="tog" aria-expanded="false" style="font:inherit;color:inherit;background:none;border:0;text-decoration:underline;padding:0;cursor:pointer">more</button><span class="more"><br>Choose <b>Pan</b> to move with one finger; scroll the story beside or below the map. <b>Reset</b> returns to this step’s view.</span>'
-    : 'Drag to turn · hold <kbd>Space</kbd> or right-drag to pan · ' + (mac ? '⌘' : 'Ctrl') + '-scroll or pinch to zoom · hover a tree<br>After clicking the map: arrow keys move, + and − zoom, Q and E turn, 0 resets';
+    ? ph(['Swipe sideways to turn', 'pinch to zoom', 'two fingers or the arrows to move', 'tap a tree']).replace(/<\/span>$/, '') + ' · <button type="button" class="tog" aria-expanded="false" style="font:inherit;color:inherit;background:none;border:0;text-decoration:underline;padding:0;cursor:pointer">more</button><span class="more"><br>Choose <b>Pan</b> to move with one finger; scroll the story beside or below the map. <b>Reset</b> returns to this step’s view.</span></span>'
+    : ph(['Drag to turn', 'hold <kbd>Space</kbd> or right-drag to pan', (mac ? '⌘' : 'Ctrl') + '-scroll or pinch to zoom', 'hover a tree']) +
+      ph(['Click the map, then: arrow keys move', '+ and − zoom', 'Q and E turn', '0 resets']);
   var tog = help.querySelector('.tog');
   if (tog) tog.addEventListener('click', function () { var o = help.classList.toggle('open'); tog.textContent = o ? 'less' : 'more'; tog.setAttribute('aria-expanded', String(o)); });
   var ctl = document.getElementById('ctl'), seg = ctl.querySelector('.seg'), chosen = 'rotate', held = false, presses = 0;
