@@ -422,6 +422,7 @@ PREFERRED_ORDER = [
     "staunton-chess-set.html",
     "cool-maps.html",
     "quake-explorer.html",
+    "sky-tonight.html",
     "vaccines-deck.html",
     "gull-rock-lighthouse.html",
     "couture-evening-gown.html",
@@ -472,8 +473,6 @@ UNLISTED = {
     "impulsor-replica.html",
     # Held back until it teaches something clearer (to become a general sky map).
     "geminids-sky.html",
-    # In review: the general sky tour that grew out of the Geminids page.
-    "sky-tonight.html",
 }
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'
@@ -483,6 +482,7 @@ NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 # page at its foot.
 COOL_MAPS = [
     "live-earthquakes.html",
+    "sky-tonight.html",
     "encinitas-street-trees.html",
     "quake-explorer.html",
 ]
