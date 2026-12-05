@@ -21,7 +21,14 @@ var FT = 0.3048;
 
 vizkit.define({
   maxDpr: 1.5,
+  params: {
+    dragMode: { value: 'rotate', options: ['rotate', 'pan'], label: 'What a one-finger or mouse drag does: turn the map, or move across it' },
+    hold: { value: false, label: 'True while the page holds the swap key (Space): a drag does the other thing' },
+    nudge: { value: '', label: 'A button press from the page, as "<move>:<n>" (n changes each press): left, right, up, down, in, out, turnLeft, turnRight, reset' },
+  },
   events: {
+    dragmode: 'when what a drag does changes (the dragMode param, Space or Shift held): {mode: "rotate" | "pan"}',
+    moved: 'whether the reader has moved the camera away from the step’s own view: {moved: true | false}',
     story: 'the page’s numbers: trees, palms and their share, species, the four commonest species, the 60+ ft trees and how many are palms, empty sites and stumps, proposed plantings and how many are palms, the street-level spot, each community’s trees, palm share and empty sites per 100 trees, and the overview’s height stretch',
     select: 'the tree under the pointer: {name, botanical, height_band, address, community}, or null',
   },
@@ -35,12 +42,120 @@ vizkit.define({
     this.basemap();
     this.facts();
     this.build();
-    this.cam = T.orbit(ctx, this.poses.city, { fov: 34, minPitch: 0.12, maxPitch: 1.45, minDistance: 40, maxDistance: 40000, near: 2, far: 120000 });
+    this.cam = T.orbit(ctx, this.poses.city, { interactive: false, fov: 34, minPitch: 0.12, maxPitch: 1.45, minDistance: 40, maxDistance: 40000, near: 2, far: 120000 });
     var self = this;
     STATES.forEach(function (id) { self.cam.forState(id, self.poses[id], { ms: id === 'skyline' ? 3200 : 2400 }); });
     this.state = -1;
     this.anim = { v: 1, s: 1, from: null, at: 0 };
     ctx.onHover(function (x, y) { return self.hover(x, y); });
+    this.controls(ctx);
+  },
+
+  // ---- moving the camera: turn, pan, zoom ------------------------------------
+  // Mouse: drag turns; right-drag, Shift-drag or Space-drag pans (or the
+  // page's Pan toggle); Ctrl/⌘-scroll or a trackpad pinch zooms. Touch: one
+  // finger turns (or pans, in Pan mode), two fingers pinch and move, a tap
+  // shows a tree. Keys, once the map is clicked: arrows pan, + and − zoom,
+  // Q and E turn, 0 resets.
+  dragMode: function () {
+    var P = this.ctx.params || {}, base = P.dragMode === 'pan' ? 'pan' : 'rotate';
+    var swap = !!P.hold !== !!this.localHold;
+    return swap ? (base === 'pan' ? 'rotate' : 'pan') : base;
+  },
+  cursor: function () {
+    var m = this.dragMode(), cv = this.ctx.canvas;
+    if (m === this.lastMode) return;
+    this.lastMode = m;
+    cv.style.cursor = m === 'pan' ? 'move' : 'grab';
+    cv.style.touchAction = m === 'pan' ? 'none' : 'pan-y';
+    this.ctx.emit('dragmode', { mode: m });
+  },
+  setMoved: function (on) { if (this.userMoved !== on) { this.userMoved = on; this.ctx.emit('moved', { moved: on }); } },
+  turnP: function (p, dx, dy) { p.yaw -= dx * 0.006; p.pitch = Math.max(0.12, Math.min(1.45, p.pitch + dy * 0.006)); },
+  panP: function (p, dx, dy) {
+    var h = this.ctx.canvas.clientHeight || 600, w = 2 * p.distance * Math.tan(17 * Math.PI / 180) / h;
+    var s = Math.max(0.3, Math.sin(p.pitch)), cy = Math.cos(p.yaw), sy = Math.sin(p.yaw), E = this.extent;
+    p.target[0] += -cy * dx * w - sy * dy * w / s;
+    p.target[2] += sy * dx * w - cy * dy * w / s;
+    p.target[0] = Math.max(E.x0 - 3000, Math.min(E.x1 + 3000, p.target[0]));
+    p.target[2] = Math.max(E.z0 - 3000, Math.min(E.z1 + 3000, p.target[2]));
+  },
+  zoomP: function (p, f) { p.distance = Math.max(40, Math.min(40000, p.distance * f)); },
+  // Move now (a drag): stop any flight and change the live pose.
+  live: function (fn) { this.cam.jumpTo(this.cam.pose); fn(this.cam.pose); this.setMoved(true); },
+  // Move smoothly (a key or a button): fly a short way to the changed pose.
+  step: function (fn) {
+    var c = this.cam.pose, p = { yaw: c.yaw, pitch: c.pitch, distance: c.distance, target: c.target.slice() };
+    fn(p); this.cam.flyTo(p, 320, { ease: 'smooth' }); this.setMoved(true);
+  },
+  nudge: function (what) {
+    var self = this, k = 90;
+    if (what === 'reset') { this.cam.flyTo(this.poses[this.mode || 'city'], 1200); this.setMoved(false); return; }
+    this.step(function (p) {
+      if (what === 'left') self.panP(p, k, 0); else if (what === 'right') self.panP(p, -k, 0);
+      else if (what === 'up') self.panP(p, 0, k); else if (what === 'down') self.panP(p, 0, -k);
+      else if (what === 'in') self.zoomP(p, 0.7); else if (what === 'out') self.zoomP(p, 1.43);
+      else if (what === 'turnLeft') self.turnP(p, -60, 0); else if (what === 'turnRight') self.turnP(p, 60, 0);
+    });
+  },
+  controls: function (ctx) {
+    var self = this, cv = ctx.canvas, pts = {}, drag = null, pinch = null;
+    this.localHold = false; this.userMoved = false;
+    cv.tabIndex = 0; cv.style.outline = 'none';
+    this.cursor();
+    var mid = function () { var ids = Object.keys(pts), a = pts[ids[0]], b = pts[ids[1]]; return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; };
+    cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    cv.addEventListener('pointerdown', function (e) {
+      pts[e.pointerId] = [e.clientX, e.clientY];
+      if (Object.keys(pts).length === 2) { var m = mid(); pinch = { x: m.x, y: m.y, d: m.d }; drag = null; }
+      else drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey, moved: 0, touch: e.pointerType === 'touch' };
+      try { cv.setPointerCapture(e.pointerId); } catch (err) { /* not captured */ }
+      if (self.dragMode() === 'rotate' && !(drag && drag.pan)) cv.style.cursor = 'grabbing';
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (!pts[e.pointerId]) return;
+      pts[e.pointerId] = [e.clientX, e.clientY];
+      if (pinch && Object.keys(pts).length === 2) {
+        var m = mid(), f = pinch.d / Math.max(1, m.d), dx = m.x - pinch.x, dy = m.y - pinch.y;
+        self.live(function (p) { self.zoomP(p, f); self.panP(p, dx, dy); });
+        pinch = { x: m.x, y: m.y, d: m.d };
+        return;
+      }
+      if (!drag) return;
+      var ddx = e.clientX - drag.x, ddy = e.clientY - drag.y;
+      drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(ddx) + Math.abs(ddy);
+      var pan = self.dragMode() === 'pan';
+      if (drag.pan || e.shiftKey) pan = !pan;
+      self.live(function (p) { if (pan) self.panP(p, ddx, ddy); else self.turnP(p, ddx, ddy); });
+    });
+    var up = function (e) {
+      var d = drag;
+      delete pts[e.pointerId];
+      if (Object.keys(pts).length < 2) pinch = null;
+      if (!Object.keys(pts).length) drag = null;
+      self.ctx.canvas.style.cursor = self.dragMode() === 'pan' ? 'move' : 'grab';
+      // A tap on a touch screen never hovers, so show that tree's card.
+      if (d && d.touch && d.moved < 6 && e.type === 'pointerup') {
+        var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        setTimeout(function () { var h = self.hover(x, y); if (h) ctx.tooltip.show(h, x, y); }, 0);
+      }
+    };
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+    cv.addEventListener('wheel', function (e) {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      self.live(function (p) { self.zoomP(p, Math.exp(e.deltaY * 0.01)); });
+    }, { passive: false });
+    // Keys reach this frame once the reader has clicked the map.
+    window.addEventListener('keydown', function (e) {
+      var k = e.key, map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', '+': 'in', '=': 'in', '-': 'out', _: 'out', q: 'turnLeft', Q: 'turnLeft', e: 'turnRight', E: 'turnRight', '0': 'reset', Home: 'reset' };
+      if (e.code === 'Space') { e.preventDefault(); if (!self.localHold) { self.localHold = true; self.cursor(); } return; }
+      if (e.metaKey || e.ctrlKey || e.altKey || !map[k]) return;
+      e.preventDefault(); self.nudge(map[k]);
+    });
+    window.addEventListener('keyup', function (e) { if (e.code === 'Space') { self.localHold = false; self.cursor(); } });
+    window.addEventListener('blur', function () { self.localHold = false; self.cursor(); });
   },
   xz: function (la, lo) { return [(lo - this.lon0) * this.kx, -(la - this.lat0) * this.ky]; },
 
@@ -227,8 +342,13 @@ vizkit.define({
 
   frame: function (t) {
     var ctx = this.ctx, C = this.palette(), s = ctx.stateOf(STATES);
+    var P = ctx.params || {};
+    if (P.nudge && P.nudge !== this.lastNudge) { var firstNudge = this.lastNudge == null; this.lastNudge = P.nudge; if (!firstNudge) this.nudge(String(P.nudge).split(':')[0]); }
+    if (this.lastNudge == null) this.lastNudge = P.nudge || '';
+    this.cursor();
     if (s !== this.state) {
       var first = this.state < 0;
+      this.setMoved(false);
       this.state = s; this.mode = STATES[s];
       var tg = this.targets(this.mode);
       this.anim.from = { v: this.anim.v, s: this.anim.s, lit: this.lit.slice(), pin: this.pinH };

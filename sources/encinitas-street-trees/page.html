@@ -42,19 +42,39 @@
   cadyam-viz { display: block; width: 100%; height: min(86vh, 860px);
     --viz-font: var(--sans); --viz-ink: var(--ink); --viz-muted: var(--muted); --viz-accent: var(--site); }
   .note { font: 13px/1.5 var(--sans); color: var(--muted); }
-  .hint { position: absolute; bottom: 4vh; right: 0; font: 12px/1.4 var(--sans); color: var(--muted); }
+  .mapbox { position: relative; width: 100%; }
+  .ctl { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: flex-end; gap: 8px; font: 13px/1 var(--sans); }
+  .ctl .grp { display: flex; background: color-mix(in srgb, var(--paper) 88%, transparent); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .ctl button { font: inherit; color: var(--ink); background: none; border: 0; min-width: 34px; height: 34px; padding: 0 10px; cursor: pointer; }
+  .ctl button + button { border-left: 1px solid var(--rule); }
+  .ctl button:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  .ctl button:focus-visible { outline: 2px solid var(--site); outline-offset: -2px; }
+  .ctl .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .ctl .seg.held button[aria-pressed="true"] { background: var(--site); color: #fff; }
+  .ctl .pad { display: none; }
+  .ctl .pad button { min-width: 30px; padding: 0; }
+  .ctl .turn button { font-size: 18px; }
+  .ctl #reset[data-moved="true"] { background: var(--ink); color: var(--paper); }
+  .help { position: absolute; right: 12px; bottom: 12px; max-width: 46%; text-align: right; font: 12px/1.45 var(--sans); color: var(--muted); }
+  .help kbd { font: 600 11px/1 var(--sans); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; color: var(--ink); background: var(--paper); }
+  .coarse .ctl .pad { display: flex; }
+  .coarse .ctl .turn { display: none; }
   footer { max-width: 760px; margin: 0 auto; padding: 24px 24px 80px; border-top: 1px solid var(--rule); font: 14px/1.6 var(--sans); color: var(--muted); }
   footer h3 { font: 600 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin: 26px 0 8px; }
   footer a { color: inherit; }
   @media (max-width: 860px) {
     body { font-size: 17px; }
-    .story { display: block; padding: 0; }
-    .stage { position: sticky; top: 0; height: 52vh; z-index: 0; background: var(--paper); }
+    .story { display: flex; flex-direction: column; padding: 0; }
+    .story .stage { order: -1; }
+    .stage { position: sticky; top: 0; height: 52vh; z-index: 2; background: var(--paper); box-shadow: 0 8px 16px -12px rgba(0,0,0,.35); }
     cadyam-viz { height: 52vh; }
     .steps { position: relative; z-index: 1; padding: 4vh 16px 30vh; }
     .step { min-height: 70vh; align-items: flex-start; }
     .card { padding: 14px 16px 8px; border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.08); background: var(--paper); }
-    .hint { display: none; }
+    .ctl { left: 8px; right: 8px; top: 8px; bottom: auto; gap: 6px; flex-wrap: wrap; }
+    .ctl button { min-width: 30px; height: 32px; padding: 0 9px; }
+    .help { left: 8px; right: 8px; bottom: 6px; max-width: none; text-align: left; font-size: 11.5px; }
+    .help:not(.open) .more { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 </style>
@@ -108,8 +128,31 @@
   </div>
   <div class="stage">
     <script src="cadyam-viz.js"></script>
-    <cadyam-viz id="viz" src="street-trees.viz.html" state="city" aria-label="3D map of Encinitas street trees by type, height and community"></cadyam-viz>
-    <div class="hint">Hover a tree for its species and address</div>
+    <div class="mapbox">
+      <cadyam-viz id="viz" src="street-trees.viz.html" state="city" aria-label="3D map of Encinitas street trees by type, height and community"></cadyam-viz>
+      <div class="ctl" id="ctl">
+        <div class="grp seg" role="group" aria-label="What dragging does">
+          <button type="button" data-mode="rotate" aria-pressed="true" title="Drag turns the map">Turn</button>
+          <button type="button" data-mode="pan" aria-pressed="false" title="Drag moves across the map">Pan</button>
+        </div>
+        <div class="grp pad" role="group" aria-label="Move the map">
+          <button type="button" data-n="left" aria-label="Move left">◀</button>
+          <button type="button" data-n="up" aria-label="Move up the screen">▲</button>
+          <button type="button" data-n="down" aria-label="Move down the screen">▼</button>
+          <button type="button" data-n="right" aria-label="Move right">▶</button>
+        </div>
+        <div class="grp">
+          <button type="button" data-n="out" aria-label="Zoom out">−</button>
+          <button type="button" data-n="in" aria-label="Zoom in">+</button>
+        </div>
+        <div class="grp turn">
+          <button type="button" data-n="turnLeft" aria-label="Turn left">↺</button>
+          <button type="button" data-n="turnRight" aria-label="Turn right">↻</button>
+        </div>
+        <div class="grp"><button type="button" id="reset" data-n="reset" aria-label="Back to this step’s view" title="Back to this step’s view">Reset</button></div>
+      </div>
+      <p class="help" id="help" aria-live="polite"></p>
+    </div>
   </div>
 </section>
 
@@ -161,8 +204,40 @@
       steps.forEach(function (s) { s.classList.toggle('on', s === en.target); });
       viz.setAttribute('state', en.target.dataset.state);
     });
-  }, { rootMargin: '-45% 0px -45% 0px' });
+  }, { rootMargin: matchMedia('(max-width: 860px)').matches ? '-66% 0px -30% 0px' : '-45% 0px -45% 0px' });
   steps.forEach(function (s) { io.observe(s); });
+  // ---- moving the map: instructions for this device, Turn/Pan, Space, buttons --
+  var coarse = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+  var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  document.documentElement.classList.toggle('coarse', coarse);
+  var help = document.getElementById('help');
+  help.innerHTML = coarse
+    ? 'Swipe sideways to turn · pinch to zoom · two fingers or the arrows to move · tap a tree · <button type="button" class="tog" aria-expanded="false" style="font:inherit;color:inherit;background:none;border:0;text-decoration:underline;padding:0;cursor:pointer">more</button><span class="more"><br>Choose <b>Pan</b> to move with one finger; scroll the story beside or below the map. <b>Reset</b> returns to this step’s view.</span>'
+    : 'Drag to turn · hold <kbd>Space</kbd> or right-drag to pan · ' + (mac ? '⌘' : 'Ctrl') + '-scroll or pinch to zoom · hover a tree<br>After clicking the map: arrow keys move, + and − zoom, Q and E turn, 0 resets';
+  var tog = help.querySelector('.tog');
+  if (tog) tog.addEventListener('click', function () { var o = help.classList.toggle('open'); tog.textContent = o ? 'less' : 'more'; tog.setAttribute('aria-expanded', String(o)); });
+  var ctl = document.getElementById('ctl'), seg = ctl.querySelector('.seg'), chosen = 'rotate', held = false, presses = 0;
+  var segs = [].slice.call(seg.querySelectorAll('button'));
+  function showMode(m) { segs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); }); }
+  segs.forEach(function (b) { b.addEventListener('click', function () { chosen = b.dataset.mode; viz.setParams({ dragMode: chosen }); showMode(chosen); }); });
+  viz.addEventListener('viz:dragmode', function (e) { showMode(e.detail.mode); seg.classList.toggle('held', e.detail.mode !== chosen); });
+  viz.addEventListener('viz:moved', function (e) { document.getElementById('reset').dataset.moved = String(!!e.detail.moved); });
+  [].slice.call(ctl.querySelectorAll('[data-n]')).forEach(function (b) {
+    b.addEventListener('click', function () { viz.setParams({ nudge: b.dataset.n + ':' + (++presses) }); });
+  });
+  // Space pans only while the pointer is over the map: elsewhere it still
+  // scrolls the story.
+  var over = false, mapbox = viz.parentNode;
+  mapbox.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') over = true; });
+  mapbox.addEventListener('pointerleave', function () { over = false; hold(false); });
+  function hold(on) { if (held !== on) { held = on; viz.setParams({ hold: on }); } }
+  document.addEventListener('keydown', function (e) {
+    if (e.code !== 'Space' || !over || /INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)) return;
+    e.preventDefault(); if (!e.repeat) hold(true);
+  });
+  document.addEventListener('keyup', function (e) { if (e.code === 'Space') hold(false); });
+  window.addEventListener('blur', function () { hold(false); });
+
   window.cadyamDeck = { count: steps.length, go: function (i) { steps[i].scrollIntoView({ block: 'center' }); viz.setAttribute('state', steps[i].dataset.state); } };
 })();
 </script>
