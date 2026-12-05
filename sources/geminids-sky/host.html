@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Geminids sky: Encinitas, 13–14 December</title>
-<meta name="cadyam:byline" content="Cool Maps · The real sky over Encinitas on the Geminids' peak night">
-<meta name="cadyam:description" content="One of the year's best meteor showers peaks the night of Dec 13–14. See the real sky over Encinitas hour by hour, how many meteors you'd catch from home, and how many more under the dark skies of Borrego Springs.">
+<title>Your Geminids sky: 13–14 December 2026</title>
+<meta name="cadyam:byline" content="Data Stories · Cool Maps · The real sky from where you are on the Geminids' peak night">
+<meta name="cadyam:description" content="One of the year's best meteor showers peaks the night of Dec 13–14. See the real sky from where you are, hour by hour, how many meteors you'd catch, and how many more a darker sky would show.">
 <style>
 :root{color-scheme:dark}
 body{margin:0;background:#070a12;color:#e8edf3;font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
@@ -9,93 +9,139 @@ main{max-width:1120px;margin:0 auto;padding:28px 20px 40px}
 .kicker{font:600 12px/1 inherit;letter-spacing:.12em;text-transform:uppercase;color:#ffcf7a}
 h1{margin:8px 0 0;font-size:clamp(30px,4.6vw,50px);letter-spacing:-.02em;line-height:1.08}
 .dek{margin:10px 0 0;color:#aab4c2;max-width:760px}
-.answer{margin:22px 0 14px;font-size:clamp(18px,2.2vw,23px);line-height:1.4;max-width:900px}
+.where{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:20px 0 4px}
+.where label{font:600 13px/1 inherit;color:#9aa5b5;text-transform:uppercase;letter-spacing:.08em}
+select{font:600 15px/1 inherit;color:#e8edf3;background:#121826;border:1px solid #2a3447;border-radius:10px;padding:9px 12px}
+.loc{all:unset;cursor:pointer;font:600 14px/1 inherit;color:#8fc3ff;padding:8px 2px}
+.loc:focus-visible,select:focus-visible{outline:2px solid #ffcf7a;outline-offset:2px}
+.note{font-size:12px;color:#7d8798}
+.answer{margin:14px 0 14px;font-size:clamp(18px,2.2vw,23px);line-height:1.4;max-width:920px;min-height:2.8em}
 .answer b{color:#fff}.answer .gold{color:#ffcf7a}
 .frame{position:relative;border-radius:16px;overflow:hidden;background:#05070d;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 cadyam-viz{display:block}
-.clock{position:absolute;left:18px;top:14px;font:700 clamp(22px,3vw,34px)/1 inherit;letter-spacing:-.01em;text-shadow:0 2px 12px #000;pointer-events:none}
+.clock{position:absolute;left:18px;top:14px;font:700 clamp(22px,3vw,34px)/1 inherit;letter-spacing:-.01em;text-shadow:0 2px 12px #000;pointer-events:none;font-variant-numeric:tabular-nums}
 .clock small{display:block;margin-top:6px;font:600 13px/1.2 inherit;color:#b8c2d0;letter-spacing:0}
 .rate{position:absolute;right:18px;top:14px;text-align:right;pointer-events:none;text-shadow:0 2px 12px #000}
-.rate b{font-size:clamp(26px,3.6vw,40px);line-height:1}.rate span{display:block;font-size:12px;color:#b8c2d0;text-transform:uppercase;letter-spacing:.08em}
+.rate b{font-size:clamp(26px,3.6vw,40px);line-height:1;font-variant-numeric:tabular-nums}.rate span{display:block;font-size:12px;color:#b8c2d0;text-transform:uppercase;letter-spacing:.08em}
 .controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:16px 0 6px}
-.seg{display:inline-flex;background:#121826;border:1px solid #232c3d;border-radius:999px;padding:3px}
+.seg{display:inline-flex;flex-wrap:wrap;background:#121826;border:1px solid #232c3d;border-radius:999px;padding:3px}
 .seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font:600 14px/1 inherit;color:#aab4c2}
 .seg button[aria-pressed=true]{background:#e8edf3;color:#0b0f18}
 .seg button:focus-visible{outline:2px solid #ffcf7a;outline-offset:2px}
 .time{display:flex;align-items:center;gap:12px;flex:1 1 100%}
 .track{flex:1}.track input{width:100%;margin:0;accent-color:#ffcf7a}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:#7d8798;margin-top:4px}
 .play{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;background:#ffcf7a;color:#141005;display:grid;place-items:center;font-size:15px;flex:none}
 .play:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.ticks{display:flex;justify-content:space-between;font-size:12px;color:#7d8798;margin-top:4px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0}
+.skies{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 10px}
+.skyc{all:unset;cursor:pointer;background:#0e1320;border:1px solid #1c2435;border-radius:12px;padding:12px 14px}
+.skyc[aria-pressed=true]{border-color:#ffcf7a;background:#161b29}
+.skyc b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.skyc span{font-size:13px;color:#9aa5b5}
+.skyc:focus-visible{outline:2px solid #ffcf7a;outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:10px 0 26px}
 .fact{background:#0e1320;border:1px solid #1c2435;border-radius:12px;padding:14px 16px}
-.fact b{display:block;font-size:24px}.fact span{font-size:13px;color:#9aa5b5}
+.fact b{display:block;font-size:22px}.fact span{font-size:13px;color:#9aa5b5}
 h2{font-size:20px;margin:30px 0 8px}
 p,li{color:#c3cbd7;max-width:780px}
 .src{font-size:13px;color:#8590a1}
 a{color:#8fc3ff}
-@media (max-width:600px){cadyam-viz{height:min(560px,120vw) !important;aspect-ratio:auto !important}.rate{top:auto;bottom:12px}.seg button{padding:7px 10px;font-size:13px}.facts{grid-template-columns:1fr 1fr;gap:10px}.fact b{font-size:20px}}
+@media (max-width:600px){cadyam-viz{height:min(560px,120vw) !important;aspect-ratio:auto !important}.rate{top:auto;bottom:12px}.seg button{padding:7px 10px;font-size:13px}.skies{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr;gap:10px}.fact b{font-size:19px}}
 </style></head><body><main>
 <div class="kicker">Geminid meteor shower · Sunday night, 13–14 December 2026</div>
 <h1>Your Geminids sky</h1>
-<p class="dek">The real sky over Encinitas, hour by hour on the shower's peak night: every star you could see, where the meteors come from, and how many you'd catch. Drag the sky to look around.</p>
+<p class="dek">The real sky from where you are on the shower's peak night: every star you could see, where the meteors come from, and how many you'd catch, hour by hour. Drag the sky to look around.</p>
+<div class="where"><label for="city">Watching from</label><select id="city"></select><button class="loc" id="loc">Use my location</button><span class="note" id="locnote"></span></div>
 <p class="answer" id="answer">&nbsp;</p>
 <div class="frame">
   <script src="cadyam-viz.js"></script>
   <cadyam-viz id="viz" src="geminids-sky.viz.html" aspect="16/9" theme="dark"></cadyam-viz>
-  <div class="clock"><span id="clock">10:00 p.m.</span><small id="where">From Encinitas</small></div>
+  <div class="clock"><span id="clock">9:00 p.m.</span><small id="wherel"></small></div>
   <div class="rate"><b id="rate">–</b><span>meteors an hour</span></div>
 </div>
 <div class="controls">
-  <div class="time"><button class="play" id="play" aria-label="Play the night">▶</button><div class="track"><input id="hour" type="range" min="18" max="30" step="0.25" value="22" aria-label="Time of night"><div class="ticks"><span>6 p.m.</span><span>9 p.m.</span><span>midnight</span><span>3 a.m.</span><span>6 a.m.</span></div></div></div>
-  <div class="seg" role="group" aria-label="Where you watch"><button data-site="home" aria-pressed="true">Encinitas</button><button data-site="dark" aria-pressed="false">Borrego Springs</button></div>
-  <div class="seg"><button id="stack" aria-pressed="false" title="Every meteor of the past hour at once, like a composite photo">Stack an hour</button></div>
+  <div class="time"><button class="play" id="play" aria-label="Play the night">▶</button><div class="track"><input id="hour" type="range" min="18" max="30" step="0.01" value="21" aria-label="Time of night"><div class="ticks"><span>6 p.m.</span><span>9 p.m.</span><span>midnight</span><span>3 a.m.</span><span>6 a.m.</span></div></div></div>
+  <div class="seg"><button id="stack" aria-pressed="false" title="Every meteor of an hour at once, like a composite photo">Stack an hour</button></div>
   <div class="seg" role="group" aria-label="Which way to look"><button data-look="radiant" aria-pressed="true">Radiant</button><button data-look="east" aria-pressed="false">East</button><button data-look="south" aria-pressed="false">South</button><button data-look="up" aria-pressed="false">Straight up</button></div>
 </div>
+<div class="skies" role="group" aria-label="How dark your sky is">
+  <button class="skyc" data-sky="city" aria-pressed="false"><b id="r-city">–</b><span>an hour from a big city</span></button>
+  <button class="skyc" data-sky="suburb" aria-pressed="true"><b id="r-suburb">–</b><span>from a suburb</span></button>
+  <button class="skyc" data-sky="rural" aria-pressed="false"><b id="r-rural">–</b><span>from the countryside</span></button>
+  <button class="skyc" data-sky="dark" aria-pressed="false"><b id="r-dark">–</b><span>from a dark-sky site</span></button>
+</div>
 <div class="facts">
-  <div class="fact"><b id="best">–</b><span id="bestp">best time from Encinitas</span></div>
-  <div class="fact"><b id="dark">–</b><span>an hour at the same time under Borrego Springs' dark sky</span></div>
-  <div class="fact"><b id="stars">–</b><span id="starsp">stars above the horizon you could see</span></div>
+  <div class="fact"><b id="best">–</b><span id="bestp">best time</span></div>
+  <div class="fact"><b id="stars">–</b><span>stars above the horizon you could see</span></div>
   <div class="fact"><b id="moon">–</b><span id="moonp">moon</span></div>
 </div>
 <h2>How to watch</h2>
 <ul>
-<li>Go out any time after about 9 p.m. The radiant, beside Castor and Pollux in Gemini, rises in the northeast around 6 p.m. and stands almost overhead by 2 a.m. Rates climb through the evening and stay near their best from about 11 p.m. to 2 a.m.</li>
+<li>Go out any time after about 9 p.m. local time. The radiant, beside Castor and Pollux in Gemini, rises in the northeast in the early evening and stands highest around 2 a.m. The higher it is, the more meteors reach you.</li>
 <li>You don't need to look at the radiant. Meteors streak across the whole sky; trace one back and it points to Gemini.</li>
-<li>Give your eyes 20 minutes in the dark, away from phone screens and porch lights. The thin crescent moon sets in the southwest around 9 p.m., so it won't wash out the sky.</li>
-<li>From the coast, town light hides the faint ones. An hour and a half east, Borrego Springs is an International Dark Sky Community inside Anza-Borrego, an International Dark Sky Park: the same shower there shows about three times as many meteors.</li>
+<li>Give your eyes 20 minutes in the dark, away from phone screens and porch lights. The thin crescent moon sets in the evening, so the rest of the night is moonless.</li>
+<li>Darkness matters more than anything else. Tap the four skies above: the same shower shows several times as many meteors from a dark site as from a city. <a href="https://www.lightpollutionmap.info/">A light-pollution map</a> shows the nearest dark sky to you.</li>
 </ul>
 <h2>How this is worked out</h2>
-<p>The stars are the 8,920 brightest in the HYG catalog, placed for Encinitas (33.04°N, 117.29°W) and Borrego Springs at each moment. A star shows only if it's brighter than what each sky allows: about magnitude 5.3 for a coastal suburb, 6.5 for a certified dark sky. Stars near the horizon dim through more air.</p>
-<p>Meteors an hour follow the standard formula: a peak rate of about 120 (IMO's zenithal hourly rate for the Geminids), times how high the radiant stands, scaled down for every magnitude of light pollution with the Geminids' population index of 2.6. The rate falls off either side of the predicted peak (05:44 UTC on 14 December, which is 9:44 p.m. in California) following IMO's profile for this shower. These are estimates for a clear sky; real counts vary by watcher and by luck. The meteors drawn are a simulation at that rate, with one second of animation standing for one minute of sky.</p>
-<p class="src">Sources: <a href="https://github.com/astronexus/HYG-Database">HYG Database v4.1</a> (Astronexus, CC BY-SA 4.0); <a href="https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/">EarthSky</a> and the <a href="https://www.imo.net/">International Meteor Organization</a> for the peak, radiant and rates; <a href="https://darksky.org/places/anza-borrego-dark-sky-park/">DarkSky International</a> for Borrego Springs and Anza-Borrego. Made with CadYam.</p>
+<p>The stars are the 8,920 brightest in the HYG catalog, placed for your latitude and longitude at each moment. A star shows only if it's brighter than your sky allows: about magnitude 4.0 in a big city, 5.3 in a suburb, 6.0 in the countryside and 6.5 at a dark site. Stars near the horizon dim through more air.</p>
+<p>Meteors an hour follow the standard formula: a peak rate of about 120 (IMO's zenithal hourly rate for the Geminids), times how high the radiant stands, scaled down for every magnitude of light pollution with the Geminids' population index of 2.6. The rate falls off either side of the predicted peak (05:44 UTC on 14 December) following IMO's profile for this shower. These are estimates for a clear sky; real counts vary by watcher and by luck. The meteors drawn are a simulation at that rate, one second of animation standing for one minute of sky. Your location stays in your browser: nothing is sent anywhere.</p>
+<p class="src">Sources: <a href="https://github.com/astronexus/HYG-Database">HYG Database v4.1</a> (Astronexus, CC BY-SA 4.0); <a href="https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/">EarthSky</a> and the <a href="https://www.imo.net/">International Meteor Organization</a> for the peak, radiant and rates. Made with CadYam.</p>
 </main><script>
-var viz=document.getElementById('viz'),hour=document.getElementById('hour'),play=document.getElementById('play');
-var state={hour:22,site:'home',look:'radiant',stack:false},timer=null;
-function set(p){Object.assign(state,p);if(!viz.setParams)return;viz.setParams(p);
- // A stacked hour belongs to one time and place: stack again when either changes.
- if(state.stack&&(p.site||p.hour!=null)&&p.stack==null){viz.setParams({stack:false});setTimeout(function(){viz.setParams({stack:true});},120);}}
+// Cities with their UTC offset on the night of 13–14 December 2026 (and the time-zone name that opens on them).
+var CITIES=[
+['New York',40.71,-74.01,-5,'America/New_York'],['Boston',42.36,-71.06,-5],['Washington, DC',38.91,-77.04,-5],['Atlanta',33.75,-84.39,-5],['Miami',25.76,-80.19,-5],['Toronto',43.65,-79.38,-5,'America/Toronto'],['Montreal',45.50,-73.57,-5],
+['Chicago',41.88,-87.63,-6,'America/Chicago'],['Houston',29.76,-95.37,-6],['Dallas',32.78,-96.80,-6],['Mexico City',19.43,-99.13,-6,'America/Mexico_City'],
+['Denver',39.74,-104.99,-7,'America/Denver'],['Salt Lake City',40.76,-111.89,-7],['Phoenix',33.45,-112.07,-7,'America/Phoenix'],
+['Los Angeles',34.05,-118.24,-8,'America/Los_Angeles'],['San Diego',32.72,-117.16,-8],['Encinitas',33.04,-117.29,-8],['San Francisco',37.77,-122.42,-8],['Portland',45.52,-122.68,-8],['Seattle',47.61,-122.33,-8],['Vancouver',49.28,-123.12,-8,'America/Vancouver'],
+['Anchorage',61.22,-149.90,-9,'America/Anchorage'],['Honolulu',21.31,-157.86,-10,'Pacific/Honolulu'],
+['Reykjavík',64.15,-21.94,0,'Atlantic/Reykjavik'],['London',51.51,-0.13,0,'Europe/London'],['Dublin',53.35,-6.26,0,'Europe/Dublin'],['Lisbon',38.72,-9.14,0,'Europe/Lisbon'],
+['Paris',48.86,2.35,1,'Europe/Paris'],['Madrid',40.42,-3.70,1,'Europe/Madrid'],['Berlin',52.52,13.40,1,'Europe/Berlin'],['Rome',41.90,12.50,1,'Europe/Rome'],['Amsterdam',52.37,4.90,1,'Europe/Amsterdam'],['Stockholm',59.33,18.07,1,'Europe/Stockholm'],['Lagos',6.52,3.38,1,'Africa/Lagos'],
+['Athens',37.98,23.73,2,'Europe/Athens'],['Cairo',30.04,31.24,2,'Africa/Cairo'],['Johannesburg',-26.20,28.05,2,'Africa/Johannesburg'],
+['Istanbul',41.01,28.98,3,'Europe/Istanbul'],['Moscow',55.76,37.62,3,'Europe/Moscow'],['Nairobi',-1.29,36.82,3,'Africa/Nairobi'],['Dubai',25.20,55.27,4,'Asia/Dubai'],
+['Delhi',28.61,77.21,5.5,'Asia/Kolkata'],['Mumbai',19.08,72.88,5.5],['Bangkok',13.76,100.50,7,'Asia/Bangkok'],
+['Beijing',39.90,116.41,8,'Asia/Shanghai'],['Hong Kong',22.32,114.17,8,'Asia/Hong_Kong'],['Singapore',1.35,103.82,8,'Asia/Singapore'],['Manila',14.60,120.98,8,'Asia/Manila'],
+['Seoul',37.57,126.98,9,'Asia/Seoul'],['Tokyo',35.68,139.69,9,'Asia/Tokyo'],['Sydney',-33.87,151.21,11,'Australia/Sydney'],['São Paulo',-23.55,-46.63,-3,'America/Sao_Paulo']];
+var viz=document.getElementById('viz'),hour=document.getElementById('hour'),play=document.getElementById('play'),city=document.getElementById('city');
+var UNDER={city:'big-city skies',suburb:'a suburban sky',rural:'a country sky',dark:'a truly dark sky'};
+var state={hour:21,sky:'suburb',look:'radiant',stack:false},place=null,playing=false;
+CITIES.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];city.appendChild(o);});
+var mine=document.createElement('option');mine.value='me';mine.textContent='My location';mine.hidden=true;city.appendChild(mine);
+function set(p){Object.assign(state,p);viz.setParams(p);}
+// Stacked meteors belong to one sky: stack again when the place, the time or the darkness changes.
+function restack(){if(state.stack){viz.setParams({stack:false});setTimeout(function(){viz.setParams({stack:true});},80);}}
+function go(name,lat,lon,tz){place=name;set({lat:lat,lon:lon,tz:tz});wherel.textContent='From '+name;restack();}
+function pickCity(i){var c=CITIES[i];city.value=i;locnote.textContent='';go(c[0],c[1],c[2],c[3]);}
+// Open on the reader's own part of the world, guessed from their clock (no permission asked).
+(function(){var tzName='';try{tzName=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+ var off=-new Date(2026,11,13,21).getTimezoneOffset()/60,i=CITIES.findIndex(function(c){return c[4]===tzName;});
+ if(i<0)i=CITIES.findIndex(function(c){return c[3]===off;});pickCity(i<0?0:i);})();
+city.onchange=function(){if(city.value!=='me')pickCity(+city.value);};
+document.getElementById('loc').onclick=function(){
+ if(!navigator.geolocation){locnote.textContent='Your browser can’t share a location; pick the nearest city.';return;}
+ locnote.textContent='Finding you…';
+ navigator.geolocation.getCurrentPosition(function(p){var tz=-new Date(2026,11,13,21).getTimezoneOffset()/60;
+  mine.hidden=false;city.value='me';locnote.textContent='(stays in your browser)';go('your location',Math.round(p.coords.latitude*100)/100,Math.round(p.coords.longitude*100)/100,tz);},
+ function(){locnote.textContent='Location not shared; pick the nearest city.';},{maximumAge:600000,timeout:10000});};
 function fmtH(h){var x=((Math.floor(h)%24)+24)%24,m=Math.round((h-Math.floor(h))*60);return (x%12||12)+(m?':'+(m<10?'0':'')+m:'')+' '+(x<12?'a.m.':'p.m.');}
-viz.addEventListener('viz:story',function(e){var s=e.detail||{};if(!s.site)return;
- clock.textContent=s.label;where.textContent='From '+s.site+(s.hour>=24?', Monday morning':', Sunday night');
+viz.addEventListener('viz:story',function(e){var s=e.detail||{};if(!s.label)return;
+ clock.textContent=s.label;
  rate.textContent=s.perHour>0?'about '+s.perHour:'none yet';
- best.textContent=fmtH(s.best.hour);bestp.textContent='best time from '+s.site+': about '+s.best.perHour+' an hour';
- var other=s.site==='Encinitas'?'Borrego Springs':'Encinitas';
- dark.textContent=s.perHourOther>0?'about '+s.perHourOther:'none yet';
- dark.nextElementSibling.textContent='an hour at the same time from '+other+(other==='Borrego Springs'?"' dark sky":"' town-lit sky");
+ ['city','suburb','rural','dark'].forEach(function(k){document.getElementById('r-'+k).textContent=s.rates[k]>0?'about '+s.rates[k]:'none yet';});
+ best.textContent=s.best.perHour>0?fmtH(s.best.hour):'—';
+ bestp.textContent=s.best.perHour>0?'best time from '+place+' under '+UNDER[s.sky]+': about '+s.best.perHour+' an hour':'the radiant stays too low here';
  stars.textContent=s.starsVisible.toLocaleString();
- moon.textContent=s.moonUp?s.moonIllum+'% lit, up':'set';moonp.textContent=s.moonUp?'a thin crescent, low in the southwest':'the moon is down: dark skies';
- var home=s.site==='Encinitas';
+ moon.textContent=s.moonUp?s.moonIllum+'% lit, up':'set';moonp.textContent=s.moonUp?'a thin crescent, low in the west':'the moon is down: dark skies';
+ var dk=s.rates.dark;
  answer.innerHTML=s.perHour>0
-  ?'At <b>'+s.label+'</b> from '+s.site+' you\'d catch <b>about '+s.perHour+' meteors an hour</b>. '+(home?'Drive an hour and a half east to Borrego Springs and it\'s <span class="gold">about '+s.perHourOther+'</span>.':'From the lights of Encinitas it would be about '+s.perHourOther+'.')
-  :'At <b>'+s.label+'</b> the radiant is still below the horizon. Meteors start once Gemini rises in the northeast, around 6 p.m.';
+  ?'At <b>'+s.label+'</b> from '+place+', under '+UNDER[s.sky]+', you’d catch <b>about '+s.perHour+' meteors an hour</b>.'+(s.sky!=='dark'&&dk>s.perHour?' Under a truly dark sky it’s <span class="gold">about '+dk+'</span>.':'')
+  :'At <b>'+s.label+'</b> from '+place+' the radiant is still below the horizon. Meteors start once Gemini rises in the northeast.';
 });
-hour.addEventListener('input',function(){stop();set({hour:+hour.value});});
-document.querySelectorAll('[data-site]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-site]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});set({site:b.dataset.site});};});
+// Playback runs inside the chart, smooth at the display's frame rate; the slider follows it.
+viz.addEventListener('viz:param',function(e){var d=e.detail||{};if(d.name!=='hour')return;
+ if(document.activeElement!==hour)hour.value=d.value;playing=!!d.playing;play.textContent=playing?'❚❚':'▶';play.setAttribute('aria-label',playing?'Pause':'Play the night');});
+hour.addEventListener('input',function(){set({hour:+hour.value});});
+hour.addEventListener('change',restack);
+play.onclick=function(){if(playing){viz.pause('hour');return;}if(+hour.value>=29.95)set({hour:18});viz.play('hour');};
+document.querySelectorAll('[data-sky]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-sky]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});set({sky:b.dataset.sky});restack();};});
 document.querySelectorAll('[data-look]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-look]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});set({look:b.dataset.look});};});
 document.getElementById('stack').onclick=function(){var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);set({stack:on});};
-function stop(){if(timer){clearInterval(timer);timer=null;play.textContent='▶';play.setAttribute('aria-label','Play the night');}}
-play.onclick=function(){if(timer){stop();return;}if(+hour.value>=30)hour.value=18;play.textContent='❚❚';play.setAttribute('aria-label','Pause');
- timer=setInterval(function(){var h=Math.min(30,+hour.value+0.25);hour.value=h;set({hour:h});if(h>=30)stop();},700);};
-viz.addEventListener('viz:ready',function(){set(state);});
 </script></body></html>
