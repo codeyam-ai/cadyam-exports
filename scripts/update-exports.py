@@ -414,6 +414,7 @@ PREFERRED_ORDER = [
     "meridian-pocket-watch.html",
     "shorai-an-tea-garden.html",
     "staunton-chess-set.html",
+    "cool-maps.html",
     "quake-explorer.html",
     "vaccines-deck.html",
     "gull-rock-lighthouse.html",
@@ -451,9 +452,10 @@ PREFERRED_ORDER = [
 # break the grid up rather than stacking. The rest flow round them.
 FEATURED = {
     "aurora-bridal-set.html": "left",
-    "vaccines-deck.html": "right",
-    "ridgeline-house.html": "left",
-    "brookline-tall-case-clock.html": "right",
+    "cool-maps.html": "right",
+    "vaccines-deck.html": "left",
+    "ridgeline-house.html": "right",
+    "brookline-tall-case-clock.html": "left",
 }
 
 
@@ -510,6 +512,8 @@ CATEGORIES = [
     ("Interior Design", "Interiors", "interiors"),
     ("Video", "Video", "video"),
     ("Data Stories", "Data Stories", "data"),
+    # A page of other pages (cool-maps.html): a card, but no filter chip.
+    ("Collection", "Collection", "collection"),
 ]
 # Each kind's colour, on its filter pill and its cards' label.
 CATEGORY_COLOURS = {
@@ -522,6 +526,7 @@ CATEGORY_COLOURS = {
     "interiors": "#0c8599",
     "video": "#e8590c",
     "data": "#1c7ed6",
+    "collection": "#e8590c",
 }
 
 
@@ -678,6 +683,7 @@ def build_index():
         + "".join(
             f'    <button class="chip" data-filter="{html.escape(slug)}" style="--c:{CATEGORY_COLOURS.get(slug, "#6b6b76")}" aria-pressed="false">{html.escape(label)} <span>{n}</span></button>\n'
             for slug, (label, n) in present
+            if slug != "collection"
         )
         + "  </nav>"
     )
@@ -1003,7 +1009,9 @@ def build_cool_maps(index_content: str, cards: dict):
     page = re.sub(r'(<ul class="export-list">\n).*?(\n  </ul>)', lambda m: m.group(1) + "\n".join(picked) + m.group(2), page, flags=re.S)
     title = "Cool Maps · Made with CadYam"
     desc = "Real places and real public data, made into maps you can fly round, walk through and share."
-    page = page.replace("<title>Made with CadYam</title>", "<title>" + title + "</title>")
+    # The card's title and kind on the index (extract_metadata reads both).
+    byline = f"Collection · {len(picked)} maps of real places and real data"
+    page = page.replace("<title>Made with CadYam</title>", '<title>Cool Maps</title>\n<meta name="cadyam:byline" content="' + byline + '">')
     page = re.sub(r'((?:property|name)="(?:og|twitter):title" content=")[^"]*', lambda m: m.group(1) + title, page)
     page = re.sub(r'((?:property|name)="(?:og:|twitter:)?description" content=")[^"]*', lambda m: m.group(1) + desc, page)
     page = re.sub(r'(property="og:url" content=")[^"]*', lambda m: m.group(1) + SITE_BASE_URL + "/cool-maps.html", page)
