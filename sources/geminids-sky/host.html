@@ -72,7 +72,9 @@ a{color:#8fc3ff}
 </main><script>
 var viz=document.getElementById('viz'),hour=document.getElementById('hour'),play=document.getElementById('play');
 var state={hour:22,site:'home',look:'radiant',stack:false},timer=null;
-function set(p){Object.assign(state,p);viz.setParams&&viz.setParams(p);}
+function set(p){Object.assign(state,p);if(!viz.setParams)return;viz.setParams(p);
+ // A stacked hour belongs to one time and place: stack again when either changes.
+ if(state.stack&&(p.site||p.hour!=null)&&p.stack==null){viz.setParams({stack:false});setTimeout(function(){viz.setParams({stack:true});},120);}}
 function fmtH(h){var x=((Math.floor(h)%24)+24)%24,m=Math.round((h-Math.floor(h))*60);return (x%12||12)+(m?':'+(m<10?'0':'')+m:'')+' '+(x<12?'a.m.':'p.m.');}
 viz.addEventListener('viz:story',function(e){var s=e.detail||{};if(!s.site)return;
  clock.textContent=s.label;where.textContent='From '+s.site+(s.hour>=24?', Monday morning':', Sunday night');
