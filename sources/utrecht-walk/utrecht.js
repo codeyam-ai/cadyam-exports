@@ -1,0 +1,696 @@
+// Walk Utrecht's old centre. Every building from the 3D BAG (its real roof
+// shape, storeys and year built), streets and roofs from a 17 cm aerial photo,
+// the sunken canal wharves from AHN heights, the canals from BGT water. Brick
+// and plaster walls with windows storey by storey, sun shadows, a sky.
+// Walk at eye height or fly over it; a year hides what wasn't built yet.
+//
+// Data (ctx.table, literal names): buildings (id, year, floors, roof, ground,
+// eave, top, cx, cz, v "x,y,z …" in 5 cm units, r/w roof and wall triangles as
+// vertex indices), ground (a 2 m grid, rows north to south, h heights in m NAP,
+// water flags), photo (base64 JPEG chunks of the 700 m photo, in order).
+// Params: mode walk|fly, year, goto "x,z,yaw[,mode]" with a counter, keys (held
+// keys from the page), stick "forward,turn" (the page's on-screen pad), sun.
+
+var SIZE = 700, HALF = 350, EYE = 1.7;
+
+vizkit.define({
+  maxDpr: 1.5,
+  params: {
+    mode: { value: 'fly', options: ['fly', 'walk'], label: 'Fly over the city, or walk at eye height' },
+    year: { value: 2026, min: 1000, max: 2026, label: 'Show only buildings built by this year (others stand as ghosts)' },
+    goto: { value: '', label: 'Go to a place: "x,z,yaw,mode:<n>" in local metres (x east, z south of the centre)' },
+    keys: { value: '', label: 'Keys the page holds down, e.g. "w,a": forward, left, back, right, turn left (q), turn right (e)' },
+    stick: { value: '0,0', label: 'The page’s walking pad: "forward,turn", each −1..1' },
+    sun: { value: 15, min: 7, max: 20, label: 'Hour of the sun (a spring day)' },
+    tint: { value: 0, min: 0, max: 1, label: 'Colour walls by the century they were built (0 off, 1 full)' },
+    places: { value: '', label: 'Place names to label from above: "name|x|z|height;…"' },
+    padLeft: { value: 0, label: 'CSS px on the left the page covers: the picture centres in the rest' },
+    padRight: { value: 0, label: 'CSS px on the right the page covers' },
+  },
+  events: {
+    ready: 'once the photo is in: {buildings, oldest: {year, id}, tallest}',
+    pose: 'a few times a second: {x, z, yaw, mode, ground}',
+    building: 'the building under the pointer’s click: {id, year, floors, top} or null',
+    mode: 'the camera switched between walking and flying: {mode}',
+    moved: 'the reader dragged the view',
+  },
+
+  init: function (ctx) {
+    this.ctx = ctx; var gl = this.gl = ctx.gl;
+    if (!gl) throw new Error('utrecht-walk needs WebGL2');
+    this.read();
+    this.programs();
+    this.shadowSetup();
+    this.cam = { x: -40, z: 60, yaw: 2.6, pitch: -0.05, mode: 'fly', fx: -40, fy: 20, fz: -40, dist: 430, fyaw: 0.55, fpitch: 0.42 };
+    this.vel = [0, 0]; this.drag = null; this.held = {};
+    this.input();
+  },
+
+  // ---- data ----------------------------------------------------------------------
+  read: function () {
+    var ctx = this.ctx, gl = this.gl, self = this;
+    var B = ctx.table('dataset:buildings').columns, G = ctx.table('dataset:ground').columns;
+    this.photo = this.texture(ctx.table('dataset:photo').columns, function () { self.photoReady = true; });
+    this.outer = this.texture(ctx.table('dataset:outer').columns, function () {});
+    this.photoReady = false;
+    this.readMeshes(B, G);
+    this.readTrees(ctx.table('dataset:trees').columns);
+  },
+  // trees: a trunk and a lumpy crown of three or four blobs, one mesh for all
+  readTrees: function (T) {
+    var pos = [], nor = [], col = [], self = this;
+    // an icosahedron subdivided once: 80 faces
+    var t = (1 + Math.sqrt(5)) / 2, V = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(function (v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; });
+    var F = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+    var sph = [];
+    F.forEach(function (f) {
+      var a = V[f[0]], b = V[f[1]], c = V[f[2]], m = function (p, q) { var x = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2], l = Math.hypot(x[0], x[1], x[2]); return [x[0] / l, x[1] / l, x[2] / l]; };
+      var ab = m(a, b), bc = m(b, c), ca = m(c, a);
+      sph.push([a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]);
+    });
+    var tri = function (p, n, c) { for (var k = 0; k < 3; k++) { pos.push(p[k][0], p[k][1], p[k][2]); nor.push(n[k][0], n[k][1], n[k][2]); col.push(c[0], c[1], c[2]); } };
+    var hash = function (n) { var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+    (T.x || []).forEach(function (x0, i) {
+      var x = +x0, z = +T.z[i], g = self.groundAt(x, z), h = +T.h[i], r = Math.max(+T.r[i], h * 0.3), s0 = i * 7.13;
+      // trunk: a hexagonal prism
+      var tr = 0.14 + h * 0.012, th = h * 0.5, bark = [0.16, 0.12, 0.09];
+      for (var k = 0; k < 6; k++) {
+        var a0 = k / 6 * 6.283, a1 = (k + 1) / 6 * 6.283, c0 = Math.cos(a0), s0a = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+        var p0 = [x + c0 * tr, g, z + s0a * tr], p1 = [x + c1 * tr, g, z + s1 * tr], p2 = [x + c1 * tr * 0.7, g + th, z + s1 * tr * 0.7], p3 = [x + c0 * tr * 0.7, g + th, z + s0a * tr * 0.7];
+        var n0 = [c0, 0, s0a], n1 = [c1, 0, s1];
+        tri([p0, p1, p2], [n0, n1, n1], bark); tri([p0, p2, p3], [n0, n1, n0], bark);
+      }
+      // crown
+      var nb = 3 + (hash(s0) > 0.5 ? 1 : 0), green = [0.11 + 0.05 * hash(s0 + 1), 0.20 + 0.07 * hash(s0 + 2), 0.07 + 0.03 * hash(s0 + 3)];
+      for (var bI = 0; bI < nb; bI++) {
+        var ang = hash(s0 + bI * 3.7) * 6.283, off = bI === 0 ? 0 : r * 0.42, cx = x + Math.cos(ang) * off, cz = z + Math.sin(ang) * off;
+        var cy = g + h * (bI === 0 ? 0.64 : 0.55 + 0.12 * hash(s0 + bI)), rr = bI === 0 ? r * 0.85 : r * (0.55 + 0.15 * hash(s0 + bI * 5.1)), ry = bI === 0 ? h * 0.33 : rr * 0.8;
+        if (bI === 0) ry = Math.min(ry, r * 1.25);
+        sph.forEach(function (f) {
+          var P = f.map(function (v) { var bump = 1 + 0.14 * Math.sin(v[0] * 7 + s0) * Math.sin(v[1] * 6 + bI) * Math.sin(v[2] * 8 + s0 * 0.3); return [cx + v[0] * rr * bump, cy + v[1] * ry * bump, cz + v[2] * rr * bump]; });
+          tri(P, f, green);
+        });
+      }
+    });
+    this.treeMesh = this.vao([{ data: new Float32Array(pos), size: 3 }, { data: new Float32Array(nor), size: 3 }, { data: new Float32Array(col), size: 3 }]);
+  },
+  // a photo shipped as base64 JPEG chunks → a mipmapped sRGB texture
+  texture: function (P, done) {
+    var gl = this.gl, tex = gl.createTexture();
+    var order = (P.i || []).map(function (k, j) { return [+k, j]; }).sort(function (a, b) { return a[0] - b[0]; });
+    var b64 = order.map(function (o) { return String(P.b64[o[1]]); }).join('');
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([150, 150, 140, 255]));
+    var img = new Image();
+    img.onload = function () {
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      var an = gl.getExtension('EXT_texture_filter_anisotropic');
+      if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      done();
+    };
+    img.src = 'data:image/jpeg;base64,' + b64;
+    return tex;
+  },
+  readMeshes: function (B, G) {
+    var ctx = this.ctx, gl = this.gl, self = this;
+
+    // ground grid
+    var rows = []; (G.r || []).forEach(function (r, i) { rows[+r] = { h: String(G.h[i]).split(' ').map(Number), w: String(G.water[i]), x0: +G.x0[i], z: +G.z[i], dx: +G.dx[i] }; });
+    var N = rows.length, gx0 = rows[0].x0, gz0 = rows[0].z, gd = rows[0].dx;
+    this.grid = { n: N, x0: gx0, z0: gz0, dx: gd, h: rows.map(function (r) { return r.h; }), w: rows.map(function (r) { return r.w; }) };
+    var gp = [], gi = [], wq = [];
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+      var wet = rows[r].w.charAt(c) === '1';
+      gp.push(gx0 + c * gd, wet ? rows[r].h[c] - 2.2 : rows[r].h[c], gz0 + r * gd);
+      if (wet) { var x = gx0 + c * gd, z = gz0 + r * gd, y = rows[r].h[c], e = gd / 2 + 0.05; wq.push(x - e, y, z - e, x + e, y, z - e, x + e, y, z + e, x - e, y, z - e, x + e, y, z + e, x - e, y, z + e); }
+    }
+    for (r = 0; r < N - 1; r++) for (c = 0; c < N - 1; c++) { var k = r * N + c; gi.push(k, k + N, k + N + 1, k, k + N + 1, k + 1); }
+    var qp = [], qn = [], H = function (rr, cc) { return gp[(rr * N + cc) * 3 + 1]; };
+    for (r = 1; r < N - 1; r++) for (c = 1; c < N - 1; c++) {
+      [[0, 1], [1, 0]].forEach(function (d) {
+        var r2 = r + d[0], c2 = c + d[1], h1 = H(r, c), h2 = H(r2, c2), wet1 = rows[r].w.charAt(c) === '1', wet2 = rows[r2].w.charAt(c2) === '1';
+        if (Math.abs(h1 - h2) < 1.1 && !(wet1 !== wet2)) return;
+        var hi = Math.max(h1, h2), lo = Math.min(h1, h2) - 0.3, xm = gx0 + (c + c2) / 2 * gd, zm = gz0 + (r + r2) / 2 * gd;
+        if (wet1 !== wet2) { var dry = wet1 ? h2 : h1; hi = Math.max(hi, dry); lo = rows[r].h[c] < 1 || rows[r2].h[c2] < 1 ? Math.min(rows[r].h[c], rows[r2].h[c2]) - 0.3 : lo; }
+        var sgn = h1 > h2 ? 1 : -1, nx = d[1] * sgn, nz = d[0] * sgn, e = gd / 2 + 0.02;
+        var a0 = d[1] ? [xm, zm - e] : [xm - e, zm], a1 = d[1] ? [xm, zm + e] : [xm + e, zm];
+        qp.push(a0[0], lo, a0[1], a1[0], lo, a1[1], a1[0], hi, a1[1], a0[0], lo, a0[1], a1[0], hi, a1[1], a0[0], hi, a0[1]);
+        for (var q = 0; q < 6; q++) qn.push(nx, 0, nz);
+      });
+    }
+    this.quay = this.vao([{ data: new Float32Array(qp), size: 3 }, { data: new Float32Array(qn), size: 3 }]);
+    // normals for the ground
+    var gn = new Float32Array(gp.length);
+    for (r = 0; r < N; r++) for (c = 0; c < N; c++) {
+      var hh = function (rr, cc) { rr = Math.max(0, Math.min(N - 1, rr)); cc = Math.max(0, Math.min(N - 1, cc)); return gp[(rr * N + cc) * 3 + 1]; };
+      var dxh = hh(r, c + 1) - hh(r, c - 1), dzh = hh(r + 1, c) - hh(r - 1, c), l = Math.hypot(dxh, 2 * gd * 2, dzh);
+      k = (r * N + c) * 3; gn[k] = -dxh / l; gn[k + 1] = 4 * gd / l; gn[k + 2] = -dzh / l;
+    }
+    this.ground = this.vao([{ data: new Float32Array(gp), size: 3 }, { data: gn, size: 3 }], new Uint32Array(gi));
+    this.water = this.vao([{ data: new Float32Array(wq), size: 3 }]); this.water.count = wq.length / 3;
+    var R = 2000, oy = 3.6; this.outerMesh = this.vao([{ data: new Float32Array([-R, oy, -R, R, oy, -R, R, oy, R, -R, oy, -R, R, oy, R, -R, oy, R]), size: 3 }, { data: new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]), size: 3 }]);
+
+    // buildings: flat-shaded triangles; per vertex position, normal, (year, floors, eave, ground), (top, seed, roof?, index)
+    var pos = [], nor = [], a1 = [], a2 = [];
+    this.buildings = []; var occ = new Uint8Array(SIZE * SIZE);
+    (B.id || []).forEach(function (id, bi) {
+      var V = String(B.v[bi]).split(' ').map(function (q) { var k = q.split(','); return [k[0] / 20, k[1] / 20, k[2] / 20]; });
+      var o = { id: String(id), year: +B.year[bi] || 0, floors: +B.floors[bi] || 0, ground: +B.ground[bi], eave: +B.eave[bi], top: +B.top[bi], cx: +B.cx[bi], cz: +B.cz[bi] };
+      // stone: the Dom tower, the churches (old and tall), and the Dom tower's registered upper part
+      o.stone = (o.top - o.ground > 30 && o.year > 0 && o.year < 1700) || o.id === '0344100000039778' || o.id === '344100000039778';
+      self.buildings.push(o);
+      var seed = ((bi * 2654435761) % 1000) / 1000;
+      var add = function (tris, roof) {
+        if (!tris) return;
+        String(tris).split(' ').forEach(function (t) {
+          var k = t.split(','), A = V[+k[0]], Bv = V[+k[1]], C = V[+k[2]];
+          if (!A || !Bv || !C) return;
+          var ux = Bv[0] - A[0], uy = Bv[1] - A[1], uz = Bv[2] - A[2], vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2];
+          // CityJSON rings are counter-clockwise seen from outside; our z is flipped (south), so the cross flips
+          var nx = -(uy * vz - uz * vy), ny = -(uz * vx - ux * vz), nz = -(ux * vy - uy * vx), l = Math.hypot(nx, ny, nz) || 1;
+          [A, Bv, C].forEach(function (p) {
+            pos.push(p[0], p[1], p[2]); nor.push(nx / l, ny / l, nz / l);
+            a1.push(o.year, o.stone ? -1 : o.floors, o.eave, o.ground); a2.push(o.top, seed, roof ? 1 : 0, bi);
+          });
+          if (roof) self.rasterize(occ, A, Bv, C);
+        });
+      };
+      add(B.r[bi], true); add(B.w[bi], false);
+    });
+    this.occ = occ;
+    this.bmesh = this.vao([{ data: new Float32Array(pos), size: 3 }, { data: new Float32Array(nor), size: 3 }, { data: new Float32Array(a1), size: 4 }, { data: new Float32Array(a2), size: 4 }]);
+    this.bmesh.count = pos.length / 3;
+    var tall = this.buildings.slice().sort(function (a, b) { return b.top - a.top; })[0];
+    var old = this.buildings.filter(function (b) { return b.year > 1005; }).sort(function (a, b) { return a.year - b.year; })[0];
+    this.dom = tall;
+    this.summary = { years: this.buildings.map(function (b) { return b.year; }), buildings: this.buildings.length, tallest: { id: tall.id, year: tall.year, top: tall.top, cx: tall.cx, cz: tall.cz }, oldest: old ? { id: old.id, year: old.year } : null };
+  },
+  rasterize: function (occ, A, B, C) {
+    var x0 = Math.floor(Math.min(A[0], B[0], C[0]) + HALF), x1 = Math.ceil(Math.max(A[0], B[0], C[0]) + HALF), z0 = Math.floor(Math.min(A[2], B[2], C[2]) + HALF), z1 = Math.ceil(Math.max(A[2], B[2], C[2]) + HALF);
+    var d = (B[2] - C[2]) * (A[0] - C[0]) + (C[0] - B[0]) * (A[2] - C[2]); if (Math.abs(d) < 1e-9) return;
+    for (var z = Math.max(0, z0); z <= Math.min(SIZE - 1, z1); z++) for (var x = Math.max(0, x0); x <= Math.min(SIZE - 1, x1); x++) {
+      var px = x - HALF + 0.5, pz = z - HALF + 0.5;
+      var l1 = ((B[2] - C[2]) * (px - C[0]) + (C[0] - B[0]) * (pz - C[2])) / d, l2 = ((C[2] - A[2]) * (px - C[0]) + (A[0] - C[0]) * (pz - C[2])) / d;
+      if (l1 >= -0.05 && l2 >= -0.05 && l1 + l2 <= 1.05) occ[z * SIZE + x] = 1;
+    }
+  },
+  groundAt: function (x, z) {
+    var g = this.grid, c = (x - g.x0) / g.dx, r = (z - g.z0) / g.dx, c0 = Math.max(0, Math.min(g.n - 2, Math.floor(c))), r0 = Math.max(0, Math.min(g.n - 2, Math.floor(r))), fc = Math.min(1, Math.max(0, c - c0)), fr = Math.min(1, Math.max(0, r - r0));
+    var H = g.h; return (H[r0][c0] * (1 - fc) + H[r0][c0 + 1] * fc) * (1 - fr) + (H[r0 + 1][c0] * (1 - fc) + H[r0 + 1][c0 + 1] * fc) * fr;
+  },
+  blocked: function (x, z) {
+    if (Math.abs(x) > HALF - 3 || Math.abs(z) > HALF - 3) return true;
+    var g = this.grid, c = Math.round((x - g.x0) / g.dx), r = Math.round((z - g.z0) / g.dx);
+    if (g.w[r] && g.w[r].charAt(c) === '1') return true;
+    var o = this.occ, R = 0.7;
+    for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) if (o[Math.floor(z + b * R + HALF) * SIZE + Math.floor(x + a * R + HALF)] === 1) return true;
+    return false;
+  },
+
+  vao: function (attrs, index) {
+    var gl = this.gl, v = gl.createVertexArray(); gl.bindVertexArray(v);
+    attrs.forEach(function (a, i) {
+      var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, a.data, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, a.size, gl.FLOAT, false, 0, 0);
+    });
+    var o = { vao: v, count: attrs[0].data.length / attrs[0].size };
+    if (index) { var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW); o.index = index.length; }
+    gl.bindVertexArray(null);
+    return o;
+  },
+
+  // ---- shaders -----------------------------------------------------------------------
+  programs: function () {
+    var ctx = this.ctx, gl = this.gl;
+    var LIGHT = [
+      'uniform vec3 u_sun; uniform vec3 u_eye; uniform mat4 u_svp; uniform highp sampler2DShadow u_shadow; uniform vec3 u_sky; uniform vec3 u_haze; uniform float u_sunUp;',
+      'float shadowAt(vec3 p, vec3 n) {',
+      '  vec4 q = u_svp * vec4(p + n * 0.25, 1.0); vec3 s = q.xyz / q.w * 0.5 + 0.5;',
+      '  if (s.x < 0.0 || s.x > 1.0 || s.y < 0.0 || s.y > 1.0) return 1.0;',
+      '  float k = 0.0; vec2 t = vec2(1.0 / 4096.0);',
+      '  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) k += texture(u_shadow, vec3(s.xy + vec2(i, j) * t, s.z - 0.0012));',
+      '  return k / 9.0;',
+      '}',
+      'vec3 light(vec3 albedo, vec3 n, vec3 p, float ao) {',
+      '  float d = max(dot(n, u_sun), 0.0) * u_sunUp; float sh = d > 0.0 ? shadowAt(p, n) : 0.0;',
+      '  vec3 amb = mix(vec3(0.42, 0.40, 0.38), u_sky * 0.95, 0.5 + 0.5 * n.y) * ao;',
+      '  return albedo * (amb * 0.75 + vec3(1.0, 0.93, 0.82) * 1.55 * d * sh);',
+      '}',
+      'vec3 finish(vec3 c, vec3 p) {',
+      '  float dist = length(p - u_eye); float f = 1.0 - exp(-dist * 0.00028);',
+      '  c = mix(c, u_haze, clamp(f, 0.0, 0.55));',
+      '  float lum = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(mix(vec3(lum), c, 1.18), 0.0);',
+      '  c = c / (1.0 + c * 0.12);',
+      '  return pow(c, vec3(1.0 / 2.2));',
+      '}',
+    ].join('\n');
+    var VS_B = [
+      '#version 300 es',
+      'layout(location=0) in vec3 a_pos; layout(location=1) in vec3 a_nor; layout(location=2) in vec4 a_b1; layout(location=3) in vec4 a_b2;',
+      'uniform mat4 u_vp; out vec3 v_pos; out vec3 v_nor; out vec4 v_b1; out vec4 v_b2;',
+      'void main() { v_pos = a_pos; v_nor = a_nor; v_b1 = a_b1; v_b2 = a_b2; gl_Position = u_vp * vec4(a_pos, 1.0); }',
+    ].join('\n');
+    var FS_B = [
+      '#version 300 es', 'precision highp float;',
+      'in vec3 v_pos; in vec3 v_nor; in vec4 v_b1; in vec4 v_b2;',
+      'uniform sampler2D u_photo; uniform float u_year; uniform float u_ghost; uniform float u_tint; uniform float u_pick;',
+      LIGHT,
+      'out vec4 o;',
+      'float h1(float n) { return fract(sin(n * 91.3458) * 47453.5453); }',
+      'vec3 century(float y) {',
+      '  if (y < 1500.0) return vec3(0.55, 0.20, 0.16); if (y < 1700.0) return vec3(0.78, 0.45, 0.18); if (y < 1850.0) return vec3(0.85, 0.72, 0.35);',
+      '  if (y < 1945.0) return vec3(0.48, 0.62, 0.55); return vec3(0.42, 0.52, 0.72);',
+      '}',
+      'void main() {',
+      '  float year = v_b1.x, floors = v_b1.y, eave = v_b1.z, ground = v_b1.w, top = v_b2.x, seed = v_b2.y, roof = v_b2.z;',
+      '  bool later = year > u_year && year > 0.0;',
+      '  if (u_ghost < 0.5 && later) discard;',
+      '  if (u_ghost > 0.5 && !later) discard;',
+      '  vec3 n = normalize(v_nor); if (!gl_FrontFacing) n = -n;',
+      '  if (u_ghost > 0.5) { float e = pow(1.0 - abs(dot(n, normalize(u_eye - v_pos))), 2.0); o = vec4(vec3(0.95, 0.97, 1.0), 0.06 + 0.22 * e); return; }',
+      '  vec3 col;',
+      '  if (roof > 0.5) {',
+      '    vec2 uv = vec2(v_pos.x / 700.0 + 0.5, v_pos.z / 700.0 + 0.5);',
+      '    vec3 ph = texture(u_photo, uv).rgb;',
+      // the photo already holds the roof's light: relight it only a little
+      '    float d = max(dot(n, u_sun), 0.0) * u_sunUp; float sh = d > 0.0 ? shadowAt(v_pos, n) : 0.0;',
+      '    col = ph * (0.62 + 0.5 * d * sh) * 1.15;',
+      '  } else {',
+      // walls: a brick or plaster per building, windows storey by storey below the eaves
+      '    float k = h1(seed * 13.0 + 1.0);',
+      '    vec3 brick = year < 1950.0 ? (k < 0.40 ? vec3(0.40, 0.16, 0.10) : k < 0.66 ? vec3(0.48, 0.24, 0.15) : k < 0.84 ? vec3(0.31, 0.17, 0.12) : k < 0.93 ? vec3(0.74, 0.70, 0.62) : vec3(0.58, 0.52, 0.42))',
+      '                               : (k < 0.4 ? vec3(0.55, 0.52, 0.48) : k < 0.7 ? vec3(0.40, 0.25, 0.18) : vec3(0.72, 0.70, 0.66));',
+      '    brick *= 0.9 + 0.2 * h1(seed * 7.0 + 3.0);',
+      // the Dom and the old churches: limestone and tuff, no house windows
+      '    bool stone = floors < 0.0;',
+      '    if (stone) brick = vec3(0.66, 0.62, 0.52) * (0.92 + 0.12 * h1(floor(v_pos.y / 0.4) + seed));',
+      '    brick = pow(brick, vec3(2.2));',
+      '    vec2 t = normalize(vec2(-n.z, n.x) + 1e-5); float u = dot(v_pos.xz, t); float y = v_pos.y - ground;',
+      '    float storeys = max(1.0, floors); float sh = clamp((eave - ground) / storeys, 2.7, 4.2); float fl = floor(y / sh); float fy = fract(y / sh);',
+      '    float gap = year < 1900.0 ? 1.45 + 0.35 * h1(seed * 3.1) : 1.9 + 0.8 * h1(seed * 3.1);',
+      '    float fu = fract(u / gap);',
+      '    float wu = fwidth(u / gap), wy = fwidth(y / sh); float fade = clamp(1.0 - max(wu, wy) * 2.5, 0.0, 1.0);',
+      '    float wide = fl < 0.5 ? 0.42 : 0.30; float lo = fl < 0.5 ? 0.12 : 0.28, hi = fl < 0.5 ? 0.86 : 0.82;',
+      '    float inX = smoothstep(0.5 - wide - wu, 0.5 - wide + wu, fu) * (1.0 - smoothstep(0.5 + wide - wu, 0.5 + wide + wu, fu));',
+      '    float inY = smoothstep(lo - wy, lo + wy, fy) * (1.0 - smoothstep(hi - wy, hi + wy, fy));',
+      '    float win = inX * inY * step(0.5, abs(n.y) < 0.6 ? 1.0 : 0.0) * step(y, eave - ground - 0.4) * step(0.3, y) * (stone ? 0.0 : 1.0);',
+      '    float frame = inX * inY - smoothstep(0.5 - wide + 0.05, 0.5 - wide + 0.06, fu) * (1.0 - smoothstep(0.5 + wide - 0.06, 0.5 + wide - 0.05, fu)) * smoothstep(lo + 0.04, lo + 0.05, fy) * (1.0 - smoothstep(hi - 0.05, hi - 0.04, fy));',
+      '    vec3 v = normalize(u_eye - v_pos); float fr = pow(1.0 - max(dot(n, v), 0.0), 3.0);',
+      '    vec3 rv = reflect(-v, n); float wid = h1(floor(u / gap) * 7.3 + fl * 3.1 + seed * 11.0);',
+      '    vec3 inside = fl < 0.5 ? vec3(0.02, 0.016, 0.012) + vec3(0.09, 0.07, 0.045) * step(0.55, wid) * (0.6 + 0.4 * sin(u * 3.0 + y * 2.0)) : vec3(0.004, 0.006, 0.009) + vec3(0.03, 0.022, 0.012) * wid;',
+      '    vec3 glass = mix(inside, mix(vec3(0.55, 0.6, 0.62), u_sky, clamp(rv.y * 3.0 + 0.3, 0.0, 1.0)) * 0.55, 0.12 + 0.6 * fr);',
+      // glazing bars: one upright and two across in old windows, one across in new
+      '    float gx = (fu - 0.5) / wide, gy = (fy - lo) / (hi - lo);',
+      '    float bars = year < 1920.0 && fl > 0.5 ? max(1.0 - smoothstep(0.0, 0.035, abs(gx)), max(1.0 - smoothstep(0.0, 0.025, abs(gy - 0.36)), 1.0 - smoothstep(0.0, 0.025, abs(gy - 0.68)))) : 1.0 - smoothstep(0.0, 0.02, abs(gy - 0.72));',
+      '    bars *= fade;',
+      '    vec3 trim = year < 1900.0 ? vec3(0.72, 0.70, 0.62) : vec3(0.03, 0.03, 0.035);',
+      '    vec3 avg = mix(brick, glass, 0.22);',
+      '    vec3 wall = mix(brick, mix(glass, trim, clamp(frame * 4.0 + bars, 0.0, 1.0)), win);',
+      // a stone lintel over each upper window
+      '    float lint = inX * step(hi, fy) * (1.0 - step(hi + 0.05, fy)) * step(0.5, fl) * step(y, eave - ground - 0.4) * (stone ? 0.0 : 1.0) * (year < 1920.0 ? 1.0 : 0.0);',
+      '    wall = mix(wall, pow(vec3(0.78, 0.75, 0.68), vec3(2.2)), lint * fade);',
+      // mortar courses, faint, near only
+      '    float course = 1.0 - 0.07 * smoothstep(0.85, 1.0, fract(y / 0.075)) * fade;',
+      '    if (stone) {',
+      '      float su = fract(u / 4.2), sv = fract(y / 13.0), ay = (sv - 0.35) / 0.5;',
+      '      float lx = abs(su - 0.5) / 0.11;',
+      '      float arch = ay > 0.85 ? step(length(vec2(lx, (ay - 0.85) / 0.25)), 1.0) : step(lx, 1.0) * step(0.0, ay);',
+      '      float stoneCourse = 1.0 - 0.12 * smoothstep(0.9, 1.0, fract(y / 0.6)) * fade;',
+      '      wall = mix(brick * stoneCourse * (0.9 + 0.1 * smoothstep(0.0, 0.3, abs(su - 0.5))), pow(vec3(0.07, 0.07, 0.08), vec3(2.2)), arch * step(6.0, y) * fade);',
+      '      course = 1.0;',
+      '    }',
+      '    col = mix(avg, wall * course, fade);',
+      '    col = light(col, n, v_pos, 0.75 + 0.25 * clamp(y / 6.0, 0.0, 1.0));',
+      '  }',
+      '  if (u_tint > 0.0) col = mix(col, century(year) * (0.55 + 0.45 * max(dot(n, u_sun), 0.0)) * 1.4, u_tint);',
+      '  if (abs(v_b2.w - u_pick) < 0.5) col = mix(col, vec3(1.0, 0.8, 0.3), 0.35);',
+      '  o = vec4(finish(col, v_pos), 1.0);',
+      '}',
+    ].join('\n');
+    var VS_G = [
+      '#version 300 es', 'layout(location=0) in vec3 a_pos; layout(location=1) in vec3 a_nor;',
+      'uniform mat4 u_vp; out vec3 v_pos; out vec3 v_nor;',
+      'void main() { v_pos = a_pos; v_nor = a_nor; gl_Position = u_vp * vec4(a_pos, 1.0); }',
+    ].join('\n');
+    var FS_G = [
+      '#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec3 v_nor; uniform sampler2D u_photo;', LIGHT, 'out vec4 o;',
+      'uniform float u_span;',
+      'void main() {',
+      '  vec2 uv = vec2(v_pos.x / u_span + 0.5, v_pos.z / u_span + 0.5); vec3 ph = texture(u_photo, uv).rgb; vec3 n = normalize(v_nor);',
+      '  float d = max(dot(n, u_sun), 0.0) * u_sunUp; float sh = d > 0.0 ? shadowAt(v_pos, n) : 0.0;',
+      '  float near = 1.0 - smoothstep(6.0, 40.0, length(v_pos - u_eye));',
+      // brick paving, laid in a herringbone-ish stretcher bond, only up close
+      '  vec2 b = v_pos.xz * vec2(4.6, 9.2); b.x += step(1.0, mod(floor(b.y), 2.0)) * 0.5;',
+      '  vec2 f = fract(b); float joint = smoothstep(0.0, 0.07, f.x) * smoothstep(1.0, 0.93, f.x) * smoothstep(0.0, 0.12, f.y) * smoothstep(1.0, 0.88, f.y);',
+      '  float rnd = fract(sin(dot(floor(b), vec2(12.99, 78.23))) * 43758.5);',
+      '  float pave = mix(1.0, (0.78 + 0.12 * rnd) * mix(0.72, 1.0, joint), near * step(0.05, n.y));',
+      '  vec3 col = ph * pave * (0.82 + 0.3 * sh) * 1.12;',
+      '  o = vec4(finish(col, v_pos), 1.0);',
+      '}',
+    ].join('\n');
+    var VS_W = ['#version 300 es', 'layout(location=0) in vec3 a_pos; uniform mat4 u_vp; out vec3 v_pos;', 'void main() { v_pos = a_pos; gl_Position = u_vp * vec4(a_pos, 1.0); }'].join('\n');
+    var FS_W = [
+      '#version 300 es', 'precision highp float;', 'in vec3 v_pos; uniform float u_t; uniform sampler2D u_photo;', LIGHT, 'out vec4 o;',
+      'void main() {',
+      '  vec2 q = v_pos.xz; float t = u_t * 0.6;',
+      '  vec3 n = normalize(vec3(0.05 * sin(q.x * 1.7 + t) + 0.04 * sin(q.y * 2.3 - t * 1.3) + 0.02 * sin((q.x + q.y) * 4.1 + t * 2.0), 1.0, 0.05 * cos(q.y * 1.9 + t * 0.8) + 0.03 * sin(q.x * 3.1 - t)));',
+      '  vec3 v = normalize(u_eye - v_pos); vec3 r = reflect(-v, n);',
+      '  float fr = 0.03 + 0.97 * pow(1.0 - max(dot(n, v), 0.0), 5.0);',
+      '  vec3 sky = mix(u_haze, u_sky, clamp(r.y * 1.6, 0.0, 1.0));',
+      '  vec3 deep = vec3(0.07, 0.10, 0.07);',
+      '  float sh = shadowAt(v_pos, vec3(0, 1, 0));',
+      '  vec3 col = mix(deep * (0.5 + 0.5 * sh), sky * (0.65 + 0.35 * sh), fr);',
+      '  col += vec3(1.0, 0.9, 0.7) * pow(max(dot(r, u_sun), 0.0), 220.0) * 3.0 * sh * u_sunUp;',
+      '  o = vec4(finish(col, v_pos), 1.0);',
+      '}',
+    ].join('\n');
+    var VS_S = ['#version 300 es', 'layout(location=0) in vec3 a_pos; uniform mat4 u_svp;', 'void main() { gl_Position = u_svp * vec4(a_pos, 1.0); }'].join('\n');
+    var FS_S = ['#version 300 es', 'precision mediump float;', 'void main() {}'].join('\n');
+    var VS_SKY = [
+      '#version 300 es', 'uniform mat4 u_ivp; out vec3 v_dir;',
+      'void main() { vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)) * 2.0 - 1.0; vec4 a = u_ivp * vec4(p, 1.0, 1.0); v_dir = a.xyz / a.w; gl_Position = vec4(p, 0.9999, 1.0); }',
+    ].join('\n');
+    var FS_SKY = [
+      '#version 300 es', 'precision highp float;', 'in vec3 v_dir; uniform vec3 u_sky; uniform vec3 u_haze; uniform vec3 u_sun; uniform vec3 u_eye; out vec4 o;',
+      'void main() {',
+      '  vec3 d = normalize(v_dir - u_eye); float h = clamp(d.y, -0.1, 1.0);',
+      '  vec3 c = mix(u_haze, u_sky, pow(clamp(h * 2.2, 0.0, 1.0), 0.6));',
+      '  float s = max(dot(d, u_sun), 0.0); c += vec3(1.0, 0.88, 0.7) * (pow(s, 800.0) * 4.0 + pow(s, 12.0) * 0.18);',
+      // a few soft cumulus bands
+      '  vec2 q = d.xz / max(d.y, 0.05) * 0.6; float cl = sin(q.x * 1.3) * sin(q.y * 1.1 + 1.7) + 0.5 * sin(q.x * 2.9 + q.y * 2.1);',
+      '  c = mix(c, vec3(0.97, 0.97, 0.99), smoothstep(0.55, 1.2, cl) * smoothstep(0.02, 0.25, d.y) * 0.55);',
+      '  c = c / (1.0 + c * 0.35); o = vec4(pow(c, vec3(1.0 / 2.2)), 1.0);',
+      '}',
+    ].join('\n');
+    var VS_T = ['#version 300 es', 'layout(location=0) in vec3 a_pos; layout(location=1) in vec3 a_nor; layout(location=2) in vec3 a_col;', 'uniform mat4 u_vp; out vec3 v_pos; out vec3 v_nor; out vec3 v_col;', 'void main() { v_pos = a_pos; v_nor = a_nor; v_col = a_col; gl_Position = u_vp * vec4(a_pos, 1.0); }'].join('\n');
+    var FS_T = [
+      '#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec3 v_nor; in vec3 v_col;', LIGHT, 'out vec4 o;',
+      'void main() {',
+      '  vec3 n = normalize(v_nor);',
+      // leaves: a speckle of light and dark so the crown reads as foliage, not a balloon
+      '  vec3 q = v_pos * 1.7; float lf = 0.5 + 0.25 * sin(q.x * 3.1 + sin(q.y * 2.3)) * sin(q.z * 2.7 + sin(q.x * 1.9)) + 0.25 * sin(q.y * 5.3 + q.z * 4.1) * sin(q.x * 4.7);',
+      '  vec3 alb = pow(mix(v_col, vec3(dot(v_col, vec3(0.33))), 0.2) * (0.7 + 0.6 * lf), vec3(2.2)) * 2.5;',
+      '  float d = max(dot(n, u_sun) * 0.7 + 0.3, 0.0) * u_sunUp; float sh = shadowAt(v_pos, n);',
+      '  vec3 c = alb * (mix(vec3(0.42, 0.40, 0.38), u_sky, 0.5 + 0.5 * n.y) * 0.6 + vec3(1.0, 0.93, 0.82) * 1.3 * d * sh);',
+      '  o = vec4(finish(c, v_pos), 1.0);',
+      '}',
+    ].join('\n');
+    this.pT = ctx.program(VS_T, FS_T);
+    var FS_Q = [
+      '#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec3 v_nor;', LIGHT, 'out vec4 o;',
+      'void main() {',
+      '  vec3 n = normalize(v_nor); if (!gl_FrontFacing) n = -n; vec2 t = normalize(vec2(-n.z, n.x) + 1e-5); float u = dot(v_pos.xz, t);',
+      '  vec2 b = vec2(u * 4.5, v_pos.y * 13.0); b.x += step(1.0, mod(floor(b.y), 2.0)) * 0.5; vec2 f = fract(b);',
+      '  float j = smoothstep(0.0, 0.06, f.x) * smoothstep(1.0, 0.94, f.x) * smoothstep(0.0, 0.1, f.y) * smoothstep(1.0, 0.9, f.y);',
+      '  float rnd = fract(sin(dot(floor(b), vec2(12.99, 78.23))) * 43758.5);',
+      '  float wet = 1.0 - smoothstep(0.6, 1.6, v_pos.y);',
+      '  vec3 alb = pow(mix(vec3(0.62, 0.58, 0.52), vec3(0.42, 0.18, 0.12) * (0.85 + 0.3 * rnd), j), vec3(2.2)) * mix(1.0, 0.45, wet);',
+      '  o = vec4(finish(light(alb, n, v_pos, 0.8), v_pos), 1.0);',
+      '}',
+    ].join('\n');
+    this.pQ = ctx.program(VS_G, FS_Q);
+    this.pB = ctx.program(VS_B, FS_B); this.pG = ctx.program(VS_G, FS_G); this.pW = ctx.program(VS_W, FS_W);
+    this.pS = ctx.program(VS_S, FS_S); this.pSky = ctx.program(VS_SKY, FS_SKY);
+    this.emptyVao = gl.createVertexArray();
+  },
+  shadowSetup: function () {
+    var gl = this.gl, S = 4096;
+    this.sTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.sTex);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, S, S);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    this.sFbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, this.sFbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, this.sTex, 0);
+    gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    this.sSize = S; this.shadowKey = null;
+  },
+
+  // ---- matrices ----------------------------------------------------------------------
+  M: {
+    mul: function (a, b) { var o = new Array(16); for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) { var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; },
+    persp: function (fov, asp, n, f) { var t = 1 / Math.tan(fov / 2); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; },
+    ortho: function (l, r, b, t, n, f) { return [2 / (r - l), 0, 0, 0, 0, 2 / (t - b), 0, 0, 0, 0, -2 / (f - n), 0, -(r + l) / (r - l), -(t + b) / (t - b), -(f + n) / (f - n), 1]; },
+    look: function (e, c, up) {
+      var z = [e[0] - c[0], e[1] - c[1], e[2] - c[2]], l = Math.hypot(z[0], z[1], z[2]); z = [z[0] / l, z[1] / l, z[2] / l];
+      var x = [up[1] * z[2] - up[2] * z[1], up[2] * z[0] - up[0] * z[2], up[0] * z[1] - up[1] * z[0]]; l = Math.hypot(x[0], x[1], x[2]) || 1; x = [x[0] / l, x[1] / l, x[2] / l];
+      var y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+      return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -(x[0] * e[0] + x[1] * e[1] + x[2] * e[2]), -(y[0] * e[0] + y[1] * e[1] + y[2] * e[2]), -(z[0] * e[0] + z[1] * e[1] + z[2] * e[2]), 1];
+    },
+    inv: function (m) {
+      var a = m, o = new Array(16);
+      o[0] = a[5] * a[10] * a[15] - a[5] * a[11] * a[14] - a[9] * a[6] * a[15] + a[9] * a[7] * a[14] + a[13] * a[6] * a[11] - a[13] * a[7] * a[10];
+      o[4] = -a[4] * a[10] * a[15] + a[4] * a[11] * a[14] + a[8] * a[6] * a[15] - a[8] * a[7] * a[14] - a[12] * a[6] * a[11] + a[12] * a[7] * a[10];
+      o[8] = a[4] * a[9] * a[15] - a[4] * a[11] * a[13] - a[8] * a[5] * a[15] + a[8] * a[7] * a[13] + a[12] * a[5] * a[11] - a[12] * a[7] * a[9];
+      o[12] = -a[4] * a[9] * a[14] + a[4] * a[10] * a[13] + a[8] * a[5] * a[14] - a[8] * a[6] * a[13] - a[12] * a[5] * a[10] + a[12] * a[6] * a[9];
+      o[1] = -a[1] * a[10] * a[15] + a[1] * a[11] * a[14] + a[9] * a[2] * a[15] - a[9] * a[3] * a[14] - a[13] * a[2] * a[11] + a[13] * a[3] * a[10];
+      o[5] = a[0] * a[10] * a[15] - a[0] * a[11] * a[14] - a[8] * a[2] * a[15] + a[8] * a[3] * a[14] + a[12] * a[2] * a[11] - a[12] * a[3] * a[10];
+      o[9] = -a[0] * a[9] * a[15] + a[0] * a[11] * a[13] + a[8] * a[1] * a[15] - a[8] * a[3] * a[13] - a[12] * a[1] * a[11] + a[12] * a[3] * a[9];
+      o[13] = a[0] * a[9] * a[14] - a[0] * a[10] * a[13] - a[8] * a[1] * a[14] + a[8] * a[2] * a[13] + a[12] * a[1] * a[10] - a[12] * a[2] * a[9];
+      o[2] = a[1] * a[6] * a[15] - a[1] * a[7] * a[14] - a[5] * a[2] * a[15] + a[5] * a[3] * a[14] + a[13] * a[2] * a[7] - a[13] * a[3] * a[6];
+      o[6] = -a[0] * a[6] * a[15] + a[0] * a[7] * a[14] + a[4] * a[2] * a[15] - a[4] * a[3] * a[14] - a[12] * a[2] * a[7] + a[12] * a[3] * a[6];
+      o[10] = a[0] * a[5] * a[15] - a[0] * a[7] * a[13] - a[4] * a[1] * a[15] + a[4] * a[3] * a[13] + a[12] * a[1] * a[7] - a[12] * a[3] * a[5];
+      o[14] = -a[0] * a[5] * a[14] + a[0] * a[6] * a[13] + a[4] * a[1] * a[14] - a[4] * a[2] * a[13] - a[12] * a[1] * a[6] + a[12] * a[2] * a[5];
+      o[3] = -a[1] * a[6] * a[11] + a[1] * a[7] * a[10] + a[5] * a[2] * a[11] - a[5] * a[3] * a[10] - a[9] * a[2] * a[7] + a[9] * a[3] * a[6];
+      o[7] = a[0] * a[6] * a[11] - a[0] * a[7] * a[10] - a[4] * a[2] * a[11] + a[4] * a[3] * a[10] + a[8] * a[2] * a[7] - a[8] * a[3] * a[6];
+      o[11] = -a[0] * a[5] * a[11] + a[0] * a[7] * a[9] + a[4] * a[1] * a[11] - a[4] * a[3] * a[9] - a[8] * a[1] * a[7] + a[8] * a[3] * a[5];
+      o[15] = a[0] * a[5] * a[10] - a[0] * a[6] * a[9] - a[4] * a[1] * a[10] + a[4] * a[2] * a[9] + a[8] * a[1] * a[6] - a[8] * a[2] * a[5];
+      var det = a[0] * o[0] + a[1] * o[4] + a[2] * o[8] + a[3] * o[12]; det = det ? 1 / det : 0;
+      for (var i = 0; i < 16; i++) o[i] *= det; return o;
+    },
+  },
+  sunDir: function (hour) {
+    // a spring day in Utrecht (52.09° N, equinox): azimuth from south, elevation
+    var ha = (hour - 13.6) * 15 * Math.PI / 180, lat = 52.09 * Math.PI / 180, dec = 0.08;
+    var el = Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(ha));
+    var az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(lat) - Math.tan(dec) * Math.cos(lat));  // from south, west positive
+    // x east, z south: a sun in the south shines from +z
+    var x = -Math.sin(az) * Math.cos(el), z = Math.cos(az) * Math.cos(el), y = Math.sin(el);
+    return [x, y, z];
+  },
+  view: function () {
+    var c = this.cam, cv = this.ctx.canvas, w = cv.clientWidth || 900, h = cv.clientHeight || 600, M = this.M, eye, at;
+    if (c.mode === 'walk') {
+      eye = [c.x, this.groundAt(c.x, c.z) + EYE, c.z];
+      at = [eye[0] + Math.sin(c.yaw) * Math.cos(c.pitch), eye[1] + Math.sin(c.pitch), eye[2] - Math.cos(c.yaw) * Math.cos(c.pitch)];
+    } else {
+      at = [c.fx, c.fy, c.fz];
+      eye = [at[0] - Math.sin(c.fyaw) * Math.cos(c.fpitch) * c.dist, at[1] + Math.sin(c.fpitch) * c.dist, at[2] + Math.cos(c.fyaw) * Math.cos(c.fpitch) * c.dist];
+    }
+    var fov = c.mode === 'walk' ? (w / h < 0.8 ? 1.15 : 1.0) : 0.72;
+    var P = M.persp(fov, w / h, c.mode === 'walk' ? 0.25 : 2, 4000), V = M.look(eye, at, [0, 1, 0]);
+    var pl = +(this.ctx.params || {}).padLeft || 0, pr = +(this.ctx.params || {}).padRight || 0; P[8] = -(pl - pr) / w;
+    var VP = M.mul(P, V);
+    return { VP: VP, P: P, V: V, eye: eye, w: w, h: h };
+  },
+
+  // ---- input -----------------------------------------------------------------------------
+  input: function () {
+    var self = this, cv = this.ctx.canvas, pts = {};
+    cv.style.touchAction = 'none'; cv.tabIndex = 0;
+    cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    cv.addEventListener('pointerdown', function (e) {
+      cv.setPointerCapture(e.pointerId); pts[e.pointerId] = [e.clientX, e.clientY];
+      self.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey, moved: 0 };
+      cv.focus({ preventScroll: true });
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (!self.drag || !pts[e.pointerId]) return;
+      var ids = Object.keys(pts), dx = e.clientX - pts[e.pointerId][0], dy = e.clientY - pts[e.pointerId][1];
+      pts[e.pointerId] = [e.clientX, e.clientY]; self.drag.moved += Math.abs(dx) + Math.abs(dy);
+      var c = self.cam;
+      if (ids.length >= 2) {   // two fingers: pinch zooms (fly) or walks (walk)
+        var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (self.pinch) { var f = self.pinch / d; if (c.mode === 'fly') c.dist = Math.max(40, Math.min(1400, c.dist * f)); else self.step((d - self.pinch) * 0.08, 0); }
+        self.pinch = d; return;
+      }
+      if (c.mode === 'walk') { c.yaw += dx * 0.0042; c.pitch = Math.max(-1.2, Math.min(1.2, c.pitch + dy * 0.0035)); }
+      else if (self.drag.pan || self.holdPan) { var k = c.dist * 0.0016; c.fx -= (Math.cos(c.fyaw) * dx + Math.sin(c.fyaw) * dy) * k; c.fz -= (Math.sin(c.fyaw) * dx - Math.cos(c.fyaw) * dy) * k; c.fx = Math.max(-HALF, Math.min(HALF, c.fx)); c.fz = Math.max(-HALF, Math.min(HALF, c.fz)); }
+      else { c.fyaw += dx * 0.005; c.fpitch = Math.max(0.12, Math.min(1.45, c.fpitch + dy * 0.004)); }
+      self.ctx.emit('moved', {});
+    });
+    var up = function (e) {
+      delete pts[e.pointerId]; self.pinch = null;
+      if (self.drag && self.drag.moved < 6 && e.type === 'pointerup') self.click(e);
+      if (!Object.keys(pts).length) self.drag = null;
+    };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    cv.addEventListener('wheel', function (e) {
+      if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault();
+      var c = self.cam; if (c.mode === 'fly') c.dist = Math.max(40, Math.min(1400, c.dist * Math.exp(e.deltaY * 0.004))); else self.step(-e.deltaY * 0.05, 0);
+    }, { passive: false });
+    window.addEventListener('keydown', function (e) { var k = e.key.toLowerCase(); self.held[k] = true; if (k === ' ') self.holdPan = true; if (/^arrow/.test(k) || k === ' ') e.preventDefault(); });
+    window.addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); delete self.held[k]; if (k === ' ') self.holdPan = false; });
+    window.addEventListener('blur', function () { self.held = {}; });
+  },
+  step: function (fwd, side) {
+    var c = this.cam, nx = c.x + Math.sin(c.yaw) * fwd + Math.cos(c.yaw) * side, nz = c.z - Math.cos(c.yaw) * fwd + Math.sin(c.yaw) * side;
+    // slide along walls: try the full step, then each axis
+    if (!this.blocked(nx, nz)) { c.x = nx; c.z = nz; }
+    else if (!this.blocked(nx, c.z)) c.x = nx;
+    else if (!this.blocked(c.x, nz)) c.z = nz;
+  },
+  click: function (e) {
+    var r = this.ctx.canvas.getBoundingClientRect(), V = this.view(), x = e.clientX - r.left, y = e.clientY - r.top;
+    // march a ray from the eye until it is inside a building's footprint and below its top
+    var inv = this.M.inv(V.VP), nx = x / V.w * 2 - 1, ny = 1 - y / V.h * 2;
+    var p0 = this.unproj(inv, nx, ny, -1), p1 = this.unproj(inv, nx, ny, 1), d = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]], L = Math.hypot(d[0], d[1], d[2]);
+    d = [d[0] / L, d[1] / L, d[2] / L];
+    var best = null;
+    for (var t = 1; t < 2500; t += 0.75) {
+      var px = V.eye[0] + d[0] * t, py = V.eye[1] + d[1] * t, pz = V.eye[2] + d[2] * t;
+      if (Math.abs(px) > HALF || Math.abs(pz) > HALF) { if (t > 50) break; else continue; }
+      if (py < this.groundAt(px, pz) - 0.5) break;
+      if (this.occ[Math.floor(pz + HALF) * SIZE + Math.floor(px + HALF)]) {
+        // the nearest building whose box holds the point and stands that high
+        var self = this, bb = null, bd = 1e9;
+        this.buildings.forEach(function (b, i) { var dd = Math.hypot(b.cx - px, b.cz - pz); if (dd < bd && dd < 60 && py <= b.top + 1.5 && (b.year <= self.yearNow || !b.year)) { bd = dd; bb = i; } });
+        if (bb != null) { best = bb; break; }
+      }
+    }
+    this.pickIndex = best == null ? -1 : best;
+    var b = best == null ? null : this.buildings[best];
+    this.ctx.emit('building', b ? { id: b.id, year: b.year, floors: b.floors, top: Math.round((b.top - b.ground) * 10) / 10 } : null);
+  },
+  unproj: function (inv, x, y, z) { var v = [x, y, z, 1], o = [0, 0, 0, 0]; for (var i = 0; i < 4; i++) o[i] = inv[i] * v[0] + inv[4 + i] * v[1] + inv[8 + i] * v[2] + inv[12 + i] * v[3]; return [o[0] / o[3], o[1] / o[3], o[2] / o[3]]; },
+
+  // ---- frame --------------------------------------------------------------------------------
+  frame: function (now) {
+    var ctx = this.ctx, gl = this.gl, P = ctx.params || {}, c = this.cam, self = this;
+    var dt = this.lastT == null ? 0 : Math.min(0.05, (now - this.lastT) / 1000); this.lastT = now;
+    if (!this.sentReady && this.photoReady) { this.sentReady = true; ctx.emit('ready', this.summary); }
+    // places
+    if (P.goto && P.goto !== this.lastGoto) {
+      var first = this.lastGoto == null; this.lastGoto = P.goto;
+      var g = String(P.goto).split(':')[0].split(',');
+      if (g.length >= 3) this.flyTo(+g[0], +g[1], +g[2], g[3] || c.mode, first ? 0 : 1, +g[4] || 0, g[5] != null ? +g[5] : null);
+    }
+    if (this.lastGoto == null) this.lastGoto = P.goto || '';
+    var mode = P.mode === 'walk' ? 'walk' : 'fly';
+    if (mode !== this.modeParam) { if (this.modeParam != null && mode !== c.mode) this.switchMode(mode); else if (this.modeParam == null) c.mode = mode; this.modeParam = mode; }
+    this.yearNow = +P.year || 2026;
+    // movement: keys (this frame's or the page's), the page's pad
+    var keys = {}; for (var k in this.held) keys[k] = 1; String(P.keys || '').split(',').forEach(function (q) { if (q) keys[q] = 1; });
+    var st = String(P.stick || '0,0').split(','), sf = +st[0] || 0, sturn = +st[1] || 0;
+    var fwd = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0) + sf, side = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
+    var turn = (keys.arrowright || keys.e ? 1 : 0) - (keys.arrowleft || keys.q ? 1 : 0) + sturn;
+    var run = keys.shift ? 2.2 : 1;
+    if (c.mode === 'walk') {
+      c.yaw += turn * 1.6 * dt;
+      if (fwd || side) this.step(fwd * 4.2 * run * dt, side * 3 * run * dt);
+    } else {
+      c.fyaw += turn * 1.2 * dt;
+      var sp = c.dist * 0.9 * dt;
+      c.fx += (Math.sin(c.fyaw) * fwd + Math.cos(c.fyaw) * side) * sp; c.fz += (-Math.cos(c.fyaw) * fwd + Math.sin(c.fyaw) * side) * sp;
+      c.fx = Math.max(-HALF, Math.min(HALF, c.fx)); c.fz = Math.max(-HALF, Math.min(HALF, c.fz));
+    }
+    this.tween(now);
+    if (now - (this.lastPose || 0) > 250) {
+      this.lastPose = now;
+      var px = c.mode === 'walk' ? c.x : c.fx, pz = c.mode === 'walk' ? c.z : c.fz;
+      ctx.emit('pose', { x: Math.round(px), z: Math.round(pz), yaw: Math.round((c.mode === 'walk' ? c.yaw : c.fyaw) * 100) / 100, mode: c.mode });
+    }
+
+    var sun = this.sunDir(+P.sun || 15), sunUp = Math.max(0, Math.min(1, sun[1] * 6));
+    var V = this.view(), M = this.M;
+    // shadow map, redrawn when the sun or the year changes
+    var skey = sun.join(',') + '|' + this.yearNow;
+    var L = Math.max(0.05, sun[1]);
+    var seye = [sun[0] * 900, Math.max(80, sun[1] * 900), sun[2] * 900], SV = M.look(seye, [0, 0, 0], Math.abs(sun[1]) > 0.98 ? [0, 0, 1] : [0, 1, 0]);
+    var SVP = M.mul(M.ortho(-420, 420, -420, 420, 300, 1700), SV);
+    if (skey !== this.shadowKey) {
+      this.shadowKey = skey;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, this.sFbo); gl.viewport(0, 0, this.sSize, this.sSize);
+      gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+      gl.useProgram(this.pS); gl.uniformMatrix4fv(gl.getUniformLocation(this.pS, 'u_svp'), false, SVP);
+      gl.bindVertexArray(this.bmesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count);
+      gl.bindVertexArray(this.treeMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.treeMesh.count);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+    var sky = [0.38, 0.55, 0.78], haze = [0.74, 0.80, 0.86];
+    ctx.clear([haze[0], haze[1], haze[2], 1]);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    var common = function (p) {
+      gl.useProgram(p);
+      var u = function (n) { return gl.getUniformLocation(p, n); };
+      gl.uniformMatrix4fv(u('u_vp'), false, V.VP); gl.uniformMatrix4fv(u('u_svp'), false, SVP);
+      gl.uniform3fv(u('u_sun'), sun); gl.uniform3fv(u('u_eye'), V.eye); gl.uniform3fv(u('u_sky'), sky); gl.uniform3fv(u('u_haze'), haze); gl.uniform1f(u('u_sunUp'), sunUp);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, self.photo); gl.uniform1i(u('u_photo'), 0);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, self.sTex); gl.uniform1i(u('u_shadow'), 1);
+      return u;
+    };
+    // sky
+    gl.useProgram(this.pSky); gl.depthMask(false);
+    gl.uniformMatrix4fv(gl.getUniformLocation(this.pSky, 'u_ivp'), false, M.inv(V.VP));
+    ['u_sky', 'u_haze', 'u_sun', 'u_eye'].forEach(function (n, i) { gl.uniform3fv(gl.getUniformLocation(self.pSky, n), [sky, haze, sun, V.eye][i]); });
+    gl.bindVertexArray(this.emptyVao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true);
+    // ground
+    var ug = common(this.pG);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.outer); gl.uniform1f(ug('u_span'), 4000);
+    gl.bindVertexArray(this.outerMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, 6);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.photo); gl.uniform1f(ug('u_span'), 700);
+    gl.bindVertexArray(this.ground.vao); gl.drawElements(gl.TRIANGLES, this.ground.index, gl.UNSIGNED_INT, 0);
+    // water
+    var uw = common(this.pW); gl.uniform1f(uw('u_t'), now / 1000); gl.bindVertexArray(this.water.vao); gl.drawArrays(gl.TRIANGLES, 0, this.water.count);
+    // quay walls
+    common(this.pQ); gl.bindVertexArray(this.quay.vao); gl.drawArrays(gl.TRIANGLES, 0, this.quay.count);
+    // trees
+    common(this.pT); gl.bindVertexArray(this.treeMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.treeMesh.count);
+    // buildings
+    var ub = common(this.pB); gl.uniform1f(ub('u_year'), this.yearNow); gl.uniform1f(ub('u_ghost'), 0); gl.uniform1f(ub('u_tint'), +P.tint || 0); gl.uniform1f(ub('u_pick'), this.pickIndex == null ? -1 : this.pickIndex);
+    gl.bindVertexArray(this.bmesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count);
+    if (this.yearNow < 2026) {
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      gl.uniform1f(ub('u_ghost'), 1); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count);
+      gl.depthMask(true); gl.disable(gl.BLEND);
+    }
+    gl.bindVertexArray(null);
+    this.labels(V);
+  },
+  labels: function (V) {
+    var items = [], P = this.ctx.params || {}, names = String(P.places || '');
+    if (this.cam.mode === 'fly' && names) {
+      var self = this;
+      names.split(';').forEach(function (q) { var k = q.split('|'); if (k.length < 3) return; var x = +k[1], z = +k[2]; items.push({ p: [x, self.groundAt(x, z) + (+k[3] || 18), z], text: k[0], size: 12, color: '#ffffff' }); });
+    }
+    this.ctx.labels3d(items, V);
+  },
+  flyTo: function (x, z, yaw, mode, ms, dist, pitch) {
+    var c = this.cam;
+    if (mode === 'walk') {
+      // the nearest open spot
+      var best = [x, z]; if (this.blocked(x, z)) { for (var r = 1; r < 40; r++) { var hit = false; for (var a = 0; a < 16 && !hit; a++) { var px = x + Math.cos(a / 16 * 6.283) * r, pz = z + Math.sin(a / 16 * 6.283) * r; if (!this.blocked(px, pz)) { best = [px, pz]; hit = true; } } if (hit) break; } }
+      this.anim = ms ? { t0: null, ms: 1600, from: { x: c.mode === 'walk' ? c.x : c.fx, z: c.mode === 'walk' ? c.z : c.fz, yaw: c.mode === 'walk' ? c.yaw : c.fyaw }, to: { x: best[0], z: best[1], yaw: yaw, pitch: pitch != null ? pitch : -0.02 }, mode: 'walk' } : null;
+      c.mode = 'walk'; this.lastMode = 'walk';
+      if (!ms) { c.x = best[0]; c.z = best[1]; c.yaw = yaw; c.pitch = pitch != null ? pitch : -0.02; }
+      else { c.x = this.anim.from.x; c.z = this.anim.from.z; }
+      this.ctx.emit('mode', { mode: 'walk' });
+    } else {
+      this.anim = ms ? { t0: null, ms: 1800, from: { x: c.fx, z: c.fz, yaw: c.fyaw, dist: c.dist }, to: { x: x, z: z, yaw: yaw, dist: dist || Math.min(c.dist, 320), pitch: pitch != null ? pitch : c.fpitch }, mode: 'fly' } : null;
+      if (this.anim) this.anim.from.pitch = c.fpitch;
+      c.mode = 'fly'; this.lastMode = 'fly';
+      if (!ms) { c.fx = x; c.fz = z; c.fyaw = yaw; if (dist) c.dist = dist; if (pitch != null) c.fpitch = pitch; }
+      this.ctx.emit('mode', { mode: 'fly' });
+    }
+  },
+  tween: function (now) {
+    var a = this.anim, c = this.cam; if (!a) return;
+    if (a.t0 == null) a.t0 = now;
+    var t = Math.min(1, (now - a.t0) / a.ms), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    var dy = ((a.to.yaw - a.from.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    if (a.mode === 'walk') { c.x = a.from.x + (a.to.x - a.from.x) * e; c.z = a.from.z + (a.to.z - a.from.z) * e; c.yaw = a.from.yaw + dy * e; c.pitch = a.to.pitch; }
+    else { c.fx = a.from.x + (a.to.x - a.from.x) * e; c.fz = a.from.z + (a.to.z - a.from.z) * e; c.fyaw = a.from.yaw + dy * e; c.dist = a.from.dist + (a.to.dist - a.from.dist) * e; c.fpitch = a.from.pitch + (a.to.pitch - a.from.pitch) * e; }
+    if (t >= 1) this.anim = null;
+  },
+  switchMode: function (mode) {
+    var c = this.cam;
+    if (mode === 'walk') { var x = c.fx, z = c.fz; this.flyTo(x, z, c.fyaw, 'walk', 0); }
+    else { c.fx = c.x; c.fz = c.z; c.fyaw = c.yaw; c.dist = 220; c.fpitch = 0.55; c.mode = 'fly'; this.ctx.emit('mode', { mode: 'fly' }); }
+  },
+});

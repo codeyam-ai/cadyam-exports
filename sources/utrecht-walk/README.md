@@ -1,0 +1,11 @@
+# Utrecht walk (utrecht-walk.html)
+
+A 700 × 700 m block of Utrecht's old centre around the Dom tower, drawn in raw WebGL2 by a custom vizkit module.
+
+- `fetch.py` downloads the 3D BAG buildings (each page carries its own `metadata.transform`, so each feature stores it), the PDOK aerial photos, the AHN4 DTM/DSM and the BGT water and tree points into `dl/`.
+- `prep.py` writes `data/buildings.csv`, `ground.csv` and `trees.csv`, plus `photo.csv` and `outer.csv` (the aerial photos as base64 JPEG chunks, left out here because they can be regenerated).
+- `utrecht.js` is the module: photo roofs, procedural walls by age, quay walls, trees, water, sun shadows, walk/fly cameras and the year filter.
+- `utrecht-story.cadyam` is the Data Story that loads and cites those tables. Reinject the module with `scripts/inject-module.py`, then export the `city` view.
+- `host.html` is the page before the gallery's renames.
+
+check_viz times out on this view (software WebGL is too slow for it), so the manifest's params list is empty. There's a plan to fix that in CadYam.

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk through Utrecht, and back to 1400</title>
+<!-- cadyam-social-meta:start -->
+<meta name="description" content="Walk Utrecht&#x27;s old centre at eye level or fly over it: every building with its real roof shape and year built, roofs and streets from an aerial photo, the canals and the trees. Turn the year back to see what stood in 1400, 1500 or 1700.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CadYam Exports">
+<meta property="og:title" content="Walk through Utrecht, and back to 1400">
+<meta property="og:description" content="Walk Utrecht&#x27;s old centre at eye level or fly over it: every building with its real roof shape and year built, roofs and streets from an aerial photo, the canals and the trees. Turn the year back to see what stood in 1400, 1500 or 1700.">
+<meta property="og:url" content="https://codeyam-ai.github.io/cadyam-exports/utrecht-walk.html">
+<meta property="og:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/utrecht-walk.jpg?v=908913d9">
+<meta property="og:image:secure_url" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/utrecht-walk.jpg?v=908913d9">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Walk through Utrecht, and back to 1400 — preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Walk through Utrecht, and back to 1400">
+<meta name="twitter:description" content="Walk Utrecht&#x27;s old centre at eye level or fly over it: every building with its real roof shape and year built, roofs and streets from an aerial photo, the canals and the trees. Turn the year back to see what stood in 1400, 1500 or 1700.">
+<meta name="twitter:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/utrecht-walk.jpg?v=908913d9">
+<meta name="twitter:image:alt" content="Walk through Utrecht, and back to 1400 — preview">
+<!-- cadyam-social-meta:end -->
+<meta name="cadyam:byline" content="Data Stories · Cool Maps · Walk Utrecht's old centre in 3D, then turn the years back">
+<meta name="cadyam:description" content="Walk Utrecht's old centre at eye level or fly over it: every building with its real roof shape and year built, roofs and streets from an aerial photo, the canals and the trees. Turn the year back to see what stood in 1400, 1500 or 1700.">
+<meta name="description" content="Walk Utrecht's old centre at eye level or fly over it: every building with its real roof shape and year built, roofs and streets from an aerial photo, the canal wharves, the trees. Turn the year back to see what stood in 1400, 1500 or 1700.">
+<style>
+  :root {
+    --chalk: #f5f0e6; --chalk2: #ece4d4; --delft: #1d3f8f; --delft2: #2f58b5; --ink: #1b2233; --muted: #5d6474; --clay: #b4532a; --rule: #d6ccb8;
+    --head: Baskerville, "Baskerville Old Face", "Libre Baskerville", "Hoefler Text", Garamond, serif;
+    --text: Seravek, "Avenir Next", "Segoe UI", Candara, "Trebuchet MS", sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --chalk: #141a26; --chalk2: #1b2333; --delft: #9db7ff; --delft2: #c3d3ff; --ink: #eef0f5; --muted: #a3abbd; --clay: #f08a5d; --rule: #2c3549; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--chalk); color: var(--ink); }
+  body { font: 16px/1.5 var(--text); }
+  button { font: inherit; color: inherit; }
+  .stage { position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; background: #c9d6e2; }
+  cadyam-viz { position: absolute; inset: 0; display: block; width: 100%; height: 100%; --viz-font: var(--text); }
+  .loading { position: absolute; inset: 0; display: grid; place-items: center; font: italic 22px var(--head); color: #1d3f8f; pointer-events: none; transition: opacity .6s; }
+  .loading.done { opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
+  /* the guide: a booklet down the left */
+  .wrap { position: relative; }
+  .guide { position: absolute; z-index: 3; left: 16px; top: 16px; height: calc(100svh - 32px); min-height: 568px; width: 330px; display: flex; flex-direction: column; background: color-mix(in srgb, var(--chalk) 94%, transparent); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 8px 30px rgba(10, 20, 40, .18); overflow: hidden; }
+  .guide header { padding: 18px 20px 12px; border-bottom: 3px double var(--rule); }
+  .kicker { font: 600 11px/1 var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--delft); }
+  h1 { font: 400 29px/1.08 var(--head); margin: 8px 0 8px; }
+  h1 em { color: var(--delft); }
+  .dek { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .stops { list-style: none; margin: 0; padding: 8px 8px; overflow-y: auto; flex: 1; counter-reset: stop; }
+  .stops button { display: grid; grid-template-columns: 30px 1fr; gap: 10px; width: 100%; text-align: left; background: none; border: 0; padding: 9px 10px; border-radius: 3px; cursor: pointer; }
+  .stops button:hover { background: var(--chalk2); }
+  .stops button[aria-current="true"] { background: var(--chalk2); box-shadow: inset 3px 0 0 var(--delft); }
+  .stops button:focus-visible { outline: 2px solid var(--delft2); }
+  .num { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--delft); color: var(--delft); font: 600 13px/27px var(--text); text-align: center; }
+  .stops b { display: block; font: 400 18px/1.2 var(--head); }
+  .stops span.t { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+  .stops span.how { display: inline-block; margin-top: 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--clay); }
+  .picked { padding: 10px 20px 14px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); min-height: 46px; }
+  .picked b { color: var(--ink); }
+  /* the year dial, right */
+  .years { position: absolute; z-index: 3; right: 16px; top: 64px; width: 124px; background: color-mix(in srgb, var(--chalk) 94%, transparent); border: 1px solid var(--rule); border-radius: 4px; padding: 12px 12px 14px; text-align: center; box-shadow: 0 8px 30px rgba(10, 20, 40, .14); }
+  .years .lab { font: 600 10.5px/1.2 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .years .y { font: 400 34px/1.1 var(--head); color: var(--delft); margin: 4px 0 2px; font-variant-numeric: oldstyle-nums; }
+  .years .n { font-size: 12.5px; color: var(--muted); min-height: 34px; }
+  .years input { writing-mode: vertical-lr; direction: rtl; width: 30px; height: 230px; margin: 10px auto 4px; display: block; accent-color: var(--delft); }
+  .years .ticks { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+  .years .ticks button { border: 1px solid var(--rule); background: none; border-radius: 3px; padding: 2px 6px; font-size: 12px; cursor: pointer; }
+  .years .ticks button[aria-pressed="true"] { background: var(--delft); color: var(--chalk); border-color: var(--delft); }
+  /* modes + controls, bottom */
+  .ctl { position: absolute; z-index: 3; left: 362px; bottom: 16px; right: 160px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .seg { display: flex; background: var(--chalk); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .seg button { border: 0; background: none; padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: 14px; }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button[aria-pressed="true"] { background: var(--delft); color: var(--chalk); }
+  .seg button:focus-visible { outline: 2px solid var(--delft2); outline-offset: -2px; }
+  .hint { font-size: 13px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); max-width: 520px; }
+  .pad { position: absolute; z-index: 3; right: 16px; bottom: 16px; display: none; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(2, 52px); gap: 6px; }
+  .pad button { border: 1px solid var(--rule); background: color-mix(in srgb, var(--chalk) 90%, transparent); border-radius: 50%; font-size: 20px; touch-action: none; -webkit-user-select: none; user-select: none; }
+  .pad button:active { background: var(--delft); color: var(--chalk); }
+  .stage.walking .pad { display: grid; }
+  footer { max-width: 720px; margin: 0 auto; padding: 40px 24px 90px; font-size: 16px; line-height: 1.65; }
+  footer h2 { font: 400 26px/1.2 var(--head); margin: 32px 0 8px; color: var(--delft); }
+  footer p, footer li { color: var(--muted); }
+  footer strong { color: var(--ink); }
+  footer a { color: var(--delft); }
+  @media (max-width: 860px) {
+    .stage { height: 74svh; min-height: 460px; }
+    .wrap { display: flex; flex-direction: column; }
+    .guide { display: contents; }
+    .guide header { order: 1; } .stage { order: 2; } .stops { order: 3; } .picked { order: 4; border-top: 0; }
+    .guide header { padding: 16px 16px 10px; }
+    h1 { font-size: 25px; }
+    .stops { overflow: visible; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .stops span.t { display: none; }
+    .years { top: 8px; right: 8px; width: auto; display: flex; align-items: center; gap: 8px; padding: 6px 10px; }
+    .years input, .years .n, .years .lab { display: none; }
+    .years .y { font-size: 22px; margin: 0; }
+    .years .ticks { flex-wrap: nowrap; overflow-x: auto; max-width: 52vw; }
+    .ctl { left: 8px; right: auto; bottom: 8px; }
+    .hint { display: none; }
+    .pad { right: 8px; bottom: 8px; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(2, 46px); }
+    .stage .pad { display: grid; }
+  }
+</style>
+</head>
+<body>
+<a data-back-to-demos href="./" title="All CadYam demos" style="position:fixed;top:10px;right:10px;z-index:2147483000;padding:6px 12px;border-radius:99px;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;text-decoration:none;white-space:nowrap;color:#fff;background:rgba(20,22,26,.72);box-shadow:0 2px 10px rgba(0,0,0,.25);backdrop-filter:blur(6px)">← All demos</a>
+<div class="wrap">
+<div class="stage" id="stage">
+  <script src="assets/cadyam-viz-1.0.js"></script>
+  <cadyam-viz id="viz" src="utrecht-walk.viz.html" state="walk" theme="light" aria-label="Utrecht's old centre in 3D: every building with its real roof, the canals and the trees. Walk at eye level or fly over it, and set a year to see only the buildings that stood by then."></cadyam-viz>
+  <div class="loading" id="loading">Laying out Utrecht…</div>
+  <div class="years" role="group" aria-label="Show the city as it stood in a year">
+    <div class="lab">Built by</div>
+    <div class="y" id="yv">2026</div>
+    <div class="n" id="yn"></div>
+    <input type="range" id="yr" min="1000" max="2026" step="1" value="2026" aria-label="Year">
+    <div class="ticks" id="ticks"></div>
+  </div>
+  <div class="ctl">
+    <div class="seg" role="group" aria-label="How to move">
+      <button type="button" data-mode="walk" aria-pressed="false">Walk</button>
+      <button type="button" data-mode="fly" aria-pressed="true">Fly</button>
+    </div>
+    <span class="hint" id="hint"></span>
+  </div>
+  <div class="pad" id="pad" aria-label="Walking pad">
+    <button type="button" data-k="q" aria-label="Turn left">↺</button>
+    <button type="button" data-k="w" aria-label="Forward">↑</button>
+    <button type="button" data-k="e" aria-label="Turn right">↻</button>
+    <button type="button" data-k="a" aria-label="Step left">←</button>
+    <button type="button" data-k="s" aria-label="Back">↓</button>
+    <button type="button" data-k="d" aria-label="Step right">→</button>
+  </div>
+</div>
+  <section class="guide" aria-label="A walk through the old centre">
+    <header>
+      <div class="kicker">Utrecht · a walk in 3D</div>
+      <h1>Walk the old centre, then <em>turn back the years</em></h1>
+      <p class="dek" id="dek">Every one of the 1,752 buildings here stands with its real roof shape and the year it was built. Pick a stop, then walk on with the arrow keys or the pad.</p>
+    </header>
+    <ol class="stops" id="stops"></ol>
+    <div class="picked" id="picked" aria-live="polite">Click a building to see when it was built.</div>
+  </section>
+</div>
+
+<footer>
+  <h2>What you are looking at</h2>
+  <p>This is Utrecht's old centre, 700 by 700 metres around the Dom tower, built entirely from open Dutch government data. <strong>The buildings</strong> are the 3D BAG: every registered building with its roof shape measured from the national laser scan (AHN), its number of storeys and its registered year of construction. <strong>The roofs, streets and squares</strong> are a 17 cm aerial photograph laid over them. <strong>The ground</strong> is the laser-scanned terrain, so the Oudegracht's wharves sit metres below the street as they do in life, and <strong>the trees</strong> are the city's mapped trees at their measured heights.</p>
+  <p>What is not measured is drawn: walls are brick, plaster or stone by a building's age, with windows storey by storey. They are a likeness, not a photograph of each facade. Trees are drawn in leaf.</p>
+  <h2>Turning back the years</h2>
+  <p>The year dial keeps only the buildings whose registered year of construction is that year or earlier; the rest stand as glass ghosts. By 1500, 461 of today's buildings were already standing; by 1900, 1,293. Treat the years with care: they are the official registration year, which for the oldest houses is often an estimate (many are entered as 1250 or 1400), and an old building usually wears a later facade. The ghosts are today's buildings, not what stood in their place before.</p>
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://3dbag.nl">3D BAG</a> 2.0, 3D geoinformation group TU Delft and 3DGI (CC BY 4.0): buildings, roofs, storeys and years</li>
+    <li><a href="https://www.beeldmateriaal.nl">Beeldmateriaal Nederland</a> via PDOK (CC BY 4.0): aerial photographs</li>
+    <li><a href="https://www.ahn.nl">Actueel Hoogtebestand Nederland</a> (AHN4) via PDOK (CC0): ground and tree heights</li>
+    <li><a href="https://www.pdok.nl">BGT</a> via PDOK (CC0): canals and trees</li>
+  </ul>
+  <p>An independent map made with CadYam. It is not made by the Gemeente Utrecht, TU Delft or Kadaster.</p>
+</footer>
+
+<script>
+(function () {
+  var viz = document.getElementById('viz'), stage = document.getElementById('stage');
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  // stops: [name, line, x, z, yaw, mode, dist, pitch]
+  var STOPS = [
+    ['The whole centre', 'From above: 1,752 buildings, the Dom in the middle', -40, -40, 0.55, 'fly', 430, 0.42],
+    ['Under the Dom tower', 'The tallest church tower in the Netherlands, about 112 m, finished in 1382', 35, 42, -1.12, 'walk', 0, 0.32],
+    ['Domplein', 'The open square where the cathedral’s nave stood until a storm brought it down in 1674', 60, 10, -0.3, 'fly', 140, 0.5],
+    ['Along the Oudegracht', 'The old canal, its wharves a storey below the street', -73, -30, -0.12, 'walk', 0, -0.02],
+    ['Over the canal', 'The Oudegracht from the air, wharf cellars on both sides', -80, -20, -0.15, 'fly', 90, 0.28],
+    ['Pieterskerk', 'One of the oldest churches in the country, registered here as 1038', 170, -75, 1.57, 'walk', 0, 0.2],
+    ['Janskerkhof', 'Janskerk, registered as 1040, in its tree-lined square', 31, -272, 0.0, 'walk', 0, 0.15],
+  ];
+  var cur = 0, presses = 0;
+  document.getElementById('stops').innerHTML = STOPS.map(function (s, i) {
+    return '<li><button type="button" data-i="' + i + '" aria-current="' + (i === 0) + '"><span class="num">' + (i + 1) + '</span><span><b>' + esc(s[0]) + '</b><span class="t">' + esc(s[1]) + '</span><span class="how">' + (s[5] === 'walk' ? 'On foot' : 'From the air') + '</span></span></button></li>';
+  }).join('');
+  function go(i, instant) {
+    cur = i; var s = STOPS[i];
+    document.querySelectorAll('#stops button').forEach(function (b) { b.setAttribute('aria-current', String(+b.dataset.i === i)); });
+    viz.setParams({ goto: [s[2], s[3], s[4], s[5], s[6], s[7]].join(',') + ':' + (instant ? 0 : ++presses), mode: s[5] });
+    setMode(s[5]);
+    history.replaceState(null, '', i ? '#stop=' + (i + 1) : location.pathname);
+  }
+  document.querySelectorAll('#stops button').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.i); }); });
+  var modes = [].slice.call(document.querySelectorAll('.seg button'));
+  function setMode(m) {
+    modes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
+    stage.classList.toggle('walking', m === 'walk');
+    var mac = /Mac/.test(navigator.platform), touch = matchMedia('(pointer: coarse)').matches;
+    document.getElementById('hint').textContent = touch ? '' : m === 'walk' ? 'Arrow keys or W A S D to walk, Shift to hurry · drag to look around · click a building' : 'Drag to turn · right-drag or Space-drag to move · ' + (mac ? '⌘' : 'Ctrl') + '-scroll to zoom · W A S D to glide';
+  }
+  modes.forEach(function (b) { b.addEventListener('click', function () { viz.setParams({ mode: b.dataset.mode }); setMode(b.dataset.mode); }); });
+  viz.addEventListener('viz:mode', function (e) { setMode(e.detail.mode); });
+
+  // keys typed on the page (not in the frame) walk too
+  var held = {};
+  function sendKeys() { viz.setParams({ keys: Object.keys(held).join(',') }); }
+  addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    var k = e.key.toLowerCase(); if (!/^(w|a|s|d|q|e|arrowup|arrowdown|arrowleft|arrowright|shift)$/.test(k)) return;
+    if (/^arrow/.test(k)) { var r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; e.preventDefault(); }
+    if (!held[k]) { held[k] = 1; sendKeys(); }
+  });
+  addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); if (held[k]) { delete held[k]; sendKeys(); } });
+  addEventListener('blur', function () { held = {}; sendKeys(); });
+  document.querySelectorAll('#pad button').forEach(function (b) {
+    var on = function (e) { e.preventDefault(); held[b.dataset.k] = 1; sendKeys(); }, off = function () { delete held[b.dataset.k]; sendKeys(); };
+    b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
+  });
+
+  // the year dial
+  var years = [], yr = document.getElementById('yr'), TICKS = [1400, 1500, 1600, 1700, 1800, 1900, 2026];
+  document.getElementById('ticks').innerHTML = TICKS.map(function (y) { return '<button type="button" data-y="' + y + '" aria-pressed="' + (y === 2026) + '">' + (y === 2026 ? 'Now' : y) + '</button>'; }).join('');
+  function setYear(y, send) {
+    y = Math.max(1000, Math.min(2026, Math.round(y))); yr.value = y;
+    document.getElementById('yv').textContent = y === 2026 ? 'Today' : y;
+    var n = years.filter(function (v) { return v && v <= y; }).length;
+    document.getElementById('yn').textContent = years.length ? (y === 2026 ? 'all ' + years.length.toLocaleString('en-US') + ' buildings' : n.toLocaleString('en-US') + ' of ' + years.length.toLocaleString('en-US') + ' standing') : '';
+    document.querySelectorAll('#ticks button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.y === y)); });
+    if (send) viz.setParams({ year: y });
+  }
+  yr.addEventListener('input', function () { setYear(+yr.value, true); });
+  document.querySelectorAll('#ticks button').forEach(function (b) { b.addEventListener('click', function () { setYear(+b.dataset.y, true); }); });
+
+  function pads() { viz.setParams({ padLeft: innerWidth > 860 ? 346 : 0, padRight: innerWidth > 860 ? 140 : 0 }); }
+  addEventListener('resize', pads);
+  viz.addEventListener('viz:ready', function (e) {
+    if (e.detail && e.detail.states) { pads(); viz.setParams({ places: 'Dom tower|-2|22|112;Domkerk|88|22|62;Oudegracht|-100|-60|6;Pieterskerk|204|-75|32;Janskerk|31|-304|36;Nieuwegracht|205|150|6' }); }
+    if (e.detail && e.detail.years) {
+      years = e.detail.years; setYear(+yr.value, false);
+      document.getElementById('loading').classList.add('done');
+      var m = /stop=(\d+)/.exec(location.hash); if (m && STOPS[+m[1] - 1]) go(+m[1] - 1, true);
+    }
+  });
+  viz.addEventListener('viz:building', function (e) {
+    var b = e.detail, el = document.getElementById('picked');
+    if (!b) { el.textContent = 'Click a building to see when it was built.'; return; }
+    el.innerHTML = '<b>Built ' + (b.year || 'in an unknown year') + '</b>' + (b.floors > 0 ? ' · ' + b.floors + (b.floors === 1 ? ' storey' : ' storeys') : '') + ' · ' + Math.round(b.top) + ' m to the roof top' + (b.year && b.year <= 1500 ? '. Among the ' + years.filter(function (v) { return v && v <= b.year; }).length + ' buildings registered as standing by then.' : '.');
+  });
+  setMode('fly');
+})();
+</script>
+<div data-cool-maps-footer style="clear:both;position:relative;z-index:3;margin:56px auto 0;padding:28px 20px 40px;max-width:760px;text-align:center;font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:inherit;background:none;border:0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);display:block;box-sizing:border-box;width:100%"><p style="margin:0 0 14px;opacity:.8;color:inherit">Made with CadYam. More maps of real places and real data to explore and share:</p><a href="cool-maps.html" style="display:inline-block;width:auto;padding:11px 18px;border-radius:10px;background:#1473e6;color:#fff;font-weight:600;text-decoration:none;border:0">See all Cool Maps &rarr;</a></div>
+</body>
+</html>
