@@ -232,7 +232,7 @@
     });
     var unmatched = A.permits.filter(function (q) { return !q.osm; });
     unmatched.forEach(function (q) { items.push('<li><span><b>' + esc(q.lift) + '</b></span><span>' + shortDay(q.date) + ' · not matched to a mapped lift</span></li>'); });
-    c.innerHTML = '<h2>' + esc(name) + '</h2><p>' + A.permits.length + (A.permits.length === 1 ? ' lift has' : ' lifts have') + ' a permit posted' + (A.lifts ? '; ' + A.lifts + ' are mapped, climbing up to ' + Math.round((A.summit - A.base) * 3.281).toLocaleString('en-US') + ' ft.' : '.') + '</p><ul>' + items.join('') + '</ul>';
+    c.innerHTML = '<h2>' + esc(name) + '</h2><p>' + A.permits.length + (A.permits.length === 1 ? ' lift has' : ' lifts have') + ' a permit posted' + (A.lifts ? '; ' + A.lifts + (A.lifts === 1 ? ' is' : ' are') + ' mapped, climbing up to ' + Math.round((A.summit - A.base) * 3.281).toLocaleString('en-US') + ' ft.' : '.') + '</p><ul>' + items.join('') + '</ul>';
     c.classList.add('on');
   }
   function choose(name, fly) {
