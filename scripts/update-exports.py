@@ -104,12 +104,12 @@ def build_social_meta(
             f'<meta property="og:image:type" content="{image_mime}">',
             f'<meta property="og:image:width" content="{width}">',
             f'<meta property="og:image:height" content="{height}">',
-            f'<meta property="og:image:alt" content="{esc_title} — 3D model preview">',
+            f'<meta property="og:image:alt" content="{esc_title} — preview">',
             '<meta name="twitter:card" content="summary_large_image">',
             f'<meta name="twitter:title" content="{esc_title}">',
             f'<meta name="twitter:description" content="{esc_desc}">',
             f'<meta name="twitter:image" content="{esc_img}">',
-            f'<meta name="twitter:image:alt" content="{esc_title} — 3D model preview">',
+            f'<meta name="twitter:image:alt" content="{esc_title} — preview">',
             "<!-- cadyam-social-meta:end -->",
         ]
     )
@@ -253,7 +253,13 @@ def upgrade_export_html(
     # 3. Inject or update Open Graph & Twitter Card meta tags in <head>.
     page_url = f"{SITE_BASE_URL}/{export_path.name}"
     image_url = f"{SITE_BASE_URL}/{social_thumb_rel}"
-    description = f"Interactive 3D model & 2D plan — {byline}"
+    # A page can say what it is for link previews; otherwise the generic line.
+    own_desc = re.search(r'<meta\s+name="cadyam:description"\s+content="([^"]*)"', content)
+    description = (
+        html.unescape(own_desc.group(1))
+        if own_desc
+        else f"Interactive 3D model & 2D plan — {byline}"
+    )
     meta_block = build_social_meta(
         title, description, page_url, image_url, image_mime, width, height
     )
@@ -409,6 +415,7 @@ def ensure_thumbnail(export_path: Path) -> str:
 PREFERRED_ORDER = [
     # The launch order: the most striking, detailed pieces first, kinds
     # interleaved so the first screen shows the range.
+    "geminids-sky.html",
     "aurora-bridal-set.html",
     "brass-zephyr-airship.html",
     "meridian-pocket-watch.html",
@@ -451,11 +458,13 @@ PREFERRED_ORDER = [
 # grid each sits on: spaced down the page and alternating, so the big cards
 # break the grid up rather than stacking. The rest flow round them.
 FEATURED = {
-    "aurora-bridal-set.html": "left",
-    "cool-maps.html": "right",
-    "vaccines-deck.html": "left",
-    "ridgeline-house.html": "right",
-    "brookline-tall-case-clock.html": "left",
+    # Timely: leads until the Geminids peak (13–14 December 2026).
+    "geminids-sky.html": "left",
+    "aurora-bridal-set.html": "right",
+    "cool-maps.html": "left",
+    "vaccines-deck.html": "right",
+    "ridgeline-house.html": "left",
+    "brookline-tall-case-clock.html": "right",
 }
 
 
@@ -472,6 +481,7 @@ NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 # fly round and share, in this order. Each one also gets a link back to the
 # page at its foot.
 COOL_MAPS = [
+    "geminids-sky.html",
     "live-earthquakes.html",
     "encinitas-street-trees.html",
     "quake-explorer.html",
