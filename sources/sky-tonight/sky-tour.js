@@ -247,6 +247,7 @@ vizkit.define({
     tour: 'the best things to see now with this gear: {gear, sky, label, phase, count (how many objects it can show above the horizon), stops: [{id, name, kind, kindLabel, ease, alt, az, where, mag}]}, when the gear, sky, place, date or half-hour changes',
     focus: 'the focused object, for the page’s card and eyepiece: {id, name, kind, kindLabel, alt, az, where, hop, up, margin, ease, mag, sizeArcmin, pa, ratio, distance, fact, fame, gear, fov, field: [[dx°, dy°, mag, colorIndex]], planet extras {illum, arcsec, ringTilt, phaseName, litAngle}, shower extras {perHour, rates}}',
     select: 'an object the reader clicked in the sky: {id}',
+    view: 'which way the reader is looking: {facing (north, northeast, …), az, alt (degrees above the horizon at the middle of the view)}, when that changes',
   },
 
   init: function (ctx) {
@@ -584,7 +585,8 @@ vizkit.define({
   },
 
   aimAt: function (b) {
-    var aa = altAzOf(apply(this.now.M, b)), pitch = Math.max(14, Math.min(58, aa[0] - 6));
+    // Keep the horizon (and its compass) in view unless the object is too high for both.
+    var aa = altAzOf(apply(this.now.M, b)), half = this.view.fov / 2, pitch = Math.max(14, Math.min(58, aa[0] - 6, Math.max(half - 9, aa[0] - half + 9)));
     this.goal = { yaw: aa[1] * D, pitch: pitch * D };
     if (aa[0] < 0) this.goal.pitch = 10 * D;
   },
@@ -763,10 +765,19 @@ vizkit.define({
       if (s.mag >= 0.6 || s === self.hopStar || near.some(function (b) { return sepDeg(b, s.b) < 6; })) return;
       put(at(s.b), s.name, { color: '#8b98ad', size: 10.5 });
     });
-    [['N', 0], ['NE', 45], ['E', 90], ['SE', 135], ['S', 180], ['SW', 225], ['W', 270], ['NW', 315]].forEach(function (c) {
-      var d = dirOf(-1.4, c[1]);
-      put([d[0] * R, d[1] * R, d[2] * R], c[0], { color: c[0].length === 1 ? '#c9d4e3' : '#7f8ba0', size: c[0].length === 1 ? 14 : 11, weight: 700, align: 'center' });
+    // The compass, on the ground just below the horizon; the way you face is lit.
+    var yawDeg = ((this.view.yaw / D) % 360 + 360) % 360, facing = Math.round(yawDeg / 45) % 8;
+    [['N', 0], ['NE', 45], ['E', 90], ['SE', 135], ['S', 180], ['SW', 225], ['W', 270], ['NW', 315]].forEach(function (c, i) {
+      var d = dirOf(-4, c[1]), p = [d[0] * R, d[1] * R, d[2] * R], main = c[0].length === 1;
+      if (!onScreen(p)) return;
+      items.push({ p: p, text: c[0], align: 'center', weight: 800, size: main ? 17 : 13, color: i === facing ? '#ffd28a' : main ? '#dfe6f0' : '#9aa6b8' });
     });
+    var pitchDeg = Math.round(this.view.pitch / D);
+    var viewKey = facing + ':' + Math.round(pitchDeg / 10);
+    if (viewKey !== this.viewKey) {
+      this.viewKey = viewKey;
+      this.ctx.emit('view', { facing: COMPASS[facing], az: Math.round(yawDeg), alt: pitchDeg });
+    }
     this.labels.update(items, cam);
   },
 });

@@ -29,6 +29,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 cadyam-viz{display:block;aspect-ratio:16/11}
 .clock{position:absolute;left:16px;top:12px;font:700 clamp(20px,2.6vw,30px)/1 inherit;text-shadow:0 2px 12px #000;pointer-events:none;font-variant-numeric:tabular-nums}
 .clock small{display:block;margin-top:6px;font:600 12px/1.3 inherit;color:#b8c2d0}
+.clock .facing{color:#ffd28a;font-size:13px}
 .time{display:flex;align-items:center;gap:12px;margin:12px 2px 0}
 .track{flex:1}.track input{width:100%;margin:0;accent-color:var(--gold)}
 .ticks{display:flex;justify-content:space-between;font-size:11.5px;color:#7d8798;margin-top:3px}
@@ -84,7 +85,7 @@ a{color:#8fc3ff}
     <div class="frame">
       <script src="cadyam-viz.js"></script>
       <cadyam-viz id="viz" src="sky-tour.viz.html" theme="dark"></cadyam-viz>
-      <div class="clock"><span id="clock">–</span><small id="wherel"></small></div>
+      <div class="clock"><span id="clock">–</span><small id="wherel"></small><small id="facing" class="facing"></small></div>
     </div>
     <div class="time"><button class="play" id="play" aria-label="Play the night">▶</button><div class="track"><input id="hour" type="range" min="16" max="32" step="0.05" value="21" aria-label="Time of night"><div class="ticks"><span>4 p.m.</span><span>8 p.m.</span><span>midnight</span><span>4 a.m.</span><span>8 a.m.</span></div></div></div>
     <div class="legend"><span><i class="gal" style="border-color:#f2c27b"></i>galaxy</span><span><i style="border-color:#ffe08a"></i>globular cluster</span><span><i class="cl" style="border-color:#9fd0ff"></i>star cluster</span><span><i style="border-color:#ff8fa3"></i>nebula</span><span><i style="border-color:#7fe0d0"></i>planetary nebula</span><span><i style="border-color:#fff;border-width:1px"></i>your gear's field of view</span></div>
@@ -160,6 +161,7 @@ document.querySelectorAll('[data-gear]').forEach(function(b){b.onclick=function(
 $('sky').onchange=function(){st.sky=this.value;set({sky:st.sky});};
 
 function fmtDate(){var d=date.value.split('-').map(Number);return new Date(Date.UTC(d[0],d[1]-1,d[2])).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'});}
+viz.addEventListener('viz:view',function(e){var v=e.detail||{};$('facing').textContent='Looking '+v.facing+(v.alt>=80?', straight up':', '+Math.max(0,v.alt)+'° up');});
 viz.addEventListener('viz:story',function(e){var s=story=e.detail;$('clock').textContent=s.label;
  // A new place or date: start the night when it's dark (or now, if it's tonight and dark already).
  if(!st.userHour&&s.night){st.userHour=true;var h=null,n=localNow(st.tzName),today=date.value===(function(){var dd=+n.hour<8?new Date(Date.UTC(+n.year,+n.month-1,+n.day-1)):new Date(Date.UTC(+n.year,+n.month-1,+n.day));return dd.toISOString().slice(0,10);})();
