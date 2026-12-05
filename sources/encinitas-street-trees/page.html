@@ -45,7 +45,7 @@
   .mapbox { position: relative; width: 100%; }
   .ctl { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: flex-end; gap: 8px; font: 13px/1 var(--sans); }
   .ctl .grp { display: flex; background: color-mix(in srgb, var(--paper) 88%, transparent); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .ctl button { font: inherit; color: var(--ink); background: none; border: 0; min-width: 34px; height: 34px; padding: 0 10px; cursor: pointer; }
+  .ctl button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; font: inherit; color: var(--ink); background: none; border: 0; min-width: 34px; height: 34px; padding: 0 10px; cursor: pointer; }
   .ctl button + button { border-left: 1px solid var(--rule); }
   .ctl button:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
   .ctl button:focus-visible { outline: 2px solid var(--site); outline-offset: -2px; }
@@ -222,9 +222,23 @@
   segs.forEach(function (b) { b.addEventListener('click', function () { chosen = b.dataset.mode; viz.setParams({ dragMode: chosen }); showMode(chosen); }); });
   viz.addEventListener('viz:dragmode', function (e) { showMode(e.detail.mode); seg.classList.toggle('held', e.detail.mode !== chosen); });
   viz.addEventListener('viz:moved', function (e) { document.getElementById('reset').dataset.moved = String(!!e.detail.moved); });
+  // Pressing and holding an arrow, zoom or turn button glides; a click from
+  // the keyboard (Enter) steps once; Reset is always one step.
   [].slice.call(ctl.querySelectorAll('[data-n]')).forEach(function (b) {
-    b.addEventListener('click', function () { viz.setParams({ nudge: b.dataset.n + ':' + (++presses) }); });
+    var n = b.dataset.n, down = false;
+    function send(cmd) { viz.setParams({ nudge: cmd + ':' + (++presses) }); }
+    var downAt = 0;
+    // The frame sees only the latest nudge each frame, so let a quick tap's
+    // start land before its stop.
+    function stop() { if (down) { down = false; setTimeout(function () { send(n + '-'); }, Math.max(0, 80 - (performance.now() - downAt))); } }
+    if (n !== 'reset') {
+      b.addEventListener('pointerdown', function (e) { if (e.button) return; down = true; downAt = performance.now(); try { b.setPointerCapture(e.pointerId); } catch (err) { /* not captured */ } send(n + '+'); });
+      b.addEventListener('pointerup', stop); b.addEventListener('pointercancel', stop); b.addEventListener('lostpointercapture', stop);
+      b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    }
+    b.addEventListener('click', function (e) { if (n === 'reset' || e.detail === 0) send(n); });
   });
+  window.addEventListener('blur', function () { [].slice.call(ctl.querySelectorAll('[data-n]')).forEach(function (b) { b.dispatchEvent(new Event('pointercancel')); }); });
   // Space pans only while the pointer is over the map: elsewhere it still
   // scrolls the story.
   var over = false, mapbox = viz.parentNode;

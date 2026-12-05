@@ -88,6 +88,34 @@ vizkit.define({
     var c = this.cam.pose, p = { yaw: c.yaw, pitch: c.pitch, distance: c.distance, target: c.target.slice() };
     fn(p); this.cam.flyTo(p, 320, { ease: 'smooth' }); this.setMoved(true);
   },
+  // Held moves (an arrow key, or a page button pressed and held) drive a
+  // velocity that eases up on press and down on release, so a held key
+  // glides instead of restarting a short flight at every key repeat.
+  hold: function (what, on) {
+    if (what === 'reset') return;
+    var self = this, now = performance.now();
+    this.heldAt = this.heldAt || {};
+    if (on) { if (!this.held[what]) this.heldAt[what] = now; this.held[what] = true; return; }
+    // A quick tap still moves a short way: every press lasts at least 140 ms.
+    var left = 140 - (now - (this.heldAt[what] || 0));
+    if (left > 0) setTimeout(function () { delete self.held[what]; }, left); else delete this.held[what];
+  },
+  drive: function (dt) {
+    var H = this.held, v = this.vel, k = Math.min(1, dt * 9);
+    var want = [
+      ((H.left ? 1 : 0) - (H.right ? 1 : 0)) * 650, ((H.up ? 1 : 0) - (H.down ? 1 : 0)) * 650,
+      ((H.out ? 1 : 0) - (H.in ? 1 : 0)) * 1.2, ((H.turnRight ? 1 : 0) - (H.turnLeft ? 1 : 0)) * 160,
+    ];
+    var any = false;
+    for (var i = 0; i < 4; i++) {
+      v[i] += (want[i] - v[i]) * k;
+      if (Math.abs(v[i]) < (i === 2 ? 1e-3 : 0.5) && !want[i]) v[i] = 0;
+      if (v[i]) any = true;
+    }
+    if (!any) return;
+    var self = this;
+    this.live(function (p) { self.panP(p, v[0] * dt, v[1] * dt); self.zoomP(p, Math.exp(v[2] * dt)); self.turnP(p, v[3] * dt, 0); });
+  },
   nudge: function (what) {
     var self = this, k = 90;
     if (what === 'reset') { this.cam.flyTo(this.poses[this.mode || 'city'], 1200); this.setMoved(false); return; }
@@ -100,7 +128,7 @@ vizkit.define({
   },
   controls: function (ctx) {
     var self = this, cv = ctx.canvas, pts = {}, drag = null, pinch = null;
-    this.localHold = false; this.userMoved = false;
+    this.localHold = false; this.userMoved = false; this.held = {}; this.vel = [0, 0, 0, 0];
     cv.tabIndex = 0; cv.style.outline = 'none';
     this.cursor();
     var mid = function () { var ids = Object.keys(pts), a = pts[ids[0]], b = pts[ids[1]]; return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; };
@@ -152,10 +180,15 @@ vizkit.define({
       var k = e.key, map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', '+': 'in', '=': 'in', '-': 'out', _: 'out', q: 'turnLeft', Q: 'turnLeft', e: 'turnRight', E: 'turnRight', '0': 'reset', Home: 'reset' };
       if (e.code === 'Space') { e.preventDefault(); if (!self.localHold) { self.localHold = true; self.cursor(); } return; }
       if (e.metaKey || e.ctrlKey || e.altKey || !map[k]) return;
-      e.preventDefault(); self.nudge(map[k]);
+      e.preventDefault();
+      if (map[k] === 'reset') { if (!e.repeat) self.nudge('reset'); } else self.hold(map[k], true);
     });
-    window.addEventListener('keyup', function (e) { if (e.code === 'Space') { self.localHold = false; self.cursor(); } });
-    window.addEventListener('blur', function () { self.localHold = false; self.cursor(); });
+    window.addEventListener('keyup', function (e) {
+      if (e.code === 'Space') { self.localHold = false; self.cursor(); }
+      var m = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', '+': 'in', '=': 'in', '-': 'out', _: 'out', q: 'turnLeft', Q: 'turnLeft', e: 'turnRight', E: 'turnRight' }[e.key];
+      if (m) self.hold(m, false);
+    });
+    window.addEventListener('blur', function () { self.localHold = false; self.held = {}; self.cursor(); });
   },
   xz: function (la, lo) { return [(lo - this.lon0) * this.kx, -(la - this.lat0) * this.ky]; },
 
@@ -343,7 +376,15 @@ vizkit.define({
   frame: function (t) {
     var ctx = this.ctx, C = this.palette(), s = ctx.stateOf(STATES);
     var P = ctx.params || {};
-    if (P.nudge && P.nudge !== this.lastNudge) { var firstNudge = this.lastNudge == null; this.lastNudge = P.nudge; if (!firstNudge) this.nudge(String(P.nudge).split(':')[0]); }
+    if (P.nudge && P.nudge !== this.lastNudge) {
+      var firstNudge = this.lastNudge == null, cmd = String(P.nudge).split(':')[0];
+      this.lastNudge = P.nudge;
+      // "left+" starts a held move from the page, "left-" ends it, "left" steps once.
+      if (!firstNudge) { if (/\+$/.test(cmd)) this.hold(cmd.slice(0, -1), true); else if (/-$/.test(cmd)) this.hold(cmd.slice(0, -1), false); else this.nudge(cmd); }
+    }
+    var dtS = this.lastT == null ? 0 : Math.min(0.05, Math.max(0, (t - this.lastT) / 1000));
+    this.lastT = t;
+    if (this.held) this.drive(dtS);
     if (this.lastNudge == null) this.lastNudge = P.nudge || '';
     this.cursor();
     if (s !== this.state) {
