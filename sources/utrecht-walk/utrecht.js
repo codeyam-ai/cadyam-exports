@@ -58,6 +58,137 @@ vizkit.define({
     this.readProps(ctx.table('dataset:props').columns, ctx.table('dataset:bridges').columns);
     this.materials(ctx.table('dataset:tex').columns);
     this.groundAO();
+    this.readLife(ctx.table('dataset:bikes').columns, ctx.table('dataset:terrace').columns, { v: [], k: [] });
+  },
+  // ---- street life: parked bikes, café terraces, people walking and cycling ----
+  readLife: function (BK, TR, PA) {
+    var gl = this.gl, self = this;
+    // a tiny mesh kit: pos, normal, colour + part id (0 shirt, 1-2 legs, 3-4 arms, 5 skin, 6 hair, 10 bike frame, 11 black, 12 saddle, 13 metal, 20 as given, 21 parasol cloth)
+    var Mesh = function () { this.p = []; this.n = []; this.c = []; };
+    Mesh.prototype.tri = function (a, b, c, part, rgb) {
+      var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.hypot(nx, ny, nz) || 1, me = this;
+      [a, b, c].forEach(function (q) { me.p.push(q[0], q[1], q[2]); me.n.push(nx / l, ny / l, nz / l); me.c.push(rgb ? rgb[0] : 0, rgb ? rgb[1] : 0, rgb ? rgb[2] : 0, part); });
+    };
+    // an oriented box from a to b (its long axis), w wide and t thick
+    Mesh.prototype.seg = function (a, b, w, t, part, rgb, up) {
+      var d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(d[0], d[1], d[2]) || 1; d = [d[0] / L, d[1] / L, d[2] / L];
+      up = up || (Math.abs(d[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]);
+      var s = [d[1] * up[2] - d[2] * up[1], d[2] * up[0] - d[0] * up[2], d[0] * up[1] - d[1] * up[0]], sl = Math.hypot(s[0], s[1], s[2]) || 1; s = [s[0] / sl, s[1] / sl, s[2] / sl];
+      var u = [s[1] * d[2] - s[2] * d[1], s[2] * d[0] - s[0] * d[2], s[0] * d[1] - s[1] * d[0]];
+      var P = function (o, i, j) { return [o[0] + s[0] * i * w / 2 + u[0] * j * t / 2, o[1] + s[1] * i * w / 2 + u[1] * j * t / 2, o[2] + s[2] * i * w / 2 + u[2] * j * t / 2]; };
+      var me = this, q = function (A, B, C, D) { me.tri(A, B, C, part, rgb); me.tri(A, C, D, part, rgb); };
+      var a00 = P(a, -1, -1), a10 = P(a, 1, -1), a11 = P(a, 1, 1), a01 = P(a, -1, 1), b00 = P(b, -1, -1), b10 = P(b, 1, -1), b11 = P(b, 1, 1), b01 = P(b, -1, 1);
+      q(a00, a10, b10, b00); q(a10, a11, b11, b10); q(a11, a01, b01, b11); q(a01, a00, b00, b01); q(a00, a01, a11, a10); q(b00, b10, b11, b01);
+    };
+    Mesh.prototype.ring = function (cx, cy, r, w, t, part, rgb) { for (var i = 0; i < 16; i++) { var a0 = i / 16 * 6.2832, a1 = (i + 1) / 16 * 6.2832; this.seg([cx + Math.cos(a0) * r, cy + Math.sin(a0) * r, 0], [cx + Math.cos(a1) * r, cy + Math.sin(a1) * r, 0], w, t, part, rgb, [0, 0, 1]); } };
+    var bikeInto = function (m) {
+      var K = [0.03, 0.03, 0.03], M = [0.55, 0.56, 0.58];
+      [-0.53, 0.53].forEach(function (x) { m.ring(x, 0.34, 0.33, 0.045, 0.04, 11, K); m.seg([x, 0.34, -0.04], [x, 0.34, 0.04], 0.05, 0.05, 13, M); for (var k = 0; k < 4; k++) { var a = k / 4 * 3.1416; m.seg([x - Math.cos(a) * 0.3, 0.34 - Math.sin(a) * 0.3, 0], [x + Math.cos(a) * 0.3, 0.34 + Math.sin(a) * 0.3, 0], 0.006, 0.006, 13, M); } });
+      var BB = [-0.05, 0.3, 0], ST = [-0.2, 0.82, 0], HT = [0.38, 0.86, 0], FH = [0.53, 0.34, 0], RH = [-0.53, 0.34, 0];
+      m.seg(RH, BB, 0.03, 0.03, 10); m.seg(BB, ST, 0.035, 0.035, 10); m.seg(RH, ST, 0.025, 0.025, 10); m.seg(BB, [0.36, 0.72, 0], 0.04, 0.04, 10); m.seg([-0.2, 0.8, 0], [0.38, 0.84, 0], 0.035, 0.035, 10);
+      m.seg(HT, FH, 0.03, 0.03, 10); m.seg([0.33, 0.98, 0], HT, 0.03, 0.03, 13, M); m.seg([0.27, 1.0, -0.28], [0.27, 1.0, 0.28], 0.025, 0.025, 11, K);
+      m.seg([-0.31, 0.92, 0], [-0.08, 0.92, 0], 0.13, 0.05, 12, [0.05, 0.04, 0.04]); m.seg([-0.2, 0.82, 0], [-0.2, 0.9, 0], 0.025, 0.025, 13, M);
+      m.seg([-0.58, 0.72, -0.13], [-0.2, 0.72, -0.13], 0.015, 0.015, 11, K); m.seg([-0.58, 0.72, 0.13], [-0.2, 0.72, 0.13], 0.015, 0.015, 11, K); m.seg([-0.58, 0.73, 0], [-0.2, 0.73, 0], 0.26, 0.01, 11, K);
+      m.seg([-0.75, 0.7, 0], [-0.5, 0.74, 0], 0.11, 0.02, 10); m.seg([0.45, 0.68, 0], [0.75, 0.6, 0], 0.11, 0.02, 10);
+      m.seg([-0.05, 0.3, -0.1], [-0.05, 0.3, 0.1], 0.03, 0.03, 13, M);
+    };
+    var personInto = function (m, seated) {
+      if (!seated) {
+        m.seg([0, 0.02, 0.1], [0, 0.92, 0.1], 0.13, 0.15, 1); m.seg([0, 0.02, -0.1], [0, 0.92, -0.1], 0.13, 0.15, 2);
+        m.seg([0.04, 0.0, 0.1], [0.04, 0.09, 0.1], 0.11, 0.26, 1); m.seg([0.04, 0.0, -0.1], [0.04, 0.09, -0.1], 0.11, 0.26, 2);
+        m.seg([0, 0.9, 0], [0, 1.46, 0], 0.38, 0.23, 0); m.seg([0, 1.42, 0.25], [0.02, 0.86, 0.27], 0.09, 0.1, 3); m.seg([0, 1.42, -0.25], [0.02, 0.86, -0.27], 0.09, 0.1, 4);
+        m.seg([0, 1.46, 0], [0, 1.53, 0], 0.1, 0.1, 5); m.seg([0, 1.52, 0], [0, 1.74, 0], 0.17, 0.2, 5); m.seg([-0.02, 1.66, 0], [-0.02, 1.77, 0], 0.19, 0.22, 6);
+      } else {
+        m.seg([-0.2, 0.95, 0], [0.0, 1.5, 0], 0.36, 0.22, 0, null, [0, 0, 1]);
+        m.seg([0.0, 1.5, 0], [0.04, 1.56, 0], 0.1, 0.1, 5); m.seg([0.04, 1.55, 0], [0.08, 1.76, 0], 0.17, 0.2, 5); m.seg([0.05, 1.68, 0], [0.06, 1.79, 0], 0.19, 0.22, 6);
+        m.seg([-0.03, 1.44, 0.22], [0.27, 1.0, 0.25], 0.08, 0.09, 3); m.seg([-0.03, 1.44, -0.22], [0.27, 1.0, -0.25], 0.08, 0.09, 4);
+        m.seg([-0.18, 0.95, 0.1], [0.05, 0.62, 0.1], 0.13, 0.14, 1); m.seg([0.05, 0.62, 0.1], [-0.04, 0.22, 0.12], 0.11, 0.12, 1);
+        m.seg([-0.18, 0.95, -0.1], [0.12, 0.7, -0.1], 0.13, 0.14, 2); m.seg([0.12, 0.7, -0.1], [-0.06, 0.38, -0.12], 0.11, 0.12, 2);
+      }
+    };
+    var tableInto = function (m) {
+      var W = [0.2, 0.2, 0.21], T = [0.5, 0.38, 0.24];
+      m.seg([0, 0.72, 0], [0, 0.76, 0], 0.7, 0.7, 20, T); m.seg([0, 0, 0], [0, 0.72, 0], 0.05, 0.05, 20, W); m.seg([0, 0.01, 0], [0, 0.03, 0], 0.45, 0.45, 20, W);
+      [[0.62, 0], [-0.62, 0]].forEach(function (c, i) {
+        var sx = c[0] > 0 ? 1 : -1;
+        m.seg([c[0], 0.45, -0.2], [c[0], 0.45, 0.2], 0.42, 0.04, 20, W, [1, 0, 0]);
+        m.seg([c[0] + sx * 0.21, 0.45, 0], [c[0] + sx * 0.24, 0.9, 0], 0.04, 0.4, 20, W);
+        [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]].forEach(function (l) { m.seg([c[0] + l[0], 0, l[1]], [c[0] + l[0], 0.45, l[1]], 0.03, 0.03, 20, W); });
+      });
+    };
+    var parasolInto = function (m) {
+      m.seg([0, 0, 0], [0, 2.35, 0], 0.05, 0.05, 20, [0.85, 0.83, 0.78]); m.seg([0, 0, 0], [0, 0.08, 0], 0.5, 0.5, 20, [0.25, 0.25, 0.26]);
+      for (var i = 0; i < 8; i++) { var a0 = i / 8 * 6.2832, a1 = (i + 1) / 8 * 6.2832, R = 1.45; m.tri([0, 2.55, 0], [Math.cos(a1) * R, 2.15, Math.sin(a1) * R], [Math.cos(a0) * R, 2.15, Math.sin(a0) * R], 21); m.seg([Math.cos(a0) * R, 2.15, Math.sin(a0) * R], [Math.cos(a1) * R, 2.15, Math.sin(a1) * R], 0.02, 0.2, 21, null, [0, 1, 0]); }
+    };
+    var build = function (fill) { var m = new Mesh(); fill(m); return m; };
+    var blob = function (m) { var q = [[-0.8, 0.12, -0.45], [0.8, 0.12, -0.45], [0.8, 0.12, 0.45], [-0.8, 0.12, 0.45]]; m.tri(q[0], q[2], q[1], 30); m.tri(q[0], q[3], q[2], 30); };
+    var kinds = { blob: build(blob), bike: build(bikeInto), walker: build(function (m) { personInto(m, false); }), cyclist: build(function (m) { bikeInto(m); personInto(m, true); }), table: build(tableInto), parasol: build(parasolInto) };
+    // one VAO per kind: the mesh, then instance attributes (x, y, z, heading) and (phase, scale, seed, lean)
+    this.life = {};
+    Object.keys(kinds).forEach(function (k) {
+      var m = kinds[k], v = gl.createVertexArray(); gl.bindVertexArray(v);
+      [[m.p, 3], [m.n, 3], [m.c, 4]].forEach(function (a, i) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a[0]), gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, a[1], gl.FLOAT, false, 0, 0); });
+      var ib = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, ib);
+      gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 4, gl.FLOAT, false, 32, 0); gl.vertexAttribDivisor(3, 1);
+      gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 32, 16); gl.vertexAttribDivisor(4, 1);
+      gl.bindVertexArray(null);
+      self.life[k] = { vao: v, count: m.p.length / 3, buf: ib, n: 0, data: null, mesh: m };
+    });
+    // the blob reads the walkers' and cyclists' instances: one VAO for each
+    ['walker', 'cyclist'].forEach(function (k) {
+      var m = kinds.blob, v = gl.createVertexArray(); gl.bindVertexArray(v);
+      [[m.p, 3], [m.n, 3], [m.c, 4]].forEach(function (a, i) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a[0]), gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, a[1], gl.FLOAT, false, 0, 0); });
+      gl.bindBuffer(gl.ARRAY_BUFFER, self.life[k].buf);
+      gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 4, gl.FLOAT, false, 32, 0); gl.vertexAttribDivisor(3, 1);
+      gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 32, 16); gl.vertexAttribDivisor(4, 1);
+      gl.bindVertexArray(null); self.life[k].blob = { vao: v, count: 6 };
+    });
+    var put = function (k, rows) { var L = self.life[k], d = new Float32Array(rows.length * 8); rows.forEach(function (r, i) { d.set(r, i * 8); }); L.data = d; L.n = rows.length; gl.bindBuffer(gl.ARRAY_BUFFER, L.buf); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); };
+    put('bike', (BK.x || []).map(function (x, i) { var X = +x, Z = +BK.z[i]; return [X, self.walkGround(X, Z), Z, +BK.a[i], 0, 0.97 + 0.06 * +BK.s[i], +BK.s[i], +BK.lean[i]]; }));
+    var T = (TR.k || []).map(function (k, i) { var X = +TR.x[i], Z = +TR.z[i]; return [k, [X, self.walkGround(X, Z), Z, +TR.a[i], 0, 1, +TR.s[i], 0]]; });
+    put('table', T.filter(function (t) { return t[0] === 'table'; }).map(function (t) { return t[1]; }));
+    put('parasol', T.filter(function (t) { return t[0] === 'parasol'; }).map(function (t) { return t[1]; }));
+    // the paths, and which path ends meet
+    var paths = (PA.v || []).map(function (v, i) {
+      var P = String(v).split(' ').map(function (q) { return q.split(',').map(Number); }), cum = [0];
+      for (var j = 1; j < P.length; j++) cum.push(cum[j - 1] + Math.hypot(P[j][0] - P[j - 1][0], P[j][1] - P[j - 1][1]));
+      return { P: P, cum: cum, L: cum[cum.length - 1], k: String(PA.k[i]) };
+    });
+    var ends = {}, key = function (p) { return Math.round(p[0] / 3) + ',' + Math.round(p[1] / 3); };
+    paths.forEach(function (p, i) { [[0, p.P[0]], [1, p.P[p.P.length - 1]]].forEach(function (e) { (ends[key(e[1])] = ends[key(e[1])] || []).push([i, e[0]]); }); });
+    this.paths = paths; this.pathEnds = ends; this.pathKey = key;
+    var rnd = (function () { var s = 12345; return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })();
+    var pick = function (kind) { var c = paths.filter(function (p) { return kind === 'any' || p.k === kind; }), tot = c.reduce(function (a, p) { return a + p.L; }, 0), r = rnd() * tot; for (var i = 0; i < c.length; i++) { r -= c[i].L; if (r <= 0) return paths.indexOf(c[i]); } return paths.indexOf(c[0]); };
+    this.agents = []; var people = 0;
+    for (var i = 0; i < 520 * people; i++) { var pi = pick('any'); this.agents.push({ k: 'walker', p: pi, s: rnd() * paths[pi].L, dir: rnd() < 0.5 ? 1 : -1, v: 1.05 + rnd() * 0.5, off: (rnd() - 0.5) * 3.2, ph: rnd() * 6.28, seed: rnd(), sc: 0.92 + rnd() * 0.14 }); }
+    for (i = 0; i < 110 * people; i++) { pi = pick('cycle'); this.agents.push({ k: 'cyclist', p: pi, s: rnd() * paths[pi].L, dir: rnd() < 0.5 ? 1 : -1, v: 3.8 + rnd() * 2.0, off: 0.9 + rnd() * 0.7, ph: rnd() * 6.28, seed: rnd(), sc: 0.95 + rnd() * 0.08 }); }
+    this.lifeRnd = rnd;
+    ['walker', 'cyclist'].forEach(function (k) { var L = self.life[k]; L.data = new Float32Array(self.agents.length * 8); gl.bindBuffer(gl.ARRAY_BUFFER, L.buf); gl.bufferData(gl.ARRAY_BUFFER, L.data.byteLength, gl.DYNAMIC_DRAW); });
+  },
+  stepLife: function (dt) {
+    var gl = this.gl, self = this, paths = this.paths, out = { walker: [], cyclist: [] };
+    if (!this.agents) return;
+    this.agents.forEach(function (a) {
+      var p = paths[a.p];
+      a.s += a.v * dt * a.dir;
+      if (a.s < 0 || a.s > p.L) {
+        // carry on along another path that meets this end, else turn back
+        var end = a.s < 0 ? p.P[0] : p.P[p.P.length - 1], next = (self.pathEnds[self.pathKey(end)] || []).filter(function (e) { return e[0] !== a.p && (a.k === 'walker' || paths[e[0]].k === 'cycle'); });
+        if (next.length) { var e = next[Math.floor(self.lifeRnd() * next.length)]; a.p = e[0]; p = paths[a.p]; a.dir = e[1] === 0 ? 1 : -1; a.s = e[1] === 0 ? 0.01 : p.L - 0.01; }
+        else { a.dir = -a.dir; a.s = Math.max(0, Math.min(p.L, a.s)); }
+      }
+      var j = 1; while (j < p.cum.length - 1 && p.cum[j] < a.s) j++;
+      var A = p.P[j - 1], B = p.P[j], f = (a.s - p.cum[j - 1]) / ((p.cum[j] - p.cum[j - 1]) || 1);
+      var dx = (B[0] - A[0]) * a.dir, dz = (B[1] - A[1]) * a.dir, dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
+      // keep to the right of the way, but out of walls and water
+      var off = a.k === 'cyclist' ? a.off : a.off * a.dir, x = A[0] + (B[0] - A[0]) * f, z = A[1] + (B[1] - A[1]) * f;
+      var rx = -dz, rz = dx, o = off; while (Math.abs(o) > 0.2 && self.blocked(x + rx * o, z + rz * o)) o *= 0.5;
+      x += rx * o; z += rz * o;
+      a.ph += dt * a.v * (a.k === 'walker' ? 3.6 : 1.6);
+      out[a.k].push(x, self.walkGround(x, z), z, Math.atan2(dz, dx), a.ph, a.sc, a.seed, 0);
+    });
+    ['walker', 'cyclist'].forEach(function (k) { var L = self.life[k]; L.n = out[k].length / 8; L.data.set(out[k]); gl.bindBuffer(gl.ARRAY_BUFFER, L.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, L.data, 0, out[k].length); });
   },
   // CC0 materials (ambientCG): a colour and a normal map per layer, in two texture arrays
   materials: function (T) {
@@ -668,6 +799,46 @@ vizkit.define({
       '}',
     ].join('\n');
     this.pP = ctx.program(VS_P, FS_P);
+    var VS_I = [
+      '#version 300 es',
+      'layout(location=0) in vec3 a_pos; layout(location=1) in vec3 a_nor; layout(location=2) in vec4 a_col; layout(location=3) in vec4 i_p; layout(location=4) in vec4 i_q;',
+      'uniform mat4 u_vp; uniform float u_anim; out vec3 v_pos; out vec3 v_nor; out vec4 v_col; out float v_seed; out float v_ly;',
+      'vec2 rot(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }',
+      'void main() {',
+      '  vec3 p = a_pos, n = a_nor; float part = a_col.a; v_ly = part > 29.5 ? length(a_pos.xz / vec2(0.55, 0.32)) : a_pos.y;',
+      // arms and legs swing from hip and shoulder, opposite arm with each leg
+      '  if (u_anim > 0.5 && part > 0.5 && part < 4.5) {',
+      '    float sg = (part < 1.5 || (part > 3.5 && part < 4.5)) ? 1.0 : -1.0; float amp = part < 2.5 ? 0.42 : 0.32; float sw = sin(i_q.x) * amp * sg;',
+      '    float py = part < 2.5 ? 0.92 : 1.42; p.xy = rot(p.xy - vec2(0.0, py), sw) + vec2(0.0, py); n.xy = rot(n.xy, sw);',
+      '  }',
+      '  if (u_anim > 0.5) p.y += abs(sin(i_q.x)) * 0.025;',
+      '  p.yz = rot(p.yz, i_q.w); n.yz = rot(n.yz, i_q.w);',
+      '  p *= i_q.y;',
+      '  float h = i_p.w; vec2 xz = rot(p.xz, h); vec2 nxz = rot(n.xz, h);',
+      '  v_pos = vec3(xz.x, p.y, xz.y) + i_p.xyz; v_nor = part > 29.5 ? vec3(a_pos.x / 0.8, 0.0, a_pos.z / 0.45) : vec3(nxz.x, n.y, nxz.y); v_col = a_col; v_seed = i_q.z;',
+      '  gl_Position = u_vp * vec4(v_pos, 1.0);',
+      '}',
+    ].join('\n');
+    var FS_I = [
+      '#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec3 v_nor; in vec4 v_col; in float v_seed; in float v_ly;', LIGHT, 'out vec4 o;',
+      'float hh(float n) { return fract(sin(n * 78.233) * 43758.5453); }',
+      'vec3 pal(float r, vec3 a, vec3 b, vec3 c, vec3 d, vec3 e) { return r < 0.2 ? a : r < 0.4 ? b : r < 0.6 ? c : r < 0.8 ? d : e; }',
+      'void main() {',
+      '  float part = v_col.a; if (part > 29.5) { o = vec4(0.0, 0.0, 0.0, (1.0 - smoothstep(0.1, 1.0, length(v_nor.xz))) * (0.35 + 0.3 * u_sunUp)); return; }',
+      '  vec3 n = normalize(v_nor); if (dot(n, u_eye - v_pos) < 0.0) n = -n; float s = v_seed; vec3 c = v_col.rgb;',
+      '  if (part < 0.5 || (part > 2.5 && part < 4.5)) c = hh(s * 3.1) < 0.5 ? pal(hh(s * 7.7), vec3(0.12, 0.16, 0.30), vec3(0.85, 0.85, 0.82), vec3(0.06), vec3(0.55, 0.12, 0.10), vec3(0.35, 0.36, 0.20)) : pal(hh(s * 5.3), vec3(0.45), vec3(0.70, 0.55, 0.18), vec3(0.50, 0.62, 0.75), vec3(0.15, 0.35, 0.25), vec3(0.70, 0.62, 0.50));',
+      '  else if (part < 2.5) c = v_ly < 0.1 ? vec3(0.12, 0.08, 0.06) : pal(hh(s * 2.9), vec3(0.16, 0.22, 0.36), vec3(0.05), vec3(0.30), vec3(0.62, 0.55, 0.42), vec3(0.10, 0.12, 0.20));',
+      '  else if (part < 5.5) c = mix(vec3(0.92, 0.74, 0.62), vec3(0.40, 0.26, 0.18), hh(s * 4.4) * hh(s * 1.7) * 1.4);',
+      '  else if (part < 6.5) c = pal(hh(s * 6.1), vec3(0.08, 0.06, 0.05), vec3(0.35, 0.22, 0.12), vec3(0.75, 0.60, 0.38), vec3(0.55), vec3(0.15, 0.10, 0.07));',
+      '  else if (part > 9.5 && part < 10.5) c = pal(hh(s * 9.7), vec3(0.04), vec3(0.07, 0.18, 0.12), vec3(0.07, 0.10, 0.20), vec3(0.45, 0.08, 0.06), hh(s * 2.2) < 0.5 ? vec3(0.80, 0.78, 0.70) : vec3(0.10, 0.30, 0.32));',
+      '  else if (part > 20.5) c = pal(hh(s * 3.3), vec3(0.85, 0.82, 0.72), vec3(0.55, 0.10, 0.08), vec3(0.12, 0.30, 0.20), vec3(0.10, 0.14, 0.28), vec3(0.90, 0.90, 0.88));',
+      '  vec3 alb = pow(c, vec3(2.2));',
+      '  vec3 col = light(alb, n, v_pos, 0.85);',
+      '  if (part > 12.5 && part < 13.5) col += pow(max(dot(reflect(-normalize(u_eye - v_pos), n), u_sun), 0.0), 30.0) * 0.6 * u_sunUp;',
+      '  o = vec4(finish(col, v_pos), 1.0);',
+      '}',
+    ].join('\n');
+    this.pI = ctx.program(VS_I, FS_I);
     var FS_Q = [
       '#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec3 v_nor;', LIGHT, 'out vec4 o;',
       'void main() {',
@@ -919,6 +1090,11 @@ vizkit.define({
     if (on('b')) { gl.bindVertexArray(this.bmesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count); }
     if (on('t')) { common(this.pT); gl.bindVertexArray(this.treeMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.treeMesh.count); }
     if (on('p')) { common(this.pP); gl.bindVertexArray(this.propMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.propMesh.count); }
+    if (on('l') && this.life) {
+      this.stepLife(dt);
+      var ui = common(this.pI), L = this.life;
+      ['bike', 'table', 'parasol', 'walker', 'cyclist'].forEach(function (k) { if (!L[k].n) return; gl.uniform1f(ui('u_anim'), k === 'walker' || k === 'cyclist' ? 1 : 0); gl.bindVertexArray(L[k].vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, L[k].count, L[k].n); });
+    }
     if (on('q')) { common(this.pQ); gl.bindVertexArray(this.quay.vao); gl.drawArrays(gl.TRIANGLES, 0, this.quay.count); gl.bindVertexArray(this.bridgeSides.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bridgeSides.count); }
     if (on('w')) { var uw = common(this.pW); gl.uniform1f(uw('u_t'), now / 1000); gl.bindVertexArray(this.water.vao); gl.drawArrays(gl.TRIANGLES, 0, this.water.count); }
     if (on('g')) {
@@ -928,6 +1104,11 @@ vizkit.define({
       gl.bindVertexArray(this.deckMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.deckMesh.count);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.outer); gl.uniform1f(ug('u_span'), 4000);
       gl.bindVertexArray(this.outerMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
+    if (on('l') && this.life) {
+      var ub2 = common(this.pI); gl.uniform1f(ub2('u_anim'), 1); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      ['walker', 'cyclist'].forEach(function (k) { var L = self.life[k]; if (L.n) { gl.bindVertexArray(L.blob.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, L.n); } });
+      gl.depthMask(true); gl.disable(gl.BLEND);
     }
     if (on('s')) {
       gl.useProgram(this.pSky); gl.depthMask(false);

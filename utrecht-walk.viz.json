@@ -110,6 +110,18 @@
       "publisher": "ambientCG (CC0)",
       "retrieved": null,
       "url": "https://ambientcg.com"
+    },
+    {
+      "covers": "Parked bikes filling the mapped bike parking to 55-90% of its capacity, plus simulated bikes against house fronts",
+      "publisher": "OpenStreetMap contributors (ODbL)",
+      "retrieved": null,
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "covers": "Terrace tables outside the cafés, bars and restaurants mapped with outdoor seating (placement simulated)",
+      "publisher": "OpenStreetMap contributors (ODbL)",
+      "retrieved": null,
+      "url": "https://www.openstreetmap.org/copyright"
     }
   ],
   "states": [
