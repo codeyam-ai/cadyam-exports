@@ -472,6 +472,8 @@ UNLISTED = {
     "impulsor-replica.html",
     # Held back until it teaches something clearer (to become a general sky map).
     "geminids-sky.html",
+    # In review: the general sky tour that grew out of the Geminids page.
+    "sky-tonight.html",
 }
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'
