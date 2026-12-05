@@ -415,7 +415,6 @@ def ensure_thumbnail(export_path: Path) -> str:
 PREFERRED_ORDER = [
     # The launch order: the most striking, detailed pieces first, kinds
     # interleaved so the first screen shows the range.
-    "geminids-sky.html",
     "aurora-bridal-set.html",
     "brass-zephyr-airship.html",
     "meridian-pocket-watch.html",
@@ -458,13 +457,11 @@ PREFERRED_ORDER = [
 # grid each sits on: spaced down the page and alternating, so the big cards
 # break the grid up rather than stacking. The rest flow round them.
 FEATURED = {
-    # Timely: leads until the Geminids peak (13–14 December 2026).
-    "geminids-sky.html": "left",
-    "aurora-bridal-set.html": "right",
-    "cool-maps.html": "left",
-    "vaccines-deck.html": "right",
-    "ridgeline-house.html": "left",
-    "brookline-tall-case-clock.html": "right",
+    "aurora-bridal-set.html": "left",
+    "cool-maps.html": "right",
+    "vaccines-deck.html": "left",
+    "ridgeline-house.html": "right",
+    "brookline-tall-case-clock.html": "left",
 }
 
 
@@ -473,6 +470,8 @@ FEATURED = {
 UNLISTED = {
     "farm-house.html",
     "impulsor-replica.html",
+    # Held back until it teaches something clearer (to become a general sky map).
+    "geminids-sky.html",
 }
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'
@@ -481,7 +480,6 @@ NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 # fly round and share, in this order. Each one also gets a link back to the
 # page at its foot.
 COOL_MAPS = [
-    "geminids-sky.html",
     "live-earthquakes.html",
     "encinitas-street-trees.html",
     "quake-explorer.html",
