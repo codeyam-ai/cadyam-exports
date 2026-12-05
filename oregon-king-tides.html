@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King tides on the Oregon coast, 22–26 December 2026: a tide clock</title>
+<!-- cadyam-social-meta:start -->
+<meta name="description" content="Oregon’s king tides arrive 22–26 December. Move through the five days and watch the tide rise and fall at twelve NOAA stations from the Columbia to the Chetco, with the best daylight photo windows marked.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CadYam Exports">
+<meta property="og:title" content="King tides on the Oregon coast, 22–26 December 2026: a tide clock">
+<meta property="og:description" content="Oregon’s king tides arrive 22–26 December. Move through the five days and watch the tide rise and fall at twelve NOAA stations from the Columbia to the Chetco, with the best daylight photo windows marked.">
+<meta property="og:url" content="https://codeyam-ai.github.io/cadyam-exports/oregon-king-tides.html">
+<meta property="og:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/oregon-king-tides.jpg?v=82eeca62">
+<meta property="og:image:secure_url" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/oregon-king-tides.jpg?v=82eeca62">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="King tides on the Oregon coast, 22–26 December 2026: a tide clock — preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="King tides on the Oregon coast, 22–26 December 2026: a tide clock">
+<meta name="twitter:description" content="Oregon’s king tides arrive 22–26 December. Move through the five days and watch the tide rise and fall at twelve NOAA stations from the Columbia to the Chetco, with the best daylight photo windows marked.">
+<meta name="twitter:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/oregon-king-tides.jpg?v=82eeca62">
+<meta name="twitter:image:alt" content="King tides on the Oregon coast, 22–26 December 2026: a tide clock — preview">
+<!-- cadyam-social-meta:end -->
+<meta name="cadyam:byline" content="Data Stories · Cool Maps · The year’s highest tides at twelve Oregon tide stations, hour by hour, with photo windows">
+<meta name="cadyam:description" content="Oregon’s king tides arrive 22–26 December. Move through the five days and watch the tide rise and fall at twelve NOAA stations from the Columbia to the Chetco, with the best daylight photo windows marked.">
+<meta name="description" content="The year’s highest tides reach Oregon on 22–26 December. Move through the five days and watch the tide rise and fall at twelve NOAA stations from Astoria to Brookings, with the best photo windows marked.">
+<style>
+  :root {
+    --paper: #e9efec; --panel: rgba(247,250,248,.94); --line: #c5d3d0; --ink: #12303a; --muted: #4f6a70;
+    --water: #0f8f84; --photo: #e4572e; --peak: #b77d00; --night: rgba(27,42,63,.13); --track: #d6e1de; --dusk: #d3dcdf;
+    --display: Didot, "Bodoni 72", "Bodoni MT", "Bodoni Moda", "Playfair Display", "Times New Roman", serif;
+    --text: Optima, Candara, "Segoe UI", "Noto Sans", sans-serif;
+    --num: "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --paper: #08161d; --panel: rgba(10,29,38,.93); --line: #1f3d48; --ink: #e6f1ef; --muted: #9db4b5;
+    --water: #4fd1bd; --photo: #ff8a6b; --peak: #ffd166; --night: rgba(0,0,0,.35); --track: #17323c; --dusk: #040c11;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font: 16px/1.5 var(--text); }
+  button { font: inherit; color: inherit; }
+  .stage { transition: background-color .8s; }
+  .stage[data-night="true"] { background: var(--dusk); }
+  .stage { position: relative; height: 100vh; height: 100svh; min-height: 660px; overflow: hidden;
+    --viz-inset-right: 340px; --viz-inset-bottom: 150px; --viz-inset-top: 230px; }
+  .mapwrap { position: absolute; inset: 0; }
+  cadyam-viz { position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+    --viz-font: var(--text); --viz-ink: var(--ink); --viz-muted: var(--muted); --viz-accent: var(--water); }
+  .mast { position: absolute; z-index: 3; left: 28px; top: 22px; max-width: 520px; pointer-events: none; }
+  .eyebrow { font: 600 12px/1.2 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--water); }
+  h1 { font: 400 46px/1.02 var(--display); margin: 8px 0 8px; letter-spacing: -.01em; }
+  .dek { margin: 0; font-size: 16.5px; color: var(--muted); max-width: 470px; text-wrap: balance; }
+  .dek b { color: var(--ink); font-weight: 600; }
+
+  /* the clock panel */
+  .clock { position: absolute; z-index: 3; right: 18px; top: 58px; bottom: 168px; width: 310px; display: flex; flex-direction: column;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 10px; backdrop-filter: blur(6px); }
+  .when { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .when .day { font: 400 26px/1.1 var(--display); }
+  .when .time { font: 500 24px/1 var(--num); font-variant-numeric: tabular-nums; }
+  .sky { font-size: 13px; color: var(--muted); margin-top: 4px; min-height: 20px; }
+  .here { margin: 14px 0 10px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .here .nm { font: 400 22px/1.15 var(--display); }
+  .here .pl { font-size: 13px; color: var(--muted); }
+  .here .lv { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; }
+  .here .lv b { font: 500 38px/1 var(--num); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .here .lv span { color: var(--muted); font-size: 14px; }
+  .here .nx { font-size: 14px; margin-top: 4px; }
+  .here .nx.photo { color: var(--photo); font-weight: 600; }
+  .list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; min-height: 0; }
+  .list li button { display: grid; grid-template-columns: 1fr 86px 46px; align-items: center; gap: 8px; width: 100%; text-align: left;
+    background: none; border: 0; border-radius: 8px; padding: 5px 6px; cursor: pointer; font-size: 14px; }
+  .list li button:hover { background: rgba(127,160,160,.14); }
+  .list li button[aria-pressed="true"] { background: rgba(15,143,132,.16); font-weight: 600; }
+  .list li button:focus-visible { outline: 2px solid var(--water); }
+  .bar { position: relative; height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--water); }
+  .bar.photo i { background: var(--photo); }
+  .bar s { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--peak); }
+  .ft { font: 500 13px/1 var(--num); text-align: right; font-variant-numeric: tabular-nums; }
+  .legend { font-size: 12px; color: var(--muted); padding-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+
+  /* the five days */
+  .days { position: absolute; z-index: 3; left: 18px; right: 18px; bottom: 18px; height: 136px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 18px; padding: 10px 16px 10px 12px; display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: stretch; }
+  .play { align-self: center; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--water); color: var(--paper); cursor: pointer; font-size: 18px; }
+  .play:focus-visible { outline: 3px solid var(--photo); outline-offset: 2px; }
+  .tl { position: relative; }
+  .tl svg { position: absolute; left: 0; right: 0; top: 0; height: 92px; width: 100%; overflow: visible; }
+  .tl input { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 92px; margin: 0; opacity: 0; cursor: ew-resize; }
+  .tl .hand { position: absolute; top: -4px; height: 82px; width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+  .tl .hand::after { content: ""; position: absolute; left: -6px; top: -2px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 3px solid var(--paper); }
+  .tl input:focus-visible ~ .hand::after { box-shadow: 0 0 0 3px var(--water); }
+  .jumps { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .jumps::-webkit-scrollbar { display: none; }
+  .jumps button { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 3px 10px; cursor: pointer; white-space: nowrap; }
+  .jumps button:hover { border-color: var(--photo); }
+  .jumps .tip { margin-left: auto; white-space: nowrap; }
+
+  .ctl { position: absolute; z-index: 3; left: 18px; bottom: 166px; display: flex; gap: 8px; font: 600 13px/1 var(--text); }
+  .ctl .grp { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .ctl button { -webkit-user-select: none; user-select: none; touch-action: manipulation; background: none; border: 0; min-width: 36px; height: 34px; padding: 0 12px; cursor: pointer; }
+  .ctl button + button { border-left: 1px solid var(--line); }
+  .ctl button:focus-visible { outline: 2px solid var(--water); outline-offset: -2px; }
+  .ctl .seg button[aria-pressed="true"], .ctl #reset[data-moved="true"] { background: var(--ink); color: var(--paper); }
+  .ctl .how { align-self: center; font: 400 12.5px/1.3 var(--text); color: var(--muted); max-width: 360px; }
+
+  footer { max-width: 720px; margin: 0 auto; padding: 36px 24px 80px; font-size: 15.5px; line-height: 1.65; color: var(--muted); }
+  footer h2 { font: 400 26px/1.2 var(--display); color: var(--ink); margin: 30px 0 8px; }
+  footer a { color: var(--water); }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 1100px) { h1 { font-size: 38px; } .mast { max-width: 430px; } }
+  @media (max-width: 860px) {
+    .stage { height: auto; min-height: 0; overflow: visible; display: flex; flex-direction: column; --viz-inset-right: 0px; --viz-inset-bottom: 0px; --viz-inset-top: 0px; }
+    .mast { position: relative; left: auto; top: auto; margin: 18px 16px 8px; max-width: none; pointer-events: auto; }
+    h1 { font-size: 32px; }
+    .dek { font-size: 15px; }
+    .mapwrap { position: relative; height: 54vh; min-height: 320px; order: 1; }
+    .days { position: relative; left: auto; right: auto; bottom: auto; margin: 10px 10px 0; order: 2; grid-template-columns: 44px 1fr; padding: 10px 10px 10px 8px; height: 148px; }
+    .play { width: 42px; height: 42px; }
+    .jumps .tip, .jumps .lbl { display: none; }
+    .clock { position: relative; right: auto; top: auto; bottom: auto; width: auto; margin: 10px; order: 3; }
+    .list { max-height: none; }
+    .ctl { left: 8px; bottom: 8px; }
+    .ctl .how { display: none; }
+    .ctl button { min-width: 34px; height: 34px; padding: 0 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<a data-back-to-demos href="./" title="All CadYam demos" style="position:fixed;top:10px;right:10px;z-index:2147483000;padding:6px 12px;border-radius:99px;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;text-decoration:none;white-space:nowrap;color:#fff;background:rgba(20,22,26,.72);box-shadow:0 2px 10px rgba(0,0,0,.25);backdrop-filter:blur(6px)">← All demos</a>
+<div class="stage">
+  <header class="mast">
+    <div class="eyebrow">Oregon King Tides · 22–26 December 2026</div>
+    <h1>The year’s highest tides, hour by hour</h1>
+    <p class="dek" id="dek">Twelve NOAA tide stations from the Columbia to the Chetco. Each glass gauge fills with the predicted tide; the gold ring is its highest this week.</p>
+  </header>
+  <div class="mapwrap">
+    <script src="assets/cadyam-viz-1.0.js"></script>
+    <cadyam-viz id="viz" src="oregon-king-tides.viz.html" state="coast" aria-label="3D map of the Oregon coast with a tide gauge at each of twelve NOAA stations, filled to the predicted tide at the chosen time"></cadyam-viz>
+    <div class="ctl" id="ctl">
+      <div class="grp seg" role="group" aria-label="What dragging does">
+        <button type="button" data-mode="rotate" aria-pressed="true">Turn</button>
+        <button type="button" data-mode="pan" aria-pressed="false">Pan</button>
+      </div>
+      <div class="grp">
+        <button type="button" data-n="out" aria-label="Zoom out">−</button>
+        <button type="button" data-n="in" aria-label="Zoom in">+</button>
+      </div>
+      <div class="grp"><button type="button" id="reset" data-n="reset" aria-label="Back to the starting view">Reset</button></div>
+      <span class="how" id="how"></span>
+    </div>
+  </div>
+
+  <section class="days" aria-label="The five days of king tides">
+    <button type="button" class="play" id="play" aria-label="Play the five days">▶</button>
+    <div class="tl" id="tl">
+      <svg id="curve" aria-hidden="true"></svg>
+      <label for="t" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Time, 22 to 26 December</label>
+      <input id="t" type="range" min="0" max="7190" step="10" value="3540">
+      <div class="hand" id="hand"></div>
+      <div class="jumps" id="jumps"></div>
+    </div>
+  </section>
+
+  <aside class="clock" aria-live="polite">
+    <div class="when"><span class="day" id="day">Thu 24 Dec</span><span class="time" id="time">11:00</span></div>
+    <div class="sky" id="sky"></div>
+    <div class="here" id="here"></div>
+    <ul class="list" id="list"></ul>
+    <div class="legend"><span><i style="background:var(--water)"></i>Predicted tide</span><span><i style="background:var(--photo)"></i>Photo window</span><span><i style="background:var(--peak);border-radius:1px;width:3px"></i>Week’s high</span></div>
+  </aside>
+</div>
+
+<footer>
+  <h2>What a king tide is</h2>
+  <p>King tides are the highest high tides of the year. They come when the Moon is new or full and near its closest to Earth, in winter, when the Sun is also at its closest. Oregon’s coastal program and Oregon Shores ask people to photograph them, because they show where the sea will reach as it rises. This season’s series are 23–27 November, <strong>22–26 December</strong> and 20–24 January 2027.</p>
+  <h2>How to read the gauges</h2>
+  <p>Each gauge stands in the sea just off its NOAA station. It fills to the predicted water level in feet above mean lower low water (MLLW), the zero of a tide table, so a tide of −1 ft is below the usual low. A foot of tide is drawn about a mile tall, and the land three times its height. Predictions are NOAA’s, from the astronomy alone: wind, storm surge and waves can push the real water higher, and four of these stations (Garibaldi, Newport South Beach, Charleston and Port Orford) also measure it as it happens. Brookings has no curve of its own; its line is drawn between its predicted highs and lows, as NOAA does for such stations.</p>
+  <p>A <strong>photo window</strong> is the hour either side of a high tide that falls in daylight, cut short by sunrise or sunset. The King Tides project asks for photos “when the tide is at its highest point”, near something fixed like a piling, seawall or bridge, with the place, date and direction noted, and a second photo at an ordinary high tide if you can. Upload them through the <a href="https://www.oregonkingtides.net/">Oregon King Tides website</a>; photos posted only on social media don’t join the project’s library.</p>
+  <h2>Stay safe</h2>
+  <p>In the project’s words: “The water moves very fast and is very powerful. View the tides from a safe distance, never turn your back on the water, don’t climb on rocks or woody debris, and respect all road and beach closures.”</p>
+  <p>This is an independent map made with CadYam from NOAA’s public tide predictions. It is not made by NOAA, the Oregon Department of Land Conservation and Development or Oregon Shores.</p>
+  <h2>Sources</h2>
+  <ul data-f="sources">
+    <li><a href="https://tidesandcurrents.noaa.gov/tide_predictions.html?gid=1409">NOAA Tides &amp; Currents</a>: tide predictions for Oregon stations</li>
+    <li><a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles on AWS</a>: land and seafloor elevation</li>
+    <li><a href="https://content.govdelivery.com/accounts/ORDLCD/bulletins/4337109">Oregon DLCD, 19 November 2026</a>: this season’s King Tides dates</li>
+  </ul>
+</footer>
+
+<script>
+(function () {
+  var viz = document.getElementById('viz'), root = document.documentElement;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  // theme follows the device
+  var mq = matchMedia('(prefers-color-scheme: dark)');
+  function theme() { var d = mq.matches; root.dataset.theme = d ? 'dark' : 'light'; viz.setAttribute('theme', d ? 'dark' : 'light'); if (S) drawCurve(); }
+  var S = null, byId = {}, pick = '9435380', t = 3540, playing = false, levels = null;
+  theme(); mq.addEventListener && mq.addEventListener('change', theme);
+
+  // time: minutes after 00:00 PST on Tuesday 22 December 2026
+  var T0 = Date.UTC(2026, 11, 22, 8, 0), DAYS = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  function dayOf(m) { return DAYS[Math.floor(m / 1440)] + ' ' + (22 + Math.floor(m / 1440)) + ' Dec'; }
+  function hm(m) { var d = new Date(T0 + m * 60000); return d.toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit' }); }
+  function when(m) { return dayOf(Math.min(7199, m)) + ', ' + hm(m); }
+  var input = document.getElementById('t'), hand = document.getElementById('hand'), svg = document.getElementById('curve');
+
+  function level(s, m) { var k = m / 10, i = Math.max(0, Math.min(s.series.length - 2, Math.floor(k))), f = k - i; return s.series[i] * (1 - f) + s.series[i + 1] * f; }
+  function windowAt(s, m) { for (var i = 0; i < s.windows.length; i++) if (m >= s.windows[i][0] && m <= s.windows[i][1]) return s.windows[i]; return null; }
+  function nextWindow(s, m) { for (var i = 0; i < s.windows.length; i++) if (s.windows[i][1] >= m) return s.windows[i]; return null; }
+  function isDay(s, m) { for (var i = 0; i < s.sun.length; i++) if (m >= s.sun[i][0] && m <= s.sun[i][1]) return s.sun[i]; return null; }
+
+  function setT(m, from) {
+    t = Math.max(0, Math.min(7190, Math.round(m / 10) * 10));
+    if (from !== 'input') input.value = t;
+    hand.style.left = (t / 7200 * 100) + '%';
+    viz.setParams({ t: t });
+    paint();
+  }
+  function paint() {
+    if (!S) return;
+    var s = byId[pick];
+    document.getElementById('day').textContent = dayOf(t);
+    document.getElementById('time').textContent = hm(t);
+    var d = isDay(s, t);
+    document.querySelector('.stage').dataset.night = String(!d);
+    document.getElementById('sky').textContent = d ? '☀ Daylight at ' + s.name + ' · sunset ' + hm(d[1]) : '☾ Dark at ' + s.name;
+    var lv = level(s, t), rising = level(s, t + 10) > lv, w = windowAt(s, t), nw = nextWindow(s, t);
+    var nx = w ? 'Photo window now: high tide ' + w[3].toFixed(1) + ' ft at ' + hm(w[2]) + ', until ' + hm(w[1])
+      : nw ? 'Next photo window: ' + when(nw[0]) + ' to ' + hm(nw[1]) + ', high ' + nw[3].toFixed(1) + ' ft' : 'No more daylight high tides this series';
+    document.getElementById('here').innerHTML = '<div class="nm">' + esc(s.name) + '</div><div class="pl">' + esc(s.place) + '</div>' +
+      '<div class="lv"><b>' + (lv < 0 ? '−' : '') + Math.abs(lv).toFixed(1) + ' ft</b><span>' + (rising ? '▲ rising' : '▼ falling') + '</span></div>' +
+      '<div class="nx' + (w ? ' photo' : '') + '">' + nx + '</div>';
+    S.stations.forEach(function (o) {
+      var b = document.getElementById('b' + o.id); if (!b) return;
+      var v = level(o, t), wn = windowAt(o, t);
+      b.querySelector('i').style.width = Math.max(0, (v + 2) / 13 * 100) + '%';
+      b.querySelector('.bar').classList.toggle('photo', !!wn);
+      b.querySelector('.ft').textContent = (v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+    });
+  }
+  function drawCurve() {
+    var s = byId[pick], W = svg.clientWidth || 800, H = 92, top = 6, bot = 74, lo = -2.5, hi = 11.5;
+    var X = function (m) { return m / 7200 * W; }, Y = function (v) { return bot - (v - lo) / (hi - lo) * (bot - top); };
+    var css = getComputedStyle(root), c = function (n) { return css.getPropertyValue(n).trim(); };
+    var out = '';
+    // nights
+    var prevSet = 0;
+    s.sun.forEach(function (d) { out += '<rect x="' + X(prevSet) + '" y="0" width="' + (X(d[0]) - X(prevSet)) + '" height="' + bot + '" fill="' + c('--night') + '"/>'; prevSet = d[1]; });
+    out += '<rect x="' + X(prevSet) + '" y="0" width="' + (W - X(prevSet)) + '" height="' + bot + '" fill="' + c('--night') + '"/>';
+    // photo windows
+    s.windows.forEach(function (w) { out += '<rect x="' + X(w[0]) + '" y="0" width="' + Math.max(2, X(w[1]) - X(w[0])) + '" height="' + bot + '" fill="' + c('--photo') + '" opacity=".28"/>'; });
+    // zero line and the curve
+    out += '<line x1="0" x2="' + W + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="' + c('--muted') + '" stroke-dasharray="2 4" stroke-width="1"/>';
+    var p = '';
+    for (var k = 0; k < s.series.length; k += 2) p += (k ? 'L' : 'M') + X(k * 10).toFixed(1) + ' ' + Y(s.series[k]).toFixed(1);
+    out += '<path d="' + p + 'L' + W + ' ' + bot + 'L0 ' + bot + 'Z" fill="' + c('--water') + '" opacity=".16"/>';
+    out += '<path d="' + p + '" fill="none" stroke="' + c('--water') + '" stroke-width="2"/>';
+    // the week's highest
+    out += '<circle cx="' + X(s.peakT) + '" cy="' + Y(s.peak) + '" r="4.5" fill="' + c('--peak') + '"/>';
+    out += '<text x="' + Math.min(W - 70, X(s.peakT) + 8) + '" y="' + (Y(s.peak) + 4) + '" font-size="11.5" fill="' + c('--ink') + '" font-family="' + c('--num').replace(/"/g, "'") + '">' + s.peak.toFixed(1) + ' ft</text>';
+    // day names
+    for (var dd = 0; dd < 5; dd++) {
+      out += '<line x1="' + X(dd * 1440) + '" x2="' + X(dd * 1440) + '" y1="0" y2="' + (bot + 4) + '" stroke="' + c('--line') + '"/>';
+      out += '<text x="' + (X(dd * 1440 + 720)) + '" y="' + (bot + 14) + '" text-anchor="middle" font-size="12" fill="' + c('--muted') + '">' + DAYS[dd] + ' ' + (22 + dd) + (dd === 2 && W > 600 ? ' · Christmas Eve' : '') + '</text>';
+    }
+    svg.innerHTML = out;
+    // jump buttons: each daylight high tide here
+    var j = document.getElementById('jumps');
+    j.innerHTML = '<span class="lbl">Photo windows at ' + esc(s.name) + ':</span>' + s.windows.map(function (w) {
+      return '<button type="button" data-m="' + w[2] + '" aria-label="High tide ' + w[3].toFixed(1) + ' feet, ' + when(w[2]) + '">' + DAYS[Math.floor(w[2] / 1440)] + ' ' + hm(w[2]) + '</button>';
+    }).join('') + '<span class="tip">← → on the timeline step 10 minutes</span>';
+    j.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { stop(); setT(+b.dataset.m); share(); }); });
+  }
+  function buildList() {
+    var ul = document.getElementById('list');
+    ul.innerHTML = S.stations.map(function (o) {
+      return '<li><button type="button" id="b' + o.id + '" aria-pressed="' + (o.id === pick) + '"><span>' + esc(o.name) + '</span>' +
+        '<span class="bar"><i></i><s style="left:' + ((o.peak + 2) / 13 * 100) + '%"></s></span><span class="ft"></span></button></li>';
+    }).join('');
+    S.stations.forEach(function (o) { document.getElementById('b' + o.id).addEventListener('click', function () { choose(o.id, true); }); });
+  }
+  function choose(id, fly) {
+    if (!byId[id]) return;
+    pick = id;
+    S.stations.forEach(function (o) { var b = document.getElementById('b' + o.id); if (b) b.setAttribute('aria-pressed', String(o.id === id)); });
+    if (fly) viz.setParams({ pick: id });
+    drawCurve(); paint(); share();
+  }
+  function share() { history.replaceState(null, '', '#t=' + t + '&s=' + pick); }
+
+  viz.addEventListener('viz:stations', function (e) {
+    S = e.detail; S.stations.forEach(function (o) { byId[o.id] = o; });
+    var m = /t=(\d+)/.exec(location.hash), sm = /s=(\d+)/.exec(location.hash);
+    if (sm && byId[sm[1]]) pick = sm[1];
+    // start now if now is inside the five days, else at the week's highest tide at Newport
+    var nowM = (Date.now() - T0) / 60000;
+    t = m ? +m[1] : (nowM >= 0 && nowM < 7200) ? nowM : byId[pick].peakT - 30;
+    var top = S.stations.slice().sort(function (a, b) { return b.peak - a.peak; })[0];
+    var same = S.stations.filter(function (o) { return o.peak >= top.peak - 0.1; }).map(function (o) { return o.name; });
+    document.getElementById('dek').innerHTML = 'On ' + ['Tuesday 22', 'Wednesday 23', 'Christmas Eve', 'Christmas Day', 'Saturday 26'][Math.floor(top.peakT / 1440)] + ' the Pacific reaches <b>' + top.peak.toFixed(1) + ' ft</b> above the usual low at ' + esc(same.join(', ').replace(/, ([^,]*)$/, ' and $1')) +
+      ', around midday. Each gauge fills with NOAA’s predicted tide; the gold ring is its highest this week.';
+    buildList(); drawCurve(); setT(t); if (sm) viz.setParams({ pick: pick });
+  });
+  viz.addEventListener('viz:picked', function (e) { if (e.detail.id && e.detail.id !== pick) choose(e.detail.id, false); });
+  input.addEventListener('input', function () { stop(); setT(+input.value, 'input'); });
+  input.addEventListener('change', share);
+  addEventListener('resize', function () { if (S) drawCurve(); });
+
+  // play: the five days in about 40 seconds
+  var play = document.getElementById('play'), raf = 0, last = 0;
+  function stop() { playing = false; cancelAnimationFrame(raf); play.textContent = '▶'; play.setAttribute('aria-label', 'Play the five days'); share(); }
+  var pt = 0;
+  function tick(now) { if (!playing) return; var dt = Math.min(100, now - (last || now)); last = now; pt += dt * 0.18; if (pt >= 7190) { setT(7190); stop(); return; } if (Math.round(pt / 10) * 10 !== t) setT(pt); raf = requestAnimationFrame(tick); }
+  play.addEventListener('click', function () {
+    if (playing) { stop(); return; }
+    if (t >= 7180) setT(0);
+    playing = true; last = 0; pt = t; play.textContent = '❚❚'; play.setAttribute('aria-label', 'Pause'); raf = requestAnimationFrame(tick);
+  });
+
+  // moving the map
+  var ctl = document.getElementById('ctl'), presses = 0, segs = [].slice.call(ctl.querySelectorAll('.seg button'));
+  function send(cmd) { viz.setParams({ nudge: cmd + ':' + (++presses) }); }
+  segs.forEach(function (b) { b.addEventListener('click', function () { viz.setParams({ dragMode: b.dataset.mode }); segs.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); }); });
+  viz.addEventListener('viz:dragmode', function (e) { segs.forEach(function (o) { o.setAttribute('aria-pressed', String(o.dataset.mode === e.detail.mode)); }); });
+  viz.addEventListener('viz:moved', function (e) { document.getElementById('reset').dataset.moved = String(!!e.detail.moved); });
+  ctl.querySelectorAll('[data-n]').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.n === 'reset') viz.setParams({ pick: '' }); send(b.dataset.n); }); });
+  var touch = matchMedia('(pointer: coarse)').matches, mac = /Mac/.test(navigator.platform);
+  document.getElementById('how').textContent = touch ? 'Swipe to turn · two fingers to move and zoom' : 'Drag to turn · hold Space or right-drag to pan · ' + (mac ? '⌘' : 'Ctrl') + '-scroll to zoom · click a gauge';
+})();
+</script>
+<div data-cool-maps-footer style="clear:both;position:relative;z-index:3;margin:56px auto 0;padding:28px 20px 40px;max-width:760px;text-align:center;font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:inherit;background:none;border:0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);display:block;box-sizing:border-box;width:100%"><p style="margin:0 0 14px;opacity:.8;color:inherit">Made with CadYam. More maps of real places and real data to explore and share:</p><a href="cool-maps.html" style="display:inline-block;width:auto;padding:11px 18px;border-radius:10px;background:#1473e6;color:#fff;font-weight:600;text-decoration:none;border:0">See all Cool Maps &rarr;</a></div>
+</body>
+</html>
