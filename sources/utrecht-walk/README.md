@@ -5,6 +5,7 @@ A 700 × 700 m block of Utrecht's old centre around the Dom tower, drawn in raw 
 - `fetch.py` downloads the 3D BAG buildings (each page carries its own `metadata.transform`, so each feature stores it), the PDOK aerial photos, the AHN4 DTM/DSM and the BGT water and tree points into `dl/`.
 - `prep.py` writes `data/buildings.csv`, `ground.csv` and `trees.csv`, plus `photo.csv` and `outer.csv` (the aerial photos as base64 JPEG chunks, left out here because they can be regenerated).
 - `fetch2.py` downloads BGT street lamps and bollards (`paal`), benches (`straatmeubilair`), house-number points and bridge decks into `dl/`; `prep2.py` turns them into `data/props.csv` (doors, gables, cornices, pipes, lamps, bollards, benches, simulated boats) and `data/bridges.csv`, and marks bridge cells as `2` in `ground.csv`. Rerun it from `ground.pre2.csv` (prep.py's output).
+- `preptex.py` packs ten CC0 ambientCG materials (colour and normal maps, 512 px) into `data/tex.csv` (left out here: download the 1K-JPG zips named in the script and rerun).
 - `utrecht.js` is the module: photo roofs, procedural walls by age, quay walls, trees, water, sun shadows, walk/fly cameras, the year filter, street detail and bridges you can walk over, and day/dusk/night (the `sun` param: lit windows and lamp pools after about 20:00).
 - `utrecht-story.cadyam` is the Data Story that loads and cites those tables. Reinject the module with `scripts/inject-module.py`, then export the `city` view.
 - `host.html` is the page before the gallery's renames.
