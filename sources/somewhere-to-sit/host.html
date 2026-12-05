@@ -7,149 +7,122 @@
 <meta name="description" content="Three in four of Montgomery County’s 5,245 bus stops have no bench or shelter, including many of the busiest. Find your stop and see what the county records there.">
 <style>
   :root {
-    --paper: #f6f2e8; --ink: #1f2a2e; --muted: #5d676b; --rule: #d9d1bf;
-    --shelter: #188c7c; --bench: #ce8c18; --none: #d6402c; --site: #d6402c;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #14191c; --ink: #e9ecef; --muted: #a2acb3; --rule: #2c353b;
-      --shelter: #40c4b2; --bench: #f0b648; --none: #ff6852; --site: #ff6852; }
+    --asphalt: #0f1113; --panel: #181b1f; --line: #2b3036; --ink: #f2f4f6; --muted: #98a2ad;
+    --sign: #ffd21f; --signink: #111;
+    --shelter: #3ea7ff; --bench: #b98cff; --none: #ff4b3e; --site: #ffd21f;
+    --display: "DIN Alternate", "DIN Condensed", Bahnschrift, "Barlow Semi Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+    --text: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--paper); color: var(--ink); }
-  body { font: 18px/1.6 var(--serif); }
-  header { max-width: 760px; margin: 0 auto; padding: 56px 24px 24px; }
-  .kicker { font: 600 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.08; margin: 10px 0 14px; font-weight: 600; letter-spacing: -.01em; }
-  .dek { font-size: 20px; color: var(--muted); margin: 0; }
-  .key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 22px 0 0; padding: 0; list-style: none; font: 13px/1.4 var(--sans); color: var(--muted); }
-  .key li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--c); }
-  .story { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 0 32px; max-width: 1400px; margin: 0 auto; padding: 0 24px; }
-  .steps { padding: 20vh 0 40vh; }
-  .step { min-height: 78vh; display: flex; align-items: center; }
-  .card { background: color-mix(in srgb, var(--paper) 92%, transparent); border-top: 3px solid var(--rule); padding: 16px 0 8px; transition: border-color .4s; }
-  .step.on .card { border-top-color: var(--ink); }
-  .card h2 { font-size: 26px; line-height: 1.2; margin: 0 0 10px; font-weight: 600; }
-  .card p { margin: 0 0 12px; }
-  .big { font: 700 15px/1.3 var(--sans); color: var(--muted); letter-spacing: .02em; }
-  .none { color: var(--none); font-weight: 600; } .shelter { color: var(--shelter); font-weight: 600; }
-  .find input { width: 100%; font: 16px/1.4 var(--sans); padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); margin-top: 6px; }
-  .find ul { list-style: none; margin: 6px 0 12px; padding: 0; font: 14px/1.35 var(--sans); max-height: 230px; overflow: auto; }
-  .find li button { display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 7px 2px; cursor: pointer; }
-  .find li button:hover, .find li button:focus-visible { background: color-mix(in srgb, var(--ink) 6%, transparent); }
-  .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
-  .find .sub { color: var(--muted); font-size: 12.5px; margin-left: auto; white-space: nowrap; }
-  .stopcard { font: 15px/1.5 var(--sans); border-left: 4px solid var(--c, var(--rule)); padding: 4px 0 4px 12px; margin: 8px 0 12px; }
-  .stopcard:empty { display: none; }
-  .stopcard b { font-size: 16px; }
+  html, body { margin: 0; background: var(--asphalt); color: var(--ink); }
+  body { font: 16px/1.55 var(--text); }
+  .stage { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden;
+    --viz-inset-right: 452px; --viz-inset-top: 200px; }
+  cadyam-viz { position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+    --viz-bg: var(--asphalt); --viz-font: var(--display); --viz-ink: var(--ink); --viz-muted: var(--muted); --viz-accent: var(--sign); }
+  /* the title, as a bus-stop sign */
+  .sign { position: absolute; left: 22px; top: 22px; z-index: 3; max-width: min(560px, calc(100% - 500px)); pointer-events: none; }
+  .plate { display: inline-block; background: var(--sign); color: var(--signink); border-radius: 10px; padding: 10px 18px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.45); pointer-events: auto; }
+  .plate .k { font: 700 12px/1 var(--display); letter-spacing: .18em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+  .mapwrap { position: absolute; inset: 0; }
+  .stage::before { content: ""; position: absolute; z-index: 2; left: 0; top: 0; width: 62%; height: 250px; pointer-events: none; background: linear-gradient(180deg, rgba(15,17,19,.92) 0%, rgba(15,17,19,.7) 60%, rgba(15,17,19,0) 100%); }
+  h1 { font: 700 clamp(30px, 4.2vw, 52px)/0.95 var(--display); text-transform: uppercase; letter-spacing: .01em; margin: 6px 0 0; }
+  .dek { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); text-shadow: 0 1px 8px rgba(0,0,0,.9); max-width: 470px; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; list-style: none; font: 600 12.5px/1.4 var(--text); color: var(--ink); text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+  .key li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  /* the story, as stops along a route */
+  .panel { position: absolute; z-index: 3; right: 20px; top: 20px; bottom: 20px; width: 412px; display: flex; flex-direction: column;
+    background: color-mix(in srgb, var(--panel) 94%, transparent); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .route { position: relative; display: flex; justify-content: space-between; padding: 18px 22px 14px; border-bottom: 1px solid var(--line); }
+  .route::before { content: ""; position: absolute; left: 40px; right: 40px; top: 35px; height: 4px; border-radius: 2px; background: var(--line); }
+  .tile { position: relative; width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--line); background: var(--panel); color: var(--muted); font: 700 16px/1 var(--display); cursor: pointer; padding: 0; }
+  .tile.past { border-color: var(--sign); color: var(--ink); }
+  .tile[aria-current="step"] { background: var(--sign); border-color: var(--sign); color: var(--signink); transform: scale(1.12); }
+  .tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .panebody { flex: 1; overflow: auto; padding: 18px 24px 8px; }
+  .stopname { font: 700 12px/1.3 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--sign); margin-bottom: 8px; }
+  .pane h2 { font: 700 30px/1.05 var(--display); margin: 0 0 12px; letter-spacing: .005em; }
+  .pane p { margin: 0 0 12px; color: #d8dde2; }
+  .none { color: var(--none); font-weight: 700; } .shelter { color: var(--shelter); font-weight: 700; }
+  .note { font: 13px/1.5 var(--text); color: var(--muted); }
+  table.bars { width: 100%; border-collapse: collapse; font: 13.5px/1.3 var(--text); margin: 4px 0 14px; }
+  table.bars td { padding: 5px 0; vertical-align: middle; }
+  table.bars td.n { width: 52px; text-align: right; font: 700 16px/1 var(--display); font-variant-numeric: tabular-nums; padding-left: 8px; }
   table.bars .note { font-size: 12px; }
-  ol.rank { margin: 6px 0 12px; padding-left: 22px; font-size: 16px; }
-  table.bars { width: 100%; border-collapse: collapse; font: 14px/1.3 var(--sans); margin: 4px 0 12px; }
-  table.bars td { padding: 4px 0; }
-  table.bars td.n { width: 64px; text-align: right; font-variant-numeric: tabular-nums; padding-left: 8px; }
-  .bar { height: 8px; border-radius: 4px; background: var(--c); min-width: 2px; }
-  .stage { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
-  cadyam-viz { display: block; width: 100%; height: min(86vh, 860px);
-    --viz-font: var(--sans); --viz-ink: var(--ink); --viz-muted: var(--muted); --viz-accent: var(--site); }
-  .note { font: 13px/1.5 var(--sans); color: var(--muted); }
-  .mapbox { position: relative; width: 100%; }
-  .ctl { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: flex-end; gap: 8px; font: 13px/1 var(--sans); }
-  .ctl .grp { display: flex; background: color-mix(in srgb, var(--paper) 88%, transparent); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .ctl button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; font: inherit; color: var(--ink); background: none; border: 0; min-width: 34px; height: 34px; padding: 0 10px; cursor: pointer; }
-  .ctl button + button { border-left: 1px solid var(--rule); }
-  .ctl button:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
-  .ctl button:focus-visible { outline: 2px solid var(--site); outline-offset: -2px; }
-  .ctl .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-  .ctl .seg.held button[aria-pressed="true"] { background: var(--site); color: #fff; }
+  .bar { height: 10px; border-radius: 1px; background: var(--c); min-width: 2px; }
+  .find input { width: 100%; font: 16px/1.4 var(--text); padding: 11px 14px; border: 2px solid var(--line); border-radius: 10px; background: var(--asphalt); color: var(--ink); margin-top: 6px; }
+  .find input:focus { outline: none; border-color: var(--sign); }
+  .find ul { list-style: none; margin: 6px 0 12px; padding: 0; font: 14px/1.35 var(--text); max-height: 240px; overflow: auto; }
+  .find li button { display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); padding: 8px 2px; cursor: pointer; }
+  .find li button:hover, .find li button:focus-visible { background: rgba(255,255,255,.05); }
+  .dot { flex: none; width: 9px; height: 9px; border-radius: 2px; background: var(--c); }
+  .find .sub { color: var(--muted); font-size: 12.5px; margin-left: auto; white-space: nowrap; }
+  .stopcard { font: 14.5px/1.5 var(--text); background: var(--asphalt); border: 1px solid var(--line); border-top: 5px solid var(--c, var(--line)); border-radius: 10px; padding: 10px 14px; margin: 10px 0 12px; }
+  .stopcard:empty { display: none; }
+  .stopcard b { font: 700 18px/1.2 var(--display); }
+  .go { display: flex; gap: 10px; padding: 14px 22px 18px; border-top: 1px solid var(--line); }
+  .go button { font: 700 14px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; border-radius: 10px; height: 44px; padding: 0 16px; cursor: pointer; border: 2px solid var(--line); background: none; color: var(--ink); }
+  .go button:disabled { opacity: .35; cursor: default; }
+  .go #next { flex: 1; background: var(--sign); border-color: var(--sign); color: var(--signink); text-align: left; display: flex; align-items: center; justify-content: space-between; }
+  .go #next span { text-transform: none; letter-spacing: 0; font-weight: 600; }
+  .go #next::after { content: "→"; font-size: 18px; }
+  .go button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  /* moving the map */
+  .ctl { position: absolute; z-index: 3; left: 22px; bottom: 22px; display: flex; align-items: flex-end; gap: 8px; font: 600 13px/1 var(--text); }
+  .ctl .grp { display: flex; background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .ctl button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; font: inherit; color: var(--ink); background: none; border: 0; min-width: 36px; height: 36px; padding: 0 11px; cursor: pointer; }
+  .ctl button + button { border-left: 1px solid var(--line); }
+  .ctl button:hover { background: rgba(255,255,255,.07); }
+  .ctl button:focus-visible { outline: 2px solid var(--sign); outline-offset: -2px; }
+  .ctl .seg button[aria-pressed="true"] { background: var(--ink); color: var(--asphalt); }
+  .ctl .seg.held button[aria-pressed="true"] { background: var(--sign); color: var(--signink); }
   .ctl .pad { display: none; }
-  .ctl .pad button { min-width: 30px; padding: 0; }
+  .ctl .pad button { min-width: 32px; padding: 0; }
   .ctl .turn button { font-size: 18px; }
-  .ctl #reset[data-moved="true"] { background: var(--ink); color: var(--paper); }
-  .help { position: absolute; left: 12px; bottom: 54px; max-width: calc(100% - 24px); text-align: left; font: 12px/1.5 var(--sans); color: var(--muted); text-wrap: balance; margin: 0; padding: 4px 8px; border-radius: 6px; background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
-  .help .ph { white-space: nowrap; }
-  .help .line { display: block; }
-  .help kbd { font: 600 11px/1 var(--sans); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; color: var(--ink); background: var(--paper); }
-  .coarse .ctl .pad { display: flex; }
-  .coarse .ctl .turn { display: none; }
-  footer { max-width: 760px; margin: 0 auto; padding: 24px 24px 80px; border-top: 1px solid var(--rule); font: 14px/1.6 var(--sans); color: var(--muted); }
-  footer h3 { font: 600 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin: 26px 0 8px; }
-  footer a { color: inherit; }
-  @media (max-width: 860px) {
-    body { font-size: 17px; }
-    .story { display: flex; flex-direction: column; padding: 0; }
-    .story .stage { order: -1; }
-    .stage { position: sticky; top: 0; height: 52vh; z-index: 2; background: var(--paper); box-shadow: 0 8px 16px -12px rgba(0,0,0,.35); }
-    cadyam-viz { height: 52vh; }
-    .steps { position: relative; z-index: 1; padding: 4vh 16px 30vh; }
-    .step { min-height: 70vh; align-items: flex-start; }
-    .card { padding: 14px 16px 8px; border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.08); background: var(--paper); }
+  .ctl #reset[data-moved="true"] { background: var(--sign); color: var(--signink); }
+  .help { position: absolute; z-index: 3; left: 22px; bottom: 66px; max-width: calc(100% - 500px); font: 12px/1.5 var(--text); color: var(--muted); margin: 0; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+  .help .ph { white-space: nowrap; } .help .line { display: block; }
+  .help kbd { font: 600 11px/1 var(--text); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; color: var(--ink); background: var(--panel); }
+  .coarse .ctl .pad { display: flex; } .coarse .ctl .turn { display: none; }
+  footer { max-width: 760px; margin: 0 auto; padding: 36px 24px 80px; font: 14px/1.65 var(--text); color: var(--muted); }
+  footer h3 { font: 700 13px/1.4 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--sign); margin: 26px 0 8px; }
+  footer a { color: var(--ink); }
+  @media (max-width: 900px) {
+    .stage { height: auto; min-height: 0; overflow: visible; --viz-inset-right: 0px; --viz-inset-top: 0px; display: flex; flex-direction: column; }
+    .sign { position: static; max-width: none; padding: 16px 16px 12px; }
+    .plate { padding: 8px 14px 10px; }
+    .dek { font-size: 14.5px; text-shadow: none; }
+    .key { text-shadow: none; }
+    .stage::before { display: none; }
+    .mapwrap { position: sticky; top: 0; height: 54vh; z-index: 2; background: var(--asphalt); }
+    cadyam-viz { position: absolute; }
+    .panel { position: relative; inset: auto; width: auto; margin: 0 10px 20px; border-radius: 14px; backdrop-filter: none; }
+    .panebody { overflow: visible; }
     .ctl { left: 8px; right: 8px; top: 8px; bottom: auto; gap: 6px; flex-wrap: wrap; }
-    .ctl button { min-width: 30px; height: 32px; padding: 0 9px; }
-    .help { left: 8px; right: 8px; bottom: 6px; max-width: none; text-align: left; font-size: 11.5px; }
+    .ctl button { min-width: 32px; height: 34px; padding: 0 9px; }
+    .help { left: 8px; right: 8px; bottom: 6px; max-width: none; font-size: 11.5px; }
     .help:not(.open) .more { display: none; }
+    .pane h2 { font-size: 26px; }
   }
-  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="kicker">Montgomery County, Maryland · county bus stop records</div>
-  <h1>Somewhere to sit</h1>
-  <p class="dek">Montgomery County has just published every bus stop it tracks, with what stands at each one: a shelter, a bench, or just the sign. Most bus stops in the county have nothing to sit on, and that includes many of the busiest.</p>
-  <ul class="key">
-    <li style="--c: var(--shelter)">Shelter</li>
-    <li style="--c: var(--bench)">Bench, no shelter</li>
-    <li style="--c: var(--none)">No bench or shelter</li>
-  </ul>
-</header>
-
-<section class="story">
-  <div class="steps">
-    <div class="step" data-state="all"><div class="card">
-      <div class="big">Every stop</div>
-      <h2><span class="none" data-f="nonePct">…</span> of the county’s <span data-f="stops">…</span> bus stops have nothing to sit on</h2>
-      <p>Each mark is one stop, coloured by what the county’s records list there. Ride On and Metrobus share these stops.</p>
-      <table class="bars" data-f="kinds"></table>
-    </div></div>
-
-    <div class="step" data-state="busy"><div class="card">
-      <div class="big">Weighted by buses</div>
-      <h2><span class="none" data-f="bareVisits">…</span> of the times a bus pulls in, there’s nowhere to sit</h2>
-      <p>Now each stop is raised by how many Ride On buses call there on a weekday. Across the county, a Ride On bus pulls in to a stop <span data-f="visits">…</span> times a day, and <span data-f="bareVisits">…</span> of those are at a stop with no bench or shelter. The tallest columns stand at the transit centres and on the big corridors.</p>
-      <p>Of the <span data-f="busy">…</span> stops served by <span data-f="busyThreshold">…</span> or more Ride On buses a weekday, <span class="none" data-f="busyBare">…</span> have no bench and no shelter.</p>
-    </div></div>
-
-    <div class="step" data-state="bare"><div class="card">
-      <div class="big">The busiest bare stops</div>
-      <h2>Up to <span data-f="maxBare">…</span> buses a day, and nothing to sit on</h2>
-      <p>Only the stops with no bench or shelter are raised here. The busiest of them, by weekday Ride On buses:</p>
-      <table class="bars" data-f="topBare"></table>
-      <p>At <span data-f="across">…</span> of the 20 busiest bare stops, the stop across the street has a shelter. Riders going one way wait under a roof; riders going the other way stand in the open.</p>
-    </div></div>
-
-    <div class="step" data-state="corridor"><div class="card">
-      <div class="big">One road up close</div>
-      <h2>Veirs Mill Road: <span data-f="vmBare">…</span> of its <span data-f="vmStops">…</span> stops have nothing</h2>
-      <p>Veirs Mill Road links Rockville and Wheaton and is one of the county’s busiest bus corridors, where Ride On buses pull in <span data-f="vmBuses">…</span> times each weekday. <span data-f="vmBareBuses">…</span> of those are at a stop with no bench or shelter.</p>
-      <p class="note">Columns here are drawn to a gentler height scale than the county view.</p>
-    </div></div>
-
-    <div class="step find" data-state="find"><div class="card">
-      <div class="big">Your stop</div>
-      <h2>What does your stop have?</h2>
-      <label for="q" class="note">Type a street name, or the stop number from the sign</label>
-      <input id="q" type="search" placeholder="e.g. Georgia Ave or 20594" autocomplete="off">
-      <ul id="hits" aria-live="polite"></ul>
-      <div class="stopcard" id="stopcard"></div>
-      <p class="note">Hover or tap any column on the map to see that stop.</p>
-    </div></div>
+<div class="stage">
+  <div class="sign">
+    <div class="plate"><div class="k">Bus stop · Montgomery County, MD</div><h1>Somewhere to sit</h1></div>
+    <p class="dek">Montgomery County has just published every bus stop it tracks, with what stands at each one. Most have nothing to sit on, including many of the busiest.</p>
+    <ul class="key">
+      <li style="--c: var(--shelter)">Shelter</li>
+      <li style="--c: var(--bench)">Bench, no shelter</li>
+      <li style="--c: var(--none)">No bench or shelter</li>
+    </ul>
   </div>
-  <div class="stage">
+  <div class="mapwrap">
     <script src="cadyam-viz.js"></script>
-    <div class="mapbox">
-      <cadyam-viz id="viz" src="bus-stops.viz.html" state="all" aria-label="3D map of Montgomery County bus stops, coloured by bench and shelter and raised by weekday buses"></cadyam-viz>
-      <div class="ctl" id="ctl">
+    <cadyam-viz id="viz" src="bus-stops.viz.html" state="all" theme="dark" aria-label="3D map of Montgomery County bus stops, coloured by bench and shelter and raised by weekday buses"></cadyam-viz>
+    <div class="ctl" id="ctl">
         <div class="grp seg" role="group" aria-label="What dragging does">
           <button type="button" data-mode="rotate" aria-pressed="true" title="Drag turns the map">Turn</button>
           <button type="button" data-mode="pan" aria-pressed="false" title="Drag moves across the map">Pan</button>
@@ -170,10 +143,49 @@
         </div>
         <div class="grp"><button type="button" id="reset" data-n="reset" aria-label="Back to this step’s view" title="Back to this step’s view">Reset</button></div>
       </div>
-      <p class="help" id="help" aria-live="polite"></p>
-    </div>
+    <p class="help" id="help" aria-live="polite"></p>
   </div>
+  <aside class="panel" aria-label="The story, in five stops">
+    <nav class="route" aria-label="Stops"><button type="button" class="tile" data-go="0" aria-label="Stop 1: Every stop" aria-current="step"><b>1</b></button><button type="button" class="tile" data-go="1" aria-label="Stop 2: By buses" aria-current="false"><b>2</b></button><button type="button" class="tile" data-go="2" aria-label="Stop 3: Busiest bare" aria-current="false"><b>3</b></button><button type="button" class="tile" data-go="3" aria-label="Stop 4: Veirs Mill Rd" aria-current="false"><b>4</b></button><button type="button" class="tile" data-go="4" aria-label="Stop 5: Your stop" aria-current="false"><b>5</b></button></nav>
+    <div class="panebody" id="panebody">
+<section class="pane" data-state="all" data-i="0" aria-labelledby="t0">
+  <div class="stopname">Stop 1 of 5 · Every stop</div>
+  <h2 id="t0"><span class="none" data-f="nonePct">…</span> of the county’s <span data-f="stops">…</span> bus stops have nothing to sit on</h2>
+      <p>Each mark is one stop, coloured by what the county’s records list there. Ride On and Metrobus share these stops.</p>
+      <table class="bars" data-f="kinds"></table>
 </section>
+<section class="pane" data-state="busy" data-i="1" hidden aria-labelledby="t1">
+  <div class="stopname">Stop 2 of 5 · By buses</div>
+  <h2 id="t1"><span class="none" data-f="bareVisits">…</span> of the times a bus pulls in, there’s nowhere to sit</h2>
+      <p>Now each stop is raised by how many Ride On buses call there on a weekday. Across the county, a Ride On bus pulls in to a stop <span data-f="visits">…</span> times a day, and <span data-f="bareVisits">…</span> of those are at a stop with no bench or shelter. The tallest columns stand at the transit centres and on the big corridors.</p>
+      <p>Of the <span data-f="busy">…</span> stops served by <span data-f="busyThreshold">…</span> or more Ride On buses a weekday, <span class="none" data-f="busyBare">…</span> have no bench and no shelter.</p>
+</section>
+<section class="pane" data-state="bare" data-i="2" hidden aria-labelledby="t2">
+  <div class="stopname">Stop 3 of 5 · Busiest bare</div>
+  <h2 id="t2">Up to <span data-f="maxBare">…</span> buses a day, and nothing to sit on</h2>
+      <p>Only the stops with no bench or shelter are raised here. The busiest of them, by weekday Ride On buses:</p>
+      <table class="bars" data-f="topBare"></table>
+      <p>At <span data-f="across">…</span> of the 20 busiest bare stops, the stop across the street has a shelter. Riders going one way wait under a roof; riders going the other way stand in the open.</p>
+</section>
+<section class="pane" data-state="corridor" data-i="3" hidden aria-labelledby="t3">
+  <div class="stopname">Stop 4 of 5 · Veirs Mill Rd</div>
+  <h2 id="t3">Veirs Mill Road: <span data-f="vmBare">…</span> of its <span data-f="vmStops">…</span> stops have nothing</h2>
+      <p>Veirs Mill Road links Rockville and Wheaton and is one of the county’s busiest bus corridors, where Ride On buses pull in <span data-f="vmBuses">…</span> times each weekday. <span data-f="vmBareBuses">…</span> of those are at a stop with no bench or shelter.</p>
+      <p class="note">Columns here are drawn to a gentler height scale than the county view.</p>
+</section>
+<section class="pane find" data-state="find" data-i="4" hidden aria-labelledby="t4">
+  <div class="stopname">Stop 5 of 5 · Your stop</div>
+  <h2 id="t4">What does your stop have?</h2>
+      <label for="q" class="note">Type a street name, or the stop number from the sign</label>
+      <input id="q" type="search" placeholder="e.g. Georgia Ave or 20594" autocomplete="off">
+      <ul id="hits" aria-live="polite"></ul>
+      <div class="stopcard" id="stopcard"></div>
+      <p class="note">Hover or tap any column on the map to see that stop.</p>
+</section>
+    </div>
+    <div class="go"><button type="button" id="prev" aria-label="Previous stop">Back</button><button type="button" id="next">Next stop <span></span></button></div>
+  </aside>
+</div>
 
 <footer>
   <h3>How this was made</h3>
@@ -235,22 +247,31 @@
   hits.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-code]'); if (!b) return;
     viz.setParams({ focus: b.dataset.code });
-    viz.setAttribute('state', 'find');
+    show(panes.length - 1);
   });
   viz.addEventListener('viz:ready', function (e) {
     fetch('bus-stops.viz.json').then(function (r) { return r.json(); }).then(function (m) {
       set('sources', m.sources.map(function (s) { return '<li><a href="' + s.url + '">' + s.publisher + '</a>: ' + s.covers + '</li>'; }).join(''));
     }).catch(function () {});
   });
-  var steps = [].slice.call(document.querySelectorAll('.step'));
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      steps.forEach(function (s) { s.classList.toggle('on', s === en.target); });
-      viz.setAttribute('state', en.target.dataset.state);
-    });
-  }, { rootMargin: matchMedia('(max-width: 860px)').matches ? '-66% 0px -30% 0px' : '-45% 0px -45% 0px' });
-  steps.forEach(function (s) { io.observe(s); });
+  var panes = [].slice.call(document.querySelectorAll('.pane')), tilesEl = [].slice.call(document.querySelectorAll('.tile'));
+  var cur = 0, body = document.getElementById('panebody');
+  function show(i) {
+    cur = Math.max(0, Math.min(panes.length - 1, i));
+    panes.forEach(function (p, k) { p.hidden = k !== cur; });
+    tilesEl.forEach(function (t, k) { t.setAttribute('aria-current', k === cur ? 'step' : 'false'); t.classList.toggle('past', k < cur); });
+    document.getElementById('prev').disabled = cur === 0;
+    var nx = document.getElementById('next');
+    nx.hidden = cur === panes.length - 1;
+    nx.querySelector('span').textContent = cur < panes.length - 1 ? document.querySelectorAll('.tile')[cur + 1].getAttribute('aria-label').replace(/^Stop \d+: /, '') : '';
+    viz.setAttribute('state', panes[cur].dataset.state);
+    body.scrollTop = 0;
+    if (history.replaceState) history.replaceState(null, '', cur ? '#stop-' + (cur + 1) : location.pathname + location.search);
+  }
+  tilesEl.forEach(function (t) { t.addEventListener('click', function () { show(+t.dataset.go); }); });
+  document.getElementById('prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(cur + 1); });
+  var m0 = /^#stop-(\d)$/.exec(location.hash); show(m0 ? +m0[1] - 1 : 0);
   // ---- moving the map: instructions for this device, Turn/Pan, Space, buttons --
   var coarse = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
   var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -259,7 +280,7 @@
   // Each phrase stays whole: lines break only between phrases.
   var ph = function (list) { return '<span class="line">' + list.map(function (x) { return '<span class="ph">' + x + '</span>'; }).join(' · ') + '</span>'; };
   help.innerHTML = coarse
-    ? ph(['Swipe sideways to turn', 'pinch to zoom', 'two fingers or the arrows to move', 'tap a stop']).replace(/<\/span>$/, '') + ' · <button type="button" class="tog" aria-expanded="false" style="font:inherit;color:inherit;background:none;border:0;text-decoration:underline;padding:0;cursor:pointer">more</button><span class="more"><br>Choose <b>Pan</b> to move with one finger; scroll the story beside or below the map. <b>Reset</b> returns to this step’s view.</span></span>'
+    ? ph(['Swipe sideways to turn', 'pinch to zoom', 'two fingers or the arrows to move', 'tap a stop']).replace(/<\/span>$/, '') + ' · <button type="button" class="tog" aria-expanded="false" style="font:inherit;color:inherit;background:none;border:0;text-decoration:underline;padding:0;cursor:pointer">more</button><span class="more"><br>Choose <b>Pan</b> to move with one finger. <b>Reset</b> returns to this stop’s view.</span></span>'
     : ph(['Drag to turn', 'hold <kbd>Space</kbd> or right-drag to pan', (mac ? '⌘' : 'Ctrl') + '-scroll or pinch to zoom', 'hover a stop']) +
       ph(['Click the map, then: arrow keys move', '+ and − zoom', 'Q and E turn', '0 resets']);
   var tog = help.querySelector('.tog');
@@ -289,7 +310,7 @@
   window.addEventListener('blur', function () { [].slice.call(ctl.querySelectorAll('[data-n]')).forEach(function (b) { b.dispatchEvent(new Event('pointercancel')); }); });
   // Space pans only while the pointer is over the map: elsewhere it still
   // scrolls the story.
-  var over = false, mapbox = viz.parentNode;
+  var over = false, mapbox = viz;
   mapbox.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') over = true; });
   mapbox.addEventListener('pointerleave', function () { over = false; hold(false); });
   function hold(on) { if (held !== on) { held = on; viz.setParams({ hold: on }); } }
@@ -300,7 +321,7 @@
   document.addEventListener('keyup', function (e) { if (e.code === 'Space') hold(false); });
   window.addEventListener('blur', function () { hold(false); });
 
-  window.cadyamDeck = { count: steps.length, go: function (i) { steps[i].scrollIntoView({ block: 'center' }); viz.setAttribute('state', steps[i].dataset.state); } };
+  window.cadyamDeck = { count: panes.length, go: function (i) { show(i); } };
 })();
 </script>
 </body>

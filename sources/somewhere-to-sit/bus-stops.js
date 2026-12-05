@@ -333,11 +333,11 @@ vizkit.define({
     var th = this.ctx.theme, dark = !!th.dark;
     return {
       dark: dark,
-      shelter: dark ? [64, 196, 178] : [24, 140, 124],
-      bench: dark ? [240, 182, 72] : [206, 140, 24],
-      none: dark ? [255, 104, 82] : [214, 64, 44],
-      grey: dark ? [78, 86, 96] : [190, 186, 176], ground: dark ? '#161c21' : '#d9d0bb',
-      route: dark ? '#5d7a99' : '#7d93ab', routeQuiet: dark ? '#38485a' : '#c3ccd6', edge: th.ink || (dark ? '#e7ecf2' : '#20262c'),
+      shelter: dark ? [62, 167, 255] : [20, 110, 210],
+      bench: dark ? [185, 140, 255] : [128, 80, 210],
+      none: dark ? [255, 75, 62] : [214, 52, 40],
+      grey: dark ? [78, 86, 96] : [190, 186, 176], ground: dark ? '#1c2025' : '#e4e7eb',
+      route: dark ? '#6b7682' : '#8a96a3', routeQuiet: dark ? '#353b43' : '#c9d0d8', edge: th.ink || (dark ? '#e7ecf2' : '#20262c'),
     };
   },
 
