@@ -88,10 +88,10 @@
       "url": "https://www.beeldmateriaal.nl"
     },
     {
-      "covers": "Trees in the public space (BGT tree points), heights from the AHN4 surface model minus the ground",
-      "publisher": "BGT and AHN via PDOK (CC0)",
+      "covers": "Trees in the public space (BGT tree points), heights from the AHN4 surface model minus the ground; species and planting year from the city's tree register (nearest registered neighbour where a tree has no match)",
+      "publisher": "BGT and AHN via PDOK (CC0); Gemeente Utrecht Bomenkaart (CC BY-SA 4.0)",
       "retrieved": null,
-      "url": "https://www.pdok.nl"
+      "url": "https://www.utrecht.nl/bomenkaart"
     },
     {
       "covers": "Street lamps, bollards and benches (BGT), door positions from the house-number points on the fronts (BGT), gable outlines from the 3D BAG walls; boats simulated",

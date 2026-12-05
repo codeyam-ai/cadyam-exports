@@ -382,41 +382,107 @@ vizkit.define({
   },
   // trees: a trunk and a lumpy crown of three or four blobs, one mesh for all
   readTrees: function (T) {
-    var pos = [], nor = [], col = [], self = this; this.treeDetail = 2;
-    // an icosahedron subdivided once: 80 faces
-    var t = (1 + Math.sqrt(5)) / 2, V = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(function (v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; });
-    var F = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
-    var sph = [];
-    F.forEach(function (f) {
-      var a = V[f[0]], b = V[f[1]], c = V[f[2]], m = function (p, q) { var x = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2], l = Math.hypot(x[0], x[1], x[2]); return [x[0] / l, x[1] / l, x[2] / l]; };
-      var ab = m(a, b), bc = m(b, c), ca = m(c, a);
-      if (self.treeDetail > 1) sph.push([a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]); else sph.push([a, b, c]);
-    });
-    var tri = function (p, n, c) { for (var k = 0; k < 3; k++) { pos.push(p[k][0], p[k][1], p[k][2]); nor.push(n[k][0], n[k][1], n[k][2]); col.push(c[0], c[1], c[2]); } };
-    var hash = function (n) { var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+    var pos = [], nor = [], col = [], ex = [], self = this;
+    // each species: crown shape, leaf kind (0 simple, 1 lobed, 2 palmate, 3 pinnate), summer colour, bark (-2 plane's mottled)
+    var SP = {
+      Tilia: ['ovoid', 0, [0.31, 0.43, 0.13]], Platanus: ['broad', 1, [0.35, 0.45, 0.17], -2], Ulmus: ['vase', 0, [0.22, 0.34, 0.11]], Aesculus: ['dome', 2, [0.18, 0.31, 0.10]],
+      Acer: ['ovoid', 1, [0.25, 0.39, 0.12]], Fraxinus: ['open', 3, [0.28, 0.40, 0.14]], Prunus: ['small', 0, [0.27, 0.37, 0.13]], Styphnolobium: ['open', 3, [0.30, 0.43, 0.15]],
+      Robinia: ['open', 3, [0.40, 0.50, 0.17]], Quercus: ['broad', 1, [0.22, 0.33, 0.11]], Gleditsia: ['open', 3, [0.58, 0.62, 0.18]], Alnus: ['cone', 0, [0.17, 0.28, 0.10]],
+      Liquidambar: ['cone', 1, [0.22, 0.36, 0.12]], Carpinus: ['ovoid', 0, [0.24, 0.37, 0.12]], Fagus: ['dome', 0, [0.24, 0.36, 0.11]], Ailanthus: ['open', 3, [0.30, 0.42, 0.14]],
+      Juglans: ['open', 3, [0.26, 0.38, 0.13]], Malus: ['small', 0, [0.26, 0.38, 0.13]], Crataegus: ['small', 0, [0.25, 0.37, 0.12]], Cercis: ['small', 0, [0.28, 0.40, 0.14]], Betula: ['open', 0, [0.33, 0.44, 0.15]],
+    };
+    var R = 1, rnd = function () { R = (R * 16807) % 2147483647; return R / 2147483647; };
+    var push = function (p, n, c, e) { pos.push(p[0], p[1], p[2]); nor.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2], c[3]); ex.push(e[0], e[1], e[2], e[3]); };
+    // a tapered limb from a (radius ra) to b (radius rb): k-sided, bark uv along it
+    var limb = function (a, b, ra, rb, k, c, bark, sw0, sw1) {
+      var d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(d[0], d[1], d[2]) || 1; d = [d[0] / L, d[1] / L, d[2] / L];
+      var up = Math.abs(d[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], s = [d[1] * up[2] - d[2] * up[1], d[2] * up[0] - d[0] * up[2], d[0] * up[1] - d[1] * up[0]], sl = Math.hypot(s[0], s[1], s[2]); s = [s[0] / sl, s[1] / sl, s[2] / sl];
+      var u = [s[1] * d[2] - s[2] * d[1], s[2] * d[0] - s[0] * d[2], s[0] * d[1] - s[1] * d[0]];
+      for (var i = 0; i < k; i++) {
+        var q = [i / k, (i + 1) / k].map(function (f) { var an = f * 6.2832, cs = Math.cos(an), sn = Math.sin(an); return [s[0] * cs + u[0] * sn, s[1] * cs + u[1] * sn, s[2] * cs + u[2] * sn, f]; });
+        var P = function (o, r, n) { return [o[0] + n[0] * r, o[1] + n[1] * r, o[2] + n[2] * r]; };
+        var v = [[P(a, ra, q[0]), q[0], 0, sw0], [P(a, ra, q[1]), q[1], 0, sw0], [P(b, rb, q[1]), q[1], L, sw1], [P(b, rb, q[0]), q[0], L, sw1]];
+        [0, 1, 2, 0, 2, 3].forEach(function (j) { push(v[j][0], v[j][1], c, [v[j][1][3] * 2, v[j][2] / 1.5, bark, v[j][3]]); });
+      }
+    };
     (T.x || []).forEach(function (x0, i) {
-      var x = +x0, z = +T.z[i], g = self.groundAt(x, z), h = +T.h[i], r = Math.max(+T.r[i], h * 0.3), s0 = i * 7.13;
-      // trunk: a hexagonal prism
-      var tr = 0.14 + h * 0.012, th = h * 0.5, bark = [0.16, 0.12, 0.09];
-      for (var k = 0; k < 6; k++) {
-        var a0 = k / 6 * 6.283, a1 = (k + 1) / 6 * 6.283, c0 = Math.cos(a0), s0a = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
-        var p0 = [x + c0 * tr, g, z + s0a * tr], p1 = [x + c1 * tr, g, z + s1 * tr], p2 = [x + c1 * tr * 0.7, g + th, z + s1 * tr * 0.7], p3 = [x + c0 * tr * 0.7, g + th, z + s0a * tr * 0.7];
-        var n0 = [c0, 0, s0a], n1 = [c1, 0, s1];
-        tri([p0, p1, p2], [n0, n1, n1], bark); tri([p0, p2, p3], [n0, n1, n0], bark);
+      var x = +x0, z = +T.z[i], g = self.groundAt(x, z), h = Math.max(3, +T.h[i]), r = Math.max(+T.r[i], h * 0.28), sp = SP[String(T.sp ? T.sp[i] : '')] || ['ovoid', 0, [0.26, 0.38, 0.13]];
+      var shape = sp[0], leaf = sp[1], green = (T.purple && +T.purple[i]) ? [0.27, 0.12, 0.13] : sp[2], barkK = sp[3] || -1, yr = T.yr ? +T.yr[i] || 0 : 0;
+      R = 1 + i * 7919; rnd(); rnd();
+      var hue = [green[0] * (0.78 + 0.16 * rnd()), green[1] * (0.8 + 0.16 * rnd()), green[2] * (0.8 + 0.16 * rnd())];
+      var base = { ovoid: 0.3, broad: 0.24, dome: 0.22, vase: 0.32, cone: 0.12, open: 0.36, small: 0.3 }[shape] * h, top = h, ch = top - base;
+      var rad = function (t) {
+        var e = Math.sqrt(Math.max(0, 1 - Math.pow(2 * t - 1, 2)));
+        return r * (shape === 'vase' ? (0.35 + 0.75 * Math.sqrt(t)) * Math.min(1, (1 - t) * 4 + 0.2) : shape === 'cone' ? 1.15 * Math.pow(1 - t, 0.85) * Math.min(1, t * 6 + 0.3) : shape === 'dome' || shape === 'broad' ? Math.sqrt(Math.max(0, 1 - Math.pow(1.6 * t - 0.6, 2))) * 1.05 : e);
+      };
+      var bark = barkK === -2 ? [0.55, 0.52, 0.42, yr] : [0.20, 0.17, 0.14, yr], tr = 0.12 + h * 0.011;
+      // trunk, and for the upright shapes a leader up into the crown
+      var leader = shape === 'cone' || shape === 'ovoid' || shape === 'open';
+      limb([x, g - 0.3, z], [x, g + base + 0.4, z], tr, tr * 0.8, 7, bark, barkK, 0, 0.05);
+      if (leader) limb([x, g + base + 0.4, z], [x + (rnd() - 0.5) * 0.6, g + base + ch * 0.8, z + (rnd() - 0.5) * 0.6], tr * 0.75, tr * 0.18, 5, bark, barkK, 0.05, 0.6);
+      // scaffold limbs fanning out of the trunk top
+      var ns = shape === 'small' ? 4 : shape === 'cone' ? 6 : 5, rise = { ovoid: 0.9, broad: 0.55, dome: 0.65, vase: 1.25, cone: 0.25, open: 0.8, small: 0.6 }[shape], scaf = [];
+      for (var k = 0; k < ns; k++) {
+        var a = (k + rnd() * 0.6) / ns * 6.2832, t0 = shape === 'cone' ? 0.1 + k / ns * 0.6 : 0, y0 = g + base + 0.3 + t0 * ch, L1 = rad(Math.min(0.9, t0 + 0.35)) * 0.75;
+        var mid = [x + Math.cos(a) * L1 * 0.5, y0 + L1 * rise * 0.6, z + Math.sin(a) * L1 * 0.5], end = [x + Math.cos(a + 0.25) * L1, y0 + L1 * rise, z + Math.sin(a + 0.25) * L1];
+        var start = [x, y0, z]; limb(start, mid, tr * 0.55, tr * 0.38, 5, bark, barkK, 0.05, 0.3); limb(mid, end, tr * 0.38, tr * 0.16, 4, bark, barkK, 0.3, 0.6);
+        scaf.push({ a: a, mid: mid, end: end });
       }
-      // crown
-      var nb = 3 + (hash(s0) > 0.5 ? 1 : 0), green = [0.11 + 0.05 * hash(s0 + 1), 0.20 + 0.07 * hash(s0 + 2), 0.07 + 0.03 * hash(s0 + 3)];
-      for (var bI = 0; bI < nb; bI++) {
-        var ang = hash(s0 + bI * 3.7) * 6.283, off = bI === 0 ? 0 : r * 0.42, cx = x + Math.cos(ang) * off, cz = z + Math.sin(ang) * off;
-        var cy = g + h * (bI === 0 ? 0.64 : 0.55 + 0.12 * hash(s0 + bI)), rr = bI === 0 ? r * 0.85 : r * (0.55 + 0.15 * hash(s0 + bI * 5.1)), ry = bI === 0 ? h * 0.33 : rr * 0.8;
-        if (bI === 0) ry = Math.min(ry, r * 1.25);
-        sph.forEach(function (f) {
-          var P = f.map(function (v) { var bump = 1 + 0.14 * Math.sin(v[0] * 7 + s0) * Math.sin(v[1] * 6 + bI) * Math.sin(v[2] * 8 + s0 * 0.3); return [cx + v[0] * rr * bump, cy + v[1] * ry * bump, cz + v[2] * rr * bump]; });
-          tri(P, f, green);
-        });
+      // leaf clumps inside the crown's outline, each joined to the nearest limb by a twig
+      var cc = [x, g + base + ch * 0.5, z], nCl = Math.round(Math.max(14, Math.min(130, r * ch * (shape === 'open' ? 0.95 : 1.4)))), S = Math.max(0.9, Math.min(2.0, 0.7 + r * 0.15)), per = shape === 'open' ? 6 : 8;
+      for (var cI = 0; cI < nCl; cI++) {
+        var t = Math.pow(rnd(), shape === 'cone' ? 1.3 : 0.85), an = rnd() * 6.2832, u = 1 - Math.pow(rnd(), 1.6) * (shape === 'open' ? 0.65 : 0.6);
+        var R0 = rad(t) * u, cp = [x + Math.cos(an) * R0, g + base + 0.4 + t * (ch - 0.4), z + Math.sin(an) * R0];
+        var best = scaf[0], bd = 1e9; scaf.forEach(function (s) { var d = Math.hypot(s.end[0] - cp[0], s.end[1] - cp[1], s.end[2] - cp[2]); if (d < bd) { bd = d; best = s; } });
+        var fr = rnd(), from = [best.mid[0] + (best.end[0] - best.mid[0]) * fr, best.mid[1] + (best.end[1] - best.mid[1]) * fr, best.mid[2] + (best.end[2] - best.mid[2]) * fr];
+        if (rnd() < 0.45) limb(from, [cp[0] * 0.8 + from[0] * 0.2, cp[1] * 0.8 + from[1] * 0.2, cp[2] * 0.8 + from[2] * 0.2], 0.035, 0.012, 3, bark, barkK, 0.6, 0.9);
+        for (var q = 0; q < per; q++) {
+          var c = [cp[0] + (rnd() - 0.5) * S * 1.1, cp[1] + (rnd() - 0.5) * S * 0.8, cp[2] + (rnd() - 0.5) * S * 1.1];
+          // a card at a random tilt; lit with the crown's own outward normal so the clump shades as one soft mass
+          var th = rnd() * 6.2832, ph = (rnd() - 0.5) * 1.6, nC = [Math.cos(th) * Math.cos(ph), Math.sin(ph), Math.sin(th) * Math.cos(ph)];
+          var ax = Math.abs(nC[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], e1 = [nC[1] * ax[2] - nC[2] * ax[1], nC[2] * ax[0] - nC[0] * ax[2], nC[0] * ax[1] - nC[1] * ax[0]], l1 = Math.hypot(e1[0], e1[1], e1[2]); e1 = [e1[0] / l1, e1[1] / l1, e1[2] / l1];
+          var e2 = [nC[1] * e1[2] - nC[2] * e1[1], nC[2] * e1[0] - nC[0] * e1[2], nC[0] * e1[1] - nC[1] * e1[0]], s2 = S * (0.8 + rnd() * 0.4) / 2;
+          var dx = (c[0] - cc[0]) / r, dy = (c[1] - cc[1]) / (ch * 0.5 + 0.1), dz = (c[2] - cc[2]) / r, dl = Math.hypot(dx, dy, dz) || 1;
+          var nO = [dx / dl, dy / dl + 0.25, dz / dl], ao = 0.45 + 0.55 * Math.min(1, dl), tone = 0.85 + rnd() * 0.3;
+          var cl = [hue[0] * ao * tone, hue[1] * ao * tone, hue[2] * ao * tone, yr], sw = 0.6 + 0.4 * t;
+          var corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (o) { return [[c[0] + (e1[0] * o[0] + e2[0] * o[1]) * s2, c[1] + (e1[1] * o[0] + e2[1] * o[1]) * s2, c[2] + (e1[2] * o[0] + e2[2] * o[1]) * s2], (o[0] + 1) / 2, (o[1] + 1) / 2]; });
+          var rot = Math.floor(rnd() * 4);
+          [0, 1, 2, 0, 2, 3].forEach(function (j) { var C = corners[j], uv = [[C[1], C[2]], [1 - C[2], C[1]], [1 - C[1], 1 - C[2]], [C[2], 1 - C[1]]][rot]; push(C[0], nO, cl, [uv[0], uv[1], leaf, sw]); });
+        }
       }
     });
-    this.treeMesh = this.vao([{ data: new Float32Array(pos), size: 3 }, { data: new Float32Array(nor), size: 3 }, { data: new Float32Array(col), size: 3 }]);
+    this.treeMesh = this.vao([{ data: new Float32Array(pos), size: 3 }, { data: new Float32Array(nor), size: 3 }, { data: new Float32Array(col), size: 4 }, { data: new Float32Array(ex), size: 4 }]);
+    this.leafAtlas();
+  },
+  // four leaf sprays painted once into a 2×2 atlas: simple, lobed, palmate and pinnate leaves
+  leafAtlas: function () {
+    var gl = this.gl, N = 512, cv = document.createElement('canvas'); cv.width = cv.height = N * 2;
+    var g = cv.getContext('2d'), R = 7, rnd = function () { R = (R * 16807) % 2147483647; return R / 2147483647; };
+    var leafPath = function (kind, s) {
+      g.beginPath();
+      if (kind === 0) { g.moveTo(0, -s); g.bezierCurveTo(s * 0.75, -s * 0.55, s * 0.7, s * 0.6, 0, s * 0.45); g.bezierCurveTo(-s * 0.7, s * 0.6, -s * 0.75, -s * 0.55, 0, -s); }
+      else if (kind === 1) { for (var i = 0; i <= 10; i++) { var a = i / 10 * 6.2832 - 1.5708, rr = (i % 2 ? 0.45 : 1) * s * (i === 5 || i === 4 || i === 6 ? 0.6 : 1); g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } }
+      else if (kind === 2) { for (var j = 0; j < 7; j++) { var b = (j - 3) * 0.42 - 1.5708, L = s * (1 - Math.abs(j - 3) * 0.15); g.moveTo(0, 0); g.quadraticCurveTo(Math.cos(b - 0.2) * L * 0.6, Math.sin(b - 0.2) * L * 0.6, Math.cos(b) * L, Math.sin(b) * L); g.quadraticCurveTo(Math.cos(b + 0.2) * L * 0.6, Math.sin(b + 0.2) * L * 0.6, 0, 0); } }
+      else { for (var k = 0; k < 6; k++) { var yy = -s + k * s * 0.36; [-1, 1].forEach(function (sd) { g.moveTo(0, yy); g.ellipse(sd * s * 0.2, yy, s * 0.17, s * 0.08, sd * 0.3, 0, 6.2832); }); } g.moveTo(0, s * 0.95); g.ellipse(0, -s * 1.05, s * 0.08, s * 0.16, 0, 0, 6.2832); }
+      g.closePath();
+    };
+    for (var kind = 0; kind < 4; kind++) {
+      var ox = (kind % 2) * N, oy = Math.floor(kind / 2) * N, n = [120, 80, 26, 30][kind], sz = [34, 44, 95, 80][kind];
+      g.save(); g.beginPath(); g.rect(ox, oy, N, N); g.clip();
+      for (var i = 0; i < n; i++) {
+        var a = rnd() * 6.2832, d = Math.sqrt(rnd()) * (N * 0.5 - sz * 0.9), px = ox + N / 2 + Math.cos(a) * d, py = oy + N / 2 + Math.sin(a) * d, sh = Math.round(150 + rnd() * 105);
+        g.save(); g.translate(px, py); g.rotate(rnd() * 6.2832); g.scale(1, 0.75 + rnd() * 0.5);
+        leafPath(kind, sz * (0.75 + rnd() * 0.45)); g.fillStyle = 'rgb(' + sh + ',' + sh + ',' + sh + ')'; g.fill();
+        g.strokeStyle = 'rgba(40,40,40,0.35)'; g.lineWidth = 1.5; g.stroke(); g.beginPath(); g.moveTo(0, -sz * 0.8); g.lineTo(0, sz * 0.5); g.strokeStyle = 'rgba(255,255,255,0.25)'; g.stroke();
+        g.restore();
+      }
+      g.restore();
+    }
+    var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+    gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    this.leafTex = t;
   },
   // a photo shipped as base64 JPEG chunks → a mipmapped sRGB texture
   texture: function (P, done) {
@@ -771,19 +837,48 @@ vizkit.define({
       '  c = c / (1.0 + c * 0.35); o = vec4(pow(c, vec3(1.0 / 2.2)), 1.0);',
       '}',
     ].join('\n');
-    var VS_T = ['#version 300 es', 'layout(location=0) in vec3 a_pos; layout(location=1) in vec3 a_nor; layout(location=2) in vec3 a_col;', 'uniform mat4 u_vp; out vec3 v_pos; out vec3 v_nor; out vec3 v_col;', 'void main() { v_pos = a_pos; v_nor = a_nor; v_col = a_col; gl_Position = u_vp * vec4(a_pos, 1.0); }'].join('\n');
+    // trees: bark limbs and leaf cards; leaves cut out of the atlas, the crown sways in the wind, trees planted after the year are gone
+    var TREE_VS = [
+      'layout(location=0) in vec3 a_pos; layout(location=1) in vec3 a_nor; layout(location=2) in vec4 a_col; layout(location=3) in vec4 a_ex;',
+      'uniform float u_t; uniform float u_year; uniform float u_wind;',
+      'vec3 sway(vec3 p) { float w = a_ex.w * a_ex.w * u_wind; vec2 ph = p.xz * vec2(0.13, 0.11);',
+      '  vec3 o = vec3(sin(u_t * 1.1 + ph.x) + 0.4 * sin(u_t * 2.3 + ph.y), 0.0, cos(u_t * 0.9 + ph.y) + 0.4 * sin(u_t * 1.9 + ph.x)) * 0.09 * w;',
+      '  if (a_ex.z >= 0.0) o += vec3(sin(u_t * 7.0 + dot(p, vec3(3.1, 1.7, 2.3))), sin(u_t * 6.1 + dot(p, vec3(1.3, 2.9, 0.7))), 0.0) * 0.035 * u_wind;',
+      '  return p + o; }',
+      'bool gone() { return a_col.w > u_year && a_col.w > 0.0; }',
+    ].join('\n');
+    var VS_T = ['#version 300 es', TREE_VS, 'uniform mat4 u_vp; out vec3 v_pos; out vec3 v_nor; out vec3 v_col; out vec4 v_ex;',
+      'void main() { v_pos = sway(a_pos); v_nor = a_nor; v_col = a_col.rgb; v_ex = a_ex; gl_Position = gone() ? vec4(2.0, 2.0, 2.0, 1.0) : u_vp * vec4(v_pos, 1.0); }'].join('\n');
     var FS_T = [
-      '#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec3 v_nor; in vec3 v_col;', LIGHT, 'out vec4 o;',
+      '#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec3 v_nor; in vec3 v_col; in vec4 v_ex;', LIGHT, 'uniform sampler2D u_leaf; out vec4 o;',
+      'float th(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+      'float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(th(i), th(i + vec2(1, 0)), f.x), mix(th(i + vec2(0, 1)), th(i + vec2(1, 1)), f.x), f.y); }',
       'void main() {',
-      '  vec3 n = normalize(v_nor);',
-      // leaves: a speckle of light and dark so the crown reads as foliage, not a balloon
-      '  vec3 q = v_pos * 1.7; float lf = 0.5 + 0.25 * sin(q.x * 3.1 + sin(q.y * 2.3)) * sin(q.z * 2.7 + sin(q.x * 1.9)) + 0.25 * sin(q.y * 5.3 + q.z * 4.1) * sin(q.x * 4.7);',
-      '  vec3 alb = pow(mix(v_col, vec3(dot(v_col, vec3(0.33))), 0.2) * (0.7 + 0.6 * lf), vec3(2.2)) * 2.5;',
-      '  float d = max(dot(n, u_sun) * 0.7 + 0.3, 0.0) * u_sunUp; float sh = shadowAt(v_pos, n);',
-      '  vec3 c = alb * (mix(vec3(0.42, 0.40, 0.38), u_sky, 0.5 + 0.5 * n.y) * 0.6 + vec3(1.0, 0.93, 0.82) * 1.3 * d * sh);',
+      '  vec3 n = normalize(v_nor); vec3 V = normalize(u_eye - v_pos);',
+      '  if (v_ex.z < -0.5) {',
+      // bark: furrows up the trunk, or the plane tree's flaking patches
+      '    if (dot(n, V) < 0.0) n = -n; vec2 b = v_ex.xy * vec2(6.0, 1.0); vec3 c = v_col;',
+      '    if (v_ex.z < -1.5) { float f = vn(b * vec2(0.9, 1.4)) + 0.5 * vn(b * 2.3); c = mix(vec3(0.36, 0.38, 0.28), vec3(0.78, 0.74, 0.58), smoothstep(0.55, 0.85, f)); }',
+      '    else c *= 0.75 + 0.5 * vn(vec2(b.x * 3.0, b.y * 0.6)) * vn(vec2(b.x * 7.0, b.y * 2.0));',
+      '    o = vec4(finish(light(pow(c, vec3(2.2)), n, v_pos, 0.8), v_pos), 1.0); return;',
+      '  }',
+      '  vec2 uv = (clamp(v_ex.xy, 0.0, 1.0) + vec2(mod(v_ex.z, 2.0), floor(v_ex.z / 2.0))) * 0.5;',
+      '  vec4 t = texture(u_leaf, uv); float dist = length(u_eye - v_pos);',
+      // far away the mipmaps thin the leaves out; lower the cut so the crowns stay full
+      '  if (t.a < mix(0.5, 0.18, smoothstep(15.0, 120.0, dist))) discard;',
+      '  vec3 alb = pow(v_col * (0.5 + 0.55 * t.r), vec3(2.2));',
+      '  float d = (dot(n, u_sun) * 0.6 + 0.4); d = max(d, 0.0) * u_sunUp; float sh = d > 0.0 ? shadowAt(v_pos, n) : 0.0;',
+      '  vec3 amb = mix(vec3(0.30, 0.32, 0.26), u_sky, 0.45 + 0.4 * n.y) * (0.12 + 0.88 * u_day);',
+      // sunlight through the leaves when you look up toward the sun
+      '  float back = pow(max(dot(-V, u_sun), 0.0), 4.0) * u_sunUp * sh;',
+      '  vec3 c = alb * (amb * 0.8 + vec3(1.0, 0.93, 0.80) * 1.25 * d * sh + lampLight(v_pos, n)) + alb * vec3(0.9, 1.0, 0.4) * back * 0.9;',
       '  o = vec4(finish(c, v_pos), 1.0);',
       '}',
     ].join('\n');
+    var VS_TS = ['#version 300 es', TREE_VS, 'uniform mat4 u_svp; out vec4 v_ex;', 'void main() { v_ex = a_ex; gl_Position = gone() ? vec4(2.0, 2.0, 2.0, 1.0) : u_svp * vec4(a_pos, 1.0); }'].join('\n');
+    var FS_TS = ['#version 300 es', 'precision highp float;', 'in vec4 v_ex; uniform sampler2D u_leaf; out vec4 o;',
+      'void main() { if (v_ex.z > -0.5) { vec2 uv = (clamp(v_ex.xy, 0.0, 1.0) + vec2(mod(v_ex.z, 2.0), floor(v_ex.z / 2.0))) * 0.5; if (texture(u_leaf, uv).a < 0.4) discard; } o = vec4(1.0); }'].join('\n');
+    this.pTS = ctx.program(VS_TS, FS_TS);
     this.pT = ctx.program(VS_T, FS_T);
     var VS_P = ['#version 300 es', 'layout(location=0) in vec3 a_pos; layout(location=1) in vec3 a_nor; layout(location=2) in vec4 a_col;', 'uniform mat4 u_vp; out vec3 v_pos; out vec3 v_nor; out vec4 v_col;', 'void main() { v_pos = a_pos; v_nor = a_nor; v_col = a_col; gl_Position = u_vp * vec4(a_pos, 1.0); }'].join('\n');
     var FS_P = [
@@ -1051,7 +1146,10 @@ vizkit.define({
       gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
       gl.useProgram(this.pS); gl.uniformMatrix4fv(gl.getUniformLocation(this.pS, 'u_svp'), false, SVP);
       gl.bindVertexArray(this.bmesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count);
+      gl.useProgram(this.pTS); gl.uniformMatrix4fv(gl.getUniformLocation(this.pTS, 'u_svp'), false, SVP); gl.uniform1f(gl.getUniformLocation(this.pTS, 'u_year'), this.yearNow); gl.uniform1f(gl.getUniformLocation(this.pTS, 'u_wind'), 0);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.leafTex); gl.uniform1i(gl.getUniformLocation(this.pTS, 'u_leaf'), 0);
       gl.bindVertexArray(this.treeMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.treeMesh.count);
+      gl.useProgram(this.pS);
       gl.bindVertexArray(this.propMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.propMesh.count);
       gl.bindVertexArray(this.deckMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.deckMesh.count);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -1088,7 +1186,11 @@ vizkit.define({
     var ub = common(this.pB);
     gl.uniform1f(ub('u_year'), this.yearNow); gl.uniform1f(ub('u_ghost'), 0); gl.uniform1f(ub('u_tint'), +P.tint || 0); gl.uniform1f(ub('u_pick'), this.pickIndex == null ? -1 : this.pickIndex);
     if (on('b')) { gl.bindVertexArray(this.bmesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count); }
-    if (on('t')) { common(this.pT); gl.bindVertexArray(this.treeMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.treeMesh.count); }
+    if (on('t')) {
+      var ut = common(this.pT); gl.uniform1f(ut('u_t'), now / 1000); gl.uniform1f(ut('u_year'), this.yearNow); gl.uniform1f(ut('u_wind'), P.wind == null ? 1 : +P.wind);
+      gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, this.leafTex); gl.uniform1i(ut('u_leaf'), 5); gl.activeTexture(gl.TEXTURE0);
+      gl.disable(gl.CULL_FACE); gl.bindVertexArray(this.treeMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.treeMesh.count);
+    }
     if (on('p')) { common(this.pP); gl.bindVertexArray(this.propMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.propMesh.count); }
     if (on('l') && this.life) {
       this.stepLife(dt);
