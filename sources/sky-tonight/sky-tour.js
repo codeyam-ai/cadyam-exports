@@ -495,7 +495,7 @@ vizkit.define({
     this.bodies.forEach(function (b) {
       if (b.alt < 6 || b.margin < 0) return;
       if (b.id === 'moon' && b.p.illum < 0.04) return;
-      cands.push({ o: b, score: b.fame + { eye: 1.0, binoculars: 1.1, telescope: 1.6, smart: 0.3 }[gear] + (b.alt > 20 ? 0.4 : 0) + (gear === 'eye' && b.id === 'moon' ? -1 : 0), kind: b.kind === 'moon' ? 'moon' : 'planet' });
+      cands.push({ o: b, score: b.fame + { eye: 1.0, binoculars: 1.1, telescope: 1.6, smart: 1.1 }[gear] + (b.alt > 20 ? 0.4 : 0) + (gear === 'eye' && b.id === 'moon' ? -1 : 0), kind: b.kind === 'moon' ? 'moon' : 'planet' });
     });
     var showStars = this.showStars, M = now.M, lm = now.lm;
     showStars.forEach(function (st) {
