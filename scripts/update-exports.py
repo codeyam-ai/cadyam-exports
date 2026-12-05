@@ -423,6 +423,7 @@ PREFERRED_ORDER = [
     "cool-maps.html",
     "quake-explorer.html",
     "sky-tonight.html",
+    "ny-ski-lifts.html",
     "oregon-king-tides.html",
     "somewhere-to-sit.html",
     "cambridge-snow-emergency.html",
@@ -486,6 +487,7 @@ NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 COOL_MAPS = [
     "live-earthquakes.html",
     "sky-tonight.html",
+    "ny-ski-lifts.html",
     "oregon-king-tides.html",
     "somewhere-to-sit.html",
     "cambridge-snow-emergency.html",
@@ -498,6 +500,7 @@ COOL_SCOPE = {
     "live-earthquakes.html": "global",
     "sky-tonight.html": "global",
     "quake-explorer.html": "global",
+    "ny-ski-lifts.html": "local",
     "oregon-king-tides.html": "local",
     "somewhere-to-sit.html": "local",
     "cambridge-snow-emergency.html": "local",

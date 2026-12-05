@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening day: which New York ski lifts have passed inspection this season</title>
+<!-- cadyam-social-meta:start -->
+<meta name="description" content="Which New York ski lifts have passed this season’s state inspection? Every lift on its mountain in 3D, lit as the Department of Labor posts its permit, read live from Open NY.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CadYam Exports">
+<meta property="og:title" content="Opening day: which New York ski lifts have passed inspection this season">
+<meta property="og:description" content="Which New York ski lifts have passed this season’s state inspection? Every lift on its mountain in 3D, lit as the Department of Labor posts its permit, read live from Open NY.">
+<meta property="og:url" content="https://codeyam-ai.github.io/cadyam-exports/ny-ski-lifts.html">
+<meta property="og:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/ny-ski-lifts.jpg?v=c95b9149">
+<meta property="og:image:secure_url" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/ny-ski-lifts.jpg?v=c95b9149">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Opening day: which New York ski lifts have passed inspection this season — preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Opening day: which New York ski lifts have passed inspection this season">
+<meta name="twitter:description" content="Which New York ski lifts have passed this season’s state inspection? Every lift on its mountain in 3D, lit as the Department of Labor posts its permit, read live from Open NY.">
+<meta name="twitter:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/ny-ski-lifts.jpg?v=c95b9149">
+<meta name="twitter:image:alt" content="Opening day: which New York ski lifts have passed inspection this season — preview">
+<!-- cadyam-social-meta:end -->
+<meta name="cadyam:byline" content="Data Stories · Cool Maps · Every New York ski lift on its mountain, lit as the state posts its inspection permit">
+<meta name="cadyam:description" content="Which New York ski lifts have passed this season’s state inspection? Every lift on its mountain in 3D, lit as the Department of Labor posts its permit, read live from Open NY.">
+<meta name="description" content="Every ski lift in New York on its mountain in 3D, lit when the state posts its inspection permit for the 2026–27 season. Updated live from the Department of Labor's open data.">
+<style>
+  :root {
+    --snow: #f3f6f8; --board: #ffffff; --rule: #dde4e9; --ink: #15222c; --muted: #5d6c78; --open: #0f9d58; --wait: #a3aeb7; --pick: #1f5fbf; --chip: #eef2f5;
+    --display: Futura, "Futura PT", "Century Gothic", "Jost", "Avenir", sans-serif;
+    --text: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --snow: #0c141b; --board: #111c25; --rule: #22313d; --ink: #eaf0f4; --muted: #92a3b0; --open: #36e08a; --wait: #4f5f6c; --pick: #7fb0ff; --chip: #182531;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--snow); color: var(--ink); }
+  body { font: 16px/1.5 var(--text); }
+  button { font: inherit; color: inherit; }
+  .stage { position: relative; display: grid; grid-template-columns: 400px 1fr; height: 100vh; height: 100svh; min-height: 640px; }
+  .board { background: var(--board); border-right: 1px solid var(--rule); display: flex; flex-direction: column; min-height: 0; }
+  .head { padding: 22px 24px 16px; border-bottom: 1px solid var(--rule); }
+  .eyebrow { font: 600 11.5px/1.2 var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+  .eyebrow .live { display: inline-flex; align-items: center; gap: 5px; color: var(--open); }
+  .eyebrow .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--open); }
+  h1 { font: 500 30px/1.08 var(--display); margin: 10px 0 10px; letter-spacing: -.01em; }
+  h1 b { color: var(--open); font-weight: 600; }
+  .dek { margin: 0; font-size: 15px; color: var(--muted); }
+  .dek b { color: var(--ink); font-weight: 600; }
+  .cols { display: grid; grid-template-columns: 1fr auto 74px; gap: 10px; padding: 10px 24px 6px; font: 600 10.5px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .list { list-style: none; margin: 0; padding: 0 12px 12px; overflow-y: auto; flex: 1; min-height: 0; }
+  .sec { font: 600 11px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding: 16px 12px 8px; }
+  .list button { display: grid; grid-template-columns: 1fr auto 74px; gap: 10px; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  .list button:hover { background: var(--chip); }
+  .list button[aria-pressed="true"] { background: var(--chip); box-shadow: inset 3px 0 0 var(--pick); }
+  .list button:focus-visible { outline: 2px solid var(--pick); outline-offset: -2px; }
+  .nm { font: 500 15px/1.2 var(--display); }
+  .nm small { display: block; font: 400 12.5px/1.3 var(--text); color: var(--muted); margin-top: 2px; }
+  .blocks { display: flex; flex-wrap: wrap; gap: 2px; max-width: 120px; justify-content: flex-end; }
+  .blocks i { width: 8px; height: 8px; border-radius: 1.5px; background: var(--wait); opacity: .55; }
+  .blocks i.on { background: var(--open); opacity: 1; }
+  .date { font: 500 12.5px/1 var(--display); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .date.on { color: var(--open); }
+  .note { padding: 10px 24px 14px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--muted); }
+  .mapwrap { position: relative; min-width: 0; }
+  cadyam-viz { position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+    --viz-font: var(--display); --viz-ink: var(--ink); --viz-muted: var(--muted); --viz-accent: var(--open); }
+  .key { position: absolute; z-index: 3; left: 18px; top: 18px; display: flex; gap: 14px; background: var(--board); border: 1px solid var(--rule); border-radius: 999px; padding: 7px 14px; font: 500 12.5px/1 var(--display); }
+  .key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .back { position: absolute; z-index: 3; left: 18px; top: 58px; display: none; border: 1px solid var(--rule); background: var(--board); border-radius: 999px; padding: 6px 14px; font: 500 13px/1 var(--display); cursor: pointer; }
+  .back.on { display: block; }
+  .card { position: absolute; z-index: 3; right: 18px; top: 58px; width: 300px; background: var(--board); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; display: none; }
+  .card.on { display: block; }
+  .card h2 { font: 500 20px/1.15 var(--display); margin: 0 0 4px; }
+  .card p { margin: 6px 0 0; font-size: 14px; }
+  .card ul { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13.5px; max-height: 40vh; overflow: auto; }
+  .card li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-top: 1px dashed var(--rule); }
+  .card li b { color: var(--open); font-weight: 600; }
+  .card li span { color: var(--muted); }
+  .ctl { position: absolute; z-index: 3; left: 18px; bottom: 18px; display: flex; gap: 8px; font: 500 13px/1 var(--display); align-items: center; }
+  .ctl .grp { display: flex; background: var(--board); border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; }
+  .ctl button { -webkit-user-select: none; user-select: none; touch-action: manipulation; background: none; border: 0; min-width: 36px; height: 34px; padding: 0 12px; cursor: pointer; }
+  .ctl button + button { border-left: 1px solid var(--rule); }
+  .ctl button:focus-visible { outline: 2px solid var(--pick); outline-offset: -2px; }
+  .ctl .seg button[aria-pressed="true"], .ctl #reset[data-moved="true"] { background: var(--ink); color: var(--board); }
+  .ctl .how { font: 400 12.5px/1.3 var(--text); color: var(--muted); max-width: 380px; }
+  footer { max-width: 720px; margin: 0 auto; padding: 36px 24px 80px; font-size: 15.5px; line-height: 1.65; color: var(--muted); }
+  footer h2 { font: 500 22px/1.2 var(--display); color: var(--ink); margin: 30px 0 8px; }
+  footer a { color: var(--pick); }
+  footer strong { color: var(--ink); }
+  @media (max-width: 860px) {
+    .stage { display: flex; flex-direction: column; height: auto; min-height: 0; }
+    .board { display: contents; }
+    .head { order: 1; border: 0; padding: 18px 16px 10px; }
+    h1 { font-size: 26px; }
+    .mapwrap { order: 2; height: 56vh; min-height: 320px; }
+    .cols { order: 4; padding: 12px 16px 6px; background: var(--board); }
+    .list { order: 5; overflow: visible; background: var(--board); padding: 0 4px 8px; }
+    .note { order: 6; background: var(--board); padding: 10px 16px 14px; }
+    .card { order: 3; position: static; width: auto; margin: 10px 8px 0; padding: 12px 14px; }
+    .card ul { max-height: none; }
+    .key { left: 8px; top: 8px; font-size: 11.5px; padding: 6px 10px; }
+    .back { left: 8px; top: 44px; }
+    .ctl { left: 8px; bottom: 8px; }
+    .ctl .how { display: none; }
+  }
+</style>
+</head>
+<body>
+<a data-back-to-demos href="./" title="All CadYam demos" style="position:fixed;top:10px;right:10px;z-index:2147483000;padding:6px 12px;border-radius:99px;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;text-decoration:none;white-space:nowrap;color:#fff;background:rgba(20,22,26,.72);box-shadow:0 2px 10px rgba(0,0,0,.25);backdrop-filter:blur(6px)">← All demos</a>
+<div class="stage">
+  <section class="board" aria-label="Ski areas and their lift permits">
+    <header class="head">
+      <div class="eyebrow">New York · 2026–27 season <span class="live" id="live">live</span></div>
+      <h1 id="h1">Which New York ski lifts have passed inspection?</h1>
+      <p class="dek" id="dek">The state inspects about 300 lifts and tramways each year and posts a lift’s permit only once it has been inspected. Each block on the map is one lift; it turns green when its permit is posted.</p>
+    </header>
+    <div class="cols" aria-hidden="true"><span>Ski area</span><span>Lifts</span><span style="text-align:right">First permit</span></div>
+    <ul class="list" id="list"></ul>
+    <div class="note" id="note"></div>
+  </section>
+  <div class="mapwrap">
+    <script src="assets/cadyam-viz-1.0.js"></script>
+    <cadyam-viz id="viz" src="ny-ski-lifts.viz.html" state="state" aria-label="3D map of New York with a stack of blocks at every ski area, one per lift, green when its inspection permit is posted; pick an area to see its lifts on the mountain"></cadyam-viz>
+    <div class="key"><span><i style="background:var(--open)"></i>Permit posted</span><span><i style="background:var(--wait)"></i>Not yet</span></div>
+    <button type="button" class="back" id="back">← All of New York</button>
+    <div class="ctl" id="ctl">
+      <div class="grp seg" role="group" aria-label="What dragging does">
+        <button type="button" data-mode="rotate" aria-pressed="true">Turn</button>
+        <button type="button" data-mode="pan" aria-pressed="false">Pan</button>
+      </div>
+      <div class="grp">
+        <button type="button" data-n="out" aria-label="Zoom out">−</button>
+        <button type="button" data-n="in" aria-label="Zoom in">+</button>
+      </div>
+      <div class="grp"><button type="button" id="reset" data-n="reset" aria-label="Back to the starting view">Reset</button></div>
+      <span class="how" id="how"></span>
+    </div>
+  </div>
+  <div class="card" id="card" aria-live="polite"></div>
+</div>
+
+<footer>
+  <h2>What a permit means</h2>
+  <p>New York’s Department of Labor inspects every ski tow, surface lift and passenger tramway, and issues each one a permit once it passes. The department told its Passenger Tramway Advisory Council on 4 November 2026 that it inspects <a href="https://dol.ny.gov/passenger-tramway-advisory-council-meeting-minutes-11042026">about 300 lifts or tramways</a> a year, and that its new permit system posts a lift to Open New York only once it has been inspected. So this list fills in as the season’s inspections happen. <strong>A permit is not an opening report</strong>: it says the lift passed inspection, not that it is running today. Check each mountain for what is open.</p>
+  <h2>How the map is made</h2>
+  <p>Lifts and their routes are from OpenStreetMap, grouped into ski areas. Small areas OpenStreetMap doesn’t name, and lifts outside any named area, are left off the board. The page reads the state’s permit list each time it opens and matches each permit to its ski area and lift by name. Permits it can’t match to a mapped lift still count for their ski area. Close up, mountains are drawn 1.5 times their height and the state’s relief 14 times; chairlift cables ride 12 m above the ground.</p>
+  <p>This is an independent map made with CadYam. It is not made by the New York State Department of Labor, Ski Areas of New York or any ski area.</p>
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://data.ny.gov/d/9vmq-ij2t">Ski Tows Registration</a>, New York State Department of Labor, on Open NY (read live)</li>
+    <li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL): lifts and ski areas</li>
+    <li><a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles on AWS</a> (USGS 3DEP): mountains</li>
+    <li><a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">US Census Bureau</a>: state outline</li>
+  </ul>
+</footer>
+
+<script>
+(function () {
+  var viz = document.getElementById('viz'), root = document.documentElement;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var mq = matchMedia('(prefers-color-scheme: dark)');
+  function theme() { var d = mq.matches; root.dataset.theme = d ? 'dark' : 'light'; viz.setAttribute('theme', d ? 'dark' : 'light'); }
+  theme(); mq.addEventListener && mq.addEventListener('change', theme);
+  // the permit list as read on 5 December 2026, used if the live read fails
+  var SNAPSHOT = [["Catamount Mountain Resort","Tubing Carpet","11/13/2026"],["Gore Mountain","J-Bar","11/16/2026"],["Gore Mountain","Topridge Quad 04-73-25-001","11/13/2026"],["Gore Mountain","Straightbrook Quad 04-73-95-001","11/13/2026"],["Holiday Valley Resort","Chute","12/02/2026"],["Holiday Valley Resort","Mardi Gras","12/02/2026"],["Hunter Mountain Ski Bowl","Broadway Express 04-16-24-029","11/13/2026"],["Hunter Mountain Ski Bowl","04-16-18-048 - Northern Express","11/13/2026"],["Hunter Mountain Ski Bowl","Discovery Carpet 04-16-14-037","11/13/2026"],["Mount Peter Ski Area","Ol Pete","11/05/2026"],["Olympic Jumping Complex","Sky Ride","11/23/2026"],["Whiteface Mountain Ski Area","Summit Quad Lift F","11/16/2026"],["Whiteface Mountain Ski Area","Lift C- Falcon","11/16/2026"],["Gore Mountain","Sunway Chair","11/16/2026"],["Gore Mountain","Burnt Ridge Quad 04-73-08-018","11/13/2026"],["Gore Mountain","Greenway Conveyor 04-73-01-007","11/13/2026"],["Gore Mountain Ski Area","Adirondack Express II","11/16/2026"],["Holiday Valley Resort","Yodeler Express","12/02/2026"],["Holiday Valley Resort","Creekside","12/02/2026"],["Hunter Mountain Ski Bowl","Frosty Land Carpet 04-16-14-038","11/13/2026"],["Hunter Mountain Ski Bowl","Otis Quad 04-16-24-030","11/13/2026"],["Hunter Mountain Ski Bowl","Zephyr Express 01-16-12-027","11/13/2026"],["Mount Peter Ski Area","Valley View Carpet","11/05/2026"],["Olympic Regional Development Authority","Notch Lift A","11/16/2026"],["Whiteface Mountain Ski Area","Lookout Triple Lift L","11/16/2026"],["Whiteface Mountain Ski Area","Facelift Lift E","11/16/2026"],["Catamount Mountain Resort","Chair 1 Glade Triple","11/13/2026"],["Gore Mountain","North Quad","11/16/2026"],["Gore Mountain","Northwoods Gondola 04-73-99-004","11/13/2026"],["Gore Mountain","Bear Cub Quad 04-73-23-100","11/13/2026"],["HoliMont Ski Area","Rabbits Run 09-61-05-001","12/04/2026"],["Holiday Valley Resort","Eagle","12/02/2026"],["Holiday Valley Resort","Cindys","12/02/2026"],["Hunter Mountain Ski Bowl","04-16-10-023 - Kaatskill Flyer","11/13/2026"],["Hunter Mountain Ski Bowl","F Lift 04-16-83-001-A","11/13/2026"],["Hunter Mountain Ski Bowl","Tubing Carpet 04-16-13-034","11/13/2026"],["Mount Peter Ski Area","The Comet","11/05/2026"],["Ski Venture Inc","Lift 2 Little Lift","11/18/2026"],["Whiteface Mountain Ski Area","Warhorse Lift B","11/16/2026"],["Whiteface Mountain Ski Area","Little Whiteface Lift G","11/16/2026"],["Catamount Mountain Resort","Lift 2 Ridge Quad","11/13/2026"],["Gore Mountain","High Peaks Quad","11/16/2026"],["Gore Mountain","Hudson Chair 04-73-10-024","11/13/2026"],["Gore Mountain","Village Chair 04-73-07-015","11/13/2026"],["Holiday Valley Resort","Snow Pine","12/02/2026"],["Holiday Valley Resort","Sunrise","12/02/2026"],["Holiday Valley Resort","Spruce Lake","12/02/2026"],["Hunter Mountain Ski Bowl","H Lift 04-16-83-001-A","11/13/2026"],["Hunter Mountain Ski Bowl","20th Century Limited 04-16-96-003","11/13/2026"],["Hunter Mountain Ski Bowl","Hunter East Carpet 04-16-13-033","11/13/2026"],["Mount Peter Ski Area","The Patriot","11/05/2026"],["Ski Venture Inc","Lift 1 Big Lift","11/18/2026"],["Whiteface Mountain Ski Area","Cloudsplitter Gondola Lift K","11/16/2026"]];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var day = function (d) { return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; };
+  var shortDay = function (d) { return MONTHS[d.getUTCMonth()].slice(0, 3) + ' ' + d.getUTCDate(); };
+  var parseDate = function (s) { var m = /^(\d+)\/(\d+)\/(\d{4})/.exec(s); return m ? new Date(Date.UTC(+m[3], +m[1] - 1, +m[2])) : new Date(String(s).slice(0, 10) + 'T00:00:00Z'); };
+
+  // ---- matching permits to areas and lifts ----
+  var AREA = { 'gore mountain': 'Gore Mountain', 'gore mountain ski area': 'Gore Mountain', 'hunter mountain ski bowl': 'Hunter Mountain', 'holiday valley resort': 'Holiday Valley',
+    'whiteface mountain ski area': 'Whiteface', 'mount peter ski area': 'Mount Peter', 'catamount mountain resort': 'Catamount', 'holimont ski area': 'HoliMont',
+    'olympic jumping complex': 'Olympic Jumping Complex' };
+  var strip = function (s) { return String(s).toLowerCase().replace(/[’']/g, '').replace(/\b(ski|area|resort|mountain resort|center|centre|club|inc|llc|corp|the|bowl|slopes)\b/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); };
+  var STOP = { lift: 1, chair: 1, chairlift: 1, quad: 1, triple: 1, double: 1, express: 1, gondola: 1, carpet: 1, conveyor: 1, the: 1, ski: 1, tow: 1, surface: 1, high: 0, speed: 1, detachable: 1, fixed: 1, grip: 1 };
+  var keys = function (s) { return String(s).toLowerCase().replace(/\b\d{2}-\d{2}-\d{2}-\d{3}(-[a-z])?\b/g, ' ').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(function (w) { return w && !STOP[w]; }); };
+  var lev = function (a, b) { var d = []; for (var i = 0; i <= a.length; i++) { d[i] = [i]; for (var j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; } return d[a.length][b.length]; };
+  var IDX = null, areas = {}, order = [], pick = '';
+  function areaOf(name) {
+    var k = String(name).toLowerCase().trim();
+    if (AREA[k]) return AREA[k];
+    var s = strip(name), hit = null;
+    IDX.areas.forEach(function (a) { var t = strip(a.area); if (t && (t === s || s.indexOf(t) === 0 || t.indexOf(s) === 0)) hit = a.area; });
+    return hit;
+  }
+  function match(rows) {
+    areas = {};
+    IDX.areas.forEach(function (a) { areas[a.area] = { area: a.area, lifts: a.lifts, summit: a.summit, base: a.base, mapped: true, permits: [], lit: [], first: null }; });
+    var extra = {};
+    rows.forEach(function (r) {
+      var nm = areaOf(r.area), d = parseDate(r.date);
+      var A = nm && areas[nm];
+      if (!A) { A = extra[r.area] || (extra[r.area] = { area: r.area, lifts: 0, mapped: false, permits: [], lit: [], first: null }); }
+      A.permits.push({ lift: r.lift.replace(/\b\d{2}-\d{2}-\d{2}-\d{3}(-[A-Z])?\b/g, '').replace(/^\s*-\s*|\s*-\s*$/g, '').trim(), date: d, osm: null });
+      if (!A.first || d < A.first) A.first = d;
+    });
+    Object.keys(extra).forEach(function (k) { areas[k] = extra[k]; });
+    // lifts: best shared name word within the area, each mapped lift used once
+    var lit = [];
+    Object.keys(areas).forEach(function (k) {
+      var A = areas[k]; if (!A.mapped) return;
+      var pool = IDX.lifts.filter(function (L) { return L.area === A.area; }), used = {};
+      A.permits.forEach(function (p) {
+        var pk = keys(p.lift), best = null, bs = 0;
+        pool.forEach(function (L) {
+          if (used[L.id] || !L.name) return;
+          var lk = keys(L.name), s = 0;
+          pk.forEach(function (w) { if (lk.indexOf(w) >= 0) s += w.length > 1 ? 2 : 1; });
+          if (!s) { var A1 = pk.join(''), B1 = lk.join(''); if (A1.length > 5 && B1.length > 5 && lev(A1, B1) <= Math.max(1, Math.floor(Math.min(A1.length, B1.length) / 8))) s = 2; }
+          if (!s && p.lift.toLowerCase().replace(/[^a-z0-9]/g, '') === L.name.toLowerCase().replace(/[^a-z0-9]/g, '')) s = 2;
+          if (s > bs) { bs = s; best = L; }
+        });
+        if (best && bs >= 1) { used[best.id] = true; p.osm = best; lit.push(best.id); A.lit.push(best.id); }
+      });
+    });
+    viz.setParams({ lit: lit.join(',') });
+    render(rows);
+  }
+  function render(rows) {
+    var list = Object.keys(areas).map(function (k) { return areas[k]; });
+    var on = list.filter(function (a) { return a.permits.length; }).sort(function (a, b) { return a.first - b.first || b.permits.length - a.permits.length; });
+    var off = list.filter(function (a) { return !a.permits.length && a.mapped; }).sort(function (a, b) { return b.lifts - a.lifts || a.area.localeCompare(b.area); });
+    order = on.concat(off);
+    var row = function (a) {
+      var n = Math.max(a.lifts, a.lit.length), bl = '';
+      for (var i = 0; i < n; i++) bl += '<i' + (i < a.lit.length ? ' class="on"' : '') + '></i>';
+      var sub = a.permits.length ? a.permits.length + (a.permits.length === 1 ? ' permit' : ' permits') + (a.mapped ? ' · ' + a.lifts + ' lifts mapped' : ' · not on the map') : a.lifts + (a.lifts === 1 ? ' lift' : ' lifts') + ' · ' + Math.round((a.summit - a.base) * 3.281).toLocaleString('en-US') + ' ft vertical';
+      return '<li><button type="button" data-a="' + esc(a.area) + '" aria-pressed="' + (a.area === pick) + '"' + (a.mapped ? '' : ' disabled') + '><span class="nm">' + esc(a.area) + '<small>' + sub + '</small></span><span class="blocks">' + bl + '</span><span class="date' + (a.first ? ' on' : '') + '">' + (a.first ? shortDay(a.first) : '—') + '</span></button></li>';
+    };
+    document.getElementById('list').innerHTML = '<li class="sec">Permits posted · ' + on.length + ' areas</li>' + on.map(row).join('') + '<li class="sec">Waiting for inspection · ' + off.length + ' areas</li>' + off.map(row).join('');
+    document.querySelectorAll('#list button[data-a]').forEach(function (b) { b.addEventListener('click', function () { choose(b.dataset.a, true); }); });
+    var total = rows.length, latest = rows.reduce(function (m, r) { var d = parseDate(r.date); return d > m ? d : m; }, new Date(0));
+    var first = on[0];
+    document.getElementById('h1').innerHTML = '<b>' + total + '</b> New York ski lifts have passed inspection this season';
+    document.getElementById('dek').innerHTML = 'The state inspects about 300 lifts and tramways a year and posts a lift’s permit only once it is inspected. <b>' + on.length + ' of ' + (on.length + off.length) + '</b> ski areas and venues have permits so far' +
+      (first ? '; ' + esc(first.area) + ' was first, on ' + day(first.first) : '') + '. Each block is one lift, green when its permit is posted.';
+    document.getElementById('note').textContent = (live ? 'Read live from the state’s open data' : 'The live list didn’t load; showing it as of 5 December 2026') + ' · latest permit ' + day(latest) + '.';
+    if (pick) card(pick);
+  }
+  function card(name) {
+    var A = areas[name], c = document.getElementById('card');
+    if (!A) { c.classList.remove('on'); return; }
+    var lifts = IDX.lifts.filter(function (L) { return L.area === name; });
+    var litIds = {}; A.lit.forEach(function (id) { litIds[id] = 1; });
+    var items = lifts.sort(function (a, b) { return (litIds[b.id] || 0) - (litIds[a.id] || 0) || b.length - a.length; }).map(function (L) {
+      var p = A.permits.filter(function (q) { return q.osm && q.osm.id === L.id; })[0];
+      return '<li><span>' + (litIds[L.id] ? '<b>' + esc(L.name || 'Unnamed lift') + '</b>' : esc(L.name || 'Unnamed lift')) + '</span><span>' + (p ? shortDay(p.date) : 'not yet') + '</span></li>';
+    });
+    var unmatched = A.permits.filter(function (q) { return !q.osm; });
+    unmatched.forEach(function (q) { items.push('<li><span><b>' + esc(q.lift) + '</b></span><span>' + shortDay(q.date) + ' · not matched to a mapped lift</span></li>'); });
+    c.innerHTML = '<h2>' + esc(name) + '</h2><p>' + A.permits.length + (A.permits.length === 1 ? ' lift has' : ' lifts have') + ' a permit posted' + (A.lifts ? '; ' + A.lifts + ' are mapped, climbing up to ' + Math.round((A.summit - A.base) * 3.281).toLocaleString('en-US') + ' ft.' : '.') + '</p><ul>' + items.join('') + '</ul>';
+    c.classList.add('on');
+  }
+  function choose(name, fly) {
+    pick = name || '';
+    document.querySelectorAll('#list button[data-a]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.a === pick)); });
+    if (fly) viz.setParams({ padRight: innerWidth > 860 ? 320 : 0, pick: pick });
+    document.getElementById('back').classList.toggle('on', !!pick);
+    if (pick) card(pick); else document.getElementById('card').classList.remove('on');
+    history.replaceState(null, '', pick ? '#' + encodeURIComponent(pick) : location.pathname);
+  }
+  document.getElementById('back').addEventListener('click', function () { choose('', true); });
+  viz.addEventListener('viz:picked', function (e) { if ((e.detail.area || '') !== pick) choose(e.detail.area || '', false); });
+
+  var live = false, rowsCache = null;
+  function load() {
+    var snap = SNAPSHOT.map(function (r) { return { area: r[0], lift: r[1], date: r[2] }; });
+    var ctrl = new AbortController(); setTimeout(function () { ctrl.abort(); }, 8000);
+    return fetch('https://data.ny.gov/resource/9vmq-ij2t.json?$limit=5000', { signal: ctrl.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (js) { live = true; document.getElementById('live').hidden = false; return js.map(function (r) { return { area: r.ski_area_name || r.dba || '', lift: r.lift_name_number || '', date: r.issue_date || '' }; }); })
+      .catch(function () { live = false; document.getElementById('live').hidden = true; return snap; });
+  }
+  var rowsP = load();
+  viz.addEventListener('viz:index', function (e) {
+    IDX = e.detail;
+    rowsP.then(function (rows) {
+      rowsCache = rows; match(rows);
+      var h = decodeURIComponent(location.hash.slice(1)); if (h && areas[h]) { choose(h, true); }
+    });
+  });
+
+  var ctl = document.getElementById('ctl'), presses = 0, segs = [].slice.call(ctl.querySelectorAll('.seg button'));
+  function send(cmd) { viz.setParams({ nudge: cmd + ':' + (++presses) }); }
+  segs.forEach(function (b) { b.addEventListener('click', function () { viz.setParams({ dragMode: b.dataset.mode }); segs.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); }); });
+  viz.addEventListener('viz:dragmode', function (e) { segs.forEach(function (o) { o.setAttribute('aria-pressed', String(o.dataset.mode === e.detail.mode)); }); });
+  viz.addEventListener('viz:moved', function (e) { document.getElementById('reset').dataset.moved = String(!!e.detail.moved); });
+  ctl.querySelectorAll('[data-n]').forEach(function (b) { b.addEventListener('click', function () { send(b.dataset.n); }); });
+  var touch = matchMedia('(pointer: coarse)').matches, mac = /Mac/.test(navigator.platform);
+  document.getElementById('how').textContent = touch ? 'Swipe to turn · two fingers to move and zoom' : 'Drag to turn · hold Space or right-drag to pan · ' + (mac ? '⌘' : 'Ctrl') + '-scroll to zoom · click a ski area';
+})();
+</script>
+<div data-cool-maps-footer style="clear:both;position:relative;z-index:3;margin:56px auto 0;padding:28px 20px 40px;max-width:760px;text-align:center;font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:inherit;background:none;border:0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);display:block;box-sizing:border-box;width:100%"><p style="margin:0 0 14px;opacity:.8;color:inherit">Made with CadYam. More maps of real places and real data to explore and share:</p><a href="cool-maps.html" style="display:inline-block;width:auto;padding:11px 18px;border-radius:10px;background:#1473e6;color:#fff;font-weight:600;text-decoration:none;border:0">See all Cool Maps &rarr;</a></div>
+</body>
+</html>
