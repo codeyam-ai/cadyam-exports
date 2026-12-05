@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="CadYam">
+<title>Cool Maps · Made with CadYam</title>
+<!-- cadyam-social-meta:start -->
+<meta name="description" content="Real places and real public data, made into maps you can fly round, walk through and share.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CadYam Exports">
+<meta property="og:title" content="Cool Maps · Made with CadYam">
+<meta property="og:description" content="Real places and real public data, made into maps you can fly round, walk through and share.">
+<meta property="og:url" content="https://codeyam-ai.github.io/cadyam-exports/cool-maps.html">
+<meta property="og:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/encinitas-street-trees.jpg?v=bef52cb3">
+<meta property="og:image:secure_url" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/aurora-bridal-set.jpg?v=c31d421c">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="840">
+<meta property="og:image:alt" content="Made with CadYam — 3D model preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cool Maps · Made with CadYam">
+<meta name="twitter:description" content="Real places and real public data, made into maps you can fly round, walk through and share.">
+<meta name="twitter:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/encinitas-street-trees.jpg?v=bef52cb3">
+<meta name="twitter:image:alt" content="Made with CadYam — 3D model preview">
+<!-- cadyam-social-meta:end -->
+<style>
+:root {
+  --ink: #1d1d1f;
+  --muted: #6b6b76;
+  --line: #e4e4ea;
+  --line-strong: #cfcfd8;
+  --accent: #1473e6;
+  --accent-soft: #e8f1fc;
+  --pick: #e8892b;
+  --page: #f4f4f7;
+  --panel: #fff;
+  --canvas: #eaf0f6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font: 14px/1.45 "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  display: flex;
+  flex-direction: column;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.brand h1 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+}
+.brand .byline {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.brand .byline a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+main {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  flex: 1;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.section-header h2 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0;
+}
+.export-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  grid-auto-flow: dense;
+}
+.export-item {
+  display: flex;
+  min-width: 0;
+}
+/* Featured pieces show twice the size, alternating sides down the page. */
+@media (min-width: 981px) {
+  .export-list:not(.filtered) .export-item.featured { grid-row: span 2; }
+  .export-list:not(.filtered) .export-item.featured.left { grid-column: 1 / span 2; }
+  .export-list:not(.filtered) .export-item.featured.right { grid-column: 2 / span 2; }
+  .export-list:not(.filtered) .export-item.featured .export-thumb { aspect-ratio: auto; flex: 1; min-height: 0; }
+  /* Framed, so a big picture sits on the card instead of running edge to edge. */
+  .export-list:not(.filtered) .export-item.featured .export-thumb { padding: 22px; background: #fff; display: flex; align-items: center; justify-content: center; }
+  /* The whole picture, centred in the frame: a slide or a tall clock isn't cropped. */
+  .export-list:not(.filtered) .export-item.featured .export-thumb img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
+  .export-list:not(.filtered) .export-item.featured .export-title { font-size: 19px; }
+  .export-list:not(.filtered) .export-item.featured .export-body { flex: 0 0 auto; }
+}
+.export-thumb { position: relative; }
+.replay-badge {
+  position: absolute; left: 10px; bottom: 10px; padding: 5px 9px; border-radius: 99px;
+  background: rgba(20,20,24,.72); color: #fff; font-size: 12px; font-weight: 600;
+  opacity: 0; transition: opacity .15s ease;
+}
+.export-item a:hover .replay-badge, .export-item a:focus-visible .replay-badge { opacity: 1; }
+.hero {
+  display: block;
+  padding: 56px 24px 40px;
+  background: radial-gradient(1200px 400px at 50% -10%, #e8f1fc 0%, #fff 60%);
+}
+.hero-inner { max-width: 1320px; margin: 0 auto; }
+.eyebrow { margin: 0 0 10px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.hero h1 { margin: 0; font-size: clamp(32px, 5vw, 54px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; }
+.lede { max-width: 720px; margin: 14px 0 0; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.5; color: #3a3a44; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 0; color: var(--muted); font-size: 13px; }
+.cta .button { display: inline-block; padding: 11px 18px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14.5px; text-decoration: none; }
+.cta .button:hover { background: var(--accent); }
+.cta .maps-link { margin-left: 6px; font-weight: 600; font-size: 14.5px; color: var(--accent); text-decoration: none; }
+.cta .maps-link:hover { text-decoration: underline; }
+.export-item a {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.export-item a:hover,
+.export-item a:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(20, 115, 230, 0.12);
+  transform: translateY(-1px);
+  outline: none;
+}
+.export-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.export-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.export-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  flex: 1;
+}
+.export-info {
+  min-width: 0;
+}
+.export-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+.export-meta {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.export-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 6px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.export-item a:hover .export-action {
+  background: var(--accent);
+  color: #fff;
+}
+@media (max-width: 980px) {
+  .export-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+@media (max-width: 640px) {
+  header {
+    padding: 12px 16px;
+  }
+  main {
+    padding: 20px 16px 48px;
+  }
+  .export-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .export-body {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .export-title {
+    font-size: 14.5px;
+  }
+  .export-meta {
+    font-size: 12px;
+  }
+  .export-action {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+}
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.chip { font: 600 13px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.chip { --c: #1d1d1f; display: inline-flex; align-items: center; gap: 6px; }
+.chip:not([data-filter="all"])::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.chip span { font-weight: 500; color: var(--muted); }
+.chip:hover { border-color: var(--c); }
+.chip.on { background: var(--c); border-color: var(--c); color: #fff; }
+.chip.on::before { background: #fff; }
+.chip.on span { color: rgba(255,255,255,.85); }
+.export-kind { --c: #6b6b76; display: inline-block; align-self: flex-start; margin: 0 0 6px; padding: 3px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 600; letter-spacing: .01em; color: var(--c); background: color-mix(in srgb, var(--c) 12%, white); }
+.export-item[hidden] { display: none; }
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow"><a href="./" style="color:inherit;text-decoration:none">&larr; CadYam gallery</a></p>
+    <h1>Cool Maps</h1>
+    <p class="lede">Real places and real public data, made into maps you can fly round, walk through and share. Each one is built in CadYam from a dataset, event list or map anyone can download.</p>
+    <p class="cta"><a class="button" href="https://codeyam.com/apps/cadyam">Make your own with CadYam: Download free</a><span>macOS, Windows and Linux</span></p>
+  </div>
+</header>
+<main>
+  <ul class="export-list">
+    <li class="export-item" data-cat="data">
+      <a href="encinitas-street-trees.html">
+        <div class="export-thumb"><img src="thumbnails/encinitas-street-trees.jpg?v=bef52cb3" alt="Encinitas’ street trees: a palm city with room to grow preview" loading="lazy"></div>
+        <div class="export-body">
+          <div class="export-info">
+            <span class="export-kind" style="--c:#1c7ed6">Data Stories</span>
+            <h3 class="export-title">Encinitas’ street trees: a palm city with room to grow</h3>
+            <p class="export-meta">Data Stories · Exported 5 December 2026</p>
+          </div>
+          <span class="export-action">Open &rarr;</span>
+        </div>
+      </a>
+    </li>
+    <li class="export-item" data-cat="data">
+      <a href="quake-explorer.html">
+        <div class="export-thumb"><img src="thumbnails/quake-explorer.jpg?v=4f535673" alt="The Restless Year preview" loading="lazy"></div>
+        <div class="export-body">
+          <div class="export-info">
+            <span class="export-kind" style="--c:#1c7ed6">Data Stories</span>
+            <h3 class="export-title">The Restless Year</h3>
+            <p class="export-meta">Data Stories · Exported 6 November 2026</p>
+          </div>
+          <span class="export-action">Open &rarr;</span>
+        </div>
+      </a>
+    </li>
+  </ul>
+</main>
+<script>
+(function () {
+  var chips = [].slice.call(document.querySelectorAll('.chip'));
+  var items = [].slice.call(document.querySelectorAll('.export-item'));
+  function pick(slug) {
+    if (!chips.some(function (c) { return c.dataset.filter === slug; })) slug = 'all';
+    chips.forEach(function (c) { var on = c.dataset.filter === slug; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
+    items.forEach(function (li) { li.hidden = slug !== 'all' && li.dataset.cat !== slug; });
+    document.querySelector('.export-list').classList.toggle('filtered', slug !== 'all');
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var slug = c.dataset.filter;
+      history.replaceState(null, '', slug === 'all' ? location.pathname : '#' + slug);
+      pick(slug);
+    });
+  });
+  window.addEventListener('hashchange', function () { pick(location.hash.slice(1) || 'all'); });
+  pick(location.hash.slice(1) || 'all');
+  // A card with a build replay plays it while pointed at.
+  [].slice.call(document.querySelectorAll('.export-thumb[data-replay]')).forEach(function (t) {
+    var img = t.querySelector('img'), still = img.getAttribute('src'), a = t.closest('a');
+    a.addEventListener('mouseenter', function () { img.src = t.dataset.replay; });
+    a.addEventListener('mouseleave', function () { img.src = still; });
+  });
+})();
+</script>
+</body>
+</html>

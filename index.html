@@ -136,6 +136,8 @@ main {
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 0; color: var(--muted); font-size: 13px; }
 .cta .button { display: inline-block; padding: 11px 18px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14.5px; text-decoration: none; }
 .cta .button:hover { background: var(--accent); }
+.cta .maps-link { margin-left: 6px; font-weight: 600; font-size: 14.5px; color: var(--accent); text-decoration: none; }
+.cta .maps-link:hover { text-decoration: underline; }
 .export-item a {
   display: flex;
   flex-direction: column;
@@ -262,12 +264,12 @@ main {
     <p class="eyebrow">CadYam gallery</p>
     <h1>Made with CadYam</h1>
     <p class="lede">Here are a variety of examples of what can be easily built, explored, iterated on, and shared with CadYam either by yourself or through a collaboration with an AI agent.</p>
-    <p class="cta"><a class="button" href="https://codeyam.com/apps/cadyam">Learn more about CadYam: Download free</a><span>macOS, Windows and Linux</span></p>
+    <p class="cta"><a class="button" href="https://codeyam.com/apps/cadyam">Learn more about CadYam: Download free</a><span>macOS, Windows and Linux</span><a class="maps-link" href="cool-maps.html">Cool Maps &rarr;</a></p>
   </div>
 </header>
 <main>
   <nav class="filters" aria-label="Filter examples">
-    <button class="chip on" data-filter="all" aria-pressed="true">All <span>35</span></button>
+    <button class="chip on" data-filter="all" aria-pressed="true">All <span>36</span></button>
     <button class="chip" data-filter="objects" style="--c:#7c4dff" aria-pressed="false">3D Objects &amp; Jewellery <span>6</span></button>
     <button class="chip" data-filter="modeling" style="--c:#3b5bdb" aria-pressed="false">Sculpture &amp; Pavilions <span>2</span></button>
     <button class="chip" data-filter="fashion" style="--c:#d63384" aria-pressed="false">Fashion <span>4</span></button>
@@ -278,6 +280,7 @@ main {
     <button class="chip" data-filter="video" style="--c:#e8590c" aria-pressed="false">Video <span>1</span></button>
     <button class="chip" data-filter="data" style="--c:#1c7ed6" aria-pressed="false">Data Stories <span>8</span></button>
     <button class="chip" data-filter="laser-cnc-cutting" style="--c:#6b6b76" aria-pressed="false">Laser &amp; CNC Cutting <span>1</span></button>
+    <button class="chip" data-filter="cadyam-export" style="--c:#6b6b76" aria-pressed="false">CadYam Export <span>1</span></button>
   </nav>
   <ul class="export-list">
     <li class="export-item featured left" data-cat="objects">
@@ -717,6 +720,19 @@ main {
             <span class="export-kind" style="--c:#b7791f">Furniture</span>
             <h3 class="export-title">Live-Edge Walnut Coffee Table</h3>
             <p class="export-meta">Woodworking &amp; Furniture · Exported 30 November 2026</p>
+          </div>
+          <span class="export-action">Open &rarr;</span>
+        </div>
+      </a>
+    </li>
+    <li class="export-item" data-cat="cadyam-export">
+      <a href="cool-maps.html">
+        <div class="export-thumb"><img src="thumbnails/cool-maps.jpg?v=c2e9fd15" alt="Cool Maps · Made with CadYam preview" loading="lazy"></div>
+        <div class="export-body">
+          <div class="export-info">
+            <span class="export-kind" style="--c:#6b6b76">CadYam Export</span>
+            <h3 class="export-title">Cool Maps · Made with CadYam</h3>
+            <p class="export-meta">CadYam Export</p>
           </div>
           <span class="export-action">Open &rarr;</span>
         </div>

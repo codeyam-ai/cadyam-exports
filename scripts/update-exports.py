@@ -466,6 +466,37 @@ UNLISTED = {
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 
+# The Cool Maps page (cool-maps.html): maps of real places and real data to
+# fly round and share, in this order. Each one also gets a link back to the
+# page at its foot.
+COOL_MAPS = [
+    "encinitas-street-trees.html",
+    "quake-explorer.html",
+]
+COOL_MARK = "data-cool-maps-footer"
+COOL_FOOTER = (
+    '<div ' + COOL_MARK + ' style="clear:both;position:relative;z-index:3;margin:56px auto 0;padding:28px 20px 40px;max-width:760px;'
+    'text-align:center;font:15px/1.5 -apple-system,BlinkMacSystemFont,\'Segoe UI\',system-ui,sans-serif;'
+    'color:inherit;background:none;border:0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);'
+    'display:block;box-sizing:border-box;width:100%">'
+    '<p style="margin:0 0 14px;opacity:.8;color:inherit">Made with CadYam. More maps of real places and real data to explore and share:</p>'
+    '<a href="cool-maps.html" style="display:inline-block;width:auto;padding:11px 18px;border-radius:10px;background:#1473e6;'
+    'color:#fff;font-weight:600;text-decoration:none;border:0">See all Cool Maps &rarr;</a></div>'
+)
+
+
+def add_cool_maps_footer(export_path: Path):
+    """Put the 'See all Cool Maps' link at the foot of a cool map's page,
+    replacing an earlier one so a change here reaches every page."""
+    original = export_path.read_text(encoding="utf-8", errors="replace")
+    content = re.sub(r"\n?<(?:aside|div) " + COOL_MARK + r" .*?</a></(?:aside|div)>", "", original, flags=re.S)
+    at = content.rfind("</body>")
+    if at < 0:
+        return
+    content = content[:at] + COOL_FOOTER + "\n" + content[at:]
+    if content != original:
+        export_path.write_text(content, encoding="utf-8")
+
 # The filter chips on the index: each card's category is the CadYam app its
 # byline names ("Fashion · Exported …"), in this order, with a short label
 # and the #hash that links straight to it.
@@ -572,6 +603,7 @@ def build_index():
         key=lambda p: (order_Index.get(p.name, len(PREFERRED_ORDER)), p.name),
     )
     items_html = []
+    cards = {}
     seen_cats = {}
     first_social_thumb = "thumbnails/film-article.jpg"
     first_social_mime = "image/jpeg"
@@ -593,6 +625,8 @@ def build_index():
             card_thumb_rel = f"{png_rel}?v={ver}"
         upgrade_export_html(exp, title, byline, social_thumb_rel, social_mime, w, h)
         add_back_link(exp)
+        if exp.name in COOL_MAPS:
+            add_cool_maps_footer(exp)
         if exp.name in UNLISTED:
             mark_unlisted(exp)
             continue
@@ -631,6 +665,7 @@ def build_index():
       </a>
     </li>"""
         )
+        cards[exp.name] = items_html[-1].replace(feature_cls, "")
 
     # Filter chips: All, then each category present, in CATEGORIES order,
     # with its count; #slug in the URL picks one (shareable).
@@ -817,6 +852,8 @@ main {{
 .cta {{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 0; color: var(--muted); font-size: 13px; }}
 .cta .button {{ display: inline-block; padding: 11px 18px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14.5px; text-decoration: none; }}
 .cta .button:hover {{ background: var(--accent); }}
+.cta .maps-link {{ margin-left: 6px; font-weight: 600; font-size: 14.5px; color: var(--accent); text-decoration: none; }}
+.cta .maps-link:hover {{ text-decoration: underline; }}
 .export-item a {{
   display: flex;
   flex-direction: column;
@@ -931,7 +968,7 @@ main {{
     <p class="eyebrow">CadYam gallery</p>
     <h1>Made with CadYam</h1>
     <p class="lede">Here are a variety of examples of what can be easily built, explored, iterated on, and shared with CadYam either by yourself or through a collaboration with an AI agent.</p>
-    <p class="cta"><a class="button" href="https://codeyam.com/apps/cadyam">Learn more about CadYam: Download free</a><span>macOS, Windows and Linux</span></p>
+    <p class="cta"><a class="button" href="https://codeyam.com/apps/cadyam">Learn more about CadYam: Download free</a><span>macOS, Windows and Linux</span><a class="maps-link" href="cool-maps.html">Cool Maps &rarr;</a></p>
   </div>
 </header>
 <main>
@@ -945,6 +982,37 @@ main {{
 </html>
 """
     (ROOT / "index.html").write_text(index_content, encoding="utf-8")
+    build_cool_maps(index_content, cards)
+
+
+def build_cool_maps(index_content: str, cards: dict):
+    """cool-maps.html: the gallery's look, with only the maps, in COOL_MAPS order."""
+    picked = [cards[n] for n in COOL_MAPS if n in cards]
+    first = next((n for n in COOL_MAPS if n in cards), None)
+    page = index_content
+    hero = re.search(r'<header class="hero">.*?</header>', page, re.S)
+    page = page[:hero.start()] + """<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow"><a href="./" style="color:inherit;text-decoration:none">&larr; CadYam gallery</a></p>
+    <h1>Cool Maps</h1>
+    <p class="lede">Real places and real public data, made into maps you can fly round, walk through and share. Each one is built in CadYam from a dataset, event list or map anyone can download.</p>
+    <p class="cta"><a class="button" href="https://codeyam.com/apps/cadyam">Make your own with CadYam: Download free</a><span>macOS, Windows and Linux</span></p>
+  </div>
+</header>""" + page[hero.end():]
+    page = re.sub(r'  <nav class="filters".*?</nav>\n', "", page, flags=re.S)
+    page = re.sub(r'(<ul class="export-list">\n).*?(\n  </ul>)', lambda m: m.group(1) + "\n".join(picked) + m.group(2), page, flags=re.S)
+    title = "Cool Maps · Made with CadYam"
+    desc = "Real places and real public data, made into maps you can fly round, walk through and share."
+    page = page.replace("<title>Made with CadYam</title>", "<title>" + title + "</title>")
+    page = re.sub(r'((?:property|name)="(?:og|twitter):title" content=")[^"]*', lambda m: m.group(1) + title, page)
+    page = re.sub(r'((?:property|name)="(?:og:|twitter:)?description" content=")[^"]*', lambda m: m.group(1) + desc, page)
+    page = re.sub(r'(property="og:url" content=")[^"]*', lambda m: m.group(1) + SITE_BASE_URL + "/cool-maps.html", page)
+    if first:
+        thumb = ROOT / "thumbnails" / (Path(first).stem + ".jpg")
+        if thumb.exists():
+            img = f"{SITE_BASE_URL}/thumbnails/{thumb.name}?v={short_file_hash(thumb)}"
+            page = re.sub(r'((?:property|name)="(?:og:image|twitter:image)" content=")[^"]*', lambda m: m.group(1) + img, page)
+    (ROOT / "cool-maps.html").write_text(page, encoding="utf-8")
 
 
 if __name__ == "__main__":
