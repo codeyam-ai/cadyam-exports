@@ -21,7 +21,7 @@ vizkit.define({
     goto: { value: '', label: 'Go to a place: "x,z,yaw,mode:<n>" in local metres (x east, z south of the centre)' },
     keys: { value: '', label: 'Keys the page holds down, e.g. "w,a": forward, left, back, right, turn left (q), turn right (e)' },
     stick: { value: '0,0', label: 'The page’s walking pad: "forward,turn", each −1..1' },
-    sun: { value: 15, min: 7, max: 20, label: 'Hour of the sun (a spring day)' },
+    sun: { value: 15, min: 7, max: 22, label: 'Hour of the day (a spring day): after about 20:00 windows and street lamps light up' },
     tint: { value: 0, min: 0, max: 1, label: 'Colour walls by the century they were built (0 off, 1 full)' },
     places: { value: '', label: 'Place names to label from above: "name|x|z|height;…"' },
     padLeft: { value: 0, label: 'CSS px on the left the page covers: the picture centres in the rest' },
@@ -55,6 +55,160 @@ vizkit.define({
     this.photoReady = false;
     this.readMeshes(B, G);
     this.readTrees(ctx.table('dataset:trees').columns);
+    this.readProps(ctx.table('dataset:props').columns, ctx.table('dataset:bridges').columns);
+  },
+  // ---- street detail: doors, gables, cornices, pipes, lamps, bollards, benches, boats; bridges ----
+  readProps: function (P, BR) {
+    var pos = [], nor = [], col = [], self = this;
+    var push = function (p, n, c) { pos.push(p[0], p[1], p[2]); nor.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2], c[3] || 0); };
+    var quad = function (a, b, c, d, n, k) { push(a, n, k); push(b, n, k); push(c, n, k); push(a, n, k); push(c, n, k); push(d, n, k); };
+    // a box: centre c, horizontal unit u (length), outward unit n (depth), half sizes along u, up and n
+    var box = function (c, u, n, hu, hy, hn, k) {
+      var P = function (su, sy, sn) { return [c[0] + u[0] * hu * su + n[0] * hn * sn, c[1] + hy * sy, c[2] + u[1] * hu * su + n[1] * hn * sn]; };
+      var U = [u[0], 0, u[1]], N = [n[0], 0, n[1]];
+      quad(P(-1, -1, 1), P(1, -1, 1), P(1, 1, 1), P(-1, 1, 1), N, k);
+      quad(P(1, -1, -1), P(-1, -1, -1), P(-1, 1, -1), P(1, 1, -1), [-N[0], 0, -N[2]], k);
+      quad(P(1, -1, 1), P(1, -1, -1), P(1, 1, -1), P(1, 1, 1), U, k);
+      quad(P(-1, -1, -1), P(-1, -1, 1), P(-1, 1, 1), P(-1, 1, -1), [-U[0], 0, -U[2]], k);
+      quad(P(-1, 1, 1), P(1, 1, 1), P(1, 1, -1), P(-1, 1, -1), [0, 1, 0], k);
+    };
+    // a slab under a sloping line a→b on a wall: thickness t down, depth d out from the wall plane
+    var slab = function (a, b, n, t, d, k) {
+      var o = function (p, dy, dn) { return [p[0] + n[0] * dn, p[1] + dy, p[2] + n[1] * dn]; };
+      var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], L = Math.hypot(ux, uy, uz) || 1;
+      var up = [-uy * ux / L / L, 1 - uy * uy / L / L, -uy * uz / L / L], ul = Math.hypot(up[0], up[1], up[2]) || 1; up = [up[0] / ul, up[1] / ul, up[2] / ul];
+      quad(o(a, -t, d), o(b, -t, d), o(b, 0, d), o(a, 0, d), [n[0], 0, n[1]], k);
+      quad(o(a, 0, d), o(b, 0, d), o(b, 0, -0.02), o(a, 0, -0.02), up, k);
+      quad(o(a, -t, -0.02), o(b, -t, -0.02), o(b, -t, d), o(a, -t, d), [0, -1, 0], k);
+    };
+    var prism = function (x, y, z, r, h, s, k, r2) {
+      r2 = r2 == null ? r : r2;
+      for (var i = 0; i < s; i++) {
+        var a0 = i / s * 6.2832, a1 = (i + 1) / s * 6.2832, c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1), nm = [Math.cos((a0 + a1) / 2), 0, Math.sin((a0 + a1) / 2)];
+        quad([x + c0 * r, y, z + s0 * r], [x + c1 * r, y, z + s1 * r], [x + c1 * r2, y + h, z + s1 * r2], [x + c0 * r2, y + h, z + s0 * r2], nm, k);
+        push([x, y + h, z], [0, 1, 0], k); push([x + c1 * r2, y + h, z + s1 * r2], [0, 1, 0], k); push([x + c0 * r2, y + h, z + s0 * r2], [0, 1, 0], k);
+      }
+    };
+    var hash = function (n) { var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+    var DOORS = [[0.06, 0.17, 0.11], [0.05, 0.05, 0.06], [0.36, 0.07, 0.06], [0.07, 0.11, 0.24], [0.30, 0.17, 0.08], [0.42, 0.42, 0.40], [0.10, 0.22, 0.22]];
+    var HULLS = [[0.07, 0.17, 0.12], [0.08, 0.12, 0.26], [0.85, 0.84, 0.80], [0.32, 0.10, 0.07], [0.06, 0.06, 0.07], [0.55, 0.38, 0.22]];
+    var n = (P.kind || []).length, counts = {};
+    for (var i = 0; i < n; i++) {
+      var kind = P.kind[i], x = +P.x[i], z = +P.z[i], y = +P.y[i], a = +P.a[i], L = +P.l[i], h = +P.h[i], s = +P.s[i], o = +P.o[i], yr = +P.yr[i] || 0;
+      counts[kind] = (counts[kind] || 0) + 1;
+      var u = [Math.cos(a), Math.sin(a)], nn = [Math.cos(o), Math.sin(o)];
+      if (kind === 'cornice') {
+        var cream = yr && yr < 1940 ? [0.84, 0.82, 0.76] : [0.50, 0.50, 0.49];
+        var c0 = [x + u[0] * L / 2 + nn[0] * 0.14, y - 0.2, z + u[1] * L / 2 + nn[1] * 0.14];
+        box(c0, u, nn, L / 2 + 0.05, 0.2, 0.16, cream);
+        box([c0[0] + nn[0] * 0.02, y - 0.47, c0[2] + nn[1] * 0.02], u, nn, L / 2, 0.06, 0.1, [0.08, 0.08, 0.08]);
+      } else if (kind === 'gable') {
+        var tops = String(P.p[i]).split(' ').map(Number), m = tops.length, step = yr && yr < 1700 && s < 0.85;
+        var brick = [0.38, 0.16, 0.10], stone = [0.80, 0.77, 0.70];
+        for (var k = 0; k < m; k++) {
+          var s0 = k / m * L, s1 = (k + 1) / m * L, t = tops[k];
+          if (t < y + 0.4) continue;
+          if (step) {
+            var st = y + Math.ceil((t - y) / 0.8) * 0.8 + 0.15;
+            var cc = [x + u[0] * (s0 + s1) / 2 + nn[0] * 0.08, (t - 0.6 + st) / 2, z + u[1] * (s0 + s1) / 2 + nn[1] * 0.08];
+            box(cc, u, nn, (s1 - s0) / 2 + 0.01, (st - t + 0.6) / 2, 0.16, brick);
+            box([cc[0], st + 0.04, cc[2]], u, nn, (s1 - s0) / 2 + 0.06, 0.04, 0.2, stone);
+          } else {
+            var tn = k + 1 < m ? tops[k + 1] : t, A = [x + u[0] * s0, t + 0.18, z + u[1] * s0], B = [x + u[0] * s1, Math.max(tn, y) + 0.18, z + u[1] * s1];
+            slab(A, B, nn, 0.3, 0.12, yr && yr < 1880 ? stone : [0.55, 0.53, 0.50]);
+          }
+        }
+        var top = Math.max.apply(null, tops), ki = tops.indexOf(top), sx = (ki + 0.5) / m * L;
+        if (yr && yr < 1800) prism(x + u[0] * sx + nn[0] * 0.08, top + 0.15, z + u[1] * sx + nn[1] * 0.08, 0.08, 0.7, 6, stone, 0.02);
+      } else if (kind === 'pipe') {
+        prism(x + nn[0] * 0.09, y, z + nn[1] * 0.09, 0.05, h, 6, [0.17, 0.18, 0.19]);
+      } else if (kind === 'door') {
+        var f = nn, uu = [-f[1], f[0]], old = yr && yr < 1900, leaf = DOORS[Math.min(DOORS.length - 1, Math.floor(s * DOORS.length))];
+        var frame = old ? [0.86, 0.84, 0.78] : [0.16, 0.16, 0.17];
+        box([x + f[0] * 0.03, y + (h + 0.3) / 2, z + f[1] * 0.03], uu, f, 0.64, (h + 0.3) / 2, 0.05, frame);
+        box([x + f[0] * 0.07, y + 0.15 + h * 0.42, z + f[1] * 0.07], uu, f, 0.48, h * 0.42, 0.025, leaf);
+        // panels on old doors: a lighter inset in the leaf's own colour
+        if (old) { box([x + f[0] * 0.1, y + 0.15 + h * 0.6, z + f[1] * 0.1], uu, f, 0.34, h * 0.16, 0.01, leaf.map(function (q) { return q * 1.35; })); box([x + f[0] * 0.1, y + 0.15 + h * 0.24, z + f[1] * 0.1], uu, f, 0.34, h * 0.14, 0.01, leaf.map(function (q) { return q * 1.35; })); }
+        if (old) box([x + f[0] * 0.07, y + 0.15 + h * 0.84 + (h * 0.16 + 0.12) / 2, z + f[1] * 0.07], uu, f, 0.48, (h * 0.16 + 0.12) / 2, 0.025, [0.05, 0.06, 0.07, 0.8]);
+        box([x + f[0] * 0.24, y + 0.08, z + f[1] * 0.24], uu, f, 0.7, 0.08, 0.2, [0.52, 0.52, 0.50]);
+        // the house's bell and number plate: a small bright brass dot
+        box([x + f[0] * 0.08 + uu[0] * 0.56, y + 1.25, z + f[1] * 0.08 + uu[1] * 0.56], uu, f, 0.03, 0.05, 0.015, [0.75, 0.6, 0.3]);
+      } else if (kind === 'lamp') {
+        (self.lamps || (self.lamps = [])).push([x, y + 4.1, z]);
+        var k2 = [0.05, 0.06, 0.06];
+        prism(x, y, z, 0.13, 0.55, 8, k2, 0.08); prism(x, y + 0.55, z, 0.055, 3.25, 6, k2, 0.045);
+        prism(x, y + 3.8, z, 0.09, 0.1, 6, k2, 0.17);
+        prism(x, y + 3.9, z, 0.17, 0.42, 4, [0.95, 0.88, 0.70, 1.0], 0.22);
+        prism(x, y + 4.32, z, 0.26, 0.22, 4, k2, 0.03);
+      } else if (kind === 'bollard') {
+        prism(x, y, z, 0.075, 0.85, 8, [0.24, 0.07, 0.05], 0.07); prism(x, y + 0.85, z, 0.075, 0.06, 8, [0.30, 0.10, 0.07], 0.02);
+      } else if (kind === 'bench') {
+        var fb = [Math.cos(a), Math.sin(a)], ub = [-fb[1], fb[0]], wood = [0.42, 0.28, 0.16], iron = [0.06, 0.07, 0.07];
+        box([x, y + 0.45, z], ub, fb, 0.9, 0.035, 0.22, wood);
+        box([x - fb[0] * 0.22, y + 0.78, z - fb[1] * 0.22], ub, fb, 0.9, 0.18, 0.025, wood);
+        [-0.75, 0.75].forEach(function (q) { box([x + ub[0] * q, y + 0.22, z + ub[1] * q], ub, fb, 0.03, 0.22, 0.22, iron); });
+      } else if (kind === 'boat') {
+        var ua = [Math.cos(a), Math.sin(a)], va = [-ua[1], ua[0]], W = Math.min(1.9, Math.max(1.3, L * 0.21)), hull = HULLS[Math.min(HULLS.length - 1, Math.floor(s * HULLS.length))];
+        var st = [], NS = 9;
+        for (var j = 0; j <= NS; j++) {
+          var tt = j / NS * 2 - 1, w = W / 2 * Math.pow(Math.max(0, 1 - Math.pow(Math.max(0, tt), 2.2)), 0.6) * (tt < -0.85 ? 0.85 + (tt + 1) : 1);
+          var cx = x + ua[0] * tt * L / 2, cz = z + ua[1] * tt * L / 2, top = y + 0.42 + Math.max(0, tt) * 0.22, bot = y - 0.25;
+          st.push({ t: [cx + va[0] * w, top, cz + va[1] * w], m: [cx + va[0] * w * 0.92, y + 0.05, cz + va[1] * w * 0.92], k: [cx, bot, cz], m2: [cx - va[0] * w * 0.92, y + 0.05, cz - va[1] * w * 0.92], t2: [cx - va[0] * w, top, cz - va[1] * w], w: w, top: top, cx: cx, cz: cz });
+        }
+        for (j = 0; j < NS; j++) {
+          var A1 = st[j], B1 = st[j + 1];
+          quad(A1.m, B1.m, B1.t, A1.t, [va[0], 0.2, va[1]], hull); quad(B1.t2, A1.t2, A1.m2, B1.m2, [-va[0], 0.2, -va[1]], hull);
+          quad(A1.k, B1.k, B1.m, A1.m, [va[0] * 0.6, -0.8, va[1] * 0.6], hull); quad(B1.m2, A1.m2, A1.k, B1.k, [-va[0] * 0.6, -0.8, -va[1] * 0.6], hull);
+          // the floor, and a varnished rail along each side
+          var fl = y + 0.22; quad([A1.cx - va[0] * A1.w * 0.85, fl, A1.cz - va[1] * A1.w * 0.85], [B1.cx - va[0] * B1.w * 0.85, fl, B1.cz - va[1] * B1.w * 0.85], [B1.cx + va[0] * B1.w * 0.85, fl, B1.cz + va[1] * B1.w * 0.85], [A1.cx + va[0] * A1.w * 0.85, fl, A1.cz + va[1] * A1.w * 0.85], [0, 1, 0], [0.45, 0.32, 0.2]);
+          quad(A1.t, B1.t, [B1.t[0], B1.t[1] + 0.05, B1.t[2]], [A1.t[0], A1.t[1] + 0.05, A1.t[2]], [va[0], 0, va[1]], [0.5, 0.33, 0.18]);
+          quad(B1.t2, A1.t2, [A1.t2[0], A1.t2[1] + 0.05, A1.t2[2]], [B1.t2[0], B1.t2[1] + 0.05, B1.t2[2]], [-va[0], 0, -va[1]], [0.5, 0.33, 0.18]);
+        }
+        quad(st[0].m2, st[0].t2, st[0].t, st[0].m, [-ua[0], 0, -ua[1]], hull);
+        // cushions along the sides on an open sloop, a cabin on a bigger boat
+        if (L < 7.5) { box([x - ua[0] * L * 0.15, y + 0.36, z - ua[1] * L * 0.15], ua, va, L * 0.28, 0.12, W * 0.34, hash(s * 9) > 0.5 ? [0.75, 0.70, 0.62] : [0.15, 0.25, 0.42]); }
+        else { box([x - ua[0] * L * 0.1, y + 0.75, z - ua[1] * L * 0.1], ua, va, L * 0.2, 0.42, W * 0.36, [0.82, 0.80, 0.74]); box([x - ua[0] * L * 0.1, y + 0.85, z - ua[1] * L * 0.1], ua, va, L * 0.205, 0.12, W * 0.365, [0.08, 0.10, 0.12, 0.5]); }
+      }
+    }
+    this.propMesh = this.vao([{ data: new Float32Array(pos), size: 3 }, { data: new Float32Array(nor), size: 3 }, { data: new Float32Array(col), size: 4 }]);
+    this.propCounts = counts;
+    // bridges: decks at the surface model's height, walkable; sides and parapets in brick
+    var dp = [], dn = [], qp = [], qn = [], g = this.grid;
+    this.deck = new Float32Array(g.n * g.n);
+    (BR.y || []).forEach(function (y0, bi) {
+      var Y = +y0, V = String(BR.v[bi]).split(' ').map(function (q) { return q.split(',').map(Number); }), T = String(BR.t[bi]).split(' ').map(function (q) { return q.split(',').map(Number); });
+      T.forEach(function (t) { [t[0], t[2], t[1]].forEach(function (k) { dp.push(V[k][0], Y, V[k][1]); dn.push(0, 1, 0); }); });
+      var ar = 0; for (var k = 0; k < V.length; k++) { var p = V[k], q = V[(k + 1) % V.length]; ar += p[0] * q[1] - q[0] * p[1]; }
+      for (k = 0; k < V.length; k++) {
+        var p = V[k], q = V[(k + 1) % V.length], ex = q[0] - p[0], ez = q[1] - p[1], Ln = Math.hypot(ex, ez); if (Ln < 0.3) continue;
+        var nx = (ar > 0 ? ez : -ez) / Ln, nz = (ar > 0 ? -ex : ex) / Ln;
+        var add = function (a, b, c, d, nm) { [a, b, c, a, c, d].forEach(function (v) { qp.push(v[0], v[1], v[2]); qn.push(nm[0], nm[1], nm[2]); }); };
+        add([p[0], Y - 0.9, p[1]], [q[0], Y - 0.9, q[1]], [q[0], Y, q[1]], [p[0], Y, p[1]], [nx, 0, nz]);
+        // a parapet where the edge looks out over water
+        var mx = (p[0] + q[0]) / 2 + nx * 1.5, mz = (p[1] + q[1]) / 2 + nz * 1.5, cc = Math.round((mx - g.x0) / g.dx), rr = Math.round((mz - g.z0) / g.dx);
+        if (g.w[rr] && g.w[rr].charAt(cc) === '1') {
+          var o1 = [p[0] + nx * 0.02, p[1] + nz * 0.02], o2 = [q[0] + nx * 0.02, q[1] + nz * 0.02], i1 = [p[0] - nx * 0.3, p[1] - nz * 0.3], i2 = [q[0] - nx * 0.3, q[1] - nz * 0.3];
+          add([o1[0], Y, o1[1]], [o2[0], Y, o2[1]], [o2[0], Y + 0.95, o2[1]], [o1[0], Y + 0.95, o1[1]], [nx, 0, nz]);
+          add([i2[0], Y, i2[1]], [i1[0], Y, i1[1]], [i1[0], Y + 0.95, i1[1]], [i2[0], Y + 0.95, i2[1]], [-nx, 0, -nz]);
+          add([o1[0], Y + 0.95, o1[1]], [o2[0], Y + 0.95, o2[1]], [i2[0], Y + 0.95, i2[1]], [i1[0], Y + 0.95, i1[1]], [0, 1, 0]);
+        }
+      }
+      // the deck's height for every bridge cell under it
+      for (var r = 0; r < g.n; r++) for (var c = 0; c < g.n; c++) {
+        if (g.w[r].charAt(c) !== '2' || self.deck[r * g.n + c]) continue;
+        var px = g.x0 + c * g.dx, pz = g.z0 + r * g.dx, inside = false;
+        for (var a1 = 0, b1 = V.length - 1; a1 < V.length; b1 = a1++) if ((V[a1][1] > pz) !== (V[b1][1] > pz) && px < (V[b1][0] - V[a1][0]) * (pz - V[a1][1]) / (V[b1][1] - V[a1][1]) + V[a1][0]) inside = !inside;
+        if (inside) self.deck[r * g.n + c] = Y;
+      }
+    });
+    this.deckMesh = this.vao([{ data: new Float32Array(dp), size: 3 }, { data: new Float32Array(dn), size: 3 }]);
+    this.bridgeSides = this.vao([{ data: new Float32Array(qp), size: 3 }, { data: new Float32Array(qn), size: 3 }]);
+  },
+  // where feet stand: a bridge deck over the water, else the ground
+  walkGround: function (x, z) {
+    var g = this.grid, c = Math.round((x - g.x0) / g.dx), r = Math.round((z - g.z0) / g.dx);
+    if (this.deck && r >= 0 && r < g.n && c >= 0 && c < g.n) { var d = this.deck[r * g.n + c]; if (d) return d; }
+    return this.groundAt(x, z);
   },
   // trees: a trunk and a lumpy crown of three or four blobs, one mesh for all
   readTrees: function (T) {
@@ -125,7 +279,7 @@ vizkit.define({
     this.grid = { n: N, x0: gx0, z0: gz0, dx: gd, h: rows.map(function (r) { return r.h; }), w: rows.map(function (r) { return r.w; }) };
     var gp = [], gi = [], wq = [];
     for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
-      var wet = rows[r].w.charAt(c) === '1';
+      var wet = rows[r].w.charAt(c) !== '0';
       gp.push(gx0 + c * gd, wet ? rows[r].h[c] - 2.2 : rows[r].h[c], gz0 + r * gd);
       if (wet) { var x = gx0 + c * gd, z = gz0 + r * gd, y = rows[r].h[c], e = gd / 2 + 0.05; wq.push(x - e, y, z - e, x + e, y, z - e, x + e, y, z + e, x - e, y, z - e, x + e, y, z + e, x - e, y, z + e); }
     }
@@ -133,7 +287,7 @@ vizkit.define({
     var qp = [], qn = [], H = function (rr, cc) { return gp[(rr * N + cc) * 3 + 1]; };
     for (r = 1; r < N - 1; r++) for (c = 1; c < N - 1; c++) {
       [[0, 1], [1, 0]].forEach(function (d) {
-        var r2 = r + d[0], c2 = c + d[1], h1 = H(r, c), h2 = H(r2, c2), wet1 = rows[r].w.charAt(c) === '1', wet2 = rows[r2].w.charAt(c2) === '1';
+        var r2 = r + d[0], c2 = c + d[1], h1 = H(r, c), h2 = H(r2, c2), wet1 = rows[r].w.charAt(c) !== '0', wet2 = rows[r2].w.charAt(c2) !== '0';
         if (Math.abs(h1 - h2) < 1.1 && !(wet1 !== wet2)) return;
         var hi = Math.max(h1, h2), lo = Math.min(h1, h2) - 0.3, xm = gx0 + (c + c2) / 2 * gd, zm = gz0 + (r + r2) / 2 * gd;
         if (wet1 !== wet2) { var dry = wet1 ? h2 : h1; hi = Math.max(hi, dry); lo = rows[r].h[c] < 1 || rows[r2].h[c2] < 1 ? Math.min(rows[r].h[c], rows[r2].h[c2]) - 0.3 : lo; }
@@ -162,7 +316,7 @@ vizkit.define({
       var V = String(B.v[bi]).split(' ').map(function (q) { var k = q.split(','); return [k[0] / 20, k[1] / 20, k[2] / 20]; });
       var o = { id: String(id), year: +B.year[bi] || 0, floors: +B.floors[bi] || 0, ground: +B.ground[bi], eave: +B.eave[bi], top: +B.top[bi], cx: +B.cx[bi], cz: +B.cz[bi] };
       // stone: the Dom tower, the churches (old and tall), and the Dom tower's registered upper part
-      o.stone = (o.top - o.ground > 30 && o.year > 0 && o.year < 1700) || o.id === '0344100000039778' || o.id === '344100000039778';
+      o.stone = (o.top - o.ground > 30 && o.year > 0 && o.year < 1700) || o.id === '0344100000039778' || o.id === '344100000039778' || (Math.hypot(o.cx + 8.5, o.cz + 4) < 32 && o.top - o.ground > 40);
       self.buildings.push(o);
       var seed = ((bi * 2654435761) % 1000) / 1000;
       var add = function (tris, roof) {
@@ -228,7 +382,7 @@ vizkit.define({
   programs: function () {
     var ctx = this.ctx, gl = this.gl;
     var LIGHT = [
-      'uniform vec3 u_sun; uniform vec3 u_eye; uniform mat4 u_svp; uniform highp sampler2DShadow u_shadow; uniform vec3 u_sky; uniform vec3 u_haze; uniform float u_sunUp;',
+      'uniform vec3 u_sun; uniform vec3 u_eye; uniform mat4 u_svp; uniform highp sampler2DShadow u_shadow; uniform vec3 u_sky; uniform vec3 u_haze; uniform float u_sunUp; uniform float u_day; uniform vec4 u_lamps[12]; uniform int u_nl;',
       'float shadowAt(vec3 p, vec3 n) {',
       '  vec4 q = u_svp * vec4(p + n * 0.25, 1.0); vec3 s = q.xyz / q.w * 0.5 + 0.5;',
       '  if (s.x < 0.0 || s.x > 1.0 || s.y < 0.0 || s.y > 1.0) return 1.0;',
@@ -237,10 +391,17 @@ vizkit.define({
       '  vec2 t = vec2(0.5 / 4096.0);',
       '  return 0.25 * (texture(u_shadow, vec3(s.xy + vec2(-t.x, -t.y), z)) + texture(u_shadow, vec3(s.xy + vec2(t.x, -t.y), z)) + texture(u_shadow, vec3(s.xy + vec2(-t.x, t.y), z)) + texture(u_shadow, vec3(s.xy + t, z)));',
       '}',
+      // street lamps after dark: a warm pool round each of the nearest few
+      'vec3 lampLight(vec3 p, vec3 n) {',
+      '  vec3 s = vec3(0.0); if (u_day > 0.97) return s;',
+      '  for (int i = 0; i < 12; i++) { if (i >= u_nl) break; vec3 L = u_lamps[i].xyz - p; float d2 = dot(L, L); if (d2 > 256.0) continue; float d = sqrt(d2);',
+      '    float a = (1.0 - smoothstep(4.0, 16.0, d)) / (1.0 + d * d * 0.06); s += a * (0.35 + 0.65 * max(dot(n, L / max(d, 0.01)), 0.0)); }',
+      '  return vec3(1.0, 0.66, 0.34) * 2.6 * s * (1.0 - u_day);',
+      '}',
       'vec3 light(vec3 albedo, vec3 n, vec3 p, float ao) {',
       '  float d = max(dot(n, u_sun), 0.0) * u_sunUp; float sh = d > 0.0 ? shadowAt(p, n) : 0.0;',
       '  vec3 amb = mix(vec3(0.42, 0.40, 0.38), u_sky * 0.95, 0.5 + 0.5 * n.y) * ao;',
-      '  return albedo * (amb * 0.75 + vec3(1.0, 0.93, 0.82) * 1.55 * d * sh);',
+      '  return albedo * (amb * 0.75 * (0.12 + 0.88 * u_day) + vec3(1.0, 0.93, 0.82) * 1.55 * d * sh + lampLight(p, n));',
       '}',
       'vec3 finish(vec3 c, vec3 p) {',
       '  float dist = length(p - u_eye); float f = 1.0 - exp(-dist * 0.00028);',
@@ -327,6 +488,9 @@ vizkit.define({
       '    }',
       '    col = mix(avg, wall * course, fade);',
       '    col = light(col, n, v_pos, 0.75 + 0.25 * clamp(y / 6.0, 0.0, 1.0));',
+      // after dark some windows are lit: warmer and more of them in the old houses, shops all lit
+      '    float on = step(year < 1900.0 ? 0.45 : 0.6, h1(wid * 17.3 + 0.7)); if (fl < 0.5) on = step(0.25, wid);',
+      '    col += vec3(1.0, 0.68, 0.34) * (fl < 0.5 ? 1.5 : 1.1) * win * (1.0 - clamp(frame * 4.0 + bars, 0.0, 1.0) * 0.8) * on * fade * (stone ? 0.0 : 1.0) * (1.0 - u_day);',
       '  }',
       '  if (u_tint > 0.0) col = mix(col, century(year) * (0.55 + 0.45 * max(dot(n, u_sun), 0.0)) * 1.4, u_tint);',
       '  if (abs(v_b2.w - u_pick) < 0.5) col = mix(col, vec3(1.0, 0.8, 0.3), 0.35);',
@@ -351,6 +515,7 @@ vizkit.define({
       '  float rnd = fract(sin(dot(floor(b), vec2(12.99, 78.23))) * 43758.5);',
       '  float pave = mix(1.0, (0.78 + 0.12 * rnd) * mix(0.72, 1.0, joint), near * step(0.05, n.y));',
       '  vec3 col = ph * pave * (0.82 + 0.3 * sh) * 1.12;',
+      '  col = col * mix(vec3(0.07, 0.08, 0.12), vec3(1.0), u_day) + ph * pave * lampLight(v_pos, n) * 0.9;',
       '  o = vec4(finish(col, v_pos), 1.0);',
       '}',
     ].join('\n');
@@ -402,6 +567,20 @@ vizkit.define({
       '}',
     ].join('\n');
     this.pT = ctx.program(VS_T, FS_T);
+    var VS_P = ['#version 300 es', 'layout(location=0) in vec3 a_pos; layout(location=1) in vec3 a_nor; layout(location=2) in vec4 a_col;', 'uniform mat4 u_vp; out vec3 v_pos; out vec3 v_nor; out vec4 v_col;', 'void main() { v_pos = a_pos; v_nor = a_nor; v_col = a_col; gl_Position = u_vp * vec4(a_pos, 1.0); }'].join('\n');
+    var FS_P = [
+      '#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec3 v_nor; in vec4 v_col;', LIGHT, 'out vec4 o;',
+      'void main() {',
+      '  vec3 n = normalize(v_nor); if (!gl_FrontFacing) n = -n;',
+      '  vec3 alb = pow(v_col.rgb, vec3(2.2));',
+      // glass and lamps: a sky sheen by day, a warm glow as the sun goes down
+      '  vec3 c = light(alb, n, v_pos, 0.9);',
+      '  float glow = v_col.a * (1.0 - u_day * 0.9);',
+      '  c = mix(c, vec3(1.0, 0.72, 0.38) * 2.2 * v_col.a, glow);',
+      '  o = vec4(finish(c, v_pos), 1.0);',
+      '}',
+    ].join('\n');
+    this.pP = ctx.program(VS_P, FS_P);
     var FS_Q = [
       '#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec3 v_nor;', LIGHT, 'out vec4 o;',
       'void main() {',
@@ -478,7 +657,8 @@ vizkit.define({
   view: function () {
     var c = this.cam, cv = this.ctx.canvas, w = cv.clientWidth || 900, h = cv.clientHeight || 600, M = this.M, eye, at;
     if (c.mode === 'walk') {
-      eye = [c.x, this.groundAt(c.x, c.z) + EYE, c.z];
+      var gy = this.walkGround(c.x, c.z) + EYE; this.eyeY = this.eyeY == null || Math.abs(this.eyeY - gy) > 3 || this.anim ? gy : this.eyeY + (gy - this.eyeY) * 0.18;
+      eye = [c.x, this.eyeY, c.z];
       at = [eye[0] + Math.sin(c.yaw) * Math.cos(c.pitch), eye[1] + Math.sin(c.pitch), eye[2] - Math.cos(c.yaw) * Math.cos(c.pitch)];
     } else {
       at = [c.fx, c.fy, c.fz];
@@ -612,16 +792,29 @@ vizkit.define({
       gl.useProgram(this.pS); gl.uniformMatrix4fv(gl.getUniformLocation(this.pS, 'u_svp'), false, SVP);
       gl.bindVertexArray(this.bmesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count);
       gl.bindVertexArray(this.treeMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.treeMesh.count);
+      gl.bindVertexArray(this.propMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.propMesh.count);
+      gl.bindVertexArray(this.deckMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.deckMesh.count);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
-    var sky = [0.38, 0.55, 0.78], haze = [0.74, 0.80, 0.86];
+    // day, dusk and night: the sky, the haze and the ambient light follow the sun down
+    var day = Math.max(0, Math.min(1, (sun[1] + 0.06) / 0.3)), dusk = Math.max(0, 1 - Math.abs(sun[1] - 0.02) / 0.14);
+    // the 24 lamps nearest where the eye looks, refreshed now and then
+    if (!this.lampU) this.lampU = new Float32Array(48);
+    if (day < 0.97 && this.lamps && (!this.lampT || now - this.lampT > 300)) {
+      this.lampT = now; var fx = c.mode === 'walk' ? c.x + Math.sin(c.yaw) * 10 : c.fx, fz = c.mode === 'walk' ? c.z - Math.cos(c.yaw) * 10 : c.fz;
+      var near = this.lamps.map(function (l) { return [(l[0] - fx) * (l[0] - fx) + (l[2] - fz) * (l[2] - fz), l]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 12);
+      near.forEach(function (e, i) { self.lampU.set([e[1][0], e[1][1], e[1][2], 1], i * 4); }); this.lampN = near.length;
+    }
+    var mixc = function (a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+    var sky = mixc(mixc([0.025, 0.035, 0.08], [0.38, 0.55, 0.78], day), [0.55, 0.42, 0.45], dusk * 0.55);
+    var haze = mixc(mixc([0.05, 0.06, 0.1], [0.74, 0.80, 0.86], day), [0.92, 0.62, 0.45], dusk * 0.6);
     ctx.clear([haze[0], haze[1], haze[2], 1]);
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
     var common = function (p) {
       gl.useProgram(p);
       var cache = p.__u || (p.__u = {}), u = function (n) { return n in cache ? cache[n] : (cache[n] = gl.getUniformLocation(p, n)); };
       gl.uniformMatrix4fv(u('u_vp'), false, V.VP); gl.uniformMatrix4fv(u('u_svp'), false, SVP);
-      gl.uniform3fv(u('u_sun'), sun); gl.uniform3fv(u('u_eye'), V.eye); gl.uniform3fv(u('u_sky'), sky); gl.uniform3fv(u('u_haze'), haze); gl.uniform1f(u('u_sunUp'), sunUp);
+      gl.uniform3fv(u('u_sun'), sun); gl.uniform3fv(u('u_eye'), V.eye); gl.uniform3fv(u('u_sky'), sky); gl.uniform3fv(u('u_haze'), haze); gl.uniform1f(u('u_sunUp'), sunUp); gl.uniform1f(u('u_day'), day); gl.uniform4fv(u('u_lamps[0]'), self.lampU); gl.uniform1i(u('u_nl'), self.lampN || 0);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, self.photo); gl.uniform1i(u('u_photo'), 0);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, self.sTex); gl.uniform1i(u('u_shadow'), 1);
       return u;
@@ -631,12 +824,14 @@ vizkit.define({
     gl.uniform1f(ub('u_year'), this.yearNow); gl.uniform1f(ub('u_ghost'), 0); gl.uniform1f(ub('u_tint'), +P.tint || 0); gl.uniform1f(ub('u_pick'), this.pickIndex == null ? -1 : this.pickIndex);
     if (on('b')) { gl.bindVertexArray(this.bmesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count); }
     if (on('t')) { common(this.pT); gl.bindVertexArray(this.treeMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.treeMesh.count); }
-    if (on('q')) { common(this.pQ); gl.bindVertexArray(this.quay.vao); gl.drawArrays(gl.TRIANGLES, 0, this.quay.count); }
+    if (on('p')) { common(this.pP); gl.bindVertexArray(this.propMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.propMesh.count); }
+    if (on('q')) { common(this.pQ); gl.bindVertexArray(this.quay.vao); gl.drawArrays(gl.TRIANGLES, 0, this.quay.count); gl.bindVertexArray(this.bridgeSides.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bridgeSides.count); }
     if (on('w')) { var uw = common(this.pW); gl.uniform1f(uw('u_t'), now / 1000); gl.bindVertexArray(this.water.vao); gl.drawArrays(gl.TRIANGLES, 0, this.water.count); }
     if (on('g')) {
       var ug = common(this.pG);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.photo); gl.uniform1f(ug('u_span'), 700);
       gl.bindVertexArray(this.ground.vao); gl.drawElements(gl.TRIANGLES, this.ground.index, gl.UNSIGNED_INT, 0);
+      gl.bindVertexArray(this.deckMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.deckMesh.count);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.outer); gl.uniform1f(ug('u_span'), 4000);
       gl.bindVertexArray(this.outerMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, 6);
     }

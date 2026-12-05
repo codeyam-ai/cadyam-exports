@@ -45,14 +45,14 @@
     "rows": 1752
   },
   "embed": {
-    "html": "<script src=\"cadyam-viz.js\"></script>\n<cadyam-viz src=\"utrecht-walk.viz.html\" aspect=\"16/10\"></cadyam-viz>",
+    "html": "<script src=\"cadyam-viz.js\"></script>\n<cadyam-viz src=\"city.viz.html\" aspect=\"16/10\"></cadyam-viz>",
     "inline": {
       "data": "city.viz-data.json",
-      "html": "<script src=\"cadyam-viz.js\"></script>\n<cadyam-viz src=\"utrecht-walk.viz.html\" mode=\"inline\" aspect=\"16/10\"></cadyam-viz>",
+      "html": "<script src=\"cadyam-viz.js\"></script>\n<cadyam-viz src=\"city.viz.html\" mode=\"inline\" aspect=\"16/10\"></cadyam-viz>",
       "note": "Draws in the page itself (a shadow root) instead of a frame: shares the page's fonts, sizing, scroll and print, one runtime for every chart. A module that throws still blanks only its own chart, but inline charts share the page's main thread; the frame stays the safer default.",
       "runtime": "vizkit-runtime.js"
     },
-    "page": "utrecht-walk.viz.html",
+    "page": "city.viz.html",
     "script": "cadyam-viz.js"
   },
   "layout": {
@@ -89,6 +89,18 @@
     },
     {
       "covers": "Trees in the public space (BGT tree points), heights from the AHN4 surface model minus the ground",
+      "publisher": "BGT and AHN via PDOK (CC0)",
+      "retrieved": null,
+      "url": "https://www.pdok.nl"
+    },
+    {
+      "covers": "Street lamps, bollards and benches (BGT), door positions from the house-number points on the fronts (BGT), gable outlines from the 3D BAG walls; boats simulated",
+      "publisher": "BGT via PDOK (CC0) and 3D BAG (CC BY 4.0)",
+      "retrieved": null,
+      "url": "https://www.pdok.nl"
+    },
+    {
+      "covers": "Bridge decks (BGT overbruggingsdeel) at the AHN4 surface height",
       "publisher": "BGT and AHN via PDOK (CC0)",
       "retrieved": null,
       "url": "https://www.pdok.nl"
