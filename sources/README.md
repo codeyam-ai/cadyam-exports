@@ -62,3 +62,4 @@ Katsushika Hokusai, *Under the Wave off Kanagawa*; Utagawa Hiroshige,
 *Hamamatsu* and *Arai* (Fifty-three Stations of the Tokaido); Mary Cassatt,
 *The Child's Bath*; Gustave Caillebotte, *Paris Street; Rainy Day*; Vincent
 van Gogh, *Self-Portrait*.
+| encinitas-street-trees.html | `encinitas-street-trees/` (Data Stories: `prep.py <folder>` turns the city's raw downloads into `data/`; `encinitas-trees.js` is the view's module; `page.html` the article. The `.cadyam` loads its data from the folder it was made in, so reload `data/` with `data load` if you open it elsewhere) |

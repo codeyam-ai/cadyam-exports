@@ -1,0 +1,108 @@
+{
+  "api": {
+    "attributes": {
+      "aspect": "width/height of the box, e.g. 16/10; or size the element with CSS",
+      "mode": "frame | inline (default frame); inline needs vizkit-runtime.js and the .viz-data.json beside the page",
+      "src": "the .viz.html page",
+      "state": "the state to show (an id from `states`); changing it animates there",
+      "theme": "light | dark | auto (default auto, following the reader)"
+    },
+    "css": {
+      "--viz-bg": "the frame's background (default transparent: the host's shows through)",
+      "--viz-font": "font family for in-chart text"
+    },
+    "declared": "unknown: module encinitas-trees hasn't been run since it was written — run check_viz on this view once (or preview the story) and export again",
+    "events": {
+      "viz:error": "detail: {kind: 'unknown-state', state, states} — asked for a state id that isn't in `states`; the view stays where it was and setState's promise rejects",
+      "viz:ready": "detail: {states, state, params}",
+      "viz:state": "detail: {state, index} — after any state change, including the reader's"
+    },
+    "methods": {
+      "setParams(values)": "set any of `params` by name, e.g. {minMag: 6}; the module redraws",
+      "setState(id, {instant})": "animate (or jump) to a state; returns a promise that resolves when it is shown",
+      "states": "the states, as in this manifest, once ready"
+    },
+    "params": {}
+  },
+  "cadyamViz": "1.0",
+  "credit": "Source: encinitas-street-trees.csv",
+  "data": {
+    "fields": [
+      "address",
+      "botanical",
+      "community",
+      "dbh_band",
+      "form",
+      "height_band",
+      "height_ft",
+      "kind",
+      "lat",
+      "lon",
+      "name",
+      "value"
+    ],
+    "notes": [],
+    "rows": 22000
+  },
+  "embed": {
+    "html": "<script src=\"cadyam-viz.js\"></script>\n<cadyam-viz src=\"street-trees.viz.html\" aspect=\"16/10\"></cadyam-viz>",
+    "inline": {
+      "data": "street-trees.viz-data.json",
+      "html": "<script src=\"cadyam-viz.js\"></script>\n<cadyam-viz src=\"street-trees.viz.html\" mode=\"inline\" aspect=\"16/10\"></cadyam-viz>",
+      "note": "Draws in the page itself (a shadow root) instead of a frame: shares the page's fonts, sizing, scroll and print, one runtime for every chart. A module that throws still blanks only its own chart, but inline charts share the page's main thread; the frame stays the safer default.",
+      "runtime": "vizkit-runtime.js"
+    },
+    "page": "street-trees.viz.html",
+    "script": "cadyam-viz.js"
+  },
+  "layout": {
+    "aspect": "16/10",
+    "minHeight": 260,
+    "minWidth": 360,
+    "note": "Fills whatever box it is given; text inside is axes, labels and annotations only — headline, prose and captions belong to the host page."
+  },
+  "name": "street-trees",
+  "sources": [
+    {
+      "covers": "Every city-maintained street tree, vacant planting site, stump and proposed planting (PWSM Trees layer), published December 3, 2026",
+      "publisher": "City of Encinitas Data Insights",
+      "retrieved": null,
+      "url": "https://datainsights.encinitasca.gov/d/qrjt-mmr4"
+    },
+    {
+      "covers": "Community area boundaries",
+      "publisher": "City of Encinitas Data Insights",
+      "retrieved": null,
+      "url": "https://datainsights.encinitasca.gov/d/7bb7-b39w"
+    },
+    {
+      "covers": "Street centerlines",
+      "publisher": "City of Encinitas Data Insights",
+      "retrieved": null,
+      "url": "https://datainsights.encinitasca.gov/d/tzs8-7y9q"
+    }
+  ],
+  "states": [
+    {
+      "description": "Every city-maintained street tree at its recorded height band, coloured palm, conifer or other tree; heights and widths stretched so they read from above.",
+      "id": "city",
+      "title": "City"
+    },
+    {
+      "description": "The palms stand at full height in gold; every other tree is lowered and greyed. Each community's palm share is labelled.",
+      "id": "palms",
+      "title": "Palms"
+    },
+    {
+      "description": "Street level at true scale, where the most palms over 60 ft stand, beside a 1.75 m person.",
+      "id": "skyline",
+      "title": "Skyline"
+    },
+    {
+      "description": "Vacant planting sites and stumps raised as red pins over lowered trees; each community labelled with empty sites per 100 trees.",
+      "id": "gaps",
+      "title": "Gaps"
+    }
+  ],
+  "title": "street-trees"
+}

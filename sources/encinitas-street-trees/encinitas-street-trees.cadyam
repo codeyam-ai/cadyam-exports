@@ -1,0 +1,553 @@
+{
+  "format": "cadyam-scenario",
+  "version": 1,
+  "title": "encinitas-street-trees",
+  "app": "data_stories",
+  "document": {
+    "next_id": 1,
+    "entities": []
+  },
+  "log": [
+    {
+      "seq": 1,
+      "source": "typed",
+      "raw": "data load /private/tmp/claude-501/s/152151593047/scratchpad/enc/encinitas-street-trees.csv as trees",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611041300,
+          "op": "data",
+          "edit": {
+            "edit": "load",
+            "dataset": {
+              "name": "trees",
+              "source": {
+                "type": "file",
+                "location": "/private/tmp/claude-501/s/152151593047/scratchpad/enc/encinitas-street-trees.csv"
+              },
+              "format": "csv",
+              "content_hash": "a1fd569c686cbda4af7e406aed1c77e3a3045be94ce7076d033782da6569180c",
+              "bytes": 2479417,
+              "rows": 22000,
+              "schema": [
+                {
+                  "name": "lat",
+                  "kind": {
+                    "kind": "geo",
+                    "geo": "latitude"
+                  },
+                  "value_type": "number"
+                },
+                {
+                  "name": "lon",
+                  "kind": {
+                    "kind": "geo",
+                    "geo": "longitude"
+                  },
+                  "value_type": "number"
+                },
+                {
+                  "name": "kind",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "name",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "botanical",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "form",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "height_band",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "height_ft",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number",
+                  "unit": {
+                    "type": "symbol",
+                    "code": "ft"
+                  }
+                },
+                {
+                  "name": "dbh_band",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "value",
+                  "kind": {
+                    "kind": "measure"
+                  },
+                  "value_type": "number"
+                },
+                {
+                  "name": "address",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "community",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "source": "typed",
+      "raw": "data load /private/tmp/claude-501/s/152151593047/scratchpad/enc/encinitas-communities.geojson as communities",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611041300,
+          "op": "data",
+          "edit": {
+            "edit": "load",
+            "dataset": {
+              "name": "communities",
+              "source": {
+                "type": "file",
+                "location": "/private/tmp/claude-501/s/152151593047/scratchpad/enc/encinitas-communities.geojson"
+              },
+              "format": "geo_json",
+              "content_hash": "ef0eb5b5f7f5d6fdebf96936fc4e07d5dacdf71dcf1d543a361b7c9421b401a0",
+              "bytes": 175575,
+              "rows": 7,
+              "schema": [
+                {
+                  "name": "name",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "source": "typed",
+      "raw": "data load /private/tmp/claude-501/s/152151593047/scratchpad/enc/encinitas-streets.geojson as streets",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611041300,
+          "op": "data",
+          "edit": {
+            "edit": "load",
+            "dataset": {
+              "name": "streets",
+              "source": {
+                "type": "file",
+                "location": "/private/tmp/claude-501/s/152151593047/scratchpad/enc/encinitas-streets.geojson"
+              },
+              "format": "geo_json",
+              "content_hash": "07500c79c8557f8371e695b1f16a3bd8bea41ba6a43c082b71a607ab5acc2ca2",
+              "bytes": 1057393,
+              "rows": 3264,
+              "schema": [
+                {
+                  "name": "cls",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                },
+                {
+                  "name": "name",
+                  "kind": {
+                    "kind": "category"
+                  },
+                  "value_type": "text"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "source": "typed",
+      "raw": "cite trees \"Every city-maintained street tree, vacant planting site, stump and proposed planting (PWSM Trees layer), published December 3, 2026\" from \"City of Encinitas Data Insights\" https://datainsights.encinitasca.gov/d/qrjt-mmr4",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611041300,
+          "op": "data",
+          "edit": {
+            "edit": "cite",
+            "citation": {
+              "dataset": "trees",
+              "covers": "Every city-maintained street tree, vacant planting site, stump and proposed planting (PWSM Trees layer), published December 3, 2026",
+              "publisher": "City of Encinitas Data Insights",
+              "url": "https://datainsights.encinitasca.gov/d/qrjt-mmr4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "source": "typed",
+      "raw": "cite communities \"Community area boundaries\" from \"City of Encinitas Data Insights\" https://datainsights.encinitasca.gov/d/7bb7-b39w",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611041300,
+          "op": "data",
+          "edit": {
+            "edit": "cite",
+            "citation": {
+              "dataset": "communities",
+              "covers": "Community area boundaries",
+              "publisher": "City of Encinitas Data Insights",
+              "url": "https://datainsights.encinitasca.gov/d/7bb7-b39w"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 6,
+      "source": "typed",
+      "raw": "cite streets \"Street centerlines\" from \"City of Encinitas Data Insights\" https://datainsights.encinitasca.gov/d/tzs8-7y9q",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611041300,
+          "op": "data",
+          "edit": {
+            "edit": "cite",
+            "citation": {
+              "dataset": "streets",
+              "covers": "Street centerlines",
+              "publisher": "City of Encinitas Data Insights",
+              "url": "https://datainsights.encinitasca.gov/d/tzs8-7y9q"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 7,
+      "source": "script",
+      "raw": "module add encinitas-trees view",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611042100,
+          "op": "data",
+          "edit": {
+            "edit": "set_module",
+            "module": {
+              "name": "encinitas-trees",
+              "provides": "view",
+              "js": "// Encinitas' street trees: every city-maintained street tree standing on a\n// 3D map of the city at its recorded height band, as a palm, conifer or\n// other tree; the empty planting sites and stumps beside them.\n//\n// Data: the view's rows are the city's tree inventory (lat, lon, kind =\n// tree | vacant | stump | proposed, name, botanical, form = palm | conifer |\n// evergreen | deciduous | other, height_band, height_ft (the band's middle),\n// value, address, community). ctx.geo('dataset:communities') gives the five\n// communities; ctx.geo('dataset:streets') the street centrelines.\n//\n// States (by beat id): city (every tree by form, heights stretched so they\n// read from above), palms (the palms raised, every other tree lowered and\n// greyed), skyline (true scale, at street level, where the most 60+ ft trees\n// stand), gaps (empty sites and stumps raised as pins, trees lowered).\n// Events: story {every number the page quotes}, select {the tree under the\n// pointer}.\n\nvar T = vizkit.three, F = vizkit.format;\nvar STATES = ['city', 'palms', 'skyline', 'gaps'];\nvar FT = 0.3048;\n\nvizkit.define({\n  maxDpr: 1.5,\n  events: {\n    story: 'the page’s numbers: trees, palms and their share, species, the four commonest species, the 60+ ft trees and how many are palms, empty sites and stumps, proposed plantings and how many are palms, the street-level spot, each community’s trees, palm share and empty sites per 100 trees, and the overview’s height stretch',\n    select: 'the tree under the pointer: {name, botanical, height_band, address, community}, or null',\n  },\n\n  init: function (ctx) {\n    this.ctx = ctx;\n    if (!ctx.gl) throw new Error('encinitas-trees needs WebGL2');\n    this.lat0 = 33.049; this.lon0 = -117.256;\n    this.kx = 111320 * Math.cos(this.lat0 * Math.PI / 180); this.ky = 110574;\n    this.read();\n    this.basemap();\n    this.facts();\n    this.build();\n    this.cam = T.orbit(ctx, this.poses.city, { fov: 34, minPitch: 0.12, maxPitch: 1.45, minDistance: 40, maxDistance: 40000, near: 2, far: 120000 });\n    var self = this;\n    STATES.forEach(function (id) { self.cam.forState(id, self.poses[id], { ms: id === 'skyline' ? 3200 : 2400 }); });\n    this.state = -1;\n    this.anim = { v: 1, s: 1, from: null, at: 0 };\n    ctx.onHover(function (x, y) { return self.hover(x, y); });\n  },\n  xz: function (la, lo) { return [(lo - this.lon0) * this.kx, -(la - this.lat0) * this.ky]; },\n\n  // ---- data -----------------------------------------------------------------\n  read: function () {\n    var d = this.ctx.data, n = d.rows, trees = [], sites = [];\n    for (var i = 0; i < n; i++) {\n      var la = d.value('lat', i), lo = d.value('lon', i), kind = d.value('kind', i);\n      if (la == null || lo == null) continue;\n      var p = this.xz(la, lo);\n      var r = { i: i, x: p[0], z: p[1], kind: kind, name: d.value('name', i) || '', bot: d.value('botanical', i) || '', form: d.value('form', i) || 'other',\n        band: d.value('height_band', i) || '', ft: d.value('height_ft', i), community: d.value('community', i) || '', address: d.value('address', i) || '' };\n      if (kind === 'tree') trees.push(r); else if (kind === 'vacant' || kind === 'stump') sites.push(r);\n      else if (kind === 'proposed') (this.proposed || (this.proposed = [])).push(r);\n    }\n    this.trees = trees; this.sites = sites; this.proposed = this.proposed || [];\n  },\n  group: function (f) { return f === 'palm' ? 'palm' : f === 'conifer' ? 'conifer' : 'broad'; },\n\n  facts: function () {\n    var self = this, trees = this.trees, by = {}, species = {}, names = {}, tall = 0, tallPalm = 0, tallSp = {}, palms = 0;\n    this.communities.forEach(function (c) { by[c.name] = { name: c.name, trees: 0, palms: 0, empty: 0 }; });\n    trees.forEach(function (t) {\n      var c = by[t.community];\n      if (t.form === 'palm') palms++;\n      if (c) { c.trees++; if (t.form === 'palm') c.palms++; }\n      if (t.bot) species[t.bot] = true;\n      names[t.name] = (names[t.name] || 0) + 1;\n      if (t.band === '60+') { tall++; if (t.form === 'palm') tallPalm++; tallSp[t.name] = (tallSp[t.name] || 0) + 1; }\n    });\n    this.sites.forEach(function (s) { var c = by[s.community]; if (c) c.empty++; });\n    var top = Object.keys(names).sort(function (a, b) { return names[b] - names[a]; }).slice(0, 4).map(function (k) {\n      var palm = trees.some(function (t) { return t.name === k && t.form === 'palm'; });\n      return { name: k, trees: names[k], palm: palm };\n    });\n    var tallTop = Object.keys(tallSp).sort(function (a, b) { return tallSp[b] - tallSp[a]; })[0];\n    // The street-level spot: the 300 m cell with the most 60+ ft trees.\n    var cells = {}, best = null;\n    trees.forEach(function (t) {\n      if (t.band !== '60+') return;\n      var k = Math.round(t.x / 300) + ':' + Math.round(t.z / 300), c = cells[k] || (cells[k] = { n: 0, x: 0, z: 0, palms: 0, streets: {}, list: [] });\n      c.n++; c.x += t.x; c.z += t.z; c.list.push(t); if (t.form === 'palm') c.palms++;\n      var st = t.address.replace(/^\\d+\\s*/, ''); c.streets[st] = (c.streets[st] || 0) + 1;\n      if (!best || c.n > best.n) best = c;\n    });\n    best.cx = best.x / best.n; best.cz = best.z / best.n;\n    // Aim at the tallest-tree cluster's densest 120 m: the trees nearest the centre.\n    var near = best.list.slice().sort(function (a, b) { return Math.hypot(a.x - best.cx, a.z - best.cz) - Math.hypot(b.x - best.cx, b.z - best.cz); });\n    var focus = near.slice(0, Math.min(12, near.length)), fx = 0, fz = 0;\n    focus.forEach(function (t) { fx += t.x; fz += t.z; }); fx /= focus.length; fz /= focus.length;\n    this.spot = { x: fx, z: fz, n: best.n, palms: best.palms, streets: Object.keys(best.streets).sort(function (a, b) { return best.streets[b] - best.streets[a]; }).slice(0, 2), lead: focus[0] };\n    var comm = this.communities.map(function (c) {\n      var b = by[c.name];\n      return { name: c.name, trees: b.trees, palms: b.palms, palmShare: b.trees ? b.palms / b.trees : 0, empty: b.empty, emptyPer100: b.trees ? b.empty * 100 / b.trees : 0 };\n    });\n    this.byCommunity = {}; comm.forEach(function (c) { self.byCommunity[c.name] = c; });\n    var vacant = this.sites.filter(function (s) { return s.kind === 'vacant'; }).length;\n    this.storyFacts = {\n      trees: trees.length, palms: palms, palmShare: palms / trees.length, species: Object.keys(species).length,\n      topSpecies: top, tall60: tall, tall60Palms: tallPalm, tall60TopSpecies: tallTop, tall60TopCount: tallSp[tallTop],\n      emptySites: this.sites.length, vacant: vacant, stumps: this.sites.length - vacant,\n      proposed: this.proposed.length, proposedPalms: this.proposed.filter(function (p) { return /palm/i.test(p.name); }).length,\n      spot: { streets: this.spot.streets, tall60: this.spot.n, palms: this.spot.palms, community: this.spot.lead.community, species: this.spot.lead.name },\n      communities: comm, overviewStretch: 6,\n    };\n  },\n\n  // ---- the map --------------------------------------------------------------\n  basemap: function () {\n    var self = this, fc = this.ctx.geo('dataset:communities'), edges = [], list = {};\n    (fc && fc.features || []).forEach(function (f) {\n      var nm = f.properties && f.properties.name, polys = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates];\n      polys.forEach(function (poly) {\n        var ring = poly[0], strip = [], c = list[nm] || (list[nm] = { name: nm, x: 0, z: 0, n: 0 });\n        ring.forEach(function (q) { var p = self.xz(q[1], q[0]); strip.push(p[0], 1.5, p[1]); c.x += p[0]; c.z += p[1]; c.n++; });\n        edges.push(strip);\n      });\n    });\n    this.communities = Object.keys(list).map(function (k) { var c = list[k]; return { name: k, x: c.x / c.n, z: c.z / c.n }; });\n    this.edges = T.lines(this.ctx).setStrips(edges);\n    var sf = this.ctx.geo('dataset:streets'), major = [], minor = [];\n    (sf && sf.features || []).forEach(function (f) {\n      var g = f.geometry; if (!g) return;\n      var parts = g.type === 'MultiLineString' ? g.coordinates : [g.coordinates], cls = f.properties && f.properties.cls || '';\n      var big = /Arterial|Freeway|Collector|Ramp/.test(cls);\n      parts.forEach(function (line) {\n        var s = []; line.forEach(function (q) { var p = self.xz(q[1], q[0]); s.push(p[0], 0.6, p[1]); });\n        (big ? major : minor).push(s);\n      });\n    });\n    this.major = T.lines(this.ctx).setStrips(major);\n    this.minor = T.lines(this.ctx).setStrips(minor);\n    // The ground: one broad slab under the city.\n    var xs = [], zs = [];\n    this.trees.forEach(function (t) { xs.push(t.x); zs.push(t.z); });\n    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), z0 = Math.min.apply(null, zs), z1 = Math.max.apply(null, zs);\n    this.extent = { x0: x0, x1: x1, z0: z0, z1: z1, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, r: Math.hypot(x1 - x0, z1 - z0) / 2 };\n    this.ground = T.mesh.single(this.ctx, T.geometry.box(1, 1, 1));\n  },\n\n  // ---- marks ----------------------------------------------------------------\n  build: function () {\n    var ctx = this.ctx, n = this.trees.length, m = this.sites.length;\n    this.A = {\n      trunkOff: new Float32Array(n * 3), trunkSc: new Float32Array(n * 3), trunkCol: new Uint8Array(n * 4),\n      crownOff: new Float32Array(n * 3), crownSc: new Float32Array(n * 3), crownCol: new Uint8Array(n * 4),\n      frondOff: new Float32Array(n * 3), frondSc: new Float32Array(n * 3), frondCol: new Uint8Array(n * 4),\n      siteOff: new Float32Array(m * 3), siteSc: new Float32Array(m * 3), siteCol: new Uint8Array(m * 4),\n    };\n    var A = this.A;\n    this.trunk = T.mesh.instanced(ctx, T.geometry.frustum(0, 1, 1, 0.7, { seg: 6 }), { offset: A.trunkOff, scale: A.trunkSc, color: A.trunkCol });\n    this.crown = T.mesh.instanced(ctx, T.geometry.blob(0, 1, 1, 1, { seg: 6, lumpy: 0.25 }), { offset: A.crownOff, scale: A.crownSc, color: A.crownCol });\n    this.frond = T.mesh.instanced(ctx, T.geometry.star(7, 1, 0.22, -0.5, 0.15), { offset: A.frondOff, scale: A.frondSc, color: A.frondCol });\n    this.pin = T.mesh.instanced(ctx, T.geometry.frustum(0, 1, 1, 0.15, { seg: 8, cap: true }), { offset: A.siteOff, scale: A.siteSc, color: A.siteCol });\n    // Per tree: how lit it is (1 full, 0 lowered and grey), eased.\n    this.lit = new Float32Array(n).fill(1); this.litTo = new Float32Array(n).fill(1);\n    this.pinH = 0; this.pinTo = 0;\n    this.person = T.mesh.single(ctx, T.geometry.merge(T.geometry.frustum(0, 0.22, 1.5, 0.17, { seg: 10, cap: true }), T.geometry.translate(T.geometry.sphere(0.13, 10), 0, 1.63, 0)));\n    var e = this.extent, sp = this.spot;\n    this.poses = {\n      city: { target: [e.cx + 400, 0, e.cz], distance: 15500, yaw: -0.78, pitch: 0.82 },\n      palms: { target: [e.cx + 200, 0, e.cz + 300], distance: 13000, yaw: -0.55, pitch: 0.95 },\n      skyline: { target: [sp.x, 14, sp.z], distance: 190, yaw: -1.05, pitch: 0.2 },\n      gaps: { target: [e.cx + 400, 0, e.cz], distance: 15000, yaw: -0.78, pitch: 1.0 },\n    };\n  },\n  palette: function () {\n    var th = this.ctx.theme, dark = !!th.dark, P = vizkit.color.parse;\n    var rgb = function (c, fb) { var p = c && P(c); return p ? [p[0], p[1], p[2]] : fb; };\n    return {\n      dark: dark,\n      palm: dark ? [240, 184, 64] : [214, 150, 20],\n      broad: dark ? [96, 178, 104] : [52, 128, 70],\n      conifer: dark ? [72, 160, 178] : [24, 96, 120],\n      trunk: dark ? [150, 122, 96] : [112, 86, 62],\n      grey: dark ? [78, 84, 92] : [196, 196, 188],\n      site: rgb(th.accent, dark ? [255, 112, 90] : [216, 70, 52]),\n      ground: dark ? [0.1, 0.115, 0.13] : [0.93, 0.915, 0.88],\n      street: dark ? '#5a6470' : '#b9b2a4', streetMinor: dark ? '#3c444e' : '#d6d0c4', edge: th.ink || (dark ? '#e7ecf2' : '#20262c'),\n    };\n  },\n\n  // The instance arrays from the eased values: v stretches heights, s widths.\n  layout: function (C) {\n    var A = this.A, trees = this.trees, v = this.anim.v, s = this.anim.s;\n    for (var i = 0; i < trees.length; i++) {\n      var t = trees[i], k = this.lit[i], hM = (t.ft != null ? t.ft : 10) * FT, low = 0.28 + 0.72 * k;\n      var H = hM * v * low, g = this.group(t.form), col = C[g], grey = C.grey;\n      var mix = function (a, b) { return [a[0] + (b[0] - a[0]) * (1 - k), a[1] + (b[1] - a[1]) * (1 - k), a[2] + (b[2] - a[2]) * (1 - k)]; };\n      var c = mix(col, grey), tc = mix(C.trunk, grey), o = i * 3, q = i * 4;\n      if (g === 'palm') {\n        var pr = Math.max(2.2, Math.min(4.5, hM * 0.2)) * s;\n        A.trunkOff.set([t.x, 0, t.z], o); A.trunkSc.set([0.32 * s, H, 0.32 * s], o);\n        A.frondOff.set([t.x, H, t.z], o); A.frondSc.set([pr, pr * 0.55 * Math.min(v, 2.5), pr], o);\n        A.crownSc.set([0, 0, 0], o);\n      } else {\n        var cr = Math.max(1.6, Math.min(8, hM * 0.32)) * s, cy = H * 0.6, ry = Math.max(H * 0.42, cr * 0.6);\n        if (g === 'conifer') { cr *= 0.7; ry = H * 0.5; cy = H * 0.55; }\n        A.trunkOff.set([t.x, 0, t.z], o); A.trunkSc.set([0.35 * s, cy, 0.35 * s], o);\n        A.crownOff.set([t.x, cy, t.z], o); A.crownSc.set([cr, ry, cr], o);\n        A.frondSc.set([0, 0, 0], o);\n      }\n      A.trunkCol.set([tc[0], tc[1], tc[2], 255], q); A.crownCol.set([c[0], c[1], c[2], 255], q); A.frondCol.set([c[0], c[1], c[2], 255], q);\n    }\n    var sites = this.sites, ph = this.pinH;\n    for (var j = 0; j < sites.length; j++) {\n      var st = sites[j], oo = j * 3;\n      A.siteOff.set([st.x, 0, st.z], oo); A.siteSc.set([ph > 0 ? 3.2 * s : 0, ph * 9 * v, ph > 0 ? 3.2 * s : 0], oo);\n      A.siteCol.set([C.site[0], C.site[1], C.site[2], 255], j * 4);\n    }\n    this.trunk.set('offset', A.trunkOff); this.trunk.set('scale', A.trunkSc); this.trunk.set('color', A.trunkCol);\n    this.crown.set('offset', A.crownOff); this.crown.set('scale', A.crownSc); this.crown.set('color', A.crownCol);\n    this.frond.set('offset', A.frondOff); this.frond.set('scale', A.frondSc); this.frond.set('color', A.frondCol);\n    this.pin.set('offset', A.siteOff); this.pin.set('scale', A.siteSc); this.pin.set('color', A.siteCol);\n  },\n\n  targets: function (mode) {\n    var n = this.trees.length, L = this.litTo;\n    for (var i = 0; i < n; i++) {\n      var f = this.trees[i].form;\n      L[i] = mode === 'palms' ? (f === 'palm' ? 1 : 0) : mode === 'gaps' ? 0 : 1;\n    }\n    this.pinTo = mode === 'gaps' ? 1 : 0;\n    return { v: mode === 'skyline' ? 1 : 6, s: mode === 'skyline' ? 1 : 2.6 };\n  },\n\n  frame: function (t) {\n    var ctx = this.ctx, C = this.palette(), s = ctx.stateOf(STATES);\n    if (s !== this.state) {\n      var first = this.state < 0;\n      this.state = s; this.mode = STATES[s];\n      var tg = this.targets(this.mode);\n      this.anim.from = { v: this.anim.v, s: this.anim.s, lit: this.lit.slice(), pin: this.pinH };\n      this.anim.to = tg; this.anim.at = t; this.dirty = true;\n      if (first) { this.anim.v = tg.v; this.anim.s = tg.s; this.lit.set(this.litTo); this.pinH = this.pinTo; this.anim.from = null; }\n      if (!this.storySent) { this.storySent = true; ctx.emit('story', this.storyFacts); }\n    }\n    if (this.anim.from) {\n      var e = ctx.held ? 1 : Math.min(1, (t - this.anim.at) / 2000), k = e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, F0 = this.anim.from, G = this.anim.to;\n      this.anim.v = F0.v + (G.v - F0.v) * k; this.anim.s = F0.s + (G.s - F0.s) * k;\n      for (var i = 0; i < this.lit.length; i++) this.lit[i] = F0.lit[i] + (this.litTo[i] - F0.lit[i]) * k;\n      this.pinH = F0.pin + (this.pinTo - F0.pin) * k;\n      if (e >= 1) this.anim.from = null;\n      this.dirty = true;\n    }\n    if (this.dirty || this.lastDark !== C.dark) { this.layout(C); this.dirty = false; this.lastDark = C.dark; }\n    var cam = this.cam.step(), M = cam.matrices();\n    ctx.clear([0, 0, 0, 0]);\n    var E = this.extent, pad = 2500;\n    this.ground.draw(M, { at: [E.cx, -1, E.cz], scale: [E.x1 - E.x0 + pad * 2, 1, E.z1 - E.z0 + pad * 2], color: [C.ground[0], C.ground[1], C.ground[2], 1], unlit: true });\n    var close = this.mode === 'skyline';\n    this.minor.draw(M, C.streetMinor, close ? 1 : 0.7);\n    this.major.draw(M, C.street, 1);\n    this.edges.draw(M, C.edge, 0.55);\n    var light = [-0.5, 0.85, 0.35];\n    this.trunk.draw(M, { light: light });\n    this.crown.draw(M, { light: light });\n    this.frond.draw(M, { light: light });\n    if (this.pinH > 0.01) this.pin.draw(M, { light: light });\n    if (close || (this.anim.from && this.anim.to.v === 1)) {\n      var sp = this.spot, lt = sp.lead;\n      this.person.draw(M, { at: [lt.x + 5, 0, lt.z + 5], color: C.dark ? '#e7ecf2' : '#2a2f35', light: light });\n    }\n    this.labels(M, C);\n  },\n\n  labels: function (M, C) {\n    var ctx = this.ctx, self = this, mode = this.mode, items = [];\n    if (mode === 'skyline') {\n      var sp = this.spot, lt = sp.lead, h = (lt.ft || 60) * FT;\n      items.push({ p: [lt.x, h + 4, lt.z], text: lt.name + ', ' + lt.band + ' ft', color: C.dark ? '#f5c862' : '#8a5a00', size: 13, lead: true });\n      items.push({ p: [lt.x + 5, 2.2, lt.z + 5], text: 'a person, 1.75 m', color: C.edge, size: 11 });\n    } else {\n      this.communities.forEach(function (c) {\n        var b = self.byCommunity[c.name]; if (!b) return;\n        var sub = mode === 'palms' ? F.percent(b.palmShare, 0) + ' palms' : mode === 'gaps' ? Math.round(b.emptyPer100) + ' empty sites per 100 trees' : F.compact(b.trees) + ' trees';\n        items.push({ p: [c.x, 30, c.z], html: '<b>' + vizkit.format.escape(c.name) + '</b><br><span style=\"font-weight:500\">' + sub + '</span>', color: C.edge, size: 12, lead: true });\n      });\n    }\n    ctx.labels3d(items, M);\n  },\n\n  hover: function (x, y) {\n    if (x == null) { if (this.sel) { this.sel = null; this.ctx.emit('select', null); } return null; }\n    var M = this.cam.matrices(), best = null, bd = 9, v = this.anim.v;\n    for (var i = 0; i < this.trees.length; i++) {\n      var t = this.trees[i];\n      if (this.mode === 'palms' && t.form !== 'palm') continue;\n      var p = this.cam.project([t.x, (t.ft || 10) * FT * v * 0.7, t.z], M);\n      if (!p) continue;\n      var d = Math.hypot(p[0] - x, p[1] - y);\n      if (d < bd) { bd = d; best = t; }\n    }\n    if (!best) { if (this.sel) { this.sel = null; this.ctx.emit('select', null); } return null; }\n    if (this.sel !== best) { this.sel = best; this.ctx.emit('select', { name: best.name, botanical: best.bot, height_band: best.band, address: best.address, community: best.community }); }\n    var esc = vizkit.format.escape;\n    return '<b>' + esc(best.name) + '</b><br><i>' + esc(best.bot) + '</i><br>' + (best.band ? esc(best.band) + ' ft tall' : 'height not recorded') + '<br>' + esc(best.address) + ' · ' + esc(best.community);\n  },\n});",
+              "sdk": "1.0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 8,
+      "source": "typed",
+      "raw": "view add custom module encinitas-trees from trees as street-trees",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611042100,
+          "op": "data",
+          "edit": {
+            "edit": "add_view",
+            "chart": "custom",
+            "from": "trees",
+            "name": "street-trees",
+            "custom": "encinitas-trees"
+          }
+        }
+      }
+    },
+    {
+      "seq": 9,
+      "source": "typed",
+      "raw": "beat add \"Every city-maintained street tree at its recorded height band, coloured palm, conifer or other tree; heights and widths stretched so they read from above.\" on street-trees then title \"City\" then id city",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611090035,
+          "op": "data",
+          "edit": {
+            "edit": "add_beat",
+            "beat": {
+              "id": "city",
+              "text": "Every city-maintained street tree at its recorded height band, coloured palm, conifer or other tree; heights and widths stretched so they read from above.",
+              "view": "street-trees",
+              "changes": [
+                {
+                  "change": "title",
+                  "title": "City"
+                }
+              ],
+              "duration_ms": 900,
+              "ease": "in_out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 10,
+      "source": "typed",
+      "raw": "beat add \"The palms stand at full height in gold; every other tree is lowered and greyed. Each community's palm share is labelled.\" on street-trees then title \"Palms\" then id palms",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611090035,
+          "op": "data",
+          "edit": {
+            "edit": "add_beat",
+            "beat": {
+              "id": "palms",
+              "text": "The palms stand at full height in gold; every other tree is lowered and greyed. Each community's palm share is labelled.",
+              "view": "street-trees",
+              "changes": [
+                {
+                  "change": "title",
+                  "title": "Palms"
+                }
+              ],
+              "duration_ms": 900,
+              "ease": "in_out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 11,
+      "source": "typed",
+      "raw": "beat add \"Street level at true scale, where the most trees over 60 ft stand, beside a 1.75 m person.\" on street-trees then title \"Skyline\" then id skyline",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611090035,
+          "op": "data",
+          "edit": {
+            "edit": "add_beat",
+            "beat": {
+              "id": "skyline",
+              "text": "Street level at true scale, where the most trees over 60 ft stand, beside a 1.75 m person.",
+              "view": "street-trees",
+              "changes": [
+                {
+                  "change": "title",
+                  "title": "Skyline"
+                }
+              ],
+              "duration_ms": 900,
+              "ease": "in_out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 12,
+      "source": "typed",
+      "raw": "beat add \"Vacant planting sites and stumps raised as red pins over lowered trees; each community labelled with empty sites per 100 trees.\" on street-trees then title \"Gaps\" then id gaps",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611090035,
+          "op": "data",
+          "edit": {
+            "edit": "add_beat",
+            "beat": {
+              "id": "gaps",
+              "text": "Vacant planting sites and stumps raised as red pins over lowered trees; each community labelled with empty sites per 100 trees.",
+              "view": "street-trees",
+              "changes": [
+                {
+                  "change": "title",
+                  "title": "Gaps"
+                }
+              ],
+              "duration_ms": 900,
+              "ease": "in_out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 13,
+      "source": "script",
+      "raw": "module add encinitas-trees view",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611042100,
+          "op": "data",
+          "edit": {
+            "edit": "set_module",
+            "module": {
+              "name": "encinitas-trees",
+              "provides": "view",
+              "js": "// Encinitas' street trees: every city-maintained street tree standing on a\n// 3D map of the city at its recorded height band, as a palm, conifer or\n// other tree; the empty planting sites and stumps beside them.\n//\n// Data: the view's rows are the city's tree inventory (lat, lon, kind =\n// tree | vacant | stump | proposed, name, botanical, form = palm | conifer |\n// evergreen | deciduous | other, height_band, height_ft (the band's middle),\n// value, address, community). ctx.geo('dataset:communities') gives the five\n// communities; ctx.geo('dataset:streets') the street centrelines.\n//\n// States (by beat id): city (every tree by form, heights stretched so they\n// read from above), palms (the palms raised, every other tree lowered and\n// greyed), skyline (true scale, at street level, where the most 60+ ft palms\n// stand), gaps (empty sites and stumps raised as pins, trees lowered).\n// Events: story {every number the page quotes}, select {the tree under the\n// pointer}.\n\nvar T = vizkit.three, F = vizkit.format;\nvar STATES = ['city', 'palms', 'skyline', 'gaps'];\nvar FT = 0.3048;\n\nvizkit.define({\n  maxDpr: 1.5,\n  events: {\n    story: 'the page’s numbers: trees, palms and their share, species, the four commonest species, the 60+ ft trees and how many are palms, empty sites and stumps, proposed plantings and how many are palms, the street-level spot, each community’s trees, palm share and empty sites per 100 trees, and the overview’s height stretch',\n    select: 'the tree under the pointer: {name, botanical, height_band, address, community}, or null',\n  },\n\n  init: function (ctx) {\n    this.ctx = ctx;\n    if (!ctx.gl) throw new Error('encinitas-trees needs WebGL2');\n    this.lat0 = 33.049; this.lon0 = -117.256;\n    this.kx = 111320 * Math.cos(this.lat0 * Math.PI / 180); this.ky = 110574;\n    this.read();\n    this.basemap();\n    this.facts();\n    this.build();\n    this.cam = T.orbit(ctx, this.poses.city, { fov: 34, minPitch: 0.12, maxPitch: 1.45, minDistance: 40, maxDistance: 40000, near: 2, far: 120000 });\n    var self = this;\n    STATES.forEach(function (id) { self.cam.forState(id, self.poses[id], { ms: id === 'skyline' ? 3200 : 2400 }); });\n    this.state = -1;\n    this.anim = { v: 1, s: 1, from: null, at: 0 };\n    ctx.onHover(function (x, y) { return self.hover(x, y); });\n  },\n  xz: function (la, lo) { return [(lo - this.lon0) * this.kx, -(la - this.lat0) * this.ky]; },\n\n  // ---- data -----------------------------------------------------------------\n  read: function () {\n    var d = this.ctx.data, n = d.rows, trees = [], sites = [], proposed = [];\n    for (var i = 0; i < n; i++) {\n      var la = d.value('lat', i), lo = d.value('lon', i), kind = d.value('kind', i);\n      if (la == null || lo == null) continue;\n      var p = this.xz(la, lo);\n      var r = { i: i, x: p[0], z: p[1], kind: kind, name: d.value('name', i) || '', bot: d.value('botanical', i) || '', form: d.value('form', i) || 'other',\n        band: d.value('height_band', i) || '', ft: d.value('height_ft', i), community: d.value('community', i) || '', address: d.value('address', i) || '' };\n      r.g = this.group(r.form);\n      if (kind === 'tree') trees.push(r); else if (kind === 'vacant' || kind === 'stump') sites.push(r);\n      else if (kind === 'proposed') proposed.push(r);\n    }\n    this.trees = trees; this.sites = sites; this.proposed = proposed;\n  },\n  group: function (f) { return f === 'palm' ? 'palm' : f === 'conifer' ? 'conifer' : 'broad'; },\n\n  facts: function () {\n    var self = this, trees = this.trees, by = {}, species = {}, names = {}, tall = 0, tallPalm = 0, tallSp = {}, palms = 0;\n    this.communities.forEach(function (c) { by[c.name] = { name: c.name, trees: 0, palms: 0, empty: 0 }; });\n    trees.forEach(function (t) {\n      var c = by[t.community];\n      if (t.form === 'palm') palms++;\n      if (c) { c.trees++; if (t.form === 'palm') c.palms++; }\n      if (t.bot) species[t.bot] = true;\n      names[t.name] = (names[t.name] || 0) + 1;\n      if (t.band === '60+') { tall++; if (t.form === 'palm') tallPalm++; tallSp[t.name] = (tallSp[t.name] || 0) + 1; }\n    });\n    this.sites.forEach(function (s) { var c = by[s.community]; if (c) c.empty++; });\n    var top = Object.keys(names).sort(function (a, b) { return names[b] - names[a]; }).slice(0, 4).map(function (k) {\n      var palm = trees.some(function (t) { return t.name === k && t.form === 'palm'; });\n      return { name: k, trees: names[k], palm: palm };\n    });\n    var tallTop = Object.keys(tallSp).sort(function (a, b) { return tallSp[b] - tallSp[a]; })[0];\n    // The street-level spot: the 300 m cell with the most 60+ ft palms.\n    var cells = {}, best = null;\n    trees.forEach(function (t) {\n      if (t.band !== '60+' || t.g !== 'palm') return;\n      var k = Math.round(t.x / 300) + ':' + Math.round(t.z / 300), c = cells[k] || (cells[k] = { n: 0, x: 0, z: 0, streets: {}, list: [] });\n      c.n++; c.x += t.x; c.z += t.z; c.list.push(t);\n      var st = t.address.replace(/^\\d+\\s*/, ''); c.streets[st] = (c.streets[st] || 0) + 1;\n      if (!best || c.n > best.n) best = c;\n    });\n    best.cx = best.x / best.n; best.cz = best.z / best.n;\n    // Aim at the cluster's densest part: the dozen palms nearest its centre.\n    var near = best.list.slice().sort(function (a, b) { return Math.hypot(a.x - best.cx, a.z - best.cz) - Math.hypot(b.x - best.cx, b.z - best.cz); });\n    var focus = near.slice(0, Math.min(12, near.length)), fx = 0, fz = 0;\n    focus.forEach(function (t) { fx += t.x; fz += t.z; }); fx /= focus.length; fz /= focus.length;\n    this.spot = { x: fx, z: fz, n: best.n, streets: Object.keys(best.streets).sort(function (a, b) { return best.streets[b] - best.streets[a]; }).slice(0, 2), lead: focus[0] };\n    var comm = this.communities.map(function (c) {\n      var b = by[c.name];\n      return { name: c.name, trees: b.trees, palms: b.palms, palmShare: b.trees ? b.palms / b.trees : 0, empty: b.empty, emptyPer100: b.trees ? b.empty * 100 / b.trees : 0 };\n    });\n    this.byCommunity = {}; comm.forEach(function (c) { self.byCommunity[c.name] = c; });\n    var vacant = this.sites.filter(function (s) { return s.kind === 'vacant'; }).length;\n    this.storyFacts = {\n      trees: trees.length, palms: palms, palmShare: palms / trees.length, species: Object.keys(species).length,\n      topSpecies: top, tall60: tall, tall60Palms: tallPalm, tall60TopSpecies: tallTop, tall60TopCount: tallSp[tallTop],\n      emptySites: this.sites.length, vacant: vacant, stumps: this.sites.length - vacant,\n      proposed: this.proposed.length, proposedPalms: this.proposed.filter(function (p) { return /palm/i.test(p.name); }).length,\n      spot: { streets: this.spot.streets, tallPalms: this.spot.n, community: this.spot.lead.community, species: this.spot.lead.name },\n      communities: comm, overviewStretch: 9,\n    };\n  },\n\n  // ---- the map --------------------------------------------------------------\n  basemap: function () {\n    var self = this, fc = this.ctx.geo('dataset:communities'), edges = [], list = {};\n    (fc && fc.features || []).forEach(function (f) {\n      var nm = f.properties && f.properties.name, polys = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates];\n      polys.forEach(function (poly) {\n        var ring = poly[0], strip = [], c = list[nm] || (list[nm] = { name: nm, x: 0, z: 0, n: 0 });\n        ring.forEach(function (q) { var p = self.xz(q[1], q[0]); strip.push(p[0], 1.5, p[1]); c.x += p[0]; c.z += p[1]; c.n++; });\n        edges.push(strip);\n      });\n    });\n    this.communities = Object.keys(list).map(function (k) { var c = list[k]; return { name: k, x: c.x / c.n, z: c.z / c.n }; });\n    this.edges = T.lines(this.ctx).setStrips(edges);\n    var sf = this.ctx.geo('dataset:streets'), major = [], minor = [];\n    (sf && sf.features || []).forEach(function (f) {\n      var g = f.geometry; if (!g) return;\n      var parts = g.type === 'MultiLineString' ? g.coordinates : [g.coordinates], cls = f.properties && f.properties.cls || '';\n      var big = /Arterial|Freeway|Collector|Ramp/.test(cls);\n      parts.forEach(function (line) {\n        var s = []; line.forEach(function (q) { var p = self.xz(q[1], q[0]); s.push(p[0], 0.6, p[1]); });\n        (big ? major : minor).push(s);\n      });\n    });\n    this.major = T.lines(this.ctx).setStrips(major);\n    this.minor = T.lines(this.ctx).setStrips(minor);\n    var x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;\n    this.trees.forEach(function (t) { x0 = Math.min(x0, t.x); x1 = Math.max(x1, t.x); z0 = Math.min(z0, t.z); z1 = Math.max(z1, t.z); });\n    this.extent = { x0: x0, x1: x1, z0: z0, z1: z1, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 };\n  },\n\n  // ---- marks ----------------------------------------------------------------\n  build: function () {\n    var ctx = this.ctx, n = this.trees.length, m = this.sites.length, np = 0, nc = 0;\n    this.trees.forEach(function (t) { if (t.g === 'palm') t.j = np++; else t.j = nc++; });\n    this.A = {\n      trunkOff: new Float32Array(n * 3), trunkSc: new Float32Array(n * 3), trunkCol: new Uint8Array(n * 4),\n      crownOff: new Float32Array(nc * 3), crownSc: new Float32Array(nc * 3), crownCol: new Uint8Array(nc * 4),\n      frondOff: new Float32Array(np * 3), frondSc: new Float32Array(np * 3), frondCol: new Uint8Array(np * 4),\n      siteOff: new Float32Array(m * 3), siteSc: new Float32Array(m * 3), siteCol: new Uint8Array(m * 4),\n    };\n    var A = this.A;\n    this.trunk = T.mesh.instanced(ctx, T.geometry.frustum(0, 1, 1, 0.7, { seg: 4 }), { offset: A.trunkOff, scale: A.trunkSc, color: A.trunkCol });\n    this.crown = T.mesh.instanced(ctx, T.geometry.blob(0, 1, 1, 1, { seg: 4, lumpy: 0.2 }), { offset: A.crownOff, scale: A.crownSc, color: A.crownCol });\n    this.frond = T.mesh.instanced(ctx, T.geometry.star(8, 1, 0.3, -0.55, 0.3), { offset: A.frondOff, scale: A.frondSc, color: A.frondCol });\n    this.pin = T.mesh.instanced(ctx, T.geometry.frustum(0, 1, 1, 0.15, { seg: 5, cap: true }), { offset: A.siteOff, scale: A.siteSc, color: A.siteCol });\n    // Per tree: how lit it is (1 full, 0 lowered and grey), eased.\n    this.lit = new Float32Array(n).fill(1); this.litTo = new Float32Array(n).fill(1);\n    this.pinH = 0; this.pinTo = 0;\n    this.person = T.mesh.single(ctx, T.geometry.merge(T.geometry.frustum(0, 0.22, 1.5, 0.17, { seg: 10, cap: true }), T.geometry.translate(T.geometry.sphere(0.13, 10), 0, 1.63, 0)));\n    var e = this.extent, sp = this.spot;\n    this.poses = {\n      city: { target: [e.cx + 200, 0, e.cz + 1300], distance: 12500, yaw: -0.78, pitch: 0.78 },\n      palms: { target: [e.cx - 600, 0, e.cz + 1500], distance: 10500, yaw: -0.6, pitch: 0.9 },\n      skyline: { target: [sp.x, 12, sp.z], distance: 170, yaw: -1.05, pitch: 0.26 },\n      gaps: { target: [e.cx + 200, 0, e.cz + 1100], distance: 12500, yaw: -0.78, pitch: 1.0 },\n    };\n  },\n  palette: function () {\n    var th = this.ctx.theme, dark = !!th.dark, P = vizkit.color.parse;\n    var rgb = function (c, fb) { var p = c && P(c); return p ? [p[0], p[1], p[2]] : fb; };\n    return {\n      dark: dark,\n      palm: dark ? [240, 184, 64] : [214, 150, 20],\n      broad: dark ? [96, 178, 104] : [52, 128, 70],\n      conifer: dark ? [72, 160, 178] : [24, 96, 120],\n      trunk: dark ? [150, 122, 96] : [112, 86, 62],\n      grey: dark ? [92, 98, 106] : [172, 168, 156],\n      site: rgb(th.accent, dark ? [255, 112, 90] : [216, 70, 52]),\n      street: dark ? '#6a7682' : '#9c9484', streetMinor: dark ? '#46505b' : '#c9c1b2', edge: th.ink || (dark ? '#e7ecf2' : '#20262c'),\n    };\n  },\n\n  // The instance arrays from the eased values: v stretches heights, s widths.\n  layout: function (C) {\n    var A = this.A, trees = this.trees, v = this.anim.v, s = this.anim.s;\n    var w3 = function (a, o, x, y, z) { a[o] = x; a[o + 1] = y; a[o + 2] = z; };\n    var w4 = function (a, q, c, d, k) { a[q] = c[0] + (d[0] - c[0]) * k; a[q + 1] = c[1] + (d[1] - c[1]) * k; a[q + 2] = c[2] + (d[2] - c[2]) * k; a[q + 3] = 255; };\n    for (var i = 0; i < trees.length; i++) {\n      var t = trees[i], k = this.lit[i], hM = (t.ft != null ? t.ft : 10) * FT, low = 0.28 + 0.72 * k;\n      var H = hM * v * low, g = t.g, o = i * 3, q = i * 4, un = 1 - k;\n      if (g === 'palm') {\n        var pr = Math.max(2.2, Math.min(4.5, hM * 0.2)) * s;\n        w3(A.trunkOff, o, t.x, 0, t.z); w3(A.trunkSc, o, 0.32 * s, H, 0.32 * s);\n        w3(A.frondOff, t.j * 3, t.x, H, t.z); w3(A.frondSc, t.j * 3, pr, pr * 0.8, pr);\n        w4(A.frondCol, t.j * 4, C[g], C.grey, un);\n      } else {\n        var cr = Math.max(1.6, Math.min(8, hM * 0.32)) * s, cy = H * 0.6, ry = Math.max(H * 0.42, cr * 0.6);\n        if (g === 'conifer') { cr *= 0.7; ry = H * 0.5; cy = H * 0.55; }\n        w3(A.trunkOff, o, t.x, 0, t.z); w3(A.trunkSc, o, 0.35 * s, cy, 0.35 * s);\n        w3(A.crownOff, t.j * 3, t.x, cy, t.z); w3(A.crownSc, t.j * 3, cr, ry, cr);\n        w4(A.crownCol, t.j * 4, C[g], C.grey, un);\n      }\n      w4(A.trunkCol, q, C.trunk, C.grey, un);\n    }\n    var sites = this.sites, ph = this.pinH;\n    for (var j = 0; j < sites.length; j++) {\n      var st = sites[j], oo = j * 3;\n      w3(A.siteOff, oo, st.x, 0, st.z); w3(A.siteSc, oo, ph > 0 ? 3.2 * s : 0, ph * 9 * v, ph > 0 ? 3.2 * s : 0);\n      w4(A.siteCol, j * 4, C.site, C.site, 0);\n    }\n    this.trunk.set('offset', A.trunkOff); this.trunk.set('scale', A.trunkSc); this.trunk.set('color', A.trunkCol);\n    this.crown.set('offset', A.crownOff); this.crown.set('scale', A.crownSc); this.crown.set('color', A.crownCol);\n    this.frond.set('offset', A.frondOff); this.frond.set('scale', A.frondSc); this.frond.set('color', A.frondCol);\n    this.pin.set('offset', A.siteOff); this.pin.set('scale', A.siteSc); this.pin.set('color', A.siteCol);\n  },\n\n  targets: function (mode) {\n    var n = this.trees.length, L = this.litTo;\n    for (var i = 0; i < n; i++) {\n      var f = this.trees[i].form;\n      L[i] = mode === 'palms' ? (f === 'palm' ? 1 : 0) : mode === 'gaps' ? 0 : 1;\n    }\n    this.pinTo = mode === 'gaps' ? 1 : 0;\n    return { v: mode === 'skyline' ? 1 : 9, s: mode === 'skyline' ? 1 : 4.5 };\n  },\n\n  frame: function (t) {\n    var ctx = this.ctx, C = this.palette(), s = ctx.stateOf(STATES);\n    if (s !== this.state) {\n      var first = this.state < 0;\n      this.state = s; this.mode = STATES[s];\n      var tg = this.targets(this.mode);\n      this.anim.from = { v: this.anim.v, s: this.anim.s, lit: this.lit.slice(), pin: this.pinH };\n      this.anim.to = tg; this.anim.at = t; this.dirty = true;\n      if (first) { this.anim.v = tg.v; this.anim.s = tg.s; this.lit.set(this.litTo); this.pinH = this.pinTo; this.anim.from = null; }\n      if (!this.storySent) { this.storySent = true; ctx.emit('story', this.storyFacts); }\n    }\n    if (this.anim.from) {\n      var e = ctx.held ? 1 : Math.min(1, (t - this.anim.at) / 2000), k = e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, F0 = this.anim.from, G = this.anim.to;\n      this.anim.v = F0.v + (G.v - F0.v) * k; this.anim.s = F0.s + (G.s - F0.s) * k;\n      for (var i = 0; i < this.lit.length; i++) this.lit[i] = F0.lit[i] + (this.litTo[i] - F0.lit[i]) * k;\n      this.pinH = F0.pin + (this.pinTo - F0.pin) * k;\n      if (e >= 1) this.anim.from = null;\n      this.dirty = true;\n    }\n    if (this.dirty || this.lastDark !== C.dark) { this.layout(C); this.dirty = false; this.lastDark = C.dark; }\n    var cam = this.cam.step(), M = cam.matrices();\n    ctx.clear([0, 0, 0, 0]);\n    var close = this.mode === 'skyline';\n    this.minor.draw(M, C.streetMinor, 1);\n    this.major.draw(M, C.street, 1);\n    this.edges.draw(M, C.edge, 0.45);\n    var light = [-0.5, 0.85, 0.35];\n    this.trunk.draw(M, { light: light });\n    this.crown.draw(M, { light: light });\n    this.frond.draw(M, { light: light });\n    if (this.pinH > 0.01) this.pin.draw(M, { light: light });\n    if (close || (this.anim.from && this.anim.to.v === 1)) {\n      var lt = this.spot.lead;\n      this.person.draw(M, { at: [lt.x + 5, 0, lt.z + 5], color: C.dark ? '#e7ecf2' : '#2a2f35', light: light });\n    }\n    this.labels(M, C);\n  },\n\n  labels: function (M, C) {\n    var ctx = this.ctx, self = this, mode = this.mode, items = [];\n    if (mode === 'skyline') {\n      var lt = this.spot.lead, h = (lt.ft || 60) * FT;\n      items.push({ p: [lt.x, h + 4, lt.z], text: lt.name + ', ' + lt.band + ' ft', color: C.dark ? '#f5c862' : '#8a5a00', size: 13, lead: true });\n      items.push({ p: [lt.x + 5, 2.2, lt.z + 5], text: 'a person, 1.75 m', color: C.edge, size: 11 });\n    } else {\n      var E = this.extent;\n      items.push({ p: [E.x0 - 900, 0, E.cz + 900], text: 'Pacific Ocean', color: C.dark ? '#7fa7c4' : '#5d86a6', size: 12, weight: 500 });\n      this.communities.forEach(function (c) {\n        var b = self.byCommunity[c.name]; if (!b) return;\n        var sub = mode === 'palms' ? F.percent(b.palmShare, 0) + ' palms' : mode === 'gaps' ? Math.round(b.emptyPer100) + ' empty sites per 100 trees' : b.trees.toLocaleString('en-US') + ' street trees';\n        items.push({ p: [c.x, 30, c.z], html: '<b>' + vizkit.format.escape(c.name) + '</b><br><span style=\"font-weight:500\">' + sub + '</span>', color: C.edge, size: 12, lead: true });\n      });\n    }\n    ctx.labels3d(items, M);\n  },\n\n  hover: function (x, y) {\n    if (x == null) { if (this.sel) { this.sel = null; this.ctx.emit('select', null); } return null; }\n    var M = this.cam.matrices(), best = null, bd = 9, v = this.anim.v;\n    for (var i = 0; i < this.trees.length; i++) {\n      var t = this.trees[i];\n      if (this.mode === 'palms' && t.form !== 'palm') continue;\n      var p = this.cam.project([t.x, (t.ft || 10) * FT * v * 0.7, t.z], M);\n      if (!p) continue;\n      var d = Math.hypot(p[0] - x, p[1] - y);\n      if (d < bd) { bd = d; best = t; }\n    }\n    if (!best) { if (this.sel) { this.sel = null; this.ctx.emit('select', null); } return null; }\n    if (this.sel !== best) { this.sel = best; this.ctx.emit('select', { name: best.name, botanical: best.bot, height_band: best.band, address: best.address, community: best.community }); }\n    var esc = vizkit.format.escape;\n    return '<b>' + esc(best.name) + '</b><br><i>' + esc(best.bot) + '</i><br>' + (best.band ? esc(best.band) + ' ft tall' : 'height not recorded') + '<br>' + esc(best.address) + ' · ' + esc(best.community);\n  },\n});",
+              "sdk": "1.0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 14,
+      "source": "script",
+      "raw": "module add encinitas-trees view",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611042100,
+          "op": "data",
+          "edit": {
+            "edit": "set_module",
+            "module": {
+              "name": "encinitas-trees",
+              "provides": "view",
+              "js": "// Encinitas' street trees: every city-maintained street tree standing on a\n// 3D map of the city at its recorded height band, as a palm, conifer or\n// other tree; the empty planting sites and stumps beside them.\n//\n// Data: the view's rows are the city's tree inventory (lat, lon, kind =\n// tree | vacant | stump | proposed, name, botanical, form = palm | conifer |\n// evergreen | deciduous | other, height_band, height_ft (the band's middle),\n// value, address, community). ctx.geo('dataset:communities') gives the five\n// communities; ctx.geo('dataset:streets') the street centrelines.\n//\n// States (by beat id): city (every tree by form, heights stretched so they\n// read from above), palms (the palms raised, every other tree lowered and\n// greyed), skyline (true scale, at street level, where the most 60+ ft palms\n// stand), gaps (empty sites and stumps raised as pins, trees lowered).\n// Events: story {every number the page quotes}, select {the tree under the\n// pointer}.\n\nvar T = vizkit.three, F = vizkit.format;\nvar STATES = ['city', 'palms', 'skyline', 'gaps'];\nvar FT = 0.3048;\n\nvizkit.define({\n  maxDpr: 1.5,\n  events: {\n    story: 'the page’s numbers: trees, palms and their share, species, the four commonest species, the 60+ ft trees and how many are palms, empty sites and stumps, proposed plantings and how many are palms, the street-level spot, each community’s trees, palm share and empty sites per 100 trees, and the overview’s height stretch',\n    select: 'the tree under the pointer: {name, botanical, height_band, address, community}, or null',\n  },\n\n  init: function (ctx) {\n    this.ctx = ctx;\n    if (!ctx.gl) throw new Error('encinitas-trees needs WebGL2');\n    this.lat0 = 33.049; this.lon0 = -117.256;\n    this.kx = 111320 * Math.cos(this.lat0 * Math.PI / 180); this.ky = 110574;\n    this.read();\n    this.basemap();\n    this.facts();\n    this.build();\n    this.cam = T.orbit(ctx, this.poses.city, { fov: 34, minPitch: 0.12, maxPitch: 1.45, minDistance: 40, maxDistance: 40000, near: 2, far: 120000 });\n    var self = this;\n    STATES.forEach(function (id) { self.cam.forState(id, self.poses[id], { ms: id === 'skyline' ? 3200 : 2400 }); });\n    this.state = -1;\n    this.anim = { v: 1, s: 1, from: null, at: 0 };\n    ctx.onHover(function (x, y) { return self.hover(x, y); });\n  },\n  xz: function (la, lo) { return [(lo - this.lon0) * this.kx, -(la - this.lat0) * this.ky]; },\n\n  // ---- data -----------------------------------------------------------------\n  read: function () {\n    var d = this.ctx.data, n = d.rows, trees = [], sites = [], proposed = [];\n    for (var i = 0; i < n; i++) {\n      var la = d.value('lat', i), lo = d.value('lon', i), kind = d.value('kind', i);\n      if (la == null || lo == null) continue;\n      var p = this.xz(la, lo);\n      var r = { i: i, x: p[0], z: p[1], kind: kind, name: d.value('name', i) || '', bot: d.value('botanical', i) || '', form: d.value('form', i) || 'other',\n        band: d.value('height_band', i) || '', ft: d.value('height_ft', i), community: d.value('community', i) || '', address: d.value('address', i) || '' };\n      r.g = this.group(r.form);\n      if (kind === 'tree') trees.push(r); else if (kind === 'vacant' || kind === 'stump') sites.push(r);\n      else if (kind === 'proposed') proposed.push(r);\n    }\n    this.trees = trees; this.sites = sites; this.proposed = proposed;\n  },\n  group: function (f) { return f === 'palm' ? 'palm' : f === 'conifer' ? 'conifer' : 'broad'; },\n\n  facts: function () {\n    var self = this, trees = this.trees, by = {}, species = {}, names = {}, tall = 0, tallPalm = 0, tallSp = {}, palms = 0;\n    this.communities.forEach(function (c) { by[c.name] = { name: c.name, trees: 0, palms: 0, empty: 0 }; });\n    trees.forEach(function (t) {\n      var c = by[t.community];\n      if (t.form === 'palm') palms++;\n      if (c) { c.trees++; if (t.form === 'palm') c.palms++; }\n      if (t.bot) species[t.bot] = true;\n      names[t.name] = (names[t.name] || 0) + 1;\n      if (t.band === '60+') { tall++; if (t.form === 'palm') tallPalm++; tallSp[t.name] = (tallSp[t.name] || 0) + 1; }\n    });\n    this.sites.forEach(function (s) { var c = by[s.community]; if (c) c.empty++; });\n    var top = Object.keys(names).sort(function (a, b) { return names[b] - names[a]; }).slice(0, 4).map(function (k) {\n      var palm = trees.some(function (t) { return t.name === k && t.form === 'palm'; });\n      return { name: k, trees: names[k], palm: palm };\n    });\n    var tallTop = Object.keys(tallSp).sort(function (a, b) { return tallSp[b] - tallSp[a]; })[0];\n    // The street-level spot: the 300 m cell with the most 60+ ft palms.\n    var cells = {}, best = null;\n    trees.forEach(function (t) {\n      if (t.band !== '60+' || t.g !== 'palm') return;\n      var k = Math.round(t.x / 300) + ':' + Math.round(t.z / 300), c = cells[k] || (cells[k] = { n: 0, x: 0, z: 0, streets: {}, list: [] });\n      c.n++; c.x += t.x; c.z += t.z; c.list.push(t);\n      var st = t.address.replace(/^\\d+\\s*/, ''); c.streets[st] = (c.streets[st] || 0) + 1;\n      if (!best || c.n > best.n) best = c;\n    });\n    best.cx = best.x / best.n; best.cz = best.z / best.n;\n    // Aim at the cluster's densest part: the dozen palms nearest its centre.\n    var near = best.list.slice().sort(function (a, b) { return Math.hypot(a.x - best.cx, a.z - best.cz) - Math.hypot(b.x - best.cx, b.z - best.cz); });\n    var focus = near.slice(0, Math.min(12, near.length)), fx = 0, fz = 0;\n    focus.forEach(function (t) { fx += t.x; fz += t.z; }); fx /= focus.length; fz /= focus.length;\n    this.spot = { x: fx, z: fz, n: best.n, streets: Object.keys(best.streets).sort(function (a, b) { return best.streets[b] - best.streets[a]; }).slice(0, 2), lead: focus[0] };\n    var comm = this.communities.map(function (c) {\n      var b = by[c.name];\n      return { name: c.name, trees: b.trees, palms: b.palms, palmShare: b.trees ? b.palms / b.trees : 0, empty: b.empty, emptyPer100: b.trees ? b.empty * 100 / b.trees : 0 };\n    });\n    this.byCommunity = {}; comm.forEach(function (c) { self.byCommunity[c.name] = c; });\n    var vacant = this.sites.filter(function (s) { return s.kind === 'vacant'; }).length;\n    this.storyFacts = {\n      trees: trees.length, palms: palms, palmShare: palms / trees.length, species: Object.keys(species).length,\n      topSpecies: top, tall60: tall, tall60Palms: tallPalm, tall60TopSpecies: tallTop, tall60TopCount: tallSp[tallTop],\n      emptySites: this.sites.length, vacant: vacant, stumps: this.sites.length - vacant,\n      proposed: this.proposed.length, proposedPalms: this.proposed.filter(function (p) { return /palm/i.test(p.name); }).length,\n      spot: { streets: this.spot.streets, tallPalms: this.spot.n, community: this.spot.lead.community, species: this.spot.lead.name },\n      communities: comm, overviewStretch: 9,\n    };\n  },\n\n  // ---- the map --------------------------------------------------------------\n  basemap: function () {\n    var self = this, fc = this.ctx.geo('dataset:communities'), edges = [], list = {};\n    (fc && fc.features || []).forEach(function (f) {\n      var nm = f.properties && f.properties.name, polys = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates];\n      polys.forEach(function (poly) {\n        var ring = poly[0], strip = [], c = list[nm] || (list[nm] = { name: nm, x: 0, z: 0, n: 0 });\n        ring.forEach(function (q) { var p = self.xz(q[1], q[0]); strip.push(p[0], 1.5, p[1]); c.x += p[0]; c.z += p[1]; c.n++; });\n        edges.push(strip);\n      });\n    });\n    this.communities = Object.keys(list).map(function (k) { var c = list[k]; return { name: k, x: c.x / c.n, z: c.z / c.n }; });\n    this.edges = T.lines(this.ctx).setStrips(edges);\n    var sf = this.ctx.geo('dataset:streets'), major = [], minor = [];\n    (sf && sf.features || []).forEach(function (f) {\n      var g = f.geometry; if (!g) return;\n      var parts = g.type === 'MultiLineString' ? g.coordinates : [g.coordinates], cls = f.properties && f.properties.cls || '';\n      var big = /Arterial|Freeway|Collector|Ramp/.test(cls);\n      parts.forEach(function (line) {\n        var s = []; line.forEach(function (q) { var p = self.xz(q[1], q[0]); s.push(p[0], 0.6, p[1]); });\n        (big ? major : minor).push(s);\n      });\n    });\n    this.major = T.lines(this.ctx).setStrips(major);\n    this.minor = T.lines(this.ctx).setStrips(minor);\n    var x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;\n    this.trees.forEach(function (t) { x0 = Math.min(x0, t.x); x1 = Math.max(x1, t.x); z0 = Math.min(z0, t.z); z1 = Math.max(z1, t.z); });\n    this.extent = { x0: x0, x1: x1, z0: z0, z1: z1, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 };\n  },\n\n  // ---- marks ----------------------------------------------------------------\n  build: function () {\n    var ctx = this.ctx, n = this.trees.length, m = this.sites.length, np = 0, nc = 0;\n    this.trees.forEach(function (t) { if (t.g === 'palm') t.j = np++; else t.j = nc++; });\n    this.A = {\n      trunkOff: new Float32Array(n * 3), trunkSc: new Float32Array(n * 3), trunkCol: new Uint8Array(n * 4),\n      crownOff: new Float32Array(nc * 3), crownSc: new Float32Array(nc * 3), crownCol: new Uint8Array(nc * 4),\n      frondOff: new Float32Array(np * 3), frondSc: new Float32Array(np * 3), frondCol: new Uint8Array(np * 4),\n      siteOff: new Float32Array(m * 3), siteSc: new Float32Array(m * 3), siteCol: new Uint8Array(m * 4),\n    };\n    var A = this.A;\n    this.trunk = T.mesh.instanced(ctx, T.geometry.frustum(0, 1, 1, 0.7, { seg: 4 }), { offset: A.trunkOff, scale: A.trunkSc, color: A.trunkCol });\n    this.crown = T.mesh.instanced(ctx, T.geometry.blob(0, 1, 1, 1, { seg: 4, lumpy: 0.2 }), { offset: A.crownOff, scale: A.crownSc, color: A.crownCol });\n    this.frond = T.mesh.instanced(ctx, T.geometry.star(8, 1, 0.3, -0.55, 0.3), { offset: A.frondOff, scale: A.frondSc, color: A.frondCol });\n    this.pin = T.mesh.instanced(ctx, T.geometry.frustum(0, 1, 1, 0.15, { seg: 5, cap: true }), { offset: A.siteOff, scale: A.siteSc, color: A.siteCol });\n    // Per tree: how lit it is (1 full, 0 lowered and grey), eased.\n    this.lit = new Float32Array(n).fill(1); this.litTo = new Float32Array(n).fill(1);\n    this.pinH = 0; this.pinTo = 0;\n    this.person = T.mesh.single(ctx, T.geometry.merge(T.geometry.frustum(0, 0.22, 1.5, 0.17, { seg: 10, cap: true }), T.geometry.translate(T.geometry.sphere(0.13, 10), 0, 1.63, 0)));\n    var e = this.extent, sp = this.spot;\n    this.poses = {\n      city: { target: [e.cx + 200, 0, e.cz + 1300], distance: 12500, yaw: -0.78, pitch: 0.78 },\n      palms: { target: [e.cx - 600, 0, e.cz + 1500], distance: 10500, yaw: -0.6, pitch: 0.9 },\n      skyline: { target: [sp.x, 12, sp.z], distance: 170, yaw: -1.05, pitch: 0.26 },\n      gaps: { target: [e.cx + 200, 0, e.cz + 1100], distance: 12500, yaw: -0.78, pitch: 1.0 },\n    };\n  },\n  palette: function () {\n    var th = this.ctx.theme, dark = !!th.dark, P = vizkit.color.parse;\n    var rgb = function (c, fb) { var p = c && P(c); return p ? [p[0], p[1], p[2]] : fb; };\n    return {\n      dark: dark,\n      palm: dark ? [240, 184, 64] : [214, 150, 20],\n      broad: dark ? [96, 178, 104] : [52, 128, 70],\n      conifer: dark ? [72, 160, 178] : [24, 96, 120],\n      trunk: dark ? [150, 122, 96] : [112, 86, 62],\n      grey: dark ? [92, 98, 106] : [172, 168, 156],\n      site: rgb(th.accent, dark ? [255, 112, 90] : [216, 70, 52]),\n      street: dark ? '#6a7682' : '#9c9484', streetMinor: dark ? '#46505b' : '#c9c1b2', edge: th.ink || (dark ? '#e7ecf2' : '#20262c'),\n    };\n  },\n\n  // The instance arrays from the eased values: v stretches heights, s widths.\n  layout: function (C) {\n    var A = this.A, trees = this.trees, v = this.anim.v, s = this.anim.s;\n    var w3 = function (a, o, x, y, z) { a[o] = x; a[o + 1] = y; a[o + 2] = z; };\n    var w4 = function (a, q, c, d, k) { a[q] = c[0] + (d[0] - c[0]) * k; a[q + 1] = c[1] + (d[1] - c[1]) * k; a[q + 2] = c[2] + (d[2] - c[2]) * k; a[q + 3] = 255; };\n    for (var i = 0; i < trees.length; i++) {\n      var t = trees[i], k = this.lit[i], hM = (t.ft != null ? t.ft : 10) * FT, low = 0.28 + 0.72 * k;\n      var H = hM * v * low, g = t.g, o = i * 3, q = i * 4, un = 1 - k;\n      if (g === 'palm') {\n        var pr = Math.max(2.2, Math.min(4.5, hM * 0.2)) * s;\n        w3(A.trunkOff, o, t.x, 0, t.z); w3(A.trunkSc, o, 0.32 * s, H, 0.32 * s);\n        w3(A.frondOff, t.j * 3, t.x, H, t.z); w3(A.frondSc, t.j * 3, pr, pr * 0.8, pr);\n        w4(A.frondCol, t.j * 4, C[g], C.grey, un);\n      } else {\n        var cr = Math.max(1.6, Math.min(8, hM * 0.32)) * s, cy = H * 0.6, ry = Math.max(H * 0.42, cr * 0.6);\n        if (g === 'conifer') { cr *= 0.7; ry = H * 0.5; cy = H * 0.55; }\n        w3(A.trunkOff, o, t.x, 0, t.z); w3(A.trunkSc, o, 0.35 * s, cy, 0.35 * s);\n        w3(A.crownOff, t.j * 3, t.x, cy, t.z); w3(A.crownSc, t.j * 3, cr, ry, cr);\n        w4(A.crownCol, t.j * 4, C[g], C.grey, un);\n      }\n      w4(A.trunkCol, q, C.trunk, C.grey, un);\n    }\n    var sites = this.sites, ph = this.pinH;\n    for (var j = 0; j < sites.length; j++) {\n      var st = sites[j], oo = j * 3;\n      w3(A.siteOff, oo, st.x, 0, st.z); w3(A.siteSc, oo, ph > 0 ? 3.2 * s : 0, ph * 9 * v, ph > 0 ? 3.2 * s : 0);\n      w4(A.siteCol, j * 4, C.site, C.site, 0);\n    }\n    this.trunk.set('offset', A.trunkOff); this.trunk.set('scale', A.trunkSc); this.trunk.set('color', A.trunkCol);\n    this.crown.set('offset', A.crownOff); this.crown.set('scale', A.crownSc); this.crown.set('color', A.crownCol);\n    this.frond.set('offset', A.frondOff); this.frond.set('scale', A.frondSc); this.frond.set('color', A.frondCol);\n    this.pin.set('offset', A.siteOff); this.pin.set('scale', A.siteSc); this.pin.set('color', A.siteCol);\n  },\n\n  targets: function (mode) {\n    var n = this.trees.length, L = this.litTo;\n    for (var i = 0; i < n; i++) {\n      var f = this.trees[i].form;\n      L[i] = mode === 'palms' ? (f === 'palm' ? 1 : 0) : mode === 'gaps' ? 0 : 1;\n    }\n    this.pinTo = mode === 'gaps' ? 1 : 0;\n    return { v: mode === 'skyline' ? 1 : 9, s: mode === 'skyline' ? 1 : 4.5 };\n  },\n\n  frame: function (t) {\n    var ctx = this.ctx, C = this.palette(), s = ctx.stateOf(STATES);\n    if (s !== this.state) {\n      var first = this.state < 0;\n      this.state = s; this.mode = STATES[s];\n      var tg = this.targets(this.mode);\n      this.anim.from = { v: this.anim.v, s: this.anim.s, lit: this.lit.slice(), pin: this.pinH };\n      this.anim.to = tg; this.anim.at = t; this.dirty = true;\n      if (first) { this.anim.v = tg.v; this.anim.s = tg.s; this.lit.set(this.litTo); this.pinH = this.pinTo; this.anim.from = null; }\n      if (!this.storySent) { this.storySent = true; ctx.emit('story', this.storyFacts); }\n    }\n    if (this.anim.from) {\n      var e = ctx.held ? 1 : Math.min(1, (t - this.anim.at) / 2000), k = e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, F0 = this.anim.from, G = this.anim.to;\n      this.anim.v = F0.v + (G.v - F0.v) * k; this.anim.s = F0.s + (G.s - F0.s) * k;\n      for (var i = 0; i < this.lit.length; i++) this.lit[i] = F0.lit[i] + (this.litTo[i] - F0.lit[i]) * k;\n      this.pinH = F0.pin + (this.pinTo - F0.pin) * k;\n      if (e >= 1) this.anim.from = null;\n      this.dirty = true;\n    }\n    if (this.dirty || this.lastDark !== C.dark) { this.layout(C); this.dirty = false; this.lastDark = C.dark; }\n    var cam = this.cam.step(), M = cam.matrices();\n    ctx.clear([0, 0, 0, 0]);\n    var close = this.mode === 'skyline';\n    this.minor.draw(M, C.streetMinor, 1);\n    this.major.draw(M, C.street, 1);\n    this.edges.draw(M, C.edge, 0.45);\n    var light = [-0.5, 0.85, 0.35];\n    this.trunk.draw(M, { light: light });\n    this.crown.draw(M, { light: light });\n    this.frond.draw(M, { light: light });\n    if (this.pinH > 0.01) this.pin.draw(M, { light: light });\n    if (close || (this.anim.from && this.anim.to.v === 1)) {\n      var lt = this.spot.lead;\n      this.person.draw(M, { at: [lt.x + 5, 0, lt.z + 5], color: C.dark ? '#e7ecf2' : '#2a2f35', light: light });\n    }\n    this.labels(M, C);\n  },\n\n  labels: function (M, C) {\n    var ctx = this.ctx, self = this, mode = this.mode, items = [];\n    if (mode === 'skyline') {\n      var lt = this.spot.lead, h = (lt.ft || 60) * FT;\n      items.push({ p: [lt.x, h + 4, lt.z], text: lt.name + ', ' + lt.band + ' ft', color: C.edge, size: 13, lead: true });\n      items.push({ p: [lt.x + 5, 2.2, lt.z + 5], text: 'a person, 1.75 m', color: C.edge, size: 11 });\n    } else {\n      var E = this.extent;\n      items.push({ p: [E.x0 - 900, 0, E.cz + 900], text: 'Pacific Ocean', color: this.ctx.theme.muted || C.edge, size: 12, weight: 500 });\n      this.communities.forEach(function (c) {\n        var b = self.byCommunity[c.name]; if (!b) return;\n        var sub = mode === 'palms' ? F.percent(b.palmShare, 0) + ' palms' : mode === 'gaps' ? Math.round(b.emptyPer100) + ' empty sites per 100 trees' : b.trees.toLocaleString('en-US') + ' street trees';\n        items.push({ p: [c.x, 30, c.z], html: '<b>' + vizkit.format.escape(c.name) + '</b><br><span style=\"font-weight:500\">' + sub + '</span>', color: C.edge, size: 12, lead: true });\n      });\n    }\n    ctx.labels3d(items, M);\n  },\n\n  hover: function (x, y) {\n    if (x == null) { if (this.sel) { this.sel = null; this.ctx.emit('select', null); } return null; }\n    var M = this.cam.matrices(), best = null, bd = 9, v = this.anim.v;\n    for (var i = 0; i < this.trees.length; i++) {\n      var t = this.trees[i];\n      if (this.mode === 'palms' && t.form !== 'palm') continue;\n      var p = this.cam.project([t.x, (t.ft || 10) * FT * v * 0.7, t.z], M);\n      if (!p) continue;\n      var d = Math.hypot(p[0] - x, p[1] - y);\n      if (d < bd) { bd = d; best = t; }\n    }\n    if (!best) { if (this.sel) { this.sel = null; this.ctx.emit('select', null); } return null; }\n    if (this.sel !== best) { this.sel = best; this.ctx.emit('select', { name: best.name, botanical: best.bot, height_band: best.band, address: best.address, community: best.community }); }\n    var esc = vizkit.format.escape;\n    return '<b>' + esc(best.name) + '</b><br><i>' + esc(best.bot) + '</i><br>' + (best.band ? esc(best.band) + ' ft tall' : 'height not recorded') + '<br>' + esc(best.address) + ' · ' + esc(best.community);\n  },\n});",
+              "sdk": "1.0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 15,
+      "source": "typed",
+      "raw": "beat edit 3 \"Street level at true scale, where the most palms over 60 ft stand, beside a 1.75 m person.\"",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611041810,
+          "op": "data",
+          "edit": {
+            "edit": "edit_beat",
+            "index": 2,
+            "text": "Street level at true scale, where the most palms over 60 ft stand, beside a 1.75 m person."
+          }
+        }
+      }
+    },
+    {
+      "seq": 16,
+      "source": "script",
+      "raw": "module add encinitas-trees view",
+      "actor": "claude-code",
+      "action": {
+        "apply": {
+          "v": 2611042100,
+          "op": "data",
+          "edit": {
+            "edit": "set_module",
+            "module": {
+              "name": "encinitas-trees",
+              "provides": "view",
+              "js": "// Encinitas' street trees: every city-maintained street tree standing on a\n// 3D map of the city at its recorded height band, as a palm, conifer or\n// other tree; the empty planting sites and stumps beside them.\n//\n// Data: the view's rows are the city's tree inventory (lat, lon, kind =\n// tree | vacant | stump | proposed, name, botanical, form = palm | conifer |\n// evergreen | deciduous | other, height_band, height_ft (the band's middle),\n// value, address, community). ctx.geo('dataset:communities') gives the five\n// communities; ctx.geo('dataset:streets') the street centrelines.\n//\n// States (by beat id): city (every tree by form, heights stretched so they\n// read from above), palms (the palms raised, every other tree lowered and\n// greyed), skyline (true scale, at street level, where the most 60+ ft palms\n// stand), gaps (empty sites and stumps raised as pins, trees lowered).\n// Events: story {every number the page quotes}, select {the tree under the\n// pointer}.\n\nvar T = vizkit.three, F = vizkit.format;\nvar STATES = ['city', 'palms', 'skyline', 'gaps'];\nvar FT = 0.3048;\n\nvizkit.define({\n  maxDpr: 1.5,\n  events: {\n    story: 'the page’s numbers: trees, palms and their share, species, the four commonest species, the 60+ ft trees and how many are palms, empty sites and stumps, proposed plantings and how many are palms, the street-level spot, each community’s trees, palm share and empty sites per 100 trees, and the overview’s height stretch',\n    select: 'the tree under the pointer: {name, botanical, height_band, address, community}, or null',\n  },\n\n  init: function (ctx) {\n    this.ctx = ctx;\n    if (!ctx.gl) throw new Error('encinitas-trees needs WebGL2');\n    this.lat0 = 33.049; this.lon0 = -117.256;\n    this.kx = 111320 * Math.cos(this.lat0 * Math.PI / 180); this.ky = 110574;\n    this.read();\n    this.basemap();\n    this.facts();\n    this.build();\n    this.cam = T.orbit(ctx, this.poses.city, { fov: 34, minPitch: 0.12, maxPitch: 1.45, minDistance: 40, maxDistance: 40000, near: 2, far: 120000 });\n    var self = this;\n    STATES.forEach(function (id) { self.cam.forState(id, self.poses[id], { ms: id === 'skyline' ? 3200 : 2400 }); });\n    this.state = -1;\n    this.anim = { v: 1, s: 1, from: null, at: 0 };\n    ctx.onHover(function (x, y) { return self.hover(x, y); });\n  },\n  xz: function (la, lo) { return [(lo - this.lon0) * this.kx, -(la - this.lat0) * this.ky]; },\n\n  // ---- data -----------------------------------------------------------------\n  read: function () {\n    var d = this.ctx.data, n = d.rows, trees = [], sites = [], proposed = [];\n    for (var i = 0; i < n; i++) {\n      var la = d.value('lat', i), lo = d.value('lon', i), kind = d.value('kind', i);\n      if (la == null || lo == null) continue;\n      var p = this.xz(la, lo);\n      var r = { i: i, x: p[0], z: p[1], kind: kind, name: d.value('name', i) || '', bot: d.value('botanical', i) || '', form: d.value('form', i) || 'other',\n        band: d.value('height_band', i) || '', ft: d.value('height_ft', i), community: d.value('community', i) || '', address: d.value('address', i) || '' };\n      r.g = this.group(r.form);\n      if (kind === 'tree') trees.push(r); else if (kind === 'vacant' || kind === 'stump') sites.push(r);\n      else if (kind === 'proposed') proposed.push(r);\n    }\n    this.trees = trees; this.sites = sites; this.proposed = proposed;\n  },\n  group: function (f) { return f === 'palm' ? 'palm' : f === 'conifer' ? 'conifer' : 'broad'; },\n\n  facts: function () {\n    var self = this, trees = this.trees, by = {}, species = {}, names = {}, tall = 0, tallPalm = 0, tallSp = {}, palms = 0;\n    this.communities.forEach(function (c) { by[c.name] = { name: c.name, trees: 0, palms: 0, empty: 0 }; });\n    trees.forEach(function (t) {\n      var c = by[t.community];\n      if (t.form === 'palm') palms++;\n      if (c) { c.trees++; if (t.form === 'palm') c.palms++; }\n      if (t.bot) species[t.bot] = true;\n      names[t.name] = (names[t.name] || 0) + 1;\n      if (t.band === '60+') { tall++; if (t.form === 'palm') tallPalm++; tallSp[t.name] = (tallSp[t.name] || 0) + 1; }\n    });\n    this.sites.forEach(function (s) { var c = by[s.community]; if (c) c.empty++; });\n    var top = Object.keys(names).sort(function (a, b) { return names[b] - names[a]; }).slice(0, 4).map(function (k) {\n      var palm = trees.some(function (t) { return t.name === k && t.form === 'palm'; });\n      return { name: k, trees: names[k], palm: palm };\n    });\n    var tallTop = Object.keys(tallSp).sort(function (a, b) { return tallSp[b] - tallSp[a]; })[0];\n    // The street-level spot: the 300 m cell with the most 60+ ft palms.\n    var cells = {}, best = null;\n    trees.forEach(function (t) {\n      if (t.band !== '60+' || t.g !== 'palm') return;\n      var k = Math.round(t.x / 300) + ':' + Math.round(t.z / 300), c = cells[k] || (cells[k] = { n: 0, x: 0, z: 0, streets: {}, list: [] });\n      c.n++; c.x += t.x; c.z += t.z; c.list.push(t);\n      var st = t.address.replace(/^\\d+\\s*/, ''); c.streets[st] = (c.streets[st] || 0) + 1;\n      if (!best || c.n > best.n) best = c;\n    });\n    best.cx = best.x / best.n; best.cz = best.z / best.n;\n    // Aim at the cluster's densest part: the dozen palms nearest its centre.\n    var near = best.list.slice().sort(function (a, b) { return Math.hypot(a.x - best.cx, a.z - best.cz) - Math.hypot(b.x - best.cx, b.z - best.cz); });\n    var focus = near.slice(0, Math.min(12, near.length)), fx = 0, fz = 0;\n    focus.forEach(function (t) { fx += t.x; fz += t.z; }); fx /= focus.length; fz /= focus.length;\n    this.spot = { x: fx, z: fz, n: best.n, streets: Object.keys(best.streets).sort(function (a, b) { return best.streets[b] - best.streets[a]; }).slice(0, 2), lead: focus[0] };\n    var comm = this.communities.map(function (c) {\n      var b = by[c.name];\n      return { name: c.name, trees: b.trees, palms: b.palms, palmShare: b.trees ? b.palms / b.trees : 0, empty: b.empty, emptyPer100: b.trees ? b.empty * 100 / b.trees : 0 };\n    });\n    this.byCommunity = {}; comm.forEach(function (c) { self.byCommunity[c.name] = c; });\n    var vacant = this.sites.filter(function (s) { return s.kind === 'vacant'; }).length;\n    this.storyFacts = {\n      trees: trees.length, palms: palms, palmShare: palms / trees.length, species: Object.keys(species).length,\n      topSpecies: top, tall60: tall, tall60Palms: tallPalm, tall60TopSpecies: tallTop, tall60TopCount: tallSp[tallTop],\n      emptySites: this.sites.length, vacant: vacant, stumps: this.sites.length - vacant,\n      proposed: this.proposed.length, proposedPalms: this.proposed.filter(function (p) { return /palm/i.test(p.name); }).length,\n      spot: { streets: this.spot.streets, tallPalms: this.spot.n, community: this.spot.lead.community, species: this.spot.lead.name },\n      communities: comm, overviewStretch: 9,\n    };\n  },\n\n  // ---- the map --------------------------------------------------------------\n  basemap: function () {\n    var self = this, fc = this.ctx.geo('dataset:communities'), edges = [], list = {};\n    (fc && fc.features || []).forEach(function (f) {\n      var nm = f.properties && f.properties.name, polys = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates];\n      polys.forEach(function (poly) {\n        var ring = poly[0], strip = [], c = list[nm] || (list[nm] = { name: nm, x: 0, z: 0, n: 0 });\n        ring.forEach(function (q) { var p = self.xz(q[1], q[0]); strip.push(p[0], 1.5, p[1]); c.x += p[0]; c.z += p[1]; c.n++; });\n        edges.push(strip);\n      });\n    });\n    this.communities = Object.keys(list).map(function (k) { var c = list[k]; return { name: k, x: c.x / c.n, z: c.z / c.n }; });\n    this.edges = T.lines(this.ctx).setStrips(edges);\n    var sf = this.ctx.geo('dataset:streets'), major = [], minor = [];\n    (sf && sf.features || []).forEach(function (f) {\n      var g = f.geometry; if (!g) return;\n      var parts = g.type === 'MultiLineString' ? g.coordinates : [g.coordinates], cls = f.properties && f.properties.cls || '';\n      var big = /Arterial|Freeway|Collector|Ramp/.test(cls);\n      parts.forEach(function (line) {\n        var s = []; line.forEach(function (q) { var p = self.xz(q[1], q[0]); s.push(p[0], 0.6, p[1]); });\n        (big ? major : minor).push(s);\n      });\n    });\n    this.major = T.lines(this.ctx).setStrips(major);\n    this.minor = T.lines(this.ctx).setStrips(minor);\n    var x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;\n    this.trees.forEach(function (t) { x0 = Math.min(x0, t.x); x1 = Math.max(x1, t.x); z0 = Math.min(z0, t.z); z1 = Math.max(z1, t.z); });\n    this.extent = { x0: x0, x1: x1, z0: z0, z1: z1, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 };\n  },\n\n  // ---- marks ----------------------------------------------------------------\n  build: function () {\n    var ctx = this.ctx, n = this.trees.length, m = this.sites.length, np = 0, nc = 0;\n    this.trees.forEach(function (t) { if (t.g === 'palm') t.j = np++; else t.j = nc++; });\n    this.A = {\n      trunkOff: new Float32Array(n * 3), trunkSc: new Float32Array(n * 3), trunkCol: new Uint8Array(n * 4),\n      crownOff: new Float32Array(nc * 3), crownSc: new Float32Array(nc * 3), crownCol: new Uint8Array(nc * 4),\n      frondOff: new Float32Array(np * 3), frondSc: new Float32Array(np * 3), frondCol: new Uint8Array(np * 4),\n      siteOff: new Float32Array(m * 3), siteSc: new Float32Array(m * 3), siteCol: new Uint8Array(m * 4),\n    };\n    var A = this.A;\n    this.trunk = T.mesh.instanced(ctx, T.geometry.frustum(0, 1, 1, 0.7, { seg: 4 }), { offset: A.trunkOff, scale: A.trunkSc, color: A.trunkCol });\n    this.crown = T.mesh.instanced(ctx, T.geometry.blob(0, 1, 1, 1, { seg: 4, lumpy: 0.2 }), { offset: A.crownOff, scale: A.crownSc, color: A.crownCol });\n    this.frond = T.mesh.instanced(ctx, T.geometry.star(8, 1, 0.3, -0.55, 0.3), { offset: A.frondOff, scale: A.frondSc, color: A.frondCol });\n    this.pin = T.mesh.instanced(ctx, T.geometry.frustum(0, 1, 1, 0.15, { seg: 5, cap: true }), { offset: A.siteOff, scale: A.siteSc, color: A.siteCol });\n    // Per tree: how lit it is (1 full, 0 lowered and grey), eased.\n    this.lit = new Float32Array(n).fill(1); this.litTo = new Float32Array(n).fill(1);\n    this.pinH = 0; this.pinTo = 0;\n    this.person = T.mesh.single(ctx, T.geometry.merge(T.geometry.frustum(0, 0.22, 1.5, 0.17, { seg: 10, cap: true }), T.geometry.translate(T.geometry.sphere(0.13, 10), 0, 1.63, 0)));\n    var e = this.extent, sp = this.spot;\n    this.poses = {\n      city: { target: [e.cx - 700, 0, e.cz + 1300], distance: 14500, yaw: -0.78, pitch: 0.78 },\n      palms: { target: [e.cx - 1300, 0, e.cz + 1300], distance: 12500, yaw: -0.6, pitch: 0.9 },\n      skyline: { target: [sp.x, 12, sp.z], distance: 170, yaw: -1.05, pitch: 0.26 },\n      gaps: { target: [e.cx - 700, 0, e.cz + 1100], distance: 14000, yaw: -0.78, pitch: 1.0 },\n    };\n  },\n  palette: function () {\n    var th = this.ctx.theme, dark = !!th.dark, P = vizkit.color.parse;\n    var rgb = function (c, fb) { var p = c && P(c); return p ? [p[0], p[1], p[2]] : fb; };\n    return {\n      dark: dark,\n      palm: dark ? [240, 184, 64] : [214, 150, 20],\n      broad: dark ? [96, 178, 104] : [52, 128, 70],\n      conifer: dark ? [72, 160, 178] : [24, 96, 120],\n      trunk: dark ? [150, 122, 96] : [112, 86, 62],\n      grey: dark ? [92, 98, 106] : [172, 168, 156],\n      site: rgb(th.accent, dark ? [255, 112, 90] : [216, 70, 52]),\n      street: dark ? '#6a7682' : '#9c9484', streetMinor: dark ? '#46505b' : '#c9c1b2', edge: th.ink || (dark ? '#e7ecf2' : '#20262c'),\n    };\n  },\n\n  // The instance arrays from the eased values: v stretches heights, s widths.\n  layout: function (C) {\n    var A = this.A, trees = this.trees, v = this.anim.v, s = this.anim.s;\n    var w3 = function (a, o, x, y, z) { a[o] = x; a[o + 1] = y; a[o + 2] = z; };\n    var w4 = function (a, q, c, d, k) { a[q] = c[0] + (d[0] - c[0]) * k; a[q + 1] = c[1] + (d[1] - c[1]) * k; a[q + 2] = c[2] + (d[2] - c[2]) * k; a[q + 3] = 255; };\n    for (var i = 0; i < trees.length; i++) {\n      var t = trees[i], k = this.lit[i], hM = (t.ft != null ? t.ft : 10) * FT, low = 0.28 + 0.72 * k;\n      var H = hM * v * low, g = t.g, o = i * 3, q = i * 4, un = 1 - k;\n      if (g === 'palm') {\n        var pr = Math.max(2.2, Math.min(4.5, hM * 0.2)) * s;\n        w3(A.trunkOff, o, t.x, 0, t.z); w3(A.trunkSc, o, 0.32 * s, H, 0.32 * s);\n        w3(A.frondOff, t.j * 3, t.x, H, t.z); w3(A.frondSc, t.j * 3, pr, pr * 0.8, pr);\n        w4(A.frondCol, t.j * 4, C[g], C.grey, un);\n      } else {\n        var cr = Math.max(1.6, Math.min(8, hM * 0.32)) * s, cy = H * 0.6, ry = Math.max(H * 0.42, cr * 0.6);\n        if (g === 'conifer') { cr *= 0.7; ry = H * 0.5; cy = H * 0.55; }\n        w3(A.trunkOff, o, t.x, 0, t.z); w3(A.trunkSc, o, 0.35 * s, cy, 0.35 * s);\n        w3(A.crownOff, t.j * 3, t.x, cy, t.z); w3(A.crownSc, t.j * 3, cr, ry, cr);\n        w4(A.crownCol, t.j * 4, C[g], C.grey, un);\n      }\n      w4(A.trunkCol, q, C.trunk, C.grey, un);\n    }\n    var sites = this.sites, ph = this.pinH;\n    for (var j = 0; j < sites.length; j++) {\n      var st = sites[j], oo = j * 3;\n      w3(A.siteOff, oo, st.x, 0, st.z); w3(A.siteSc, oo, ph > 0 ? 3.2 * s : 0, ph * 9 * v, ph > 0 ? 3.2 * s : 0);\n      w4(A.siteCol, j * 4, C.site, C.site, 0);\n    }\n    this.trunk.set('offset', A.trunkOff); this.trunk.set('scale', A.trunkSc); this.trunk.set('color', A.trunkCol);\n    this.crown.set('offset', A.crownOff); this.crown.set('scale', A.crownSc); this.crown.set('color', A.crownCol);\n    this.frond.set('offset', A.frondOff); this.frond.set('scale', A.frondSc); this.frond.set('color', A.frondCol);\n    this.pin.set('offset', A.siteOff); this.pin.set('scale', A.siteSc); this.pin.set('color', A.siteCol);\n  },\n\n  targets: function (mode) {\n    var n = this.trees.length, L = this.litTo;\n    for (var i = 0; i < n; i++) {\n      var f = this.trees[i].form;\n      L[i] = mode === 'palms' ? (f === 'palm' ? 1 : 0) : mode === 'gaps' ? 0 : 1;\n    }\n    this.pinTo = mode === 'gaps' ? 1 : 0;\n    return { v: mode === 'skyline' ? 1 : 9, s: mode === 'skyline' ? 1 : 4.5 };\n  },\n\n  frame: function (t) {\n    var ctx = this.ctx, C = this.palette(), s = ctx.stateOf(STATES);\n    if (s !== this.state) {\n      var first = this.state < 0;\n      this.state = s; this.mode = STATES[s];\n      var tg = this.targets(this.mode);\n      this.anim.from = { v: this.anim.v, s: this.anim.s, lit: this.lit.slice(), pin: this.pinH };\n      this.anim.to = tg; this.anim.at = t; this.dirty = true;\n      if (first) { this.anim.v = tg.v; this.anim.s = tg.s; this.lit.set(this.litTo); this.pinH = this.pinTo; this.anim.from = null; }\n      if (!this.storySent) { this.storySent = true; ctx.emit('story', this.storyFacts); }\n    }\n    if (this.anim.from) {\n      var e = ctx.held ? 1 : Math.min(1, (t - this.anim.at) / 2000), k = e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, F0 = this.anim.from, G = this.anim.to;\n      this.anim.v = F0.v + (G.v - F0.v) * k; this.anim.s = F0.s + (G.s - F0.s) * k;\n      for (var i = 0; i < this.lit.length; i++) this.lit[i] = F0.lit[i] + (this.litTo[i] - F0.lit[i]) * k;\n      this.pinH = F0.pin + (this.pinTo - F0.pin) * k;\n      if (e >= 1) this.anim.from = null;\n      this.dirty = true;\n    }\n    if (this.dirty || this.lastDark !== C.dark) { this.layout(C); this.dirty = false; this.lastDark = C.dark; }\n    var cam = this.cam.step(), M = cam.matrices();\n    ctx.clear([0, 0, 0, 0]);\n    var close = this.mode === 'skyline';\n    this.minor.draw(M, C.streetMinor, 1);\n    this.major.draw(M, C.street, 1);\n    this.edges.draw(M, C.edge, 0.45);\n    var light = [-0.5, 0.85, 0.35];\n    this.trunk.draw(M, { light: light });\n    this.crown.draw(M, { light: light });\n    this.frond.draw(M, { light: light });\n    if (this.pinH > 0.01) this.pin.draw(M, { light: light });\n    if (close || (this.anim.from && this.anim.to.v === 1)) {\n      var lt = this.spot.lead;\n      this.person.draw(M, { at: [lt.x + 5, 0, lt.z + 5], color: C.dark ? '#e7ecf2' : '#2a2f35', light: light });\n    }\n    this.labels(M, C);\n  },\n\n  labels: function (M, C) {\n    var ctx = this.ctx, self = this, mode = this.mode, items = [];\n    if (mode === 'skyline') {\n      var lt = this.spot.lead, h = (lt.ft || 60) * FT;\n      items.push({ p: [lt.x, h + 4, lt.z], text: lt.name + ', ' + lt.band + ' ft', color: C.edge, size: 13, lead: true });\n      items.push({ p: [lt.x + 5, 2.2, lt.z + 5], text: 'a person, 1.75 m', color: C.edge, size: 11 });\n    } else {\n      var E = this.extent;\n      items.push({ p: [E.x0 - 250, 0, E.cz + 1400], text: 'Pacific Ocean', color: this.ctx.theme.muted || C.edge, size: 12, weight: 500 });\n      this.communities.forEach(function (c) {\n        var b = self.byCommunity[c.name]; if (!b) return;\n        var sub = mode === 'palms' ? F.percent(b.palmShare, 0) + ' palms' : mode === 'gaps' ? Math.round(b.emptyPer100) + ' empty sites per 100 trees' : b.trees.toLocaleString('en-US') + ' street trees';\n        items.push({ p: [c.x, 30, c.z], html: '<b>' + vizkit.format.escape(c.name) + '</b><br><span style=\"font-weight:500\">' + sub + '</span>', color: C.edge, size: 12, lead: true });\n      });\n    }\n    ctx.labels3d(items, M);\n  },\n\n  hover: function (x, y) {\n    if (x == null) { if (this.sel) { this.sel = null; this.ctx.emit('select', null); } return null; }\n    var M = this.cam.matrices(), best = null, bd = 9, v = this.anim.v;\n    for (var i = 0; i < this.trees.length; i++) {\n      var t = this.trees[i];\n      if (this.mode === 'palms' && t.form !== 'palm') continue;\n      var p = this.cam.project([t.x, (t.ft || 10) * FT * v * 0.7, t.z], M);\n      if (!p) continue;\n      var d = Math.hypot(p[0] - x, p[1] - y);\n      if (d < bd) { bd = d; best = t; }\n    }\n    if (!best) { if (this.sel) { this.sel = null; this.ctx.emit('select', null); } return null; }\n    if (this.sel !== best) { this.sel = best; this.ctx.emit('select', { name: best.name, botanical: best.bot, height_band: best.band, address: best.address, community: best.community }); }\n    var esc = vizkit.format.escape;\n    return '<b>' + esc(best.name) + '</b><br><i>' + esc(best.bot) + '</i><br>' + (best.band ? esc(best.band) + ' ft tall' : 'height not recorded') + '<br>' + esc(best.address) + ' · ' + esc(best.community);\n  },\n});",
+              "sdk": "1.0"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "view": {
+    "camera": {
+      "center": [
+        4000.0,
+        2500.0
+      ],
+      "px_per_mm": 0.08
+    },
+    "fit_on_load": false,
+    "selection": [],
+    "tool": "select",
+    "pending": [],
+    "cursor": null,
+    "data": {
+      "selected": "streets",
+      "experiences": {
+        "shown": true,
+        "cards": [
+          {
+            "name": "encinitas-trees",
+            "title": "A palm city with room to grow",
+            "kind": "article",
+            "edited": "8 min ago",
+            "views": [
+              "street-trees"
+            ]
+          }
+        ],
+        "in_drafts": true
+      }
+    },
+    "units": "metric",
+    "snap_grid": true,
+    "snap_endpoint": true,
+    "tools_open": true,
+    "props_open": true,
+    "log_open": false,
+    "command_text": "",
+    "command_error": null,
+    "command_echo": null,
+    "feed": [
+      {
+        "id": 1,
+        "at_seq": 15,
+        "agent": "claude-code",
+        "tone": "result",
+        "text": "Made 12 changes.",
+        "since_seq": 0
+      }
+    ]
+  }
+}
