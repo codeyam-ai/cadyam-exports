@@ -1,0 +1,473 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-06T17:24:17Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 33526822,
+  "bounds": {
+    "minlat": 42.3642376,
+    "minlon": -71.1170648,
+    "maxlat": 42.3642964,
+    "maxlon": -71.1162617
+  },
+  "geometry": [
+    { "lat": 42.3642964, "lon": -71.1162617 },
+    { "lat": 42.3642376, "lon": -71.1170648 }
+  ],
+  "tags": {
+    "attribution": "Office of Geographic and Environmental Information (MassGIS)",
+    "bridge": "yes",
+    "condition": "fair",
+    "cycleway:both": "no",
+    "hazmat": "designated",
+    "highway": "primary",
+    "lanes": "3",
+    "layer": "1",
+    "massgis:ref": "0 N325",
+    "massgis:way_id": "200934",
+    "maxspeed": "25 mph",
+    "maxweight:signed": "no",
+    "name": "Western Avenue",
+    "oneway": "yes",
+    "parking:both": "no",
+    "shoulder": "no",
+    "sidewalk:both": "separate",
+    "smoothness": "excellent",
+    "source": "massgis_import_v0.1_20071008165629",
+    "surface": "asphalt",
+    "width": "18.3"
+  }
+},
+{
+  "type": "way",
+  "id": 33726986,
+  "bounds": {
+    "minlat": 42.3674198,
+    "minlon": -71.1194150,
+    "maxlat": 42.3675065,
+    "maxlon": -71.1192636
+  },
+  "geometry": [
+    { "lat": 42.3675065, "lon": -71.1194150 },
+    { "lat": 42.3674198, "lon": -71.1192636 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "handrail": "yes",
+    "highway": "steps",
+    "incline": "up",
+    "ramp": "no",
+    "step_count": "21",
+    "surface": "concrete",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 33726988,
+  "bounds": {
+    "minlat": 42.3674198,
+    "minlon": -71.1192636,
+    "maxlat": 42.3674538,
+    "maxlon": -71.1192277
+  },
+  "geometry": [
+    { "lat": 42.3674198, "lon": -71.1192636 },
+    { "lat": 42.3674538, "lon": -71.1192277 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "handrail": "yes",
+    "highway": "steps",
+    "incline": "up",
+    "ramp": "no",
+    "step_count": "3",
+    "surface": "concrete",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 33726990,
+  "bounds": {
+    "minlat": 42.3676668,
+    "minlon": -71.1190026,
+    "maxlat": 42.3677804,
+    "maxlon": -71.1188826
+  },
+  "geometry": [
+    { "lat": 42.3677804, "lon": -71.1188826 },
+    { "lat": 42.3676668, "lon": -71.1190026 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "handrail": "yes",
+    "highway": "steps",
+    "incline": "down",
+    "layer": "1",
+    "ramp": "no",
+    "step_count": "27",
+    "surface": "concrete",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 33727088,
+  "bounds": {
+    "minlat": 42.3680971,
+    "minlon": -71.1185501,
+    "maxlat": 42.3688631,
+    "maxlon": -71.1177282
+  },
+  "geometry": [
+    { "lat": 42.3680971, "lon": -71.1185501 },
+    { "lat": 42.3688631, "lon": -71.1177282 }
+  ],
+  "tags": {
+    "attribution": "Office of Geographic and Environmental Information (MassGIS)",
+    "bicycle": "yes",
+    "bridge": "yes",
+    "foot": "designated",
+    "highway": "footway",
+    "layer": "1",
+    "lit": "yes",
+    "name": "Weeks Footbridge",
+    "smoothness": "good",
+    "source": "massgis_import_v0.1_20071010205040",
+    "surface": "concrete",
+    "wheelchair": "yes",
+    "width": "6",
+    "wikidata": "Q14629066",
+    "wikipedia": "en:John W. Weeks Bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 86340453,
+  "bounds": {
+    "minlat": 42.3641615,
+    "minlon": -71.1181022,
+    "maxlat": 42.3641775,
+    "maxlon": -71.1178841
+  },
+  "geometry": [
+    { "lat": 42.3641775, "lon": -71.1178841 },
+    { "lat": 42.3641615, "lon": -71.1181022 }
+  ],
+  "tags": {
+    "attribution": "Office of Geographic and Environmental Information (MassGIS)",
+    "bridge": "yes",
+    "condition": "good",
+    "cycleway:left": "separate",
+    "cycleway:right": "lane",
+    "destination:lanes": "Mass Pike;Cambridge Street;Downtown Boston|Mass Pike;Cambridge Street;Downtown Boston",
+    "destination:ref:lanes": "I 90|I 90|",
+    "hazmat": "designated",
+    "highway": "primary",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "yes",
+    "massgis:ref": "0 N325",
+    "massgis:way_id": "143047",
+    "maxspeed": "25 mph",
+    "maxweight:signed": "no",
+    "name": "Western Avenue",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:both": "no",
+    "shoulder": "no",
+    "sidewalk:both": "separate",
+    "source": "massgis_import_v0.1_20071008193615",
+    "surface": "asphalt",
+    "turn:lanes": "left|left|through",
+    "width": "18.3"
+  }
+},
+{
+  "type": "way",
+  "id": 233155727,
+  "bounds": {
+    "minlat": 42.3641355,
+    "minlon": -71.1175797,
+    "maxlat": 42.3642306,
+    "maxlon": -71.1162620
+  },
+  "geometry": [
+    { "lat": 42.3642306, "lon": -71.1162620 },
+    { "lat": 42.3641355, "lon": -71.1175797 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "layer": "1",
+    "lit": "yes",
+    "segregated": "no",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 263292507,
+  "bounds": {
+    "minlat": 42.3673302,
+    "minlon": -71.1192636,
+    "maxlat": 42.3674198,
+    "maxlon": -71.1191120
+  },
+  "geometry": [
+    { "lat": 42.3673302, "lon": -71.1191120 },
+    { "lat": 42.3674198, "lon": -71.1192636 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "handrail": "yes",
+    "highway": "steps",
+    "incline": "up",
+    "ramp": "no",
+    "step_count": "21",
+    "surface": "concrete",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 354210192,
+  "bounds": {
+    "minlat": 42.3674538,
+    "minlon": -71.1192277,
+    "maxlat": 42.3676668,
+    "maxlon": -71.1190026
+  },
+  "geometry": [
+    { "lat": 42.3674538, "lon": -71.1192277 },
+    { "lat": 42.3676668, "lon": -71.1190026 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "footway",
+    "layer": "1",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 580628925,
+  "bounds": {
+    "minlat": 42.3680736,
+    "minlon": -71.1185881,
+    "maxlat": 42.3688843,
+    "maxlon": -71.1176903
+  },
+  "geometry": [
+    { "lat": 42.3681199, "lon": -71.1185881 },
+    { "lat": 42.3680971, "lon": -71.1185501 },
+    { "lat": 42.3680736, "lon": -71.1185108 },
+    { "lat": 42.3680916, "lon": -71.1184916 },
+    { "lat": 42.3681372, "lon": -71.1184428 },
+    { "lat": 42.3684704, "lon": -71.1180866 },
+    { "lat": 42.3688412, "lon": -71.1176903 },
+    { "lat": 42.3688631, "lon": -71.1177282 },
+    { "lat": 42.3688843, "lon": -71.1177651 },
+    { "lat": 42.3685138, "lon": -71.1181640 },
+    { "lat": 42.3681199, "lon": -71.1185881 }
+  ],
+  "tags": {
+    "architect": "McKim, Mead & White",
+    "architect:wikidata": "Q1915267",
+    "architect:wikipedia": "en:McKim, Mead & White",
+    "bridge:material": "concrete",
+    "bridge:structure": "arch",
+    "layer": "1",
+    "man_made": "bridge",
+    "name": "John W. Weeks Memorial Bridge",
+    "name:etymology": "John W. Weeks",
+    "name:etymology:wikidata": "Q1371272",
+    "name:etymology:wikipedia": "en:John W. Weeks",
+    "renovation_date": "2015-09-21",
+    "short_name": "Weeks Bridge;Weeks Footbridge;John Weeks Footbridge",
+    "start_date": "1927"
+  }
+},
+{
+  "type": "way",
+  "id": 758823980,
+  "bounds": {
+    "minlat": 42.3642664,
+    "minlon": -71.1175960,
+    "maxlat": 42.3643672,
+    "maxlon": -71.1162610
+  },
+  "geometry": [
+    { "lat": 42.3642664, "lon": -71.1175960 },
+    { "lat": 42.3643672, "lon": -71.1162610 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "layer": "1",
+    "lit": "yes",
+    "segregated": "no",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 829942579,
+  "bounds": {
+    "minlat": 42.3642550,
+    "minlon": -71.1181055,
+    "maxlat": 42.3642712,
+    "maxlon": -71.1178829
+  },
+  "geometry": [
+    { "lat": 42.3642712, "lon": -71.1178829 },
+    { "lat": 42.3642550, "lon": -71.1181055 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "incline": "0%",
+    "layer": "1",
+    "lit": "yes",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 829942580,
+  "bounds": {
+    "minlat": 42.3640571,
+    "minlon": -71.1181055,
+    "maxlat": 42.3642843,
+    "maxlon": -71.1178827
+  },
+  "geometry": [
+    { "lat": 42.3640714, "lon": -71.1178860 },
+    { "lat": 42.3640887, "lon": -71.1178857 },
+    { "lat": 42.3641164, "lon": -71.1178852 },
+    { "lat": 42.3641197, "lon": -71.1178849 },
+    { "lat": 42.3641775, "lon": -71.1178841 },
+    { "lat": 42.3642313, "lon": -71.1178834 },
+    { "lat": 42.3642712, "lon": -71.1178829 },
+    { "lat": 42.3642843, "lon": -71.1178827 },
+    { "lat": 42.3642683, "lon": -71.1181053 },
+    { "lat": 42.3642550, "lon": -71.1181055 },
+    { "lat": 42.3642132, "lon": -71.1181038 },
+    { "lat": 42.3641615, "lon": -71.1181022 },
+    { "lat": 42.3641061, "lon": -71.1181007 },
+    { "lat": 42.3641008, "lon": -71.1181006 },
+    { "lat": 42.3640704, "lon": -71.1180998 },
+    { "lat": 42.3640571, "lon": -71.1180994 },
+    { "lat": 42.3640714, "lon": -71.1178860 }
+  ],
+  "tags": {
+    "bridge:ref": "B163774EHDOTNBI",
+    "bridge:structure": "beam",
+    "layer": "1",
+    "man_made": "bridge",
+    "material": "concrete",
+    "maxheight": "3.1",
+    "maxweight": "87.4",
+    "start_date": "1954",
+    "website": "https://infobridge.fhwa.dot.gov/Data/BridgeDetail/21838084"
+  }
+},
+{
+  "type": "way",
+  "id": 1154666978,
+  "bounds": {
+    "minlat": 42.3641992,
+    "minlon": -71.1175878,
+    "maxlat": 42.3642376,
+    "maxlon": -71.1170648
+  },
+  "geometry": [
+    { "lat": 42.3642376, "lon": -71.1170648 },
+    { "lat": 42.3641992, "lon": -71.1175878 }
+  ],
+  "tags": {
+    "attribution": "Office of Geographic and Environmental Information (MassGIS)",
+    "bridge": "yes",
+    "condition": "fair",
+    "cycleway:both": "no",
+    "destination:lanes": "Mass Pike;Cambridge Street;Downtown Boston|Mass Pike;Cambridge Street;Downtown Boston|Newton;Arlington",
+    "destination:ref:lanes": "I 90|I 90|",
+    "hazmat": "designated",
+    "highway": "primary",
+    "lanes": "3",
+    "layer": "1",
+    "massgis:ref": "0 N325",
+    "massgis:way_id": "200934",
+    "maxspeed": "25 mph",
+    "maxweight:signed": "no",
+    "name": "Western Avenue",
+    "oneway": "yes",
+    "parking:both": "no",
+    "shoulder": "no",
+    "sidewalk:both": "separate",
+    "smoothness": "excellent",
+    "source": "massgis_import_v0.1_20071008165629",
+    "surface": "asphalt",
+    "turn:lanes": "left|left|through;right",
+    "width": "18.3"
+  }
+},
+{
+  "type": "way",
+  "id": 1292989823,
+  "bounds": {
+    "minlat": 42.3641008,
+    "minlon": -71.1181006,
+    "maxlat": 42.3641197,
+    "maxlon": -71.1178849
+  },
+  "geometry": [
+    { "lat": 42.3641008, "lon": -71.1181006 },
+    { "lat": 42.3641197, "lon": -71.1178849 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "foot": "no",
+    "highway": "cycleway",
+    "layer": "1",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "width": "5'0\""
+  }
+},
+{
+  "type": "way",
+  "id": 1292989825,
+  "bounds": {
+    "minlat": 42.3640704,
+    "minlon": -71.1180998,
+    "maxlat": 42.3640887,
+    "maxlon": -71.1178857
+  },
+  "geometry": [
+    { "lat": 42.3640704, "lon": -71.1180998 },
+    { "lat": 42.3640887, "lon": -71.1178857 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "layer": "1",
+    "surface": "asphalt"
+  }
+}
+
+  ]
+}

@@ -63,6 +63,7 @@
     }
   }
   function walkTo(x, z) {
+    moved = true;
     var yaw = pose ? pose.yaw : 0;
     viz.setParams({ goto: [x.toFixed(1), z.toFixed(1), yaw.toFixed(2), 'walk', 0, 0.02].join(',') + ':' + (++presses), mode: 'walk' });
     viz.dispatchEvent(new CustomEvent('walkmap:goto', { detail: { x: x, z: z } }));
@@ -80,12 +81,22 @@
   });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') big.classList.remove('on'); });
   // at the tile's edge, offer the neighbouring tile on that side
-  var near = null;
-  edge.addEventListener('click', function () { if (near && pose) open(near, pose.x + Math.sin(pose.yaw) * 30, pose.z - Math.cos(pose.yaw) * 30); });
+  var near = null, start = null, moved = false;
+  edge.addEventListener('click', function () {
+    if (!near || !pose) return;
+    // arrive 45 m inside the next tile, straight across the shared edge, facing into it
+    var x = Math.max(near.cx - near.half + 45, Math.min(near.cx + near.half - 45, pose.x)), z = Math.max(near.cz - near.half + 45, Math.min(near.cz + near.half - 45, pose.z));
+    var yaw = Math.atan2(x - pose.x, -(z - pose.z)); pose = { x: pose.x, z: pose.z, yaw: yaw, mode: pose.mode }; open(near, x, z);
+  });
   viz.addEventListener('viz:pose', function (e) {
     pose = e.detail; draw(); near = null;
-    if (pose.mode === 'walk' && (Math.abs(pose.x) > HALF - 25 || Math.abs(pose.z) > HALF - 25)) {
-      near = tileAt(pose.x + Math.sin(pose.yaw) * 60, pose.z - Math.cos(pose.yaw) * 60);
+    // no offer until the walker has moved 10 m: arriving near an edge doesn't bounce straight back
+    if (!start) start = { x: pose.x, z: pose.z }; if (!moved && Math.hypot(pose.x - start.x, pose.z - start.z) > 10) moved = true;
+    // within 25 m of an edge, the tile beyond that edge (a corner offers the one you face)
+    if (moved && pose.mode === 'walk' && (Math.abs(pose.x) > HALF - 25 || Math.abs(pose.z) > HALF - 25)) {
+      var ox = Math.abs(pose.x) > HALF - 25 ? Math.sign(pose.x) : 0, oz = Math.abs(pose.z) > HALF - 25 ? Math.sign(pose.z) : 0;
+      if (ox && oz) { if (Math.abs(Math.sin(pose.yaw)) > Math.abs(Math.cos(pose.yaw))) oz = 0; else ox = 0; }
+      near = tileAt(pose.x + ox * 60, pose.z + oz * 60);
     }
     edge.classList.toggle('on', !!near); if (near) edge.textContent = 'Continue into ' + near.name + ' →';
   });

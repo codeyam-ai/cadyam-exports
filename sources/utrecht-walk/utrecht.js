@@ -1481,7 +1481,7 @@ vizkit.define({
       // the nearest open spot
       var best = [x, z]; if (this.blocked(x, z)) { for (var r = 1; r < 40; r++) { var hit = false; for (var a = 0; a < 16 && !hit; a++) { var px = x + Math.cos(a / 16 * 6.283) * r, pz = z + Math.sin(a / 16 * 6.283) * r; if (!this.blocked(px, pz)) { best = [px, pz]; hit = true; } } if (hit) break; } }
       // a jump from the map that lands facing a wall turns toward the longest open view, nearest the asked heading first
-      var self = this, clear = function (yw) { for (var d = 1; d <= 40; d += 1) if (self.blocked(best[0] + Math.sin(yw) * d, best[1] - Math.cos(yw) * d)) return d; return 41; };
+      var self = this, clear = function (yw) { for (var d = 1; d <= 40; d += 1) { var qx = best[0] + Math.sin(yw) * d, qz = best[1] - Math.cos(yw) * d; if (Math.abs(qx) > HALF - 3 || Math.abs(qz) > HALF - 3) return 41; if (self.blocked(qx, qz)) return d; } return 41; };
       if (ms && clear(yaw) < 8) { var by = yaw, bd = clear(yaw); for (var k = 1; k <= 12; k++) for (var sg = -1; sg <= 1; sg += 2) { var yw = yaw + sg * k * Math.PI / 12, d = clear(yw); if (d > bd + 2) { bd = d; by = yw; } } yaw = by; }
       this.anim = ms ? { t0: null, ms: 1600, from: { x: c.mode === 'walk' ? c.x : c.fx, z: c.mode === 'walk' ? c.z : c.fz, yaw: c.mode === 'walk' ? c.yaw : c.fyaw }, to: { x: best[0], z: best[1], yaw: yaw, pitch: pitch != null ? pitch : -0.02 }, mode: 'walk' } : null;
       c.mode = 'walk'; this.lastMode = 'walk';
