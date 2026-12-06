@@ -599,7 +599,7 @@ vizkit.define({
       if (wet) { var x = gx0 + c * gd, z = gz0 + r * gd, y = rows[r].h[c], e = gd / 2 + 0.05; wq.push(x - e, y, z - e, x + e, y, z - e, x + e, y, z + e, x - e, y, z - e, x + e, y, z + e, x - e, y, z + e); }
     }
     for (r = 0; r < N - 1; r++) for (c = 0; c < N - 1; c++) { var k = r * N + c; gi.push(k, k + N, k + N + 1, k, k + N + 1, k + 1); }
-    var qp = [], qn = [], H = function (rr, cc) { return gp[(rr * N + cc) * 3 + 1]; };
+    var qp = [], qn = [], qm = [], H = function (rr, cc) { return gp[(rr * N + cc) * 3 + 1]; };
     for (r = 1; r < N - 1; r++) for (c = 1; c < N - 1; c++) {
       [[0, 1], [1, 0]].forEach(function (d) {
         var r2 = r + d[0], c2 = c + d[1], h1 = H(r, c), h2 = H(r2, c2), wet1 = rows[r].w.charAt(c) !== '0', wet2 = rows[r2].w.charAt(c2) !== '0';
@@ -609,10 +609,9 @@ vizkit.define({
         var sgn = h1 > h2 ? 1 : -1, nx = d[1] * sgn, nz = d[0] * sgn, e = gd / 2 + 0.02;
         var a0 = d[1] ? [xm, zm - e] : [xm - e, zm], a1 = d[1] ? [xm, zm + e] : [xm + e, zm];
         qp.push(a0[0], lo, a0[1], a1[0], lo, a1[1], a1[0], hi, a1[1], a0[0], lo, a0[1], a1[0], hi, a1[1], a0[0], hi, a0[1]);
-        for (var q = 0; q < 6; q++) qn.push(nx, 0, nz);
+        for (var q = 0; q < 6; q++) qn.push(nx, 0, nz); qm.push(xm, zm, wet1 !== wet2 ? 1 : 0);
       });
     }
-    this.quay = this.vao([{ data: new Float32Array(qp), size: 3 }, { data: new Float32Array(qn), size: 3 }]);
     // normals for the ground
     var gn = new Float32Array(gp.length);
     for (r = 0; r < N; r++) for (c = 0; c < N; c++) {
@@ -655,6 +654,15 @@ vizkit.define({
       add(B.r[bi], true); add(B.w[bi], false);
     });
     this.occ = occ;
+    // a dry step in the ground under a building's footprint is the height data under its floor, not a wall: drop it (it floated once the year slider took the building away)
+    var fp = [], fn = [];
+    for (var s = 0; s < qm.length / 3; s++) {
+      var mx = Math.floor(qm[s * 3] + HALF), mz = Math.floor(qm[s * 3 + 1] + HALF);
+      var under = false; if (!qm[s * 3 + 2]) for (var oz = -1; oz <= 1; oz++) for (var ox = -1; ox <= 1; ox++) { var ux = mx + ox, uz = mz + oz; if (ux >= 0 && uz >= 0 && ux < SIZE && uz < SIZE && occ[uz * SIZE + ux]) under = true; }
+      if (under) continue;
+      for (var v = s * 18; v < s * 18 + 18; v++) { fp.push(qp[v]); fn.push(qn[v]); }
+    }
+    this.quay = this.vao([{ data: new Float32Array(fp), size: 3 }, { data: new Float32Array(fn), size: 3 }]);
     this.bmesh = this.tiled([{ data: new Float32Array(pos), size: 3 }, { data: new Float32Array(nor), size: 3 }, { data: new Float32Array(a1), size: 4 }, { data: new Float32Array(a2), size: 4 }], null, 0.2);
     this.bmesh.count = pos.length / 3;
     var tall = this.buildings.slice().sort(function (a, b) { return b.top - a.top; })[0];
