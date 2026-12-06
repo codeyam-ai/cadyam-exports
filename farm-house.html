@@ -2351,6 +2351,7 @@ var CadYamFashion = (function () {
     function frame(w, h) {
       if (!hull) hull = CadYamWalk.outline(pos, 8000);
       var f = V.frame(hull, orbitDir(), lens(w, h), centre, size);
+      if (cam.keep) { var hm = V.home(size, centre, box); homeDist = V.frame(hull, V.orbitDir(hm.yaw, hm.pitch), lens(w, h), centre, size).dist; cam.framed = true; return; }
       cam.target = f.target;
       cam.dist = f.dist;
       cam.framed = true;
@@ -2917,6 +2918,42 @@ var CadYamFashion = (function () {
       b.closest("details").open = false;
       redraw();
     });
+    // Copy link to this view: the camera (and the lighting, if the page has
+    // day/dusk/night) as #view=…, so a shared link opens where you stood.
+    // o:yaw,pitch,dist,tx,ty,tz orbits; w:x,y,floor,yaw,pitch walks (mm, radians).
+    function viewHash() {
+      var r = function (v, d) { return (+v).toFixed(d); };
+      var v = walk.on
+        ? "w:" + [r(walk.at[0], 0), r(walk.at[1], 0), r(walk.floor, 0), r(walk.yaw, 4), r(walk.pitch, 4)].join(",")
+        : "o:" + [r(cam.yaw, 4), r(cam.pitch, 4), r(cam.dist, 0), r(cam.target[0], 0), r(cam.target[1], 0), r(cam.target[2], 0)].join(",");
+      var light = typeof moodSel !== "undefined" && moodSel ? "&light=" + mood : "";
+      return "#view=" + v + light;
+    }
+    function applyViewHash(h) {
+      var m = /[#&]view=([ow]):([-0-9.,]+)/.exec(h || ""); if (!m) return false;
+      var n = m[2].split(",").map(Number); if (n.some(isNaN)) return false;
+      if (m[1] === "o" && n.length === 6) {
+        walk.on = false;
+        cam.yaw = n[0]; cam.pitch = n[1]; cam.dist = n[2]; cam.target = [n[3], n[4], n[5]];
+      } else if (m[1] === "w" && n.length === 5) {
+        walk.at = [n[0], n[1], 0]; walk.floor = n[2]; walk.yaw = n[3]; walk.pitch = n[4];
+        walk.velocity = [0, 0]; walk.spin = 0; walk.lift = 0; walk.rise = 0; walk.flying = false;
+        walk.on = true; spaceFlies = true;
+      } else return false;
+      if (typeof walkCut === "function") walkCut();
+      var l = /[#&]light=(day|dusk|night)/.exec(h);
+      if (l && typeof moodSel !== "undefined" && moodSel) { mood = l[1]; moodSel.value = mood; }
+      cam.moved = true; cam.framed = false; cam.keep = true;
+      return true;
+    }
+    action(tools, "Copy link to this view", function (b) {
+      var h = viewHash(), url = location.href.split("#")[0] + h;
+      history.replaceState(null, "", h);
+      var done = function () { b.textContent = "Link copied"; setTimeout(function () { b.textContent = "Copy link to this view"; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { prompt("Copy this link", url); });
+      else prompt("Copy this link", url);
+    });
+    applyViewHash(location.hash);
 
     // The zoom pill: in the dollhouse, zoom about what the view turns on
     // (100% as framed); walking, its steps walk half a second on or back.
