@@ -1348,7 +1348,8 @@ vizkit.define({
       }
       this.lastXZ = [c.x, c.z];
     } else {
-      c.fyaw += turn * 1.2 * dt;
+      // flying, right turns the city clockwise under you (the camera circles the other way); walking, right turns your head right
+      c.fyaw -= turn * 1.2 * dt;
       var sp = c.dist * 0.9 * dt;
       c.fx += (Math.sin(c.fyaw) * fwd + Math.cos(c.fyaw) * side) * sp; c.fz += (-Math.cos(c.fyaw) * fwd + Math.sin(c.fyaw) * side) * sp;
       c.fx = Math.max(-HALF, Math.min(HALF, c.fx)); c.fz = Math.max(-HALF, Math.min(HALF, c.fz));
