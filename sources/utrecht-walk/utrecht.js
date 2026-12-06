@@ -50,14 +50,14 @@ vizkit.define({
   read: function () {
     var ctx = this.ctx, gl = this.gl, self = this;
     var B = ctx.table('dataset:buildings').columns, G = ctx.table('dataset:ground').columns;
-    this.photo = this.texture(ctx.table('dataset:photo').columns, function () { self.photoReady = true; });
+    this.photo = this.texture(ctx.table('dataset:photo').columns, function (img) { self.photoReady = true; self.roofLook(img); });
     this.outer = this.texture(ctx.table('dataset:outer').columns, function () {});
     this.photoReady = false;
     this.readMeshes(B, G);
     this.readTrees(ctx.table('dataset:trees').columns);
     this.readProps(ctx.table('dataset:props').columns, ctx.table('dataset:bridges').columns);
     this.materials(ctx.table('dataset:tex').columns);
-    this.groundAO();
+    this.groundAO(); this.roofLook(null);
     this.readLife(ctx.table('dataset:bikes').columns, ctx.table('dataset:terrace').columns, { v: [], k: [] });
   },
   // ---- street life: parked bikes, café terraces, people walking and cycling ----
@@ -243,6 +243,27 @@ vizkit.define({
     });
   },
   // soft shadow on the ground where it meets a wall: the footprints, blurred
+  // ---- one look per roof: clay pantile or slate, and how light, from the photo averaged over that building's own roof ----
+  roofLook: function (img) {
+    var gl = this.gl, N = this.buildings.length, W = Math.max(1, N), u8 = new Uint8Array(W * 4);
+    if (img) {
+      var cv = document.createElement('canvas'); cv.width = SIZE; cv.height = SIZE; var c2 = cv.getContext('2d', { willReadFrequently: true });
+      c2.drawImage(img, 0, 0, SIZE, SIZE); var px = c2.getImageData(0, 0, SIZE, SIZE).data, CB = this.cellB;
+      var lin = new Float32Array(256); for (var i = 0; i < 256; i++) { var c = i / 255; lin[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+      var acc = new Float64Array(N * 4);
+      for (i = 0; i < SIZE * SIZE; i++) { var b = CB[i]; if (b < 0) continue; acc[b * 4] += lin[px[i * 4]]; acc[b * 4 + 1] += lin[px[i * 4 + 1]]; acc[b * 4 + 2] += lin[px[i * 4 + 2]]; acc[b * 4 + 3]++; }
+      for (b = 0; b < N; b++) {
+        var n = acc[b * 4 + 3]; if (!n) continue;
+        var r = acc[b * 4] / n, g = acc[b * 4 + 1] / n, bl = acc[b * 4 + 2] / n, L = 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+        var red = r - bl * 1.05 > 0.004 && !this.buildings[b].stone;
+        u8[b * 4] = red ? 255 : 0; u8[b * 4 + 1] = Math.round(Math.min(1, L / 0.4) * 255); u8[b * 4 + 3] = 255;
+      }
+    }
+    if (!this.roofTex) this.roofTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, this.roofTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, W, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, u8);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  },
   groundAO: function () {
     var gl = this.gl, a = new Float32Array(SIZE * SIZE), b = new Float32Array(SIZE * SIZE), o = this.occ, R = 3;
     for (var i = 0; i < a.length; i++) a[i] = o[i];
@@ -559,7 +580,7 @@ vizkit.define({
       var an = gl.getExtension('EXT_texture_filter_anisotropic');
       if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      done();
+      done(img);
     };
     img.src = 'data:image/jpeg;base64,' + b64;
     return tex;
@@ -608,7 +629,7 @@ vizkit.define({
 
     // buildings: flat-shaded triangles; per vertex position, normal, (year, floors, eave, ground), (top, seed, roof?, index)
     var pos = [], nor = [], a1 = [], a2 = [];
-    this.buildings = []; var occ = new Uint8Array(SIZE * SIZE); this.roofH = new Float32Array(SIZE * SIZE); this.yrCell = new Uint16Array(SIZE * SIZE);
+    this.buildings = []; var occ = new Uint8Array(SIZE * SIZE); this.roofH = new Float32Array(SIZE * SIZE); this.yrCell = new Uint16Array(SIZE * SIZE); this.cellB = new Int32Array(SIZE * SIZE).fill(-1);
     (B.id || []).forEach(function (id, bi) {
       var V = String(B.v[bi]).split(' ').map(function (q) { var k = q.split(','); return [k[0] / 20, k[1] / 20, k[2] / 20]; });
       var o = { id: String(id), year: +B.year[bi] || 0, floors: +B.floors[bi] || 0, ground: +B.ground[bi], eave: +B.eave[bi], top: +B.top[bi], cx: +B.cx[bi], cz: +B.cz[bi] };
@@ -628,7 +649,7 @@ vizkit.define({
             pos.push(p[0], p[1], p[2]); nor.push(nx / l, ny / l, nz / l);
             a1.push(o.year, o.stone ? -1 : o.floors, o.eave, o.ground); a2.push(o.top, seed, roof ? 1 : 0, bi);
           });
-          if (roof) self.rasterize(occ, A, Bv, C, o.year > 0 ? o.year : 1);
+          if (roof) self.rasterize(occ, A, Bv, C, o.year > 0 ? o.year : 1, bi);
         });
       };
       add(B.r[bi], true); add(B.w[bi], false);
@@ -641,13 +662,13 @@ vizkit.define({
     this.dom = tall;
     this.summary = { years: this.buildings.map(function (b) { return b.year; }), buildings: this.buildings.length, tallest: { id: tall.id, year: tall.year, top: tall.top, cx: tall.cx, cz: tall.cz }, oldest: old ? { id: old.id, year: old.year } : null };
   },
-  rasterize: function (occ, A, B, C, yr) {
+  rasterize: function (occ, A, B, C, yr, bi) {
     var x0 = Math.floor(Math.min(A[0], B[0], C[0]) + HALF), x1 = Math.ceil(Math.max(A[0], B[0], C[0]) + HALF), z0 = Math.floor(Math.min(A[2], B[2], C[2]) + HALF), z1 = Math.ceil(Math.max(A[2], B[2], C[2]) + HALF);
     var d = (B[2] - C[2]) * (A[0] - C[0]) + (C[0] - B[0]) * (A[2] - C[2]); if (Math.abs(d) < 1e-9) return;
     for (var z = Math.max(0, z0); z <= Math.min(SIZE - 1, z1); z++) for (var x = Math.max(0, x0); x <= Math.min(SIZE - 1, x1); x++) {
       var px = x - HALF + 0.5, pz = z - HALF + 0.5;
       var l1 = ((B[2] - C[2]) * (px - C[0]) + (C[0] - B[0]) * (pz - C[2])) / d, l2 = ((C[2] - A[2]) * (px - C[0]) + (A[0] - C[0]) * (pz - C[2])) / d;
-      if (l1 >= -0.05 && l2 >= -0.05 && l1 + l2 <= 1.05) { occ[z * SIZE + x] = 1; if (yr) { var YC = this.yrCell, q = YC[z * SIZE + x]; if (!q || yr < q) YC[z * SIZE + x] = yr; } var hy = l1 * A[1] + l2 * B[1] + (1 - l1 - l2) * C[1], RH = this.roofH; if (hy > RH[z * SIZE + x]) RH[z * SIZE + x] = hy; }
+      if (l1 >= -0.05 && l2 >= -0.05 && l1 + l2 <= 1.05) { occ[z * SIZE + x] = 1; if (bi != null) this.cellB[z * SIZE + x] = bi; if (yr) { var YC = this.yrCell, q = YC[z * SIZE + x]; if (!q || yr < q) YC[z * SIZE + x] = yr; } var hy = l1 * A[1] + l2 * B[1] + (1 - l1 - l2) * C[1], RH = this.roofH; if (hy > RH[z * SIZE + x]) RH[z * SIZE + x] = hy; }
     }
   },
   groundAt: function (x, z) {
@@ -767,7 +788,7 @@ vizkit.define({
     var FS_B = [
       '#version 300 es', 'precision highp float;',
       'in vec3 v_pos; in vec3 v_nor; in vec4 v_b1; in vec4 v_b2;',
-      'uniform sampler2D u_photo; uniform float u_year; uniform float u_ghost; uniform float u_tint; uniform float u_pick;',
+      'uniform sampler2D u_photo; uniform float u_year; uniform float u_ghost; uniform float u_tint; uniform float u_pick; uniform highp sampler2D u_roof;',
       LIGHT,
       'out vec4 o;',
       'float h1(float n) { return fract(sin(n * 91.3458) * 47453.5453); }',
@@ -781,18 +802,29 @@ vizkit.define({
       '  vec3 n = normalize(v_nor); if (dot(n, u_eye - v_pos) < 0.0) n = -n;',
       '  if (u_ghost > 0.5) { float e = pow(1.0 - abs(dot(n, normalize(u_eye - v_pos))), 2.0); o = vec4(vec3(0.95, 0.97, 1.0), 0.06 + 0.22 * e); return; }',
       '  vec3 col;',
+      // roofs and walls each set what to light; one light() call below lights both (two inlined copies cost every building pixel registers)
+      '  vec3 lA = vec3(0.0), lN = vec3(0.0, 1.0, 0.0), lAdd = vec3(0.0), phc = vec3(0.0); float lO = 1.0, fw = 0.0; bool doL = false;',
       '  if (roof > 0.5) {',
       '    vec2 uv = vec2(v_pos.x / 700.0 + 0.5, v_pos.z / 700.0 + 0.5);',
-      '    vec3 ph = texture(u_photo, uv).rgb;',
-      // the photo already holds the roof's light: relight it only a little
-      '    float d = max(dot(n, u_sun), 0.0) * u_sunUp; float sh = d > 0.0 ? shadowAt(v_pos, n) : 0.0;',
+      '    vec3 ph = texture(u_photo, uv).rgb; float dist = length(v_pos - u_eye);',
       '    if (n.y < 0.96) {',
-      '      vec3 T = normalize(cross(vec3(0.0, 1.0, 0.0), n)); vec3 Bt = normalize(cross(n, T)); vec2 ruv = vec2(dot(v_pos, T), dot(v_pos, Bt)) / 2.0;',
-      '      float RL = dot(ph, vec3(0.33)) < 0.16 ? 7.0 : 6.0; vec3 det = clamp(matC(ruv, RL) / matAvg(RL), 0.0, 2.5);',
-      '      vec3 rn = matN(ruv, RL, n, T, Bt); float d2 = max(dot(rn, u_sun), 0.0) * u_sunUp;',
-      '      ph = mix(ph, ph * det, u_mat); d = mix(d, d2, u_mat);',
+      // a pitched roof is clay pantile or dark tile, laid along the slope and lit by this sun; the photo, lit by another, only nudges its tone
+      '      vec3 T = normalize(cross(vec3(0.0, 1.0, 0.0), n)); vec3 Bt = normalize(cross(n, T)); vec2 ruv = vec2(dot(v_pos, T), dot(v_pos, Bt)) / 2.0 + vec2(seed * 0.71, 0.0);',
+      '      vec4 rl = texelFetch(u_roof, ivec2(int(v_b2.w + 0.5), 0), 0); float RL = rl.r > 0.5 ? 6.0 : 7.0; float k2 = h1(seed * 17.0 + 5.0);',
+      // brightness from the photo averaged over this roof (all its slopes, so the old sun cancels), clamped to what clay and slate can be
+      '      vec3 ma = matAvg(RL); float target = clamp(rl.g * 0.4 * (RL < 6.5 ? 0.8 : 0.65), RL < 6.5 ? 0.08 : 0.05, RL < 6.5 ? 0.17 : 0.11) * (0.88 + 0.24 * k2);',
+      '      vec3 alb = mix(ma, matC(ruv, RL), u_mat) / max(dot(ma, vec3(0.2126, 0.7152, 0.0722)), 0.005) * target;',
+      // clay weathers brown; slate is near neutral, a little cool
+      '      alb = RL < 6.5 ? mix(vec3(dot(alb, vec3(0.2126, 0.7152, 0.0722))), alb, mix(0.55, 0.8, k2)) * vec3(1.0, 0.93, 0.9) : vec3(dot(alb, vec3(0.2126, 0.7152, 0.0722))) * vec3(1.0, 0.99, 0.985);',
+      '      float tone = clamp(dot(ph, vec3(0.2126, 0.7152, 0.0722)) / max(rl.g * 0.4, 0.01), 0.75, 1.3); alb *= mix(1.0, tone, 0.2);',
+      '      vec3 rn = normalize(mix(n, matN(ruv, RL, n, T, Bt), u_mat));',
+      '      lA = alb; lN = rn; lO = 0.9; doL = true;',
+      // from high up the photo's own roofscape reads truer: some of it comes back with distance
+      '      fw = smoothstep(250.0, 650.0, dist) * 0.6; phc = ph * (0.62 + 0.5 * max(dot(n, u_sun), 0.0) * u_sunUp) * 1.15;',
+      '    } else {',
+      // a flat roof keeps the photo (gravel, bitumen, terraces, skylights) less its blue cast
+      '      float l = dot(ph, vec3(0.2126, 0.7152, 0.0722)); float d = max(dot(n, u_sun), 0.0) * u_sunUp; float sh = d > 0.0 ? shadowAt(v_pos, n) : 0.0; col = mix(ph, vec3(l) * vec3(1.03, 1.0, 0.95), 0.45) * (0.62 + 0.5 * d * sh) * 1.15;',
       '    }',
-      '    col = ph * (0.62 + 0.5 * d * sh) * 1.15;',
       '  } else {',
       // walls: a brick or plaster per building, windows storey by storey below the eaves
       '    float k = h1(seed * 13.0 + 1.0);',
@@ -872,10 +904,12 @@ vizkit.define({
       '    }',
       '    col = mix(avg, wall * course, fade);',
       '    vec3 nw = normalize(mix(n, nm, u_mat * fade * (1.0 - win)));',
-      '    col = light(col, nw, v_pos, (0.55 + 0.45 * smoothstep(0.0, 3.0, y)) * (0.85 + 0.15 * clamp(y / 12.0, 0.0, 1.0)));',
+      '    lA = col; lN = nw; lO = (0.55 + 0.45 * smoothstep(0.0, 3.0, y)) * (0.85 + 0.15 * clamp(y / 12.0, 0.0, 1.0)); doL = true;',
       // after dark some windows are lit: warmer and more of them in the old houses, shops all lit
-      '    col += roomRad * (1.0 - frf) * win * inGlass * (1.0 - fb) * fade * (stone ? 0.0 : 1.0);',
+      '    lAdd = roomRad * (1.0 - frf) * win * inGlass * (1.0 - fb) * fade * (stone ? 0.0 : 1.0);',
       '  }',
+      '  if (doL) col = light(lA, lN, v_pos, lO) + lAdd;',
+      '  if (fw > 0.0) col = mix(col, phc, fw);',
       '  if (u_tint > 0.0) col = mix(col, century(year) * (0.55 + 0.45 * max(dot(n, u_sun), 0.0)) * 1.4, u_tint);',
       '  if (abs(v_b2.w - u_pick) < 0.5) col = mix(col, vec3(1.0, 0.8, 0.3), 0.35);',
       '  o = vec4(finish(col, v_pos), 1.0);',
@@ -1341,6 +1375,7 @@ vizkit.define({
       gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D_ARRAY, self.matC); gl.uniform1i(u('u_mc'), 2);
       gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D_ARRAY, self.matN); gl.uniform1i(u('u_mn'), 3);
       gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, self.aoTex); gl.uniform1i(u('u_ao'), 4);
+      gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, self.roofTex); gl.uniform1i(u('u_roof'), 6); gl.activeTexture(gl.TEXTURE0);
       gl.uniform1f(u('u_mat'), self.matReady && String(P.dbg || '').indexOf('M') < 0 ? 1 : 0); gl.uniform1f(u('u_aces'), String(P.dbg || '').indexOf('A') < 0 ? 1 : 0);
       gl.activeTexture(gl.TEXTURE0);
       return u;
