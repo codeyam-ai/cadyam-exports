@@ -81,7 +81,7 @@ vizkit.define({
       var a00 = P(a, -1, -1), a10 = P(a, 1, -1), a11 = P(a, 1, 1), a01 = P(a, -1, 1), b00 = P(b, -1, -1), b10 = P(b, 1, -1), b11 = P(b, 1, 1), b01 = P(b, -1, 1);
       q(a00, a10, b10, b00); q(a10, a11, b11, b10); q(a11, a01, b01, b11); q(a01, a00, b00, b01); q(a00, a01, a11, a10); q(b00, b10, b11, b01);
     };
-    Mesh.prototype.ring = function (cx, cy, r, w, t, part, rgb) { for (var i = 0; i < 16; i++) { var a0 = i / 16 * 6.2832, a1 = (i + 1) / 16 * 6.2832; this.seg([cx + Math.cos(a0) * r, cy + Math.sin(a0) * r, 0], [cx + Math.cos(a1) * r, cy + Math.sin(a1) * r, 0], w, t, part, rgb, [0, 0, 1]); } };
+    Mesh.prototype.ring = function (cx, cy, r, w, t, part, rgb, N) { N = N || 16; for (var i = 0; i < N; i++) { var a0 = i / N * 6.2832, a1 = (i + 1) / N * 6.2832; this.seg([cx + Math.cos(a0) * r, cy + Math.sin(a0) * r, 0], [cx + Math.cos(a1) * r, cy + Math.sin(a1) * r, 0], w, t, part, rgb, [0, 0, 1]); } };
     var bikeInto = function (m) {
       var K = [0.03, 0.03, 0.03], M = [0.55, 0.56, 0.58];
       [-0.53, 0.53].forEach(function (x) { m.ring(x, 0.34, 0.33, 0.045, 0.04, 11, K); m.seg([x, 0.34, -0.04], [x, 0.34, 0.04], 0.05, 0.05, 13, M); for (var k = 0; k < 4; k++) { var a = k / 4 * 3.1416; m.seg([x - Math.cos(a) * 0.3, 0.34 - Math.sin(a) * 0.3, 0], [x + Math.cos(a) * 0.3, 0.34 + Math.sin(a) * 0.3, 0], 0.006, 0.006, 13, M); } });
@@ -92,6 +92,12 @@ vizkit.define({
       m.seg([-0.58, 0.72, -0.13], [-0.2, 0.72, -0.13], 0.015, 0.015, 11, K); m.seg([-0.58, 0.72, 0.13], [-0.2, 0.72, 0.13], 0.015, 0.015, 11, K); m.seg([-0.58, 0.73, 0], [-0.2, 0.73, 0], 0.26, 0.01, 11, K);
       m.seg([-0.75, 0.7, 0], [-0.5, 0.74, 0], 0.11, 0.02, 10); m.seg([0.45, 0.68, 0], [0.75, 0.6, 0], 0.11, 0.02, 10);
       m.seg([-0.05, 0.3, -0.1], [-0.05, 0.3, 0.1], 0.03, 0.03, 13, M);
+    };
+    var bikeFar = function (m) {
+      var K = [0.03, 0.03, 0.03];
+      [-0.53, 0.53].forEach(function (x) { m.ring(x, 0.34, 0.33, 0.06, 0.05, 11, K, 7); });
+      var BB = [-0.05, 0.3, 0], ST = [-0.2, 0.82, 0], HT = [0.38, 0.86, 0], FH = [0.53, 0.34, 0], RH = [-0.53, 0.34, 0];
+      m.seg(RH, BB, 0.04, 0.04, 10); m.seg(BB, ST, 0.045, 0.045, 10); m.seg(BB, [0.36, 0.72, 0], 0.05, 0.05, 10); m.seg(HT, FH, 0.04, 0.04, 10); m.seg([0.27, 1.0, -0.28], [0.27, 1.0, 0.28], 0.035, 0.035, 11, K); m.seg([-0.31, 0.92, 0], [-0.08, 0.92, 0], 0.13, 0.05, 12, [0.05, 0.04, 0.04]);
     };
     var personInto = function (m, seated) {
       if (!seated) {
@@ -123,7 +129,7 @@ vizkit.define({
     };
     var build = function (fill) { var m = new Mesh(); fill(m); return m; };
     var blob = function (m) { var q = [[-0.8, 0.12, -0.45], [0.8, 0.12, -0.45], [0.8, 0.12, 0.45], [-0.8, 0.12, 0.45]]; m.tri(q[0], q[2], q[1], 30); m.tri(q[0], q[3], q[2], 30); };
-    var kinds = { blob: build(blob), bike: build(bikeInto), walker: build(function (m) { personInto(m, false); }), cyclist: build(function (m) { bikeInto(m); personInto(m, true); }), table: build(tableInto), parasol: build(parasolInto) };
+    var kinds = { blob: build(blob), bike: build(bikeInto), walker: build(function (m) { personInto(m, false); }), cyclist: build(function (m) { bikeInto(m); personInto(m, true); }), bikeFar: build(bikeFar), table: build(tableInto), parasol: build(parasolInto) };
     // one VAO per kind: the mesh, then instance attributes (x, y, z, heading) and (phase, scale, seed, lean)
     this.life = {};
     Object.keys(kinds).forEach(function (k) {
@@ -144,7 +150,16 @@ vizkit.define({
       gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 32, 16); gl.vertexAttribDivisor(4, 1);
       gl.bindVertexArray(null); self.life[k].blob = { vao: v, count: 6 };
     });
-    var put = function (k, rows) { var L = self.life[k], d = new Float32Array(rows.length * 8); rows.forEach(function (r, i) { d.set(r, i * 8); }); L.data = d; L.n = rows.length; gl.bindBuffer(gl.ARRAY_BUFFER, L.buf); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); };
+    var put = function (k, rows) {
+      var L = self.life[k], d = new Float32Array(rows.length * 8); rows.forEach(function (r, i) { d.set(r, i * 8); }); L.all = d; L.data = new Float32Array(d.length); L.n = 0; L.nf = 0; gl.bindBuffer(gl.ARRAY_BUFFER, L.buf); gl.bufferData(gl.ARRAY_BUFFER, d.byteLength, gl.DYNAMIC_DRAW);
+      // the far copy: its own instance buffer, the bike's plain mesh
+      var m = k === 'bike' ? kinds.bikeFar : kinds[k], v = gl.createVertexArray(); gl.bindVertexArray(v);
+      [[m.p, 3], [m.n, 3], [m.c, 4]].forEach(function (a, i) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a[0]), gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, a[1], gl.FLOAT, false, 0, 0); });
+      var fb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, fb); gl.bufferData(gl.ARRAY_BUFFER, d.byteLength, gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 4, gl.FLOAT, false, 32, 0); gl.vertexAttribDivisor(3, 1);
+      gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 32, 16); gl.vertexAttribDivisor(4, 1);
+      gl.bindVertexArray(null); L.far = { vao: v, count: m.p.length / 3, buf: fb, data: new Float32Array(d.length) };
+    };
     put('bike', (BK.x || []).map(function (x, i) { var X = +x, Z = +BK.z[i]; return [X, self.walkGround(X, Z), Z, +BK.a[i], 0, 0.97 + 0.06 * +BK.s[i], +BK.s[i], +BK.lean[i]]; }));
     var T = (TR.k || []).map(function (k, i) { var X = +TR.x[i], Z = +TR.z[i]; return [k, [X, self.walkGround(X, Z), Z, +TR.a[i], 0, 1, +TR.s[i], 0]]; });
     put('table', T.filter(function (t) { return t[0] === 'table'; }).map(function (t) { return t[1]; }));
@@ -165,6 +180,20 @@ vizkit.define({
     for (i = 0; i < 110 * people; i++) { pi = pick('cycle'); this.agents.push({ k: 'cyclist', p: pi, s: rnd() * paths[pi].L, dir: rnd() < 0.5 ? 1 : -1, v: 3.8 + rnd() * 2.0, off: 0.9 + rnd() * 0.7, ph: rnd() * 6.28, seed: rnd(), sc: 0.95 + rnd() * 0.08 }); }
     this.lifeRnd = rnd;
     ['walker', 'cyclist'].forEach(function (k) { var L = self.life[k]; L.data = new Float32Array(self.agents.length * 8); gl.bindBuffer(gl.ARRAY_BUFFER, L.buf); gl.bufferData(gl.ARRAY_BUFFER, L.data.byteLength, gl.DYNAMIC_DRAW); });
+  },
+  // still things in the street: near ones whole, far ones plain, the rest (behind, or past far) not at all
+  cullLife: function (L, F, nearD, farD) {
+    if (!L.all) return;
+    var a = L.all, e = F.eye, pl = F.planes, n = 0, f = 0, gl = this.gl;
+    for (var i = 0; i < a.length; i += 8) {
+      var x = a[i], y = a[i + 1] + 1, z = a[i + 2], d = Math.hypot(x - e[0], z - e[2]); if (d > farD) continue;
+      var out = false; for (var p = 0; p < 6 && !out; p++) { var P = pl[p]; if (P[0] * x + P[1] * y + P[2] * z + P[3] < -1.6 * Math.hypot(P[0], P[1], P[2])) out = true; }
+      if (out) continue;
+      if (d < nearD) { L.data.set(a.subarray(i, i + 8), n * 8); n++; } else { L.far.data.set(a.subarray(i, i + 8), f * 8); f++; }
+    }
+    L.n = n; L.nf = f;
+    if (n) { gl.bindBuffer(gl.ARRAY_BUFFER, L.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, L.data, 0, n * 8); }
+    if (f) { gl.bindBuffer(gl.ARRAY_BUFFER, L.far.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, L.far.data, 0, f * 8); }
   },
   stepLife: function (dt) {
     var gl = this.gl, self = this, paths = this.paths, out = { walker: [], cyclist: [] };
@@ -340,7 +369,7 @@ vizkit.define({
         else { box([x - ua[0] * L * 0.1, y + 0.75, z - ua[1] * L * 0.1], ua, va, L * 0.2, 0.42, W * 0.36, [0.82, 0.80, 0.74]); box([x - ua[0] * L * 0.1, y + 0.85, z - ua[1] * L * 0.1], ua, va, L * 0.205, 0.12, W * 0.365, [0.08, 0.10, 0.12, 0.5]); }
       }
     }
-    this.propMesh = this.vao([{ data: new Float32Array(pos), size: 3 }, { data: new Float32Array(nor), size: 3 }, { data: new Float32Array(col), size: 4 }]);
+    this.propMesh = this.tiled([{ data: new Float32Array(pos), size: 3 }, { data: new Float32Array(nor), size: 3 }, { data: new Float32Array(col), size: 4 }], null, 0.5);
     this.propCounts = counts;
     // bridges: decks at the surface model's height, walkable; sides and parapets in brick
     var dp = [], dn = [], qp = [], qn = [], g = this.grid;
@@ -374,6 +403,12 @@ vizkit.define({
     this.deckMesh = this.vao([{ data: new Float32Array(dp), size: 3 }, { data: new Float32Array(dn), size: 3 }]);
     this.bridgeSides = this.vao([{ data: new Float32Array(qp), size: 3 }, { data: new Float32Array(qn), size: 3 }]);
   },
+  support: function (x, z, feet) {
+    var s = this.walkGround(x, z); if (feet == null) return s;
+    var RH = this.roofH, R = 0.35;
+    for (var a = -1; a <= 1; a += 2) for (var b = -1; b <= 1; b += 2) { var k = Math.floor(z + b * R + HALF) * SIZE + Math.floor(x + a * R + HALF); if (this.occ[k] && RH[k] && RH[k] <= feet + 0.6 && RH[k] > s) s = RH[k]; }
+    return s;
+  },
   // where feet stand: a bridge deck over the water, else the ground
   walkGround: function (x, z) {
     var g = this.grid, c = Math.round((x - g.x0) / g.dx), r = Math.round((z - g.z0) / g.dx);
@@ -382,7 +417,7 @@ vizkit.define({
   },
   // trees: a trunk and a lumpy crown of three or four blobs, one mesh for all
   readTrees: function (T) {
-    var pos = [], nor = [], col = [], ex = [], self = this;
+    var pos = [], nor = [], col = [], ex = [], self = this, far = false;
     // each species: crown shape, leaf kind (0 simple, 1 lobed, 2 palmate, 3 pinnate), summer colour, bark (-2 plane's mottled)
     var SP = {
       Tilia: ['ovoid', 0, [0.31, 0.43, 0.13]], Platanus: ['broad', 1, [0.35, 0.45, 0.17], -2], Ulmus: ['vase', 0, [0.22, 0.34, 0.11]], Aesculus: ['dome', 2, [0.18, 0.31, 0.10]],
@@ -395,6 +430,7 @@ vizkit.define({
     var push = function (p, n, c, e) { pos.push(p[0], p[1], p[2]); nor.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2], c[3]); ex.push(e[0], e[1], e[2], e[3]); };
     // a tapered limb from a (radius ra) to b (radius rb): k-sided, bark uv along it
     var limb = function (a, b, ra, rb, k, c, bark, sw0, sw1) {
+      if (far) k = Math.max(3, k - 2);
       var d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(d[0], d[1], d[2]) || 1; d = [d[0] / L, d[1] / L, d[2] / L];
       var up = Math.abs(d[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], s = [d[1] * up[2] - d[2] * up[1], d[2] * up[0] - d[0] * up[2], d[0] * up[1] - d[1] * up[0]], sl = Math.hypot(s[0], s[1], s[2]); s = [s[0] / sl, s[1] / sl, s[2] / sl];
       var u = [s[1] * d[2] - s[2] * d[1], s[2] * d[0] - s[0] * d[2], s[0] * d[1] - s[1] * d[0]];
@@ -405,6 +441,8 @@ vizkit.define({
         [0, 1, 2, 0, 2, 3].forEach(function (j) { push(v[j][0], v[j][1], c, [v[j][1][3] * 2, v[j][2] / 1.5, bark, v[j][3]]); });
       }
     };
+    // the same trees twice: whole for the near streets, and past 60 m with three bigger cards a clump and no twigs
+    var build = function () { pos = []; nor = []; col = []; ex = [];
     (T.x || []).forEach(function (x0, i) {
       var x = +x0, z = +T.z[i], g = self.groundAt(x, z), h = Math.max(3, +T.h[i]), r = Math.max(+T.r[i], h * 0.28), sp = SP[String(T.sp ? T.sp[i] : '')] || ['ovoid', 0, [0.26, 0.38, 0.13]];
       var shape = sp[0], leaf = sp[1], green = (T.purple && +T.purple[i]) ? [0.27, 0.12, 0.13] : sp[2], barkK = sp[3] || -1, yr = T.yr ? +T.yr[i] || 0 : 0;
@@ -435,23 +473,25 @@ vizkit.define({
         var R0 = rad(t) * u, cp = [x + Math.cos(an) * R0, g + base + 0.4 + t * (ch - 0.4), z + Math.sin(an) * R0];
         var best = scaf[0], bd = 1e9; scaf.forEach(function (s) { var d = Math.hypot(s.end[0] - cp[0], s.end[1] - cp[1], s.end[2] - cp[2]); if (d < bd) { bd = d; best = s; } });
         var fr = rnd(), from = [best.mid[0] + (best.end[0] - best.mid[0]) * fr, best.mid[1] + (best.end[1] - best.mid[1]) * fr, best.mid[2] + (best.end[2] - best.mid[2]) * fr];
-        if (rnd() < 0.45) limb(from, [cp[0] * 0.8 + from[0] * 0.2, cp[1] * 0.8 + from[1] * 0.2, cp[2] * 0.8 + from[2] * 0.2], 0.035, 0.012, 3, bark, barkK, 0.6, 0.9);
+        if (rnd() < 0.45 && !far) limb(from, [cp[0] * 0.8 + from[0] * 0.2, cp[1] * 0.8 + from[1] * 0.2, cp[2] * 0.8 + from[2] * 0.2], 0.035, 0.012, 3, bark, barkK, 0.6, 0.9);
         for (var q = 0; q < per; q++) {
           var c = [cp[0] + (rnd() - 0.5) * S * 1.1, cp[1] + (rnd() - 0.5) * S * 0.8, cp[2] + (rnd() - 0.5) * S * 1.1];
           // a card at a random tilt; lit with the crown's own outward normal so the clump shades as one soft mass
           var th = rnd() * 6.2832, ph = (rnd() - 0.5) * 1.6, nC = [Math.cos(th) * Math.cos(ph), Math.sin(ph), Math.sin(th) * Math.cos(ph)];
           var ax = Math.abs(nC[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], e1 = [nC[1] * ax[2] - nC[2] * ax[1], nC[2] * ax[0] - nC[0] * ax[2], nC[0] * ax[1] - nC[1] * ax[0]], l1 = Math.hypot(e1[0], e1[1], e1[2]); e1 = [e1[0] / l1, e1[1] / l1, e1[2] / l1];
-          var e2 = [nC[1] * e1[2] - nC[2] * e1[1], nC[2] * e1[0] - nC[0] * e1[2], nC[0] * e1[1] - nC[1] * e1[0]], s2 = S * (0.8 + rnd() * 0.4) / 2;
+          var e2 = [nC[1] * e1[2] - nC[2] * e1[1], nC[2] * e1[0] - nC[0] * e1[2], nC[0] * e1[1] - nC[1] * e1[0]], s2 = S * (0.8 + rnd() * 0.4) / 2 * (far ? 1.55 : 1);
           var dx = (c[0] - cc[0]) / r, dy = (c[1] - cc[1]) / (ch * 0.5 + 0.1), dz = (c[2] - cc[2]) / r, dl = Math.hypot(dx, dy, dz) || 1;
           var nO = [dx / dl, dy / dl + 0.25, dz / dl], ao = 0.45 + 0.55 * Math.min(1, dl), tone = 0.85 + rnd() * 0.3;
           var cl = [hue[0] * ao * tone, hue[1] * ao * tone, hue[2] * ao * tone, yr], sw = 0.6 + 0.4 * t;
           var corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (o) { return [[c[0] + (e1[0] * o[0] + e2[0] * o[1]) * s2, c[1] + (e1[1] * o[0] + e2[1] * o[1]) * s2, c[2] + (e1[2] * o[0] + e2[2] * o[1]) * s2], (o[0] + 1) / 2, (o[1] + 1) / 2]; });
-          var rot = Math.floor(rnd() * 4);
+          var rot = Math.floor(rnd() * 4); if (far && q >= 3) continue;
           [0, 1, 2, 0, 2, 3].forEach(function (j) { var C = corners[j], uv = [[C[1], C[2]], [1 - C[2], C[1]], [1 - C[1], 1 - C[2]], [C[2], 1 - C[1]]][rot]; push(C[0], nO, cl, [uv[0], uv[1], leaf, sw]); });
         }
       }
     });
-    this.treeMesh = this.vao([{ data: new Float32Array(pos), size: 3 }, { data: new Float32Array(nor), size: 3 }, { data: new Float32Array(col), size: 4 }, { data: new Float32Array(ex), size: 4 }]);
+    return self.tiled([{ data: new Float32Array(pos), size: 3 }, { data: new Float32Array(nor), size: 3 }, { data: new Float32Array(col), size: 4 }, { data: new Float32Array(ex), size: 4 }], null, 1.5);
+    };
+    this.treeMesh = build(); far = true; this.treeFar = build(); pos = nor = col = ex = null;
     this.leafAtlas();
   },
   // four leaf sprays painted once into a 2×2 atlas: simple, lobed, palmate and pinnate leaves
@@ -541,13 +581,13 @@ vizkit.define({
       var dxh = hh(r, c + 1) - hh(r, c - 1), dzh = hh(r + 1, c) - hh(r - 1, c), l = Math.hypot(dxh, 2 * gd * 2, dzh);
       k = (r * N + c) * 3; gn[k] = -dxh / l; gn[k + 1] = 4 * gd / l; gn[k + 2] = -dzh / l;
     }
-    this.ground = this.vao([{ data: new Float32Array(gp), size: 3 }, { data: gn, size: 3 }], new Uint32Array(gi));
+    this.ground = this.tiled([{ data: new Float32Array(gp), size: 3 }, { data: gn, size: 3 }], new Uint32Array(gi), 0.5);
     this.water = this.vao([{ data: new Float32Array(wq), size: 3 }]); this.water.count = wq.length / 3;
     var R = 2000, oy = 3.6; this.outerMesh = this.vao([{ data: new Float32Array([-R, oy, -R, R, oy, -R, R, oy, R, -R, oy, -R, R, oy, R, -R, oy, R]), size: 3 }, { data: new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]), size: 3 }]);
 
     // buildings: flat-shaded triangles; per vertex position, normal, (year, floors, eave, ground), (top, seed, roof?, index)
     var pos = [], nor = [], a1 = [], a2 = [];
-    this.buildings = []; var occ = new Uint8Array(SIZE * SIZE);
+    this.buildings = []; var occ = new Uint8Array(SIZE * SIZE); this.roofH = new Float32Array(SIZE * SIZE);
     (B.id || []).forEach(function (id, bi) {
       var V = String(B.v[bi]).split(' ').map(function (q) { var k = q.split(','); return [k[0] / 20, k[1] / 20, k[2] / 20]; });
       var o = { id: String(id), year: +B.year[bi] || 0, floors: +B.floors[bi] || 0, ground: +B.ground[bi], eave: +B.eave[bi], top: +B.top[bi], cx: +B.cx[bi], cz: +B.cz[bi] };
@@ -573,7 +613,7 @@ vizkit.define({
       add(B.r[bi], true); add(B.w[bi], false);
     });
     this.occ = occ;
-    this.bmesh = this.vao([{ data: new Float32Array(pos), size: 3 }, { data: new Float32Array(nor), size: 3 }, { data: new Float32Array(a1), size: 4 }, { data: new Float32Array(a2), size: 4 }]);
+    this.bmesh = this.tiled([{ data: new Float32Array(pos), size: 3 }, { data: new Float32Array(nor), size: 3 }, { data: new Float32Array(a1), size: 4 }, { data: new Float32Array(a2), size: 4 }], null, 0.2);
     this.bmesh.count = pos.length / 3;
     var tall = this.buildings.slice().sort(function (a, b) { return b.top - a.top; })[0];
     var old = this.buildings.filter(function (b) { return b.year > 1005; }).sort(function (a, b) { return a.year - b.year; })[0];
@@ -586,22 +626,66 @@ vizkit.define({
     for (var z = Math.max(0, z0); z <= Math.min(SIZE - 1, z1); z++) for (var x = Math.max(0, x0); x <= Math.min(SIZE - 1, x1); x++) {
       var px = x - HALF + 0.5, pz = z - HALF + 0.5;
       var l1 = ((B[2] - C[2]) * (px - C[0]) + (C[0] - B[0]) * (pz - C[2])) / d, l2 = ((C[2] - A[2]) * (px - C[0]) + (A[0] - C[0]) * (pz - C[2])) / d;
-      if (l1 >= -0.05 && l2 >= -0.05 && l1 + l2 <= 1.05) occ[z * SIZE + x] = 1;
+      if (l1 >= -0.05 && l2 >= -0.05 && l1 + l2 <= 1.05) { occ[z * SIZE + x] = 1; var hy = l1 * A[1] + l2 * B[1] + (1 - l1 - l2) * C[1], RH = this.roofH; if (hy > RH[z * SIZE + x]) RH[z * SIZE + x] = hy; }
     }
   },
   groundAt: function (x, z) {
     var g = this.grid, c = (x - g.x0) / g.dx, r = (z - g.z0) / g.dx, c0 = Math.max(0, Math.min(g.n - 2, Math.floor(c))), r0 = Math.max(0, Math.min(g.n - 2, Math.floor(r))), fc = Math.min(1, Math.max(0, c - c0)), fr = Math.min(1, Math.max(0, r - r0));
     var H = g.h; return (H[r0][c0] * (1 - fc) + H[r0][c0 + 1] * fc) * (1 - fr) + (H[r0 + 1][c0] * (1 - fc) + H[r0 + 1][c0 + 1] * fc) * fr;
   },
-  blocked: function (x, z) {
+  blocked: function (x, z, feet) {
     if (Math.abs(x) > HALF - 3 || Math.abs(z) > HALF - 3) return true;
-    var g = this.grid, c = Math.round((x - g.x0) / g.dx), r = Math.round((z - g.z0) / g.dx);
-    if (g.w[r] && g.w[r].charAt(c) === '1') return true;
-    var o = this.occ, R = 0.7;
-    for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) if (o[Math.floor(z + b * R + HALF) * SIZE + Math.floor(x + a * R + HALF)] === 1) return true;
+    var g = this.grid, c = Math.round((x - g.x0) / g.dx), r = Math.round((z - g.z0) / g.dx), low = feet == null || feet < this.walkGround(x, z) + 0.6;
+    if (low && g.w[r] && g.w[r].charAt(c) === '1' && !(this.deck && this.deck[r * g.n + c])) return true;
+    var o = this.occ, RH = this.roofH, R = 0.7;
+    for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) { var k = Math.floor(z + b * R + HALF) * SIZE + Math.floor(x + a * R + HALF); if (o[k] === 1 && (feet == null || !RH[k] || RH[k] > feet + 0.6)) return true; }
     return false;
   },
 
+  // sort a mesh's triangles into 50 m squares; each square keeps its range and its box
+  tiled: function (attrs, index, pad) {
+    var T = 50, NT = Math.ceil(SIZE / T), p = attrs[0].data, nTri = index ? index.length / 3 : p.length / 9, NN = NT * NT;
+    var tileOf = new Int32Array(nTri), cnt = new Int32Array(NN), vi = function (t, k) { return index ? index[t * 3 + k] : t * 3 + k; };
+    for (var t = 0; t < nTri; t++) {
+      var a = vi(t, 0), b = vi(t, 1), c = vi(t, 2), cx = (p[a * 3] + p[b * 3] + p[c * 3]) / 3, cz = (p[a * 3 + 2] + p[b * 3 + 2] + p[c * 3 + 2]) / 3;
+      var tx = Math.max(0, Math.min(NT - 1, Math.floor((cx + HALF) / T))), tz = Math.max(0, Math.min(NT - 1, Math.floor((cz + HALF) / T)));
+      tileOf[t] = tz * NT + tx; cnt[tz * NT + tx]++;
+    }
+    var start = new Int32Array(NN), at = new Int32Array(NN), box = new Float32Array(NN * 6);
+    for (var i = 1; i < NN; i++) start[i] = start[i - 1] + cnt[i - 1];
+    for (i = 0; i < NN; i++) { at[i] = start[i]; box.set([1e9, 1e9, 1e9, -1e9, -1e9, -1e9], i * 6); }
+    var out = index ? null : attrs.map(function (q) { return { data: new Float32Array(q.data.length), size: q.size }; }), oi = index ? new Uint32Array(index.length) : null;
+    for (t = 0; t < nTri; t++) {
+      var id = tileOf[t], slot = at[id]++;
+      for (var k = 0; k < 3; k++) {
+        var v = vi(t, k), B = id * 6;
+        for (var d = 0; d < 3; d++) { var q = p[v * 3 + d]; if (q < box[B + d]) box[B + d] = q; if (q > box[B + 3 + d]) box[B + 3 + d] = q; }
+        if (oi) oi[slot * 3 + k] = v;
+        else attrs.forEach(function (A, ai) { var sz = A.size; for (var e = 0; e < sz; e++) out[ai].data[(slot * 3 + k) * sz + e] = A.data[v * sz + e]; });
+      }
+    }
+    var tiles = [];
+    for (i = 0; i < NN; i++) if (cnt[i]) { var b6 = Array.prototype.slice.call(box, i * 6, i * 6 + 6); b6[0] -= pad; b6[1] -= pad; b6[2] -= pad; b6[3] += pad; b6[4] += pad; b6[5] += pad; tiles.push({ first: start[i] * 3, count: cnt[i] * 3, box: b6, cx: (b6[0] + b6[3]) / 2, cy: (b6[1] + b6[4]) / 2, cz: (b6[2] + b6[5]) / 2 }); }
+    var o = this.vao(out || attrs, oi); o.tiles = tiles; if (!oi) o.count = p.length / 3; return o;
+  },
+  // the squares of a mesh in the view, nearest first; whole draws (shadows) still use count
+  drawTiles: function (m, F, dmin, dmax) {
+    var gl = this.gl, e = F.eye, vis = [];
+    m.tiles.forEach(function (t) {
+      var b = t.box, pl = F.planes;
+      if (dmin != null) { var nx = Math.max(b[0] - e[0], 0, e[0] - b[3]), nz = Math.max(b[2] - e[2], 0, e[2] - b[5]), nd = Math.hypot(nx, nz); if (nd < dmin || nd >= dmax) return; }
+      for (var i = 0; i < 6; i++) { var P = pl[i]; if (P[0] * (P[0] > 0 ? b[3] : b[0]) + P[1] * (P[1] > 0 ? b[4] : b[1]) + P[2] * (P[2] > 0 ? b[5] : b[2]) + P[3] < 0) return; }
+      vis.push([(t.cx - e[0]) * (t.cx - e[0]) + (t.cz - e[2]) * (t.cz - e[2]), t]);
+    });
+    vis.sort(function (a, b) { return a[0] - b[0]; });
+    gl.bindVertexArray(m.vao); this.drawn = (this.drawn || 0) + vis.length;
+    vis.forEach(function (v) { var t = v[1]; if (m.index) gl.drawElements(gl.TRIANGLES, t.count, gl.UNSIGNED_INT, t.first * 4); else gl.drawArrays(gl.TRIANGLES, t.first, t.count); });
+  },
+  frustum: function (m, eye) {
+    var r = function (i) { return [m[i], m[4 + i], m[8 + i], m[12 + i]]; }, a = r(0), b = r(1), c = r(2), w = r(3), pl = [];
+    [[1, a], [-1, a], [1, b], [-1, b], [1, c], [-1, c]].forEach(function (q) { pl.push([w[0] + q[0] * q[1][0], w[1] + q[0] * q[1][1], w[2] + q[0] * q[1][2], w[3] + q[0] * q[1][3]]); });
+    return { planes: pl, eye: eye };
+  },
   vao: function (attrs, index) {
     var gl = this.gl, v = gl.createVertexArray(); gl.bindVertexArray(v);
     attrs.forEach(function (a, i) {
@@ -1012,7 +1096,7 @@ vizkit.define({
   view: function () {
     var c = this.cam, cv = this.ctx.canvas, w = cv.clientWidth || 900, h = cv.clientHeight || 600, M = this.M, eye, at;
     if (c.mode === 'walk') {
-      var gy = this.walkGround(c.x, c.z) + EYE; this.eyeY = this.eyeY == null || Math.abs(this.eyeY - gy) > 3 || this.anim ? gy : this.eyeY + (gy - this.eyeY) * 0.18;
+      var gy = (this.feet == null || this.anim ? this.walkGround(c.x, c.z) : this.feet) + EYE; this.eyeY = this.eyeY == null || Math.abs(this.eyeY - gy) > 3 || this.anim || !this.grounded ? gy : this.eyeY + (gy - this.eyeY) * 0.3;
       eye = [c.x, this.eyeY, c.z];
       at = [eye[0] + Math.sin(c.yaw) * Math.cos(c.pitch), eye[1] + Math.sin(c.pitch), eye[2] - Math.cos(c.yaw) * Math.cos(c.pitch)];
     } else {
@@ -1061,16 +1145,17 @@ vizkit.define({
       if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault();
       var c = self.cam; if (c.mode === 'fly') c.dist = Math.max(40, Math.min(1400, c.dist * Math.exp(e.deltaY * 0.004))); else self.step(-e.deltaY * 0.05, 0);
     }, { passive: false });
-    window.addEventListener('keydown', function (e) { var k = e.key.toLowerCase(); self.held[k] = true; if (k === ' ') self.holdPan = true; if (/^arrow/.test(k) || k === ' ') e.preventDefault(); });
+    window.addEventListener('keydown', function (e) { var k = e.key.toLowerCase(); self.held[k] = true; if (k === ' ' && !e.repeat) self.taps = (self.taps || 0) + 1; if (k === ' ') self.holdPan = true; if (/^arrow/.test(k) || k === ' ') e.preventDefault(); });
     window.addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); delete self.held[k]; if (k === ' ') self.holdPan = false; });
     window.addEventListener('blur', function () { self.held = {}; });
   },
   step: function (fwd, side) {
     var c = this.cam, nx = c.x + Math.sin(c.yaw) * fwd + Math.cos(c.yaw) * side, nz = c.z - Math.cos(c.yaw) * fwd + Math.sin(c.yaw) * side;
     // slide along walls: try the full step, then each axis
-    if (!this.blocked(nx, nz)) { c.x = nx; c.z = nz; }
-    else if (!this.blocked(nx, c.z)) c.x = nx;
-    else if (!this.blocked(c.x, nz)) c.z = nz;
+    var f = this.feet;
+    if (!this.blocked(nx, nz, f)) { c.x = nx; c.z = nz; }
+    else if (!this.blocked(nx, c.z, f)) c.x = nx;
+    else if (!this.blocked(c.x, nz, f)) c.z = nz;
   },
   click: function (e) {
     var r = this.ctx.canvas.getBoundingClientRect(), V = this.view(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -1116,10 +1201,26 @@ vizkit.define({
     var st = String(P.stick || '0,0').split(','), sf = +st[0] || 0, sturn = +st[1] || 0;
     var fwd = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0) + sf, side = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
     var turn = (keys.arrowright || keys.e ? 1 : 0) - (keys.arrowleft || keys.q ? 1 : 0) + sturn;
-    var run = keys.shift ? 2.2 : 1;
+    var space = !!(keys[' '] || keys.space), nt = (this.taps || 0) + (+P.jump || 0), taps = nt - (this.tapsSeen == null ? nt : this.tapsSeen); this.tapsSeen = nt;
+    var run = this.flying ? 3 : keys.shift ? 2.2 : 1;
     if (c.mode === 'walk') {
       c.yaw += turn * 1.6 * dt;
+      var tap = false; for (var ti = 0; ti < taps; ti++) { if (now - (this.lastTap || -1e9) < 350) { this.flying = !this.flying; this.vy = 0; this.lastTap = -1e9; tap = false; } else { this.lastTap = now; tap = true; } }
+      if (this.lastXZ && Math.hypot(c.x - this.lastXZ[0], c.z - this.lastXZ[1]) > 6) this.feet = null;
+      if (this.feet == null || this.anim) { this.feet = this.walkGround(c.x, c.z); this.vy = 0; if (this.anim) this.flying = false; }
       if (fwd || side) this.step(fwd * 4.2 * run * dt, side * 3 * run * dt);
+      var sup = this.support(c.x, c.z, this.feet);
+      if (this.flying) {
+        this.feet = Math.min(sup + 320, this.feet + ((space ? 1 : 0) - (keys.shift ? 1 : 0)) * 10 * dt);
+        if (this.feet <= sup) { this.feet = sup; if (keys.shift) this.flying = false; }
+        this.grounded = false;
+      } else {
+        if (tap && this.grounded) this.vy = 6.3;
+        this.vy -= 22 * dt; this.feet += this.vy * dt;
+        if (this.feet <= sup) { this.feet = sup; this.vy = 0; }
+        this.grounded = this.feet <= sup + 0.02;
+      }
+      this.lastXZ = [c.x, c.z];
     } else {
       c.fyaw += turn * 1.2 * dt;
       var sp = c.dist * 0.9 * dt;
@@ -1182,27 +1283,32 @@ vizkit.define({
       gl.activeTexture(gl.TEXTURE0);
       return u;
     };
-    var D = String(P.dbg || ''), on = function (k) { return D.indexOf(k) < 0; };
+    var D = String(P.dbg || ''), on = function (k) { return D.indexOf(k) < 0; }, F = this.frustum(V.VP, V.eye); this.drawn = 0;
     var ub = common(this.pB);
     gl.uniform1f(ub('u_year'), this.yearNow); gl.uniform1f(ub('u_ghost'), 0); gl.uniform1f(ub('u_tint'), +P.tint || 0); gl.uniform1f(ub('u_pick'), this.pickIndex == null ? -1 : this.pickIndex);
-    if (on('b')) { gl.bindVertexArray(this.bmesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count); }
+    if (on('b')) this.drawTiles(this.bmesh, F);
     if (on('t')) {
       var ut = common(this.pT); gl.uniform1f(ut('u_t'), now / 1000); gl.uniform1f(ut('u_year'), this.yearNow); gl.uniform1f(ut('u_wind'), P.wind == null ? 1 : +P.wind);
       gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, this.leafTex); gl.uniform1i(ut('u_leaf'), 5); gl.activeTexture(gl.TEXTURE0);
-      gl.disable(gl.CULL_FACE); gl.bindVertexArray(this.treeMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.treeMesh.count);
+      gl.disable(gl.CULL_FACE); this.drawTiles(this.treeMesh, F, 0, 60); this.drawTiles(this.treeFar, F, 60, 1e9);
     }
-    if (on('p')) { common(this.pP); gl.bindVertexArray(this.propMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.propMesh.count); }
+    if (on('p')) { common(this.pP); this.drawTiles(this.propMesh, F, 0, 160); }
     if (on('l') && this.life) {
       this.stepLife(dt);
       var ui = common(this.pI), L = this.life;
-      ['bike', 'table', 'parasol', 'walker', 'cyclist'].forEach(function (k) { if (!L[k].n) return; gl.uniform1f(ui('u_anim'), k === 'walker' || k === 'cyclist' ? 1 : 0); gl.bindVertexArray(L[k].vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, L[k].count, L[k].n); });
+      ['bike', 'table', 'parasol'].forEach(function (k) { self.cullLife(L[k], F, k === 'bike' ? 40 : 70, k === 'bike' ? 160 : 230); });
+      ['bike', 'table', 'parasol', 'walker', 'cyclist'].forEach(function (k) {
+        gl.uniform1f(ui('u_anim'), k === 'walker' || k === 'cyclist' ? 1 : 0);
+        if (L[k].n) { gl.bindVertexArray(L[k].vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, L[k].count, L[k].n); }
+        if (L[k].nf) { gl.bindVertexArray(L[k].far.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, L[k].far.count, L[k].nf); }
+      });
     }
     if (on('q')) { common(this.pQ); gl.bindVertexArray(this.quay.vao); gl.drawArrays(gl.TRIANGLES, 0, this.quay.count); gl.bindVertexArray(this.bridgeSides.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bridgeSides.count); }
     if (on('w')) { var uw = common(this.pW); gl.uniform1f(uw('u_t'), now / 1000); gl.bindVertexArray(this.water.vao); gl.drawArrays(gl.TRIANGLES, 0, this.water.count); }
     if (on('g')) {
       var ug = common(this.pG);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.photo); gl.uniform1f(ug('u_span'), 700);
-      gl.bindVertexArray(this.ground.vao); gl.drawElements(gl.TRIANGLES, this.ground.index, gl.UNSIGNED_INT, 0);
+      this.drawTiles(this.ground, F);
       gl.bindVertexArray(this.deckMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.deckMesh.count);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.outer); gl.uniform1f(ug('u_span'), 4000);
       gl.bindVertexArray(this.outerMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, 6);
@@ -1218,13 +1324,6 @@ vizkit.define({
       gl.uniformMatrix4fv(su('u_ivp'), false, M.inv(V.VP));
       gl.uniform3fv(su('u_sky'), sky); gl.uniform3fv(su('u_haze'), haze); gl.uniform3fv(su('u_sun'), sun); gl.uniform3fv(su('u_eye'), V.eye);
       gl.bindVertexArray(this.emptyVao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true);
-    }
-        // the year's ghosts: later buildings as faint glass, over everything
-    if (this.yearNow < 2026) {
-      ub = common(this.pB); gl.uniform1f(ub('u_ghost'), 1);
-      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-      gl.bindVertexArray(this.bmesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.bmesh.count);
-      gl.depthMask(true); gl.disable(gl.BLEND);
     }
     gl.bindVertexArray(null);
     this.labels(V);
