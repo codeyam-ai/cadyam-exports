@@ -84,6 +84,7 @@
   .pad button { border: 1px solid var(--rule); background: color-mix(in srgb, var(--chalk) 90%, transparent); border-radius: 50%; font-size: 20px; touch-action: none; -webkit-user-select: none; user-select: none; }
   .pad button:active { background: var(--delft); color: var(--chalk); }
   .stage.walking .pad { display: grid; }
+  .stage .walkmap { left: 362px; bottom: 66px; width: 170px; height: 170px; }
   footer { max-width: 720px; margin: 0 auto; padding: 40px 24px 90px; font-size: 16px; line-height: 1.65; }
   footer h2 { font: 400 26px/1.2 var(--head); margin: 32px 0 8px; color: var(--delft); }
   footer p, footer li { color: var(--muted); }
@@ -107,6 +108,7 @@
     .hint { display: none; }
     .pad { right: 8px; bottom: 8px; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); }
     .stage .pad { display: grid; }
+    .stage .walkmap { left: 8px; top: 8px; bottom: auto; width: 104px; height: 104px; }
   }
 </style>
 </head>
@@ -117,6 +119,7 @@
   <script src="assets/cadyam-viz-1.0.js"></script>
   <cadyam-viz id="viz" src="utrecht-walk.viz.html" state="walk" theme="light" aria-label="Utrecht's old centre in 3D: every building with its real roof, the canals and the trees. Walk at eye level or fly over it, and set a year to see only the buildings that stood by then."></cadyam-viz>
   <div class="loading" id="loading">Laying out Utrecht…</div>
+  <div class="walkmap" data-for="viz" data-map="assets/utrecht-walk-map.jpg" data-area="assets/utrecht-walk-area.jpg" data-half="350" data-area-half="1100" data-tiles='[]'></div>
   <div class="years" role="group" aria-label="Show the city as it stood in a year">
     <div class="lab">Built by</div>
     <div class="y" id="yv">2026</div>
@@ -263,6 +266,8 @@
       years = e.detail.years; setYear(+yr.value, false);
       document.getElementById('loading').classList.add('done');
       var m = /stop=(\d+)/.exec(location.hash); if (m && STOPS[+m[1] - 1]) go(+m[1] - 1, true);
+      // arriving from a neighbouring map: #at=x,z,yaw in this map's metres
+      var a = /at=(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)/.exec(location.hash); if (a) { viz.setParams({ goto: [a[1], a[2], a[3], 'walk', 0, 0.02].join(',') + ':0', mode: 'walk' }); setMode('walk'); }
     }
   });
   viz.addEventListener('viz:building', function (e) {
@@ -273,6 +278,7 @@
   setMode('fly');
 })();
 </script>
+<script src="assets/walk-minimap.js"></script>
 <div data-cool-maps-footer style="clear:both;position:relative;z-index:3;margin:56px auto 0;padding:28px 20px 40px;max-width:760px;text-align:center;font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:inherit;background:none;border:0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);display:block;box-sizing:border-box;width:100%"><p style="margin:0 0 14px;opacity:.8;color:inherit">Made with CadYam. More maps of real places and real data to explore and share:</p><a href="cool-maps.html" style="display:inline-block;width:auto;padding:11px 18px;border-radius:10px;background:#1473e6;color:#fff;font-weight:600;text-decoration:none;border:0">See all Cool Maps &rarr;</a></div>
 </body>
 </html>

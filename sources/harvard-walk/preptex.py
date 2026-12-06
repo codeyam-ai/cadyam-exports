@@ -1,10 +1,10 @@
 # CC0 materials from ambientCG -> data/tex.csv: per layer a colour and a normal map, 512 px JPEG, base64 in chunks
 # 0-2 brick walls, 3 clapboard (relief only; the paint is per building), 4 plaster, 5 stone, 6 clay tile, 7 slate,
-# 8 brick sidewalk, 9 street asphalt, 10 concrete sidewalk
+# 8 brick sidewalk, 9 street asphalt, 10 concrete sidewalk, 11 lawn, 12 gravel path
 import csv, base64, io, glob, os
 from PIL import Image
 X = os.path.dirname(os.path.abspath(__file__)) + '/dl/tex'
-LAYERS = ['Bricks097', 'Bricks059', 'Bricks085', 'WoodSiding005', 'Plaster001', 'Bricks084', 'RoofingTiles012A', 'RoofingTiles013A', 'PavingStones114', 'Asphalt031', 'Concrete042A']
+LAYERS = ['Bricks097', 'Bricks059', 'Bricks085', 'WoodSiding005', 'Plaster001', 'Bricks084', 'RoofingTiles012A', 'RoofingTiles013A', 'PavingStones114', 'Asphalt031', 'Concrete042A', 'Grass004', 'Gravel022']
 CH = 60000; rows = []; total = 0
 for L, name in enumerate(LAYERS):
     for k, suf in (('c', 'Color'), ('n', 'NormalGL')):

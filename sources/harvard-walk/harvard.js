@@ -987,6 +987,10 @@ vizkit.define({
       '  return smoothstep(0.2, 0.8, vec3(mix(mix(g[0], g[1], f.x), mix(g[2], g[3], f.x), f.y), mix(mix(h[0], h[1], f.x), mix(h[2], h[3], f.x), f.y), mix(mix(r[0], r[1], f.x), mix(r[2], r[3], f.x), f.y))); }',
       // red paving or grey, from the photo: positive where red; its zero line is where a kerb runs
       'float cls(vec2 p) { vec3 c = textureLod(u_photo, p / u_span + 0.5, 4.0).rgb; return c.r - c.b * 1.12; }',
+      // the ground plan is 0.5 m cells: each pixel takes the class with the most bilinear weight among its four nearest cells, so edges run on smooth diagonals, not in steps
+      'float classVote(float a, float b, float c, float d, vec2 w) { float wa = (1.0 - w.x) * (1.0 - w.y), wb = w.x * (1.0 - w.y), wc = (1.0 - w.x) * w.y, wd = w.x * w.y;',
+      '  float sa = wa + (b == a ? wb : 0.0) + (c == a ? wc : 0.0) + (d == a ? wd : 0.0), sb = wb + (a == b ? wa : 0.0) + (c == b ? wc : 0.0) + (d == b ? wd : 0.0), sc = wc + (a == c ? wa : 0.0) + (b == c ? wb : 0.0) + (d == c ? wd : 0.0), sd = wd + (a == d ? wa : 0.0) + (b == d ? wb : 0.0) + (c == d ? wc : 0.0);',
+      '  float k = a, m = sa; if (sb > m) { k = b; m = sb; } if (sc > m) { k = c; m = sc; } if (sd > m) { k = d; } return k; }',
       'void main() {',
       '  vec2 uv = vec2(v_pos.x / u_span + 0.5, v_pos.z / u_span + 0.5); vec3 ph = texture(u_photo, uv).rgb; vec3 n = normalize(v_nor);',
       '  float d = max(dot(n, u_sun), 0.0) * u_sunUp; float sh = d > 0.0 ? shadowAt(v_pos, n) : 0.0;',
@@ -1012,33 +1016,38 @@ vizkit.define({
       // past ~135 m the paving's grain is below a pixel: those pixels skip the material lookups
       '  float flat_ = step(0.05, n.y) * step(u_span, 800.0) * u_mat * (1.0 - smoothstep(120.0, 150.0, dist));',
       // the city's ground plan: 1 street, 2 concrete sidewalk, 3 brick sidewalk, 4 asphalt sidewalk, 5 plaza, 6 tree well, 7 driveway, 8 island; 0 inside a parcel (the photo decides)
-      '  float gk = 0.0, cd = 9.0; if (u_span < 800.0) { gk = floor(texelFetch(u_gc, clamp(ivec2((v_pos.xz + 350.0) * 2.0), 0, 1399), 0).r * 255.0 + 0.5); cd = texture(u_gc, (v_pos.xz + 350.0) / 700.0).g * 2.55; }',
+      '  float gk = 0.0, cd = 9.0, lw = 0.0; if (u_span < 800.0) { vec2 gq = (v_pos.xz + 350.0) * 2.0 - 0.5; ivec2 g0 = ivec2(floor(gq)); vec2 gw = fract(gq); if (length(v_pos - u_eye) > 90.0) gk = floor(texelFetch(u_gc, clamp(ivec2(gq + 0.5), 0, 1399), 0).r * 255.0 + 0.5); else { float k00 = floor(texelFetch(u_gc, clamp(g0, 0, 1399), 0).r * 255.0 + 0.5), k10 = floor(texelFetch(u_gc, clamp(g0 + ivec2(1, 0), 0, 1399), 0).r * 255.0 + 0.5), k01 = floor(texelFetch(u_gc, clamp(g0 + ivec2(0, 1), 0, 1399), 0).r * 255.0 + 0.5), k11 = floor(texelFetch(u_gc, clamp(g0 + ivec2(1, 1), 0, 1399), 0).r * 255.0 + 0.5); gk = classVote(k00, k10, k01, k11, gw); } vec3 gcs = texture(u_gc, (v_pos.xz + 350.0) / 700.0).rgb; cd = gcs.g * 2.55; lw = gk < 0.5 ? smoothstep(0.3, 0.7, gcs.b) * (1.0 - gone) * (1.0 - core) : 0.0; }',
       '  bool asph = gk > 0.5 && gk < 1.5 || gk > 3.5 && gk < 4.5 || gk > 6.5 && gk < 7.5; bool brk = gk > 2.5 && gk < 3.5 || gk > 4.5 && gk < 5.5; bool well = gk > 5.5 && gk < 6.5;',
       '  bool stair = gk > 8.5 && gk < 9.5;',
-      '  if (gk > 0.5) GL = asph ? 9.0 : brk ? 8.0 : stair ? 5.0 : 10.0;',
-      '  float lawn = gk < 0.5 ? smoothstep(0.0, 0.03, phb.g - max(phb.r, phb.b) * 1.05) * (1.0 - gone) : 0.0;',
+      '  if (gk > 0.5) GL = asph ? 9.0 : brk ? 8.0 : stair ? 5.0 : 10.0; else if (u_span < 800.0 && gone < 0.5) GL = 12.0;',
+      // lawn, from the city's 2025 photo: grass colour at every distance (the photo is a bare spring), the photo's light and shade kept
+      '  if (gk < 0.5 && u_span < 800.0 && gone < 0.5) { vec3 pa = matAvg(12.0); pa = pa / max(dot(pa, vec3(0.2126, 0.7152, 0.0722)), 0.01) * 0.13 * vec3(1.08, 1.0, 0.86); ph = mix(ph, pa * clamp(dot(ph, vec3(0.2126, 0.7152, 0.0722)) / max(dot(phb, vec3(0.2126, 0.7152, 0.0722)), 0.02), 0.55, 1.3), (1.0 - lw) * (1.0 - core) * 0.7); }',
+      '  if (lw > 0.0) { vec3 ga = matAvg(11.0); vec3 lf = ga / max(dot(ga, vec3(0.2126, 0.7152, 0.0722)), 0.01) * 0.085 * (0.82 + 0.36 * en) * clamp(dot(phb, vec3(0.2126, 0.7152, 0.0722)) / 0.24, 0.75, 1.25); ph = mix(ph, lf * clamp(dot(ph, vec3(0.2126, 0.7152, 0.0722)) / max(dot(phb, vec3(0.2126, 0.7152, 0.0722)), 0.02), 0.55, 1.3), lw * 0.9); }',
+      '  float lawn = lw;',
       '  vec3 grain = vec3(pave);',
       '  if (flat_ > 0.0) {',
       '    if (gone > 0.5) GL = ringRed > 0.5 && core < 0.5 ? 8.0 : 10.0;',
       // the curb: a granite band on the sidewalk side of the mapped curb line, a dark gutter on the street side
       '    float kerb = (gk > 1.5 ? 1.0 - smoothstep(0.13, 0.17, cd) : 0.0) * (1.0 - smoothstep(40.0, 70.0, dist)) * (1.0 - gone) * u_kerb; float edge = cd;',
       '    float gutter = (gk > 0.5 && gk < 1.5 ? 1.0 - smoothstep(0.03, 0.35, cd) : 0.0) * (1.0 - smoothstep(40.0, 70.0, dist));',
-      '    vec3 mc = textureGrad(u_mc, vec3(guv, GL), gdx, gdy).rgb, ma = matAvg(GL); vec3 det = clamp(mc / ma, 0.0, 2.5);',
-      '    vec3 gm = textureGrad(u_mn, vec3(guv, GL), gdx, gdy).xyz * 2.0 - 1.0; vec3 gn = normalize(vec3(1.0, 0.0, 0.0) * gm.x + vec3(0.0, 0.0, -1.0) * gm.y + n * gm.z);',
+      '    float gs = GL > 11.5 ? 2.2 : 1.0; vec3 mc = textureGrad(u_mc, vec3(guv * gs, GL), gdx * gs, gdy * gs).rgb, ma = matAvg(GL); vec3 det = clamp(mc / ma, 0.0, 2.5);',
+      '    vec3 gm = textureGrad(u_mn, vec3(guv * gs, GL), gdx * gs, gdy * gs).xyz * 2.0 - 1.0; vec3 gn = normalize(vec3(1.0, 0.0, 0.0) * gm.x + vec3(0.0, 0.0, -1.0) * gm.y + n * gm.z);',
       '    float bump = clamp((0.4 + 0.6 * max(dot(gn, u_sun), 0.0)) / (0.4 + 0.6 * max(dot(n, u_sun), 0.0)), 0.55, 1.6);',
       '    grain = mix(grain, det * mix(1.0, bump, u_sunUp), flat_);',
       // near the eye the paving's own colour takes over from the blurry photo; its brightness only leans on the photo, whose shadows were cast by another sun
-      '    float lp = mix(stair ? 0.2 : GL > 9.5 ? 0.2 : GL > 8.5 ? 0.075 : 0.125, dot(phb, vec3(0.2126, 0.7152, 0.0722)) * 1.1, 0.3 * (1.0 - past)); vec3 own = mc / max(dot(ma, vec3(0.2126, 0.7152, 0.0722)), 0.01) * clamp(lp, 0.04, 0.5);',
-      '    float nearM = mix(1.0 - smoothstep(60.0, 130.0, dist), 1.0, past) * flat_ * 0.95 * (1.0 - past * smoothstep(0.0, 0.03, phb.g - max(phb.r, phb.b) * 1.05) * (1.0 - gone)) * (1.0 - lawn) * max(step(0.5, gk), core);',
-      '    own *= GL > 8.5 ? vec3(1.0) : vec3(0.80, 0.68, 0.66); if (well) own = vec3(0.055, 0.04, 0.028) * (0.8 + 0.4 * en); if (stair) own = vec3(dot(own, vec3(0.2126, 0.7152, 0.0722))) * vec3(1.6, 1.58, 1.52); own = mix(own, earth, core);',
+      '    float lp = mix(stair ? 0.2 : GL > 11.5 ? 0.13 : GL > 9.5 ? 0.2 : GL > 8.5 ? 0.075 : 0.125, dot(phb, vec3(0.2126, 0.7152, 0.0722)) * 1.1, 0.3 * (1.0 - past)); vec3 own = mc / max(dot(ma, vec3(0.2126, 0.7152, 0.0722)), 0.01) * clamp(lp, 0.04, 0.5);',
+      '    float nearM = mix(1.0 - smoothstep(60.0, 130.0, dist), 1.0, past) * flat_ * 0.95 * (1.0 - past * smoothstep(0.0, 0.03, phb.g - max(phb.r, phb.b) * 1.05) * (1.0 - gone)) * max(max(step(0.5, gk), core), step(gone, 0.5) * step(u_span, 800.0));',
+      '    own *= GL > 11.5 ? vec3(1.08, 1.0, 0.86) : GL > 8.5 ? vec3(1.0) : vec3(0.80, 0.68, 0.66); if (well) own = vec3(0.055, 0.04, 0.028) * (0.8 + 0.4 * en); if (stair) own = vec3(dot(own, vec3(0.2126, 0.7152, 0.0722))) * vec3(1.6, 1.58, 1.52); own = mix(own, earth, core);',
       // paint on the street (lane lines, crosswalks) stays from the photo: whatever is much lighter than asphalt
-      '    float paint = asph ? smoothstep(0.34, 0.5, dot(texture(u_photo, uv).rgb, vec3(0.2126, 0.7152, 0.0722))) : 0.0; own = mix(own, texture(u_photo, uv).rgb * 0.85, paint);',
+      '    float paint = asph ? smoothstep(0.38, 0.46, dot(texture(u_photo, uv).rgb, vec3(0.2126, 0.7152, 0.0722))) : 0.0; own = mix(own, texture(u_photo, uv).rgb * 0.85, paint);',
+      '    if (lw > 0.0) { vec3 gc2 = textureGrad(u_mc, vec3(guv * 1.6, 11.0), gdx * 1.6, gdy * 1.6).rgb, ga = matAvg(11.0); vec3 gn2 = textureGrad(u_mn, vec3(guv * 1.6, 11.0), gdx * 1.6, gdy * 1.6).xyz * 2.0 - 1.0; float gb = clamp((0.4 + 0.6 * max(dot(normalize(vec3(gn2.x, gn2.z, -gn2.y)), u_sun), 0.0)) / (0.4 + 0.6 * max(dot(n, u_sun), 0.0)), 0.6, 1.5);',
+      '      vec3 lc = ga * pow(clamp(gc2 / ga, 0.0, 3.0), vec3(1.7)) / max(dot(ga, vec3(0.2126, 0.7152, 0.0722)), 0.01) * 0.085 * (0.82 + 0.36 * en) * clamp(dot(phb, vec3(0.2126, 0.7152, 0.0722)) / 0.24, 0.75, 1.25) * mix(1.0, gb, u_sunUp); own = mix(own, lc, lw); }',
       '    ph = mix(ph, own, nearM); grain = mix(grain, vec3(mix(1.0, bump, u_sunUp)), nearM); grain = mix(grain, vec3(1.0), core);',
       // the kerb: a light granite band, a hairline joint along its edges
       '    float kj = smoothstep(0.11, 0.14, edge); vec3 granite = vec3(0.30, 0.30, 0.29) * (0.9 + 0.2 * fract(sin(floor(dot(v_pos.xz, vec2(1.0))) * 12.9) * 4375.5));',
       '    ph = mix(ph, granite * (1.0 - 0.45 * kj), kerb); grain = mix(grain, vec3(1.0), kerb); ph *= 1.0 - 0.45 * gutter;',
       '  }',
-      '  float grass = smoothstep(0.0, 0.03, phb.g - max(phb.r, phb.b) * 1.05) * (1.0 - gone);',
+      '  float grass = max(smoothstep(0.0, 0.03, phb.g - max(phb.r, phb.b) * 1.05) * (1.0 - gone), lw);',
       '  if (past > 0.0 && flat_ < 1.0) { vec3 ma = matAvg(GL); vec3 own = ma / max(dot(ma, vec3(0.2126, 0.7152, 0.0722)), 0.01) * (GL > 9.5 ? 0.2 : GL > 8.5 ? 0.075 : 0.125) * (GL > 8.5 ? vec3(1.0) : vec3(0.80, 0.68, 0.66)); own = mix(own, earth, core); ph = mix(ph, own, past * 0.95 * (1.0 - flat_) * step(0.05, n.y) * (1.0 - grass) * max(step(0.5, gk), core)); }',
       '  float ao = 1.0 - 0.5 * aoc.r * step(0.05, n.y) * step(u_span, 800.0) * u_mat;',
       '  vec3 col = ph * grain * (0.82 + 0.3 * sh) * 1.12 * ao;',
@@ -1521,6 +1530,9 @@ vizkit.define({
     if (mode === 'walk') {
       // the nearest open spot
       var best = [x, z]; if (this.blocked(x, z)) { for (var r = 1; r < 40; r++) { var hit = false; for (var a = 0; a < 16 && !hit; a++) { var px = x + Math.cos(a / 16 * 6.283) * r, pz = z + Math.sin(a / 16 * 6.283) * r; if (!this.blocked(px, pz)) { best = [px, pz]; hit = true; } } if (hit) break; } }
+      // a jump from the map that lands facing a wall turns toward the longest open view, nearest the asked heading first
+      var self = this, clear = function (yw) { for (var d = 1; d <= 40; d += 1) if (self.blocked(best[0] + Math.sin(yw) * d, best[1] - Math.cos(yw) * d)) return d; return 41; };
+      if (ms && clear(yaw) < 8) { var by = yaw, bd = clear(yaw); for (var k = 1; k <= 12; k++) for (var sg = -1; sg <= 1; sg += 2) { var yw = yaw + sg * k * Math.PI / 12, d = clear(yw); if (d > bd + 2) { bd = d; by = yw; } } yaw = by; }
       this.anim = ms ? { t0: null, ms: 1600, from: { x: c.mode === 'walk' ? c.x : c.fx, z: c.mode === 'walk' ? c.z : c.fz, yaw: c.mode === 'walk' ? c.yaw : c.fyaw }, to: { x: best[0], z: best[1], yaw: yaw, pitch: pitch != null ? pitch : -0.02 }, mode: 'walk' } : null;
       c.mode = 'walk'; this.lastMode = 'walk';
       if (!ms) { c.x = best[0]; c.z = best[1]; c.yaw = yaw; c.pitch = pitch != null ? pitch : -0.02; }

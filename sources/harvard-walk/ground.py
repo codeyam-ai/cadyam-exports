@@ -2,6 +2,7 @@
 # R: 1 street asphalt (outside every parcel), 0 inside parcels (the photo decides), 2 concrete sidewalk, 3 brick sidewalk,
 #    4 asphalt sidewalk, 5 plaza, 6 tree well, 7 driveway or parking, 8 traffic island, 9 stairs
 # G: distance to the nearest mapped curb line, 0..2.55 m in 1 cm steps (255 = farther)
+# B: lawn (255) vs path (0) inside parcels, from the photo
 import json, os, io, base64, csv, math
 import numpy as np
 from PIL import Image, ImageDraw
@@ -53,7 +54,55 @@ for f in json.load(open(DL + '/BASEMAP_Curbs.geojson'))['features']:
             d = np.hypot(X - ax - t * dx, Y - ay - t * dy) * RES
             np.minimum(dist[y0:y1, x0:x1], d, out=dist[y0:y1, x0:x1]); nseg += 1
 G = np.clip(np.round(dist * 100), 0, 255).astype(np.uint8)
-rgb = np.dstack([cls.astype(np.uint8), G, np.zeros_like(G)])
+
+# B: lawn inside parcels, from the 2025 photo (255 lawn, 0 path or paving). Paths are lighter than their
+# surroundings and not green, or light and smooth; specks under ~75 m2 that join no network are dropped.
+class nd:
+    @staticmethod
+    def uniform_filter(a,k):
+        a=np.asarray(a,np.float64); p=k//2; P=np.pad(a,p,mode='edge'); c=P.cumsum(0).cumsum(1); c=np.pad(c,((1,0),(1,0)))
+        H,W=a.shape; return ((c[k:k+H,k:k+W]-c[0:H,k:k+W]-c[k:k+H,0:W]+c[0:H,0:W])/(k*k)).astype(np.float32)
+    @staticmethod
+    def binary_opening(m,iterations=1): return nd._mx(nd._mn(m))
+    @staticmethod
+    def binary_closing(m,iterations=1): return nd._mn(nd._mx(m))
+    @staticmethod
+    def _mx(m): return nd.uniform_filter(m.astype(np.float32),3)>0.01
+    @staticmethod
+    def _mn(m): return nd.uniform_filter(m.astype(np.float32),3)>0.99
+full=np.asarray(Image.open(''+DL+'/photo-box.jpg').convert('RGB')).astype(np.float32)/255   # 4096 px, 17 cm
+Lf=0.2126*full[...,0]+0.7152*full[...,1]+0.0722*full[...,2]
+# texture: local std of luminance over ~0.7 m, at full res, then pooled to 0.5 m
+m=nd.uniform_filter(Lf,5); v=nd.uniform_filter(Lf*Lf,5)-m*m; sd=np.sqrt(np.maximum(v,0))
+def pool(a): return np.asarray(Image.fromarray(a.astype(np.float32),'F').resize((N,N),Image.BOX))
+sd=pool(sd); L=pool(Lf); gr=pool(full[...,1]-full[...,0]); bl=pool(full[...,2]-full[...,0])
+for a in (sd,L,gr): pass
+sd=nd.uniform_filter(sd,3); L=nd.uniform_filter(L,3); gr=nd.uniform_filter(gr,3)
+Lb = nd.uniform_filter(L, 15)
+path = ((L - Lb > 0.025) & (gr < -0.005)) | ((L > 0.5) & (sd < 0.05))
+path = nd.binary_closing(nd.binary_opening(path))
+def label(m):
+    # union-find over 4-connected runs
+    H,W=m.shape; lab=np.zeros((H,W),np.int32); par=[0]; nxt=1
+    def find(a):
+        while par[a]!=a: par[a]=par[par[a]]; a=par[a]
+        return a
+    for y in range(H):
+        row=m[y]; xs=np.flatnonzero(row)
+        if not len(xs): continue
+        br=np.flatnonzero(np.diff(xs)!=1)+1; starts=np.split(xs,br)
+        for run in starts:
+            up=lab[y-1,run[0]:run[-1]+1] if y else np.zeros(0,np.int32); ups=set(up[up>0].tolist())
+            if ups:
+                r=min(find(u) for u in ups)
+                for u in ups: par[find(u)]=r
+            else: r=nxt; par.append(nxt); nxt+=1
+            lab[y,run[0]:run[-1]+1]=r
+    P=np.array([find(i) for i in range(nxt)],np.int32); return P[lab]
+lab = label(path); ids, cnt = np.unique(lab, return_counts=True); path = np.isin(lab, ids[(cnt >= 300) & (ids > 0)])
+lawn = ((cls == 0) & ~path).astype(np.float32)
+lawn = np.clip(nd.uniform_filter(lawn, 3) * 255, 0, 255).astype(np.uint8)
+rgb = np.dstack([cls.astype(np.uint8), G, lawn])
 im = Image.fromarray(rgb, 'RGB'); im.save(DL + '/gclass.png', optimize=True)
 b = base64.b64encode(open(DL + '/gclass.png', 'rb').read()).decode()
 with open(D + '/data/gclass.csv', 'w', newline='') as fo:
