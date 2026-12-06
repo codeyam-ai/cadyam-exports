@@ -970,7 +970,7 @@ vizkit.define({
       // weathering: soot and splash near the pavement, patchy variation across the wall, darker streaks below each sill
       'float pat = vn2(vec2(u, y) * 0.6 + seed * 3.0);',
       'float base = 1.0 - smoothstep(0.0, 1.6, y);',
-      'float streak = inX * step(0.5, fl) * smoothstep(lo, lo - 0.25, fy) * (1.0 - win) * (0.5 + 0.5 * h1(floor(u * 6.0) + seed));',
+      'float streak = (mid > 6.5 ? 0.0 : 1.0) * inX * step(0.5, fl) * smoothstep(lo, lo - 0.25, fy) * (1.0 - win) * (0.5 + 0.5 * h1(floor(u * 6.0) + seed));',
       'float dirt = clamp(base * 0.55 + (pat - 0.5) * 0.35 + streak * 0.35, -0.2, 0.7);',
       'vec3 grey = vec3(dot(wall, vec3(0.2126, 0.7152, 0.0722)));',
       'wall = mix(wall, mix(wall, grey, 0.4) * 0.6, max(dirt, 0.0) * (1.0 - win * inGlass)) * (1.0 - min(dirt, 0.0) * 0.4);',
