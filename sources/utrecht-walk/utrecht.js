@@ -261,6 +261,16 @@ vizkit.define({
         var o2 = (W + b) * 4; u8[o2] = Math.round(Math.sqrt(Math.min(1, r)) * 255); u8[o2 + 1] = Math.round(Math.sqrt(Math.min(1, g)) * 255); u8[o2 + 2] = Math.round(Math.sqrt(Math.min(1, bl)) * 255); u8[o2 + 3] = 255;
       }
     }
+      // the ring that hides a gone building's overhanging roof in the photo takes the ground just beyond it: red paving, grey, or garden (bare earth)
+      var A8 = this.aoU8, Y0 = this.yrCell, YR = this.yrRing;
+      if (A8 && img) {
+        for (var z = 0; z < SIZE; z++) for (var x = 0; x < SIZE; x++) { var k = z * SIZE + x; if (Y0[k] || !YR[k]) continue;
+          var sr = 0, sg = 0, sb = 0, sn = 0;
+          for (var dz = -4; dz <= 4; dz++) for (var dx = -4; dx <= 4; dx++) { var zz = z + dz, xx = x + dx; if (zz < 0 || xx < 0 || zz >= SIZE || xx >= SIZE) continue; var q = zz * SIZE + xx; if (YR[q] || Y0[q]) continue; sr += lin[px[q * 4]]; sg += lin[px[q * 4 + 1]]; sb += lin[px[q * 4 + 2]]; sn++; }
+          var kind = 0; if (sn) { sr /= sn; sg /= sn; sb /= sn; kind = sg - Math.max(sr, sb) * 1.05 > 0 ? 200 : sr > sb * 1.12 ? 100 : 0; }
+          A8[k * 4 + 3] = kind; }
+        gl.bindTexture(gl.TEXTURE_2D, this.aoTex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, SIZE, SIZE, gl.RGBA, gl.UNSIGNED_BYTE, A8); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+      }
     if (!this.roofTex) this.roofTex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.roofTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, W, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, u8);
@@ -286,7 +296,8 @@ vizkit.define({
     for (var z = 0; z < SIZE; z++) for (var x = 0; x < SIZE; x++) { if (Y0[z * SIZE + x]) continue; var best = 0;
       for (var dz = -2; dz <= 2; dz++) for (var dx = -2; dx <= 2; dx++) { var zz = z + dz, xx = x + dx; if (zz < 0 || xx < 0 || zz >= SIZE || xx >= SIZE || dx * dx + dz * dz > 5) continue; var q = Y0[zz * SIZE + xx]; if (q && (!best || q < best)) best = q; }
       YC[z * SIZE + x] = best; }
-    var u8 = new Uint8Array(SIZE * SIZE * 4); for (i = 0; i < SIZE * SIZE; i++) { u8[i * 4] = Math.round(Math.min(1, a[i]) * 255); u8[i * 4 + 1] = Math.round(cn[i] * 255); u8[i * 4 + 2] = YC[i] ? Math.max(1, Math.min(255, Math.ceil((YC[i] - 1000) / 4.1) + 1)) : 0; u8[i * 4 + 3] = 255; }
+    var u8 = new Uint8Array(SIZE * SIZE * 4); for (i = 0; i < SIZE * SIZE; i++) { u8[i * 4] = Math.round(Math.min(1, a[i]) * 255); u8[i * 4 + 1] = Math.round(cn[i] * 255); u8[i * 4 + 2] = YC[i] ? Math.max(1, Math.min(255, Math.ceil((YC[i] - 1000) / 4.1) + 1)) : 0; u8[i * 4 + 3] = Y0[i] ? 255 : 0; }
+    this.aoU8 = u8; this.yrRing = YC;
     var t = this.aoTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, SIZE, SIZE, 0, gl.RGBA, gl.UNSIGNED_BYTE, u8); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -940,9 +951,9 @@ vizkit.define({
       '#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec3 v_nor; uniform sampler2D u_photo;', LIGHT, 'out vec4 o;',
       'uniform float u_span; uniform float u_kerb; uniform float u_year;',
       // 1 where the photo shows a roof whose building is later than the year: four nearest metres, blended
-      'float goneAt(vec2 p) { vec2 c = p + 349.5; ivec2 i = ivec2(floor(c)); vec2 f = fract(c); float g[4];',
-      '  for (int k = 0; k < 4; k++) { float b = texelFetch(u_ao, clamp(i + ivec2(k & 1, k >> 1), 0, 699), 0).b * 255.0; g[k] = b > 0.5 && 1000.0 + (b - 1.0) * 4.1 > u_year ? 1.0 : 0.0; }',
-      '  return smoothstep(0.2, 0.8, mix(mix(g[0], g[1], f.x), mix(g[2], g[3], f.x), f.y)); }',
+      'vec3 goneAt(vec2 p) { vec2 c = p + 349.5; ivec2 i = ivec2(floor(c)); vec2 f = fract(c); float g[4], h[4], r[4];',
+      '  for (int k = 0; k < 4; k++) { vec4 t = texelFetch(u_ao, clamp(i + ivec2(k & 1, k >> 1), 0, 699), 0); float b = t.b * 255.0; g[k] = b > 0.5 && 1000.0 + (b - 1.0) * 4.1 > u_year ? 1.0 : 0.0; h[k] = g[k] * step(0.7, t.a); r[k] = g[k] * step(0.25, t.a) * (1.0 - step(0.7, t.a)); }',
+      '  return smoothstep(0.2, 0.8, vec3(mix(mix(g[0], g[1], f.x), mix(g[2], g[3], f.x), f.y), mix(mix(h[0], h[1], f.x), mix(h[2], h[3], f.x), f.y), mix(mix(r[0], r[1], f.x), mix(r[2], r[3], f.x), f.y))); }',
       // red paving or grey, from the photo: positive where red; its zero line is where a kerb runs
       'float cls(vec2 p) { vec3 c = textureLod(u_photo, p / u_span + 0.5, 4.0).rgb; return c.r - c.b * 1.12; }',
       'void main() {',
@@ -956,9 +967,12 @@ vizkit.define({
       '  float pave = mix(1.0, (0.78 + 0.12 * rnd) * mix(0.72, 1.0, joint), near * step(0.05, n.y));',
       // up close the street is the material: red clinker in herringbone where the photo is red, grey where it is grey
       '  vec2 aoc = u_span < 800.0 ? texture(u_ao, vec2(v_pos.x / 700.0 + 0.5, v_pos.z / 700.0 + 0.5)).rg : vec2(0.0);',
-      '  float gone = u_year < 2025.0 && u_span < 800.0 ? goneAt(v_pos.xz) : 0.0; aoc.r *= 1.0 - gone;',
+      '  vec3 gc = u_year < 2025.0 && u_span < 800.0 ? goneAt(v_pos.xz) : vec3(0.0); float gone = gc.x, core = gc.y, ringRed = gc.z / max(gc.x - gc.y, 0.01); aoc.r *= 1.0 - gone;',
       '  vec2 ep = v_pos.xz * 0.21; vec2 ei = floor(ep), ef = fract(ep); ef = ef * ef * (3.0 - 2.0 * ef); float e00 = fract(sin(dot(ei, vec2(12.99, 78.23))) * 43758.5), e10 = fract(sin(dot(ei + vec2(1.0, 0.0), vec2(12.99, 78.23))) * 43758.5), e01 = fract(sin(dot(ei + vec2(0.0, 1.0), vec2(12.99, 78.23))) * 43758.5), e11 = fract(sin(dot(ei + 1.0, vec2(12.99, 78.23))) * 43758.5);',
       '  float en = mix(mix(e00, e10, ef.x), mix(e01, e11, ef.x), ef.y); vec3 earth = mix(vec3(0.080, 0.068, 0.050), vec3(0.066, 0.066, 0.046), en);',
+      // bare earth only on the building's own metres; the 2 m ring that hides the photo's overhanging roof is street
+      '  vec3 ringC = vec3(0.098, 0.098, 0.102); if (gc.z > 0.0) { vec3 m8 = matAvg(8.0); ringC = mix(ringC, m8 / max(dot(m8, vec3(0.2126, 0.7152, 0.0722)), 0.01) * 0.125 * vec3(0.80, 0.68, 0.66), clamp(ringRed, 0.0, 1.0)); }',
+      '  earth = mix(ringC, earth, core);',
       // going back in time: the photo's shadows were cast by buildings that may not stand yet, so the streets take the paving's own colour at every distance (grass keeps the photo)
       '  float past = u_span < 800.0 ? smoothstep(2024.0, 1980.0, u_year) : 0.0;',
       // under a crown the photo shows leaves: take the street's grey there instead
@@ -969,7 +983,7 @@ vizkit.define({
       '  vec3 grain = vec3(pave);',
       '  if (flat_ > 0.0) {',
       '    float c0 = cls(v_pos.xz), gxk = 0.0, gzk = 0.0; if (u_kerb > 0.5 && dist < 70.0) { gxk = cls(v_pos.xz + vec2(0.6, 0.0)) - cls(v_pos.xz - vec2(0.6, 0.0)); gzk = cls(v_pos.xz + vec2(0.0, 0.6)) - cls(v_pos.xz - vec2(0.0, 0.6)); }',
-      '    float gk = length(vec2(gxk, gzk)) / 1.2; float edge = abs(c0) / max(gk, 1e-4); GL = c0 > 0.0 && gone < 0.5 ? 8.0 : 9.0;',
+      '    float gk = length(vec2(gxk, gzk)) / 1.2; float edge = abs(c0) / max(gk, 1e-4); GL = gone < 0.5 ? (c0 > 0.0 ? 8.0 : 9.0) : (ringRed > 0.5 && core < 0.5 ? 8.0 : 9.0);',
       '    float kerb = (1.0 - smoothstep(0.11, 0.14, edge)) * smoothstep(0.005, 0.015, gk) * (1.0 - smoothstep(40.0, 70.0, dist)) * (1.0 - gone);',
       '    vec3 mc = textureGrad(u_mc, vec3(guv, GL), gdx, gdy).rgb, ma = matAvg(GL); vec3 det = clamp(mc / ma, 0.0, 2.5);',
       '    vec3 gm = textureGrad(u_mn, vec3(guv, GL), gdx, gdy).xyz * 2.0 - 1.0; vec3 gn = normalize(vec3(1.0, 0.0, 0.0) * gm.x + vec3(0.0, 0.0, -1.0) * gm.y + n * gm.z);',
@@ -978,14 +992,14 @@ vizkit.define({
       // near the eye the paving's own colour takes over from the blurry photo; its brightness only leans on the photo, whose shadows were cast by another sun
       '    float lp = mix(GL > 8.5 ? 0.11 : 0.125, dot(phb, vec3(0.2126, 0.7152, 0.0722)) * 1.1, 0.3 * (1.0 - past)); vec3 own = mc / max(dot(ma, vec3(0.2126, 0.7152, 0.0722)), 0.01) * clamp(lp, 0.04, 0.5);',
       '    float nearM = mix(1.0 - smoothstep(60.0, 130.0, dist), 1.0, past) * flat_ * 0.95 * (1.0 - past * smoothstep(0.0, 0.03, phb.g - max(phb.r, phb.b) * 1.05) * (1.0 - gone));',
-      '    own *= GL > 8.5 ? vec3(1.0) : vec3(0.80, 0.68, 0.66); own = mix(own, earth, gone);',
-      '    ph = mix(ph, own, nearM); grain = mix(grain, vec3(mix(1.0, bump, u_sunUp)), nearM); grain = mix(grain, vec3(1.0), gone);',
+      '    own *= GL > 8.5 ? vec3(1.0) : vec3(0.80, 0.68, 0.66); own = mix(own, earth, core);',
+      '    ph = mix(ph, own, nearM); grain = mix(grain, vec3(mix(1.0, bump, u_sunUp)), nearM); grain = mix(grain, vec3(1.0), core);',
       // the kerb: a light granite band, a hairline joint along its edges
       '    float kj = smoothstep(0.1, 0.125, edge); vec3 granite = vec3(0.30, 0.30, 0.29) * (0.9 + 0.2 * fract(sin(floor(dot(v_pos.xz, vec2(1.0))) * 12.9) * 4375.5));',
       '    ph = mix(ph, granite * (1.0 - 0.45 * kj), kerb); grain = mix(grain, vec3(1.0), kerb);',
       '  }',
       '  float grass = smoothstep(0.0, 0.03, phb.g - max(phb.r, phb.b) * 1.05) * (1.0 - gone);',
-      '  if (past > 0.0 && flat_ < 1.0) { vec3 ma = matAvg(GL); vec3 own = ma / max(dot(ma, vec3(0.2126, 0.7152, 0.0722)), 0.01) * (GL > 8.5 ? 0.11 : 0.125) * (GL > 8.5 ? vec3(1.0) : vec3(0.80, 0.68, 0.66)); own = mix(own, earth, gone); ph = mix(ph, own, past * 0.95 * (1.0 - flat_) * step(0.05, n.y) * (1.0 - grass)); }',
+      '  if (past > 0.0 && flat_ < 1.0) { vec3 ma = matAvg(GL); vec3 own = ma / max(dot(ma, vec3(0.2126, 0.7152, 0.0722)), 0.01) * (GL > 8.5 ? 0.11 : 0.125) * (GL > 8.5 ? vec3(1.0) : vec3(0.80, 0.68, 0.66)); own = mix(own, earth, core); ph = mix(ph, own, past * 0.95 * (1.0 - flat_) * step(0.05, n.y) * (1.0 - grass)); }',
       '  float ao = 1.0 - 0.5 * aoc.r * step(0.05, n.y) * step(u_span, 800.0) * u_mat;',
       '  vec3 col = ph * grain * (0.82 + 0.3 * sh) * 1.12 * ao;',
       '  col = col * mix(vec3(0.07, 0.08, 0.12), vec3(1.0), u_day) + ph * grain * lampLight(v_pos, n) * 0.9;',
