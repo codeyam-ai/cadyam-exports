@@ -660,7 +660,7 @@ vizkit.define({
     var fp = [], fn = [];
     for (var s = 0; s < qm.length / 3; s++) {
       var mx = Math.floor(qm[s * 3] + HALF), mz = Math.floor(qm[s * 3 + 1] + HALF);
-      var under = false; if (!qm[s * 3 + 2]) for (var oz = -1; oz <= 1; oz++) for (var ox = -1; ox <= 1; ox++) { var ux = mx + ox, uz = mz + oz; if (ux >= 0 && uz >= 0 && ux < SIZE && uz < SIZE && occ[uz * SIZE + ux]) under = true; }
+      var under = false; if (!qm[s * 3 + 2]) for (var oz = -2; oz <= 2; oz++) for (var ox = -2; ox <= 2; ox++) { var ux = mx + ox, uz = mz + oz; if (ux >= 0 && uz >= 0 && ux < SIZE && uz < SIZE && occ[uz * SIZE + ux]) under = true; }
       if (under) continue;
       for (var v = s * 18; v < s * 18 + 18; v++) { fp.push(qp[v]); fn.push(qn[v]); }
     }
@@ -965,7 +965,7 @@ vizkit.define({
       '  vec3 grey = vec3(dot(ph, vec3(0.2126, 0.7152, 0.0722))) * vec3(0.98, 0.99, 1.0); ph = mix(ph, grey * 1.1, aoc.g);',
       '  vec3 phb = textureLod(u_photo, uv, 5.0).rgb; phb = mix(phb, vec3(dot(phb, vec3(0.2126, 0.7152, 0.0722))) * 1.1, aoc.g); phb = mix(phb, earth, gone); ph = mix(ph, earth, gone); float GL = phb.r > phb.b * 1.12 ? 8.0 : 9.0; vec2 guv = vec2(v_pos.x, -v_pos.z) / 1.4; float dist = length(v_pos - u_eye); vec2 gdx = dFdx(guv), gdy = dFdy(guv);',
       // past ~135 m the paving's grain is below a pixel: those pixels skip the material lookups
-      '  float flat_ = step(0.05, n.y) * step(u_span, 800.0) * u_mat * (1.0 - smoothstep(95.0, 135.0, dist));',
+      '  float flat_ = step(0.05, n.y) * step(u_span, 800.0) * u_mat * (1.0 - smoothstep(120.0, 150.0, dist));',
       '  vec3 grain = vec3(pave);',
       '  if (flat_ > 0.0) {',
       '    float c0 = cls(v_pos.xz), gxk = 0.0, gzk = 0.0; if (u_kerb > 0.5 && dist < 70.0) { gxk = cls(v_pos.xz + vec2(0.6, 0.0)) - cls(v_pos.xz - vec2(0.6, 0.0)); gzk = cls(v_pos.xz + vec2(0.0, 0.6)) - cls(v_pos.xz - vec2(0.0, 0.6)); }',
@@ -976,16 +976,16 @@ vizkit.define({
       '    float bump = clamp((0.4 + 0.6 * max(dot(gn, u_sun), 0.0)) / (0.4 + 0.6 * max(dot(n, u_sun), 0.0)), 0.55, 1.6);',
       '    grain = mix(grain, det * mix(1.0, bump, u_sunUp), flat_);',
       // near the eye the paving's own colour takes over from the blurry photo; its brightness only leans on the photo, whose shadows were cast by another sun
-      '    float lp = mix(GL > 8.5 ? 0.11 : 0.2, dot(phb, vec3(0.2126, 0.7152, 0.0722)) * 1.1, 0.3 * (1.0 - past)); vec3 own = mc / max(dot(ma, vec3(0.2126, 0.7152, 0.0722)), 0.01) * clamp(lp, 0.04, 0.5);',
-      '    float nearM = mix(1.0 - smoothstep(25.0, 100.0, dist), 1.0, past) * flat_ * 0.95 * (1.0 - past * smoothstep(0.0, 0.03, phb.g - max(phb.r, phb.b) * 1.05) * (1.0 - gone));',
-      '    own *= GL > 8.5 ? vec3(1.0) : vec3(0.82, 0.74, 0.72); own = mix(own, earth, gone);',
+      '    float lp = mix(GL > 8.5 ? 0.11 : 0.125, dot(phb, vec3(0.2126, 0.7152, 0.0722)) * 1.1, 0.3 * (1.0 - past)); vec3 own = mc / max(dot(ma, vec3(0.2126, 0.7152, 0.0722)), 0.01) * clamp(lp, 0.04, 0.5);',
+      '    float nearM = mix(1.0 - smoothstep(60.0, 130.0, dist), 1.0, past) * flat_ * 0.95 * (1.0 - past * smoothstep(0.0, 0.03, phb.g - max(phb.r, phb.b) * 1.05) * (1.0 - gone));',
+      '    own *= GL > 8.5 ? vec3(1.0) : vec3(0.80, 0.68, 0.66); own = mix(own, earth, gone);',
       '    ph = mix(ph, own, nearM); grain = mix(grain, vec3(mix(1.0, bump, u_sunUp)), nearM); grain = mix(grain, vec3(1.0), gone);',
       // the kerb: a light granite band, a hairline joint along its edges
       '    float kj = smoothstep(0.1, 0.125, edge); vec3 granite = vec3(0.30, 0.30, 0.29) * (0.9 + 0.2 * fract(sin(floor(dot(v_pos.xz, vec2(1.0))) * 12.9) * 4375.5));',
       '    ph = mix(ph, granite * (1.0 - 0.45 * kj), kerb); grain = mix(grain, vec3(1.0), kerb);',
       '  }',
       '  float grass = smoothstep(0.0, 0.03, phb.g - max(phb.r, phb.b) * 1.05) * (1.0 - gone);',
-      '  if (past > 0.0 && flat_ < 1.0) { vec3 ma = matAvg(GL); vec3 own = ma / max(dot(ma, vec3(0.2126, 0.7152, 0.0722)), 0.01) * (GL > 8.5 ? 0.11 : 0.2) * (GL > 8.5 ? vec3(1.0) : vec3(0.82, 0.74, 0.72)); own = mix(own, earth, gone); ph = mix(ph, own, past * 0.95 * (1.0 - flat_) * step(0.05, n.y) * (1.0 - grass)); }',
+      '  if (past > 0.0 && flat_ < 1.0) { vec3 ma = matAvg(GL); vec3 own = ma / max(dot(ma, vec3(0.2126, 0.7152, 0.0722)), 0.01) * (GL > 8.5 ? 0.11 : 0.125) * (GL > 8.5 ? vec3(1.0) : vec3(0.80, 0.68, 0.66)); own = mix(own, earth, gone); ph = mix(ph, own, past * 0.95 * (1.0 - flat_) * step(0.05, n.y) * (1.0 - grass)); }',
       '  float ao = 1.0 - 0.5 * aoc.r * step(0.05, n.y) * step(u_span, 800.0) * u_mat;',
       '  vec3 col = ph * grain * (0.82 + 0.3 * sh) * 1.12 * ao;',
       '  col = col * mix(vec3(0.07, 0.08, 0.12), vec3(1.0), u_day) + ph * grain * lampLight(v_pos, n) * 0.9;',
