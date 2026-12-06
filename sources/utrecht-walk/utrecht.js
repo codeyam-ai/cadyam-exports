@@ -250,9 +250,17 @@ vizkit.define({
       for (var z = 0; z < SIZE; z++) { var acc = 0; for (var x = -R; x < SIZE + R; x++) { if (x + R < SIZE) acc += a[z * SIZE + x + R]; if (x - R - 1 >= 0) acc -= a[z * SIZE + x - R - 1]; if (x >= 0 && x < SIZE) b[z * SIZE + x] = acc / (2 * R + 1); } }
       for (x = 0; x < SIZE; x++) { acc = 0; for (z = -R; z < SIZE + R; z++) { if (z + R < SIZE) acc += b[(z + R) * SIZE + x]; if (z - R - 1 >= 0) acc -= b[(z - R - 1) * SIZE + x]; if (z >= 0 && z < SIZE) a[z * SIZE + x] = acc / (2 * R + 1); } }
     }
-    var u8 = new Uint8Array(SIZE * SIZE); for (i = 0; i < u8.length; i++) u8[i] = Math.round(Math.min(1, a[i]) * 255);
+    // second channel: the tree crowns, a soft disc each, where the photo shows leaves rather than paving
+    var cn = new Float32Array(SIZE * SIZE);
+    (this.crowns || []).forEach(function (c) {
+      var R = c[2] * 0.95 + 1, cx = c[0] + HALF, cz = c[1] + HALF;
+      for (var zz = Math.max(0, Math.floor(cz - R)); zz <= Math.min(SIZE - 1, Math.ceil(cz + R)); zz++) for (var xx = Math.max(0, Math.floor(cx - R)); xx <= Math.min(SIZE - 1, Math.ceil(cx + R)); xx++) {
+        var d = Math.hypot(xx + 0.5 - cx, zz + 0.5 - cz), v = Math.max(0, Math.min(1, (R - d) / 1.5)); if (v > cn[zz * SIZE + xx]) cn[zz * SIZE + xx] = v;
+      }
+    });
+    var u8 = new Uint8Array(SIZE * SIZE * 2); for (i = 0; i < SIZE * SIZE; i++) { u8[i * 2] = Math.round(Math.min(1, a[i]) * 255); u8[i * 2 + 1] = Math.round(cn[i] * 255); }
     var t = this.aoTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, SIZE, SIZE, 0, gl.RED, gl.UNSIGNED_BYTE, u8); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, SIZE, SIZE, 0, gl.RG, gl.UNSIGNED_BYTE, u8); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   },
@@ -491,6 +499,8 @@ vizkit.define({
     });
     return self.tiled([{ data: new Float32Array(pos), size: 3 }, { data: new Float32Array(nor), size: 3 }, { data: new Float32Array(col), size: 4 }, { data: new Float32Array(ex), size: 4 }], null, 1.5);
     };
+    // where the aerial photo shows a crown instead of the street under it
+    this.crowns = (T.x || []).map(function (x0, i) { var h = Math.max(3, +T.h[i]); return [+x0, +T.z[i], Math.max(+T.r[i], h * 0.28)]; });
     this.treeMesh = build(); far = true; this.treeFar = build(); pos = nor = col = ex = null;
     this.leafAtlas();
   },
@@ -583,7 +593,10 @@ vizkit.define({
     }
     this.ground = this.tiled([{ data: new Float32Array(gp), size: 3 }, { data: gn, size: 3 }], new Uint32Array(gi), 0.5);
     this.water = this.vao([{ data: new Float32Array(wq), size: 3 }]); this.water.count = wq.length / 3;
-    var R = 2000, oy = 3.6; this.outerMesh = this.vao([{ data: new Float32Array([-R, oy, -R, R, oy, -R, R, oy, R, -R, oy, -R, R, oy, R, -R, oy, R]), size: 3 }, { data: new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]), size: 3 }]);
+    // the land beyond the model: a frame round the 700 m square, never over it (the old centre lies below its height in places)
+    var R = 2000, oy = 3.6, E = HALF - 1, op = [], on = [];
+    [[-R, -R, R, -E], [-R, E, R, R], [-R, -E, -E, E], [E, -E, R, E]].forEach(function (q) { [[q[0], q[1]], [q[2], q[1]], [q[2], q[3]], [q[0], q[1]], [q[2], q[3]], [q[0], q[3]]].forEach(function (v) { op.push(v[0], oy, v[1]); on.push(0, 1, 0); }); });
+    this.outerMesh = this.vao([{ data: new Float32Array(op), size: 3 }, { data: new Float32Array(on), size: 3 }]);
 
     // buildings: flat-shaded triangles; per vertex position, normal, (year, floors, eave, ground), (top, seed, roof?, index)
     var pos = [], nor = [], a1 = [], a2 = [];
@@ -591,8 +604,8 @@ vizkit.define({
     (B.id || []).forEach(function (id, bi) {
       var V = String(B.v[bi]).split(' ').map(function (q) { var k = q.split(','); return [k[0] / 20, k[1] / 20, k[2] / 20]; });
       var o = { id: String(id), year: +B.year[bi] || 0, floors: +B.floors[bi] || 0, ground: +B.ground[bi], eave: +B.eave[bi], top: +B.top[bi], cx: +B.cx[bi], cz: +B.cz[bi] };
-      // stone: the Dom tower, the churches (old and tall), and the Dom tower's registered upper part
-      o.stone = (o.top - o.ground > 30 && o.year > 0 && o.year < 1700) || o.id === '0344100000039778' || o.id === '344100000039778' || (Math.hypot(o.cx + 8.5, o.cz + 4) < 32 && o.top - o.ground > 40);
+      // stone: the Dom tower, the churches (old and tall, or medieval with no storeys registered), and the Dom tower's registered upper part
+      o.stone = (o.top - o.ground > 30 && o.year > 0 && o.year < 1700) || (o.year > 0 && o.year < 1400 && !o.floors && o.top - o.ground > 15) || o.id === '0344100000039778' || o.id === '344100000039778' || (Math.hypot(o.cx + 8.5, o.cz + 4) < 32 && o.top - o.ground > 40);
       self.buildings.push(o);
       var seed = ((bi * 2654435761) % 1000) / 1000;
       var add = function (tris, roof) {
@@ -798,11 +811,16 @@ vizkit.define({
       '    float frame = inX * inY - smoothstep(0.5 - wide + 0.05, 0.5 - wide + 0.06, fu) * (1.0 - smoothstep(0.5 + wide - 0.06, 0.5 + wide - 0.05, fu)) * smoothstep(lo + 0.04, lo + 0.05, fy) * (1.0 - smoothstep(hi - 0.05, hi - 0.04, fy));',
       '    vec3 v = normalize(u_eye - v_pos); float fr = pow(1.0 - max(dot(n, v), 0.0), 3.0);',
       '    vec3 rv = reflect(-v, n); float wid = h1(floor(u / gap) * 7.3 + fl * 3.1 + seed * 11.0);',
+      '    float frf = 0.1 + 0.6 * fr; vec3 glass = mix(vec3(0.55, 0.6, 0.62), u_sky, clamp(rv.y * 3.0 + 0.3, 0.0, 1.0)) * 0.55 * frf;',
+      '    vec3 avg = mix(brick, glass, 0.22);',
+      // only window pixels pay for the trace into the room: most of a wall is wall
+      '    vec3 wall = brick; float inGlass = 0.0, fb = 0.0; vec3 roomRad = vec3(0.0);',
+      '    if (win > 0.001) {',
       // the window is set into the wall: trace the view to the glass, then on into a room
       '    vec3 X3 = vec3(t.x, 0.0, t.y); vec3 rd = -v; vec3 rl = vec3(dot(rd, X3), rd.y, max(dot(rd, -n), 0.03));',
       '    float W = wide * gap, H = (hi - lo) * sh; vec2 wp = vec2((fu - 0.5) * gap, (fy - lo) * sh);',
       '    float dR = year < 1900.0 ? 0.2 : 0.11; vec2 hg = wp + rl.xy * (dR / rl.z);',
-      '    float inGlass = step(abs(hg.x), W) * step(0.0, hg.y) * step(hg.y, H);',
+      '    inGlass = step(abs(hg.x), W) * step(0.0, hg.y) * step(hg.y, H);',
       '    float RW = gap * 0.5 + 0.7, RD = 3.0 + 2.5 * h1(wid * 5.1), f0 = -lo * sh, ce = (1.0 - lo) * sh;',
       '    float sx = rl.x >= 0.0 ? 1.0 : -1.0; float tx = (sx * RW - hg.x) / (abs(rl.x) < 1e-4 ? sx * 1e-4 : rl.x);',
       '    float ty = rl.y > 0.0 ? (ce - hg.y) / rl.y : (f0 - hg.y) / min(rl.y, -1e-4); float tz = RD / rl.z; float tm = min(tx, min(ty, tz));',
@@ -816,33 +834,33 @@ vizkit.define({
       '    float cur = step(0.35, h1(wid * 4.2)) * step(W * (0.5 + 0.35 * h1(wid * 9.1)), abs(hg.x));',
       '    vec3 cloth = pow(mix(vec3(0.85, 0.82, 0.74), mix(vec3(0.45, 0.12, 0.10), vec3(0.20, 0.28, 0.40), h1(wid * 2.9)), step(0.6, h1(wid * 3.7))), vec3(2.2));',
       '    float lit = (fl < 0.5 ? step(0.25, wid) : step(year < 1900.0 ? 0.45 : 0.6, h1(wid * 17.3 + 0.7)));',
-      '    vec3 roomRad = mix(room * deep, cloth * 0.8, cur) * (u_day * (fl < 0.5 ? 0.55 : 0.28) + (1.0 - u_day) * lit * (fl < 0.5 ? 2.4 : 1.7) * vec3(1.0, 0.72, 0.42));',
+      '    roomRad = mix(room * deep, cloth * 0.8, cur) * (u_day * (fl < 0.5 ? 0.55 : 0.28) + (1.0 - u_day) * lit * (fl < 0.5 ? 2.4 : 1.7) * vec3(1.0, 0.72, 0.42));',
       // frame and glazing bars sit at the glass, so they shift against the reveal as you move
       '    fu = mix(fu, hg.x / gap + 0.5, inGlass); fy = mix(fy, hg.y / sh + lo, inGlass);',
       '    frame = inX * inY - smoothstep(0.5 - wide + 0.05, 0.5 - wide + 0.06, fu) * (1.0 - smoothstep(0.5 + wide - 0.06, 0.5 + wide - 0.05, fu)) * smoothstep(lo + 0.04, lo + 0.05, fy) * (1.0 - smoothstep(hi - 0.05, hi - 0.04, fy));',
       '    vec3 inside = fl < 0.5 ? vec3(0.02, 0.016, 0.012) + vec3(0.09, 0.07, 0.045) * step(0.55, wid) * (0.6 + 0.4 * sin(u * 3.0 + y * 2.0)) : vec3(0.004, 0.006, 0.009) + vec3(0.03, 0.022, 0.012) * wid;',
-      '    float frf = 0.1 + 0.6 * fr; vec3 glass = mix(vec3(0.55, 0.6, 0.62), u_sky, clamp(rv.y * 3.0 + 0.3, 0.0, 1.0)) * 0.55 * frf;',
       '    vec3 reveal = mix(brick, pow(vec3(0.74, 0.71, 0.64), vec3(2.2)), 0.55) * 0.7;',
       // glazing bars: one upright and two across in old windows, one across in new
       '    float gx = (fu - 0.5) / wide, gy = (fy - lo) / (hi - lo);',
       '    float bars = year < 1920.0 && fl > 0.5 ? max(1.0 - smoothstep(0.0, 0.035, abs(gx)), max(1.0 - smoothstep(0.0, 0.025, abs(gy - 0.36)), 1.0 - smoothstep(0.0, 0.025, abs(gy - 0.68)))) : 1.0 - smoothstep(0.0, 0.02, abs(gy - 0.72));',
       '    bars *= fade;',
       '    vec3 trim = year < 1900.0 ? vec3(0.72, 0.70, 0.62) : vec3(0.03, 0.03, 0.035);',
-      '    vec3 avg = mix(brick, glass, 0.22);',
-      '    float fb = clamp(frame * 4.0 + bars, 0.0, 1.0) * inGlass;',
-      '    vec3 wall = mix(brick, mix(mix(reveal, glass, inGlass), trim, fb), win);',
+      '    fb = clamp(frame * 4.0 + bars, 0.0, 1.0) * inGlass;',
+      '    wall = mix(brick, mix(mix(reveal, glass, inGlass), trim, fb), win);',
+      '    }',
       // a stone lintel over each upper window
       '    float lint = inX * step(hi, fy) * (1.0 - step(hi + 0.05, fy)) * step(0.5, fl) * step(y, eave - ground - 0.4) * (stone ? 0.0 : 1.0) * (year < 1920.0 ? 1.0 : 0.0);',
       '    wall = mix(wall, pow(vec3(0.78, 0.75, 0.68), vec3(2.2)), lint * fade);',
       // mortar courses, faint, near only
       '    float course = 1.0 - 0.07 * smoothstep(0.85, 1.0, fract(y / 0.075)) * fade * (1.0 - u_mat);',
       '    if (stone) {',
-      '      float su = fract(u / 4.2), sv = fract(y / 13.0), ay = (sv - 0.35) / 0.5;',
-      '      float lx = abs(su - 0.5) / 0.11;',
+      // a low church: one row of tall round-headed windows, up to its eaves or nearly half its height (the registered eave is often a low aisle's); a tower: a row every 13 m
+      '      bool low = eave - ground < 16.0; float su = fract(u / 4.2), sv = fract(y / 13.0), ay = low ? (y - 1.8) / max(max(eave - ground, (top - ground) * 0.45) - 3.2, 1.0) : (sv - 0.35) / 0.5;',
+      '      float lx = abs(su - 0.5) / (low ? 0.12 : 0.11);',
       '      float arch = ay > 0.85 ? step(length(vec2(lx, (ay - 0.85) / 0.25)), 1.0) : step(lx, 1.0) * step(0.0, ay);',
       '      float stoneCourse = 1.0 - 0.12 * smoothstep(0.9, 1.0, fract(y / 0.6)) * fade;',
-      '      wall = mix(brick * stoneCourse * (0.9 + 0.1 * smoothstep(0.0, 0.3, abs(su - 0.5))), pow(vec3(0.07, 0.07, 0.08), vec3(2.2)), arch * step(6.0, y) * fade);',
-      '      course = 1.0; wall = mix(wall, mt * (0.9 + 0.1 * smoothstep(0.0, 0.3, abs(su - 0.5))), u_mat * (1.0 - arch * step(6.0, y) * fade));',
+      '      wall = mix(brick * stoneCourse * (0.9 + 0.1 * smoothstep(0.0, 0.3, abs(su - 0.5))), pow(vec3(0.07, 0.07, 0.08), vec3(2.2)), arch * (low ? 1.0 : step(6.0, y)) * fade);',
+      '      course = 1.0; wall = mix(wall, mt * (0.9 + 0.1 * smoothstep(0.0, 0.3, abs(su - 0.5))), u_mat * (1.0 - arch * (low ? 1.0 : step(6.0, y)) * fade));',
       '    }',
       '    col = mix(avg, wall * course, fade);',
       '    vec3 nw = normalize(mix(n, nm, u_mat * fade * (1.0 - win)));',
@@ -862,7 +880,9 @@ vizkit.define({
     ].join('\n');
     var FS_G = [
       '#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec3 v_nor; uniform sampler2D u_photo;', LIGHT, 'out vec4 o;',
-      'uniform float u_span;',
+      'uniform float u_span; uniform float u_kerb;',
+      // red paving or grey, from the photo: positive where red; its zero line is where a kerb runs
+      'float cls(vec2 p) { vec3 c = textureLod(u_photo, p / u_span + 0.5, 4.0).rgb; return c.r - c.b * 1.12; }',
       'void main() {',
       '  vec2 uv = vec2(v_pos.x / u_span + 0.5, v_pos.z / u_span + 0.5); vec3 ph = texture(u_photo, uv).rgb; vec3 n = normalize(v_nor);',
       '  float d = max(dot(n, u_sun), 0.0) * u_sunUp; float sh = d > 0.0 ? shadowAt(v_pos, n) : 0.0;',
@@ -873,15 +893,31 @@ vizkit.define({
       '  float rnd = fract(sin(dot(floor(b), vec2(12.99, 78.23))) * 43758.5);',
       '  float pave = mix(1.0, (0.78 + 0.12 * rnd) * mix(0.72, 1.0, joint), near * step(0.05, n.y));',
       // up close the street is the material: red clinker in herringbone where the photo is red, grey where it is grey
-      '  vec3 phb = textureLod(u_photo, uv, 5.0).rgb; float GL = phb.r > phb.b * 1.12 ? 8.0 : 9.0; vec2 guv = vec2(v_pos.x, -v_pos.z) / 1.4; float flat_ = step(0.05, n.y) * step(u_span, 800.0) * u_mat;',
-      '  vec3 det = clamp(matC(guv, GL) / matAvg(GL), 0.0, 2.5); vec3 gn = matN(guv, GL, n, vec3(1.0, 0.0, 0.0), vec3(0.0, 0.0, -1.0));',
-      '  float bump = clamp((0.4 + 0.6 * max(dot(gn, u_sun), 0.0)) / (0.4 + 0.6 * max(dot(n, u_sun), 0.0)), 0.55, 1.6);',
-      '  vec3 grain = mix(vec3(pave), det * mix(1.0, bump, u_sunUp), flat_);',
-      // near the eye the paving's own colour, at the photo's brightness, takes over from the blurry photo
-      '  float lp = mix(dot(ph, vec3(0.2126, 0.7152, 0.0722)), dot(phb, vec3(0.2126, 0.7152, 0.0722)) * 1.15, 0.7); vec3 own = matC(guv, GL) / max(dot(matAvg(GL), vec3(0.2126, 0.7152, 0.0722)), 0.01) * clamp(lp, 0.04, 0.5);',
-      '  float nearM = (1.0 - smoothstep(15.0, 70.0, length(v_pos - u_eye))) * flat_ * 0.85;',
-      '  ph = mix(ph, own, nearM); grain = mix(grain, vec3(mix(1.0, bump, u_sunUp)), nearM);',
-      '  float ao = 1.0 - 0.5 * texture(u_ao, vec2(v_pos.x / 700.0 + 0.5, v_pos.z / 700.0 + 0.5)).r * flat_;',
+      '  vec2 aoc = u_span < 800.0 ? texture(u_ao, vec2(v_pos.x / 700.0 + 0.5, v_pos.z / 700.0 + 0.5)).rg : vec2(0.0);',
+      // under a crown the photo shows leaves: take the street's grey there instead
+      '  vec3 grey = vec3(dot(ph, vec3(0.2126, 0.7152, 0.0722))) * vec3(0.98, 0.99, 1.0); ph = mix(ph, grey * 1.1, aoc.g);',
+      '  vec3 phb = textureLod(u_photo, uv, 5.0).rgb; phb = mix(phb, vec3(dot(phb, vec3(0.2126, 0.7152, 0.0722))) * 1.1, aoc.g); float GL = phb.r > phb.b * 1.12 ? 8.0 : 9.0; vec2 guv = vec2(v_pos.x, -v_pos.z) / 1.4; float dist = length(v_pos - u_eye); vec2 gdx = dFdx(guv), gdy = dFdy(guv);',
+      // past ~135 m the paving's grain is below a pixel: those pixels skip the material lookups
+      '  float flat_ = step(0.05, n.y) * step(u_span, 800.0) * u_mat * (1.0 - smoothstep(95.0, 135.0, dist));',
+      '  vec3 grain = vec3(pave);',
+      '  if (flat_ > 0.0) {',
+      '    float c0 = cls(v_pos.xz), gxk = 0.0, gzk = 0.0; if (u_kerb > 0.5 && dist < 70.0) { gxk = cls(v_pos.xz + vec2(0.6, 0.0)) - cls(v_pos.xz - vec2(0.6, 0.0)); gzk = cls(v_pos.xz + vec2(0.0, 0.6)) - cls(v_pos.xz - vec2(0.0, 0.6)); }',
+      '    float gk = length(vec2(gxk, gzk)) / 1.2; float edge = abs(c0) / max(gk, 1e-4); GL = c0 > 0.0 ? 8.0 : 9.0;',
+      '    float kerb = (1.0 - smoothstep(0.11, 0.14, edge)) * smoothstep(0.005, 0.015, gk) * (1.0 - smoothstep(40.0, 70.0, dist));',
+      '    vec3 mc = textureGrad(u_mc, vec3(guv, GL), gdx, gdy).rgb, ma = matAvg(GL); vec3 det = clamp(mc / ma, 0.0, 2.5);',
+      '    vec3 gm = textureGrad(u_mn, vec3(guv, GL), gdx, gdy).xyz * 2.0 - 1.0; vec3 gn = normalize(vec3(1.0, 0.0, 0.0) * gm.x + vec3(0.0, 0.0, -1.0) * gm.y + n * gm.z);',
+      '    float bump = clamp((0.4 + 0.6 * max(dot(gn, u_sun), 0.0)) / (0.4 + 0.6 * max(dot(n, u_sun), 0.0)), 0.55, 1.6);',
+      '    grain = mix(grain, det * mix(1.0, bump, u_sunUp), flat_);',
+      // near the eye the paving's own colour takes over from the blurry photo; its brightness only leans on the photo, whose shadows were cast by another sun
+      '    float lp = mix(GL > 8.5 ? 0.11 : 0.2, dot(phb, vec3(0.2126, 0.7152, 0.0722)) * 1.1, 0.3); vec3 own = mc / max(dot(ma, vec3(0.2126, 0.7152, 0.0722)), 0.01) * clamp(lp, 0.04, 0.5);',
+      '    float nearM = (1.0 - smoothstep(25.0, 100.0, dist)) * flat_ * 0.95;',
+      '    own *= GL > 8.5 ? vec3(1.0) : vec3(0.82, 0.74, 0.72);',
+      '    ph = mix(ph, own, nearM); grain = mix(grain, vec3(mix(1.0, bump, u_sunUp)), nearM);',
+      // the kerb: a light granite band, a hairline joint along its edges
+      '    float kj = smoothstep(0.1, 0.125, edge); vec3 granite = vec3(0.30, 0.30, 0.29) * (0.9 + 0.2 * fract(sin(floor(dot(v_pos.xz, vec2(1.0))) * 12.9) * 4375.5));',
+      '    ph = mix(ph, granite * (1.0 - 0.45 * kj), kerb); grain = mix(grain, vec3(1.0), kerb);',
+      '  }',
+      '  float ao = 1.0 - 0.5 * aoc.r * step(0.05, n.y) * step(u_span, 800.0) * u_mat;',
       '  vec3 col = ph * grain * (0.82 + 0.3 * sh) * 1.12 * ao;',
       '  col = col * mix(vec3(0.07, 0.08, 0.12), vec3(1.0), u_day) + ph * grain * lampLight(v_pos, n) * 0.9;',
       '  o = vec4(finish(col, v_pos), 1.0);',
@@ -931,7 +967,7 @@ vizkit.define({
       '  return p + o; }',
       'bool gone() { return a_col.w > u_year && a_col.w > 0.0; }',
     ].join('\n');
-    var VS_T = ['#version 300 es', TREE_VS, 'uniform mat4 u_vp; out vec3 v_pos; out vec3 v_nor; out vec3 v_col; out vec4 v_ex;',
+    var VS_T = ['#version 300 es', 'invariant gl_Position;', TREE_VS, 'uniform mat4 u_vp; out vec3 v_pos; out vec3 v_nor; out vec3 v_col; out vec4 v_ex;',
       'void main() { v_pos = sway(a_pos); v_nor = a_nor; v_col = a_col.rgb; v_ex = a_ex; gl_Position = gone() ? vec4(2.0, 2.0, 2.0, 1.0) : u_vp * vec4(v_pos, 1.0); }'].join('\n');
     var FS_T = [
       '#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec3 v_nor; in vec3 v_col; in vec4 v_ex;', LIGHT, 'uniform sampler2D u_leaf; out vec4 o;',
@@ -963,7 +999,12 @@ vizkit.define({
     var FS_TS = ['#version 300 es', 'precision highp float;', 'in vec4 v_ex; uniform sampler2D u_leaf; out vec4 o;',
       'void main() { if (v_ex.z > -0.5) { vec2 uv = (clamp(v_ex.xy, 0.0, 1.0) + vec2(mod(v_ex.z, 2.0), floor(v_ex.z / 2.0))) * 0.5; if (texture(u_leaf, uv).a < 0.4) discard; } o = vec4(1.0); }'].join('\n');
     this.pTS = ctx.program(VS_TS, FS_TS);
-    this.pT = ctx.program(VS_T, FS_T);
+    // leaves in two passes: depth only with the cut-out, then colour with no discard, so each pixel is lit once
+    this.pTD = ctx.program(VS_T, FS_T);
+    this.pT = ctx.program(VS_T, FS_T.replace(/  if \(t\.a < mix\(0\.5, 0\.18[^\n]*discard;\n/, ''));
+    this.pTZ = ctx.program(VS_T, ['#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec4 v_ex; uniform sampler2D u_leaf; uniform vec3 u_eye; out vec4 o;',
+      'void main() { if (v_ex.z > -0.5) { vec2 uv = (clamp(v_ex.xy, 0.0, 1.0) + vec2(mod(v_ex.z, 2.0), floor(v_ex.z / 2.0))) * 0.5;',
+      '  if (texture(u_leaf, uv).a < mix(0.5, 0.18, smoothstep(15.0, 120.0, length(u_eye - v_pos)))) discard; } o = vec4(0.0); }'].join('\n'));
     var VS_P = ['#version 300 es', 'layout(location=0) in vec3 a_pos; layout(location=1) in vec3 a_nor; layout(location=2) in vec4 a_col;', 'uniform mat4 u_vp; out vec3 v_pos; out vec3 v_nor; out vec4 v_col;', 'void main() { v_pos = a_pos; v_nor = a_nor; v_col = a_col; gl_Position = u_vp * vec4(a_pos, 1.0); }'].join('\n');
     var FS_P = [
       '#version 300 es', 'precision highp float;', 'in vec3 v_pos; in vec3 v_nor; in vec4 v_col;', LIGHT, 'out vec4 o;',
@@ -1288,9 +1329,16 @@ vizkit.define({
     gl.uniform1f(ub('u_year'), this.yearNow); gl.uniform1f(ub('u_ghost'), 0); gl.uniform1f(ub('u_tint'), +P.tint || 0); gl.uniform1f(ub('u_pick'), this.pickIndex == null ? -1 : this.pickIndex);
     if (on('b')) this.drawTiles(this.bmesh, F);
     if (on('t')) {
-      var ut = common(this.pT); gl.uniform1f(ut('u_t'), now / 1000); gl.uniform1f(ut('u_year'), this.yearNow); gl.uniform1f(ut('u_wind'), P.wind == null ? 1 : +P.wind);
-      gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, this.leafTex); gl.uniform1i(ut('u_leaf'), 5); gl.activeTexture(gl.TEXTURE0);
-      gl.disable(gl.CULL_FACE); this.drawTiles(this.treeMesh, F, 0, 60); this.drawTiles(this.treeFar, F, 60, 1e9);
+      gl.disable(gl.CULL_FACE);
+      var twoPass = on('Z');
+      [twoPass ? this.pTZ : null, twoPass ? this.pT : this.pTD].forEach(function (prog, pass) {
+        if (!prog || (pass === 1 && !on('Y'))) return;
+        var ut = common(prog); gl.uniform1f(ut('u_t'), now / 1000); gl.uniform1f(ut('u_year'), self.yearNow); gl.uniform1f(ut('u_wind'), P.wind == null ? 1 : +P.wind);
+        gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, self.leafTex); gl.uniform1i(ut('u_leaf'), 5); gl.activeTexture(gl.TEXTURE0);
+        if (pass === 0) gl.colorMask(false, false, false, false); else if (twoPass) { gl.depthMask(false); gl.depthFunc(gl.EQUAL); }
+        self.drawTiles(self.treeMesh, F, 0, 60); self.drawTiles(self.treeFar, F, 60, 1e9);
+        gl.colorMask(true, true, true, true); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
+      });
     }
     if (on('p')) { common(this.pP); this.drawTiles(this.propMesh, F, 0, 160); }
     if (on('l') && this.life) {
@@ -1307,11 +1355,11 @@ vizkit.define({
     if (on('w')) { var uw = common(this.pW); gl.uniform1f(uw('u_t'), now / 1000); gl.bindVertexArray(this.water.vao); gl.drawArrays(gl.TRIANGLES, 0, this.water.count); }
     if (on('g')) {
       var ug = common(this.pG);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.photo); gl.uniform1f(ug('u_span'), 700);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.photo); gl.uniform1f(ug('u_span'), 700); gl.uniform1f(ug('u_kerb'), on('K') ? 1 : 0);
       this.drawTiles(this.ground, F);
       gl.bindVertexArray(this.deckMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.deckMesh.count);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.outer); gl.uniform1f(ug('u_span'), 4000);
-      gl.bindVertexArray(this.outerMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, 6);
+      gl.bindVertexArray(this.outerMesh.vao); gl.drawArrays(gl.TRIANGLES, 0, this.outerMesh.count);
     }
     if (on('l') && this.life) {
       var ub2 = common(this.pI); gl.uniform1f(ub2('u_anim'), 1); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
