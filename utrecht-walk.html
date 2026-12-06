@@ -232,6 +232,10 @@
   });
   addEventListener('keyup', function (e) { var k = e.key === ' ' ? 'space' : e.key.toLowerCase(); if (held[k]) { delete held[k]; sendKeys(); } });
   addEventListener('blur', function () { held = {}; sendKeys(); });
+  // after a mouse click on a control (mode, light, a stop, the year), the keys go back to the scene, as if it had been clicked; keyboard users keep their place
+  function focusScene() { var f = viz.querySelector('iframe'); if (!f) return; try { var cv = f.contentDocument && f.contentDocument.querySelector('canvas'); f.focus({ preventScroll: true }); if (cv) cv.focus({ preventScroll: true }); else f.contentWindow.focus(); } catch (err) { f.focus(); } }
+  document.addEventListener('click', function (e) { if (e.detail > 0 && e.target.closest && e.target.closest('.seg button, #stops button')) setTimeout(focusScene, 0); });
+  document.getElementById('yr').addEventListener('pointerup', function () { setTimeout(focusScene, 0); });
   document.querySelectorAll('#pad button').forEach(function (b) {
     var on = function (e) { e.preventDefault(); if (b.dataset.k === 'space') { jumps++; viz.setParams({ jump: jumps }); } held[b.dataset.k] = 1; sendKeys(); }, off = function () { delete held[b.dataset.k]; sendKeys(); };
     b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
