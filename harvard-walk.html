@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvard Square in 3D, and back to 1720</title>
+<!-- cadyam-social-meta:start -->
+<meta name="description" content="Walk Harvard Square and Harvard Yard at eye level or fly over them: every building from the City of Cambridge&#x27;s 3D model with the year it was built, streets, brick sidewalks and curbs from the city&#x27;s plan, 1,620 mapped trees, and a timeline that takes the Square back to 1720.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CadYam Exports">
+<meta property="og:title" content="Harvard Square in 3D, and back to 1720">
+<meta property="og:description" content="Walk Harvard Square and Harvard Yard at eye level or fly over them: every building from the City of Cambridge&#x27;s 3D model with the year it was built, streets, brick sidewalks and curbs from the city&#x27;s plan, 1,620 mapped trees, and a timeline that takes the Square back to 1720.">
+<meta property="og:url" content="https://codeyam-ai.github.io/cadyam-exports/harvard-walk.html">
+<meta property="og:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/harvard-walk.jpg?v=1fb33dcc">
+<meta property="og:image:secure_url" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/harvard-walk.jpg?v=1fb33dcc">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Harvard Square in 3D, and back to 1720 — preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Harvard Square in 3D, and back to 1720">
+<meta name="twitter:description" content="Walk Harvard Square and Harvard Yard at eye level or fly over them: every building from the City of Cambridge&#x27;s 3D model with the year it was built, streets, brick sidewalks and curbs from the city&#x27;s plan, 1,620 mapped trees, and a timeline that takes the Square back to 1720.">
+<meta name="twitter:image" content="https://codeyam-ai.github.io/cadyam-exports/thumbnails/harvard-walk.jpg?v=1fb33dcc">
+<meta name="twitter:image:alt" content="Harvard Square in 3D, and back to 1720 — preview">
+<!-- cadyam-social-meta:end -->
+<meta name="cadyam:byline" content="Data Stories · Cool Maps · Walk Harvard Square in 3D, then turn the years back">
+<meta name="cadyam:description" content="Walk Harvard Square and Harvard Yard at eye level or fly over them: every building from the City of Cambridge's 3D model with the year it was built, streets, brick sidewalks and curbs from the city's plan, 1,620 mapped trees, and a timeline that takes the Square back to 1720.">
+<meta name="description" content="Walk Harvard Square and Harvard Yard at eye level or fly over them: every building from the City of Cambridge's 3D model with the year it was built, streets, brick sidewalks and curbs from the city's plan, 1,620 mapped trees, and a timeline that takes the Square back to 1720.">
+<style>
+  :root {
+    --slate: #1d2427; --slate2: #283236; --paper: #f3eee5; --fog: #b9c2c0; --brick: #d0643f; --verd: #84b8a6; --line: rgba(243,238,229,.16);
+    --head: "Big Caslon", "Caslon", "Libre Caslon Text", "Book Antiqua", Palatino, serif;
+    --text: "Avenir Next Condensed", "Avenir Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--slate); color: var(--paper); }
+  body { font: 500 16px/1.45 var(--text); }
+  button { font: inherit; color: inherit; }
+  .stage { position: relative; height: 100vh; min-height: 560px; overflow: hidden; }
+  cadyam-viz { position: absolute; inset: 0; display: block; width: 100%; height: 100%; --viz-font: var(--text); }
+  .loading { position: absolute; inset: 0; display: grid; place-items: center; font: italic 24px var(--head); color: var(--paper); background: var(--slate); pointer-events: none; transition: opacity .6s; }
+  .loading.done { opacity: 0; }
+  .card { position: absolute; left: 18px; top: 16px; width: 340px; padding: 16px 18px 14px; background: color-mix(in srgb, var(--slate) 90%, transparent); border-top: 4px solid var(--brick); backdrop-filter: blur(6px); }
+  .kicker { font: 600 12px/1 var(--text); letter-spacing: .22em; text-transform: uppercase; color: var(--verd); }
+  h1 { font: 400 30px/1.05 var(--head); margin: 8px 0 8px; }
+  h1 em { color: var(--brick); font-style: normal; }
+  .dek { margin: 0; font-size: 14.5px; color: var(--fog); }
+  .picked { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); font-size: 14px; color: var(--fog); min-height: 22px; }
+  .picked b { color: var(--paper); font-weight: 600; }
+  .ctl { position: absolute; right: 18px; top: 52px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .seg { display: inline-flex; background: color-mix(in srgb, var(--slate) 90%, transparent); border: 1px solid var(--line); }
+  .seg button { border: 0; background: none; padding: 7px 14px; cursor: pointer; font-weight: 600; font-size: 14px; letter-spacing: .04em; }
+  .seg button[aria-pressed="true"] { background: var(--paper); color: var(--slate); }
+  .hint { font-size: 13px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); max-width: 300px; text-align: right; }
+  .dock { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, color-mix(in srgb, var(--slate) 96%, transparent) 70%, transparent); padding: 26px 18px 14px; }
+  .time { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; max-width: 1100px; }
+  .time .y { font: 400 34px/1 var(--head); color: var(--paper); min-width: 96px; font-variant-numeric: lining-nums; }
+  .time .n { grid-column: 1; font-size: 13px; color: var(--fog); }
+  .rail { position: relative; }
+  #yr { width: 100%; accent-color: var(--brick); margin: 0; }
+  .ticks { position: relative; height: 22px; font-size: 12.5px; }
+  .ticks button { position: absolute; transform: translateX(-50%); border: 0; background: none; padding: 2px 4px; cursor: pointer; color: var(--fog); letter-spacing: .05em; }
+  .ticks button[aria-pressed="true"] { color: var(--brick); font-weight: 700; }
+  .stops { list-style: none; margin: 12px 0 0; padding: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+  .stops li { flex: 0 0 auto; }
+  .stops button { width: 178px; height: 100%; text-align: left; border: 1px solid var(--line); background: var(--slate2); padding: 9px 11px 10px; cursor: pointer; display: block; }
+  .stops button:hover { border-color: var(--fog); }
+  .stops button[aria-current="true"] { border-color: var(--brick); box-shadow: inset 0 3px 0 var(--brick); }
+  .stops .num { font: 600 11px/1 var(--text); letter-spacing: .18em; color: var(--verd); text-transform: uppercase; }
+  .stops b { display: block; font: 400 17px/1.15 var(--head); margin: 5px 0 3px; }
+  .stops .t { display: block; font-size: 13px; line-height: 1.3; color: var(--fog); }
+  .pad { position: absolute; right: 18px; bottom: 200px; display: none; grid-template-columns: repeat(3, 46px); gap: 6px; }
+  .walking .pad { display: grid; }
+  .pad button { height: 46px; border: 1px solid var(--line); background: color-mix(in srgb, var(--slate) 85%, transparent); font-size: 19px; touch-action: none; cursor: pointer; }
+  footer { max-width: 720px; margin: 0 auto; padding: 44px 24px 90px; font-size: 17px; line-height: 1.6; color: var(--fog); }
+  footer h2 { font: 400 27px/1.2 var(--head); margin: 32px 0 8px; color: var(--paper); }
+  footer strong { color: var(--paper); }
+  footer a { color: var(--verd); }
+  @media (max-width: 760px) {
+    .card { left: 10px; right: 10px; top: 46px; width: auto; padding: 11px 13px; }
+    h1 { font-size: 23px; } .dek { display: none; }
+    .ctl { top: auto; bottom: 214px; right: 10px; } .hint { display: none; }
+    .time .y { font-size: 24px; min-width: 64px; }
+    .stops button { width: 150px; } .stops .t { display: none; }
+    .pad { bottom: 262px; right: 10px; grid-template-columns: repeat(3, 42px); } .pad button { height: 42px; }
+    .dock { padding: 20px 10px 10px; }
+  }
+</style>
+</head>
+<body>
+<a data-back-to-demos href="./" title="All CadYam demos" style="position:fixed;top:10px;right:10px;z-index:2147483000;padding:6px 12px;border-radius:99px;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;text-decoration:none;white-space:nowrap;color:#fff;background:rgba(20,22,26,.72);box-shadow:0 2px 10px rgba(0,0,0,.25);backdrop-filter:blur(6px)">← All demos</a>
+<div class="stage" id="stage">
+  <script src="assets/cadyam-viz-1.0.js"></script>
+  <cadyam-viz id="viz" src="harvard-walk.viz.html" state="walk" theme="light" aria-label="Harvard Square and Harvard Yard in 3D: every building from the city's model, the streets, sidewalks and trees. Walk at eye level or fly over it, and set a year to see only the buildings that stood by then."></cadyam-viz>
+  <div class="loading" id="loading">Laying out Harvard Square…</div>
+  <section class="card" aria-label="About this map">
+    <div class="kicker">Cambridge, Mass. · a walk in 3D</div>
+    <h1>Harvard Square, <em>then turn back the years</em></h1>
+    <p class="dek">Every building from the city's 3D model, with the year it went up. Pick a stop below, then walk on with the arrow keys.</p>
+    <div class="picked" id="picked" aria-live="polite">Click a building to see when it was built.</div>
+  </section>
+  <div class="ctl">
+    <div class="seg" role="group" aria-label="How to move">
+      <button type="button" data-mode="walk" aria-pressed="false">Walk</button>
+      <button type="button" data-mode="fly" aria-pressed="true">Fly</button>
+    </div>
+    <div class="seg" role="group" aria-label="Time of day">
+      <button type="button" data-sun="15" aria-pressed="true">Day</button>
+      <button type="button" data-sun="19.4" aria-pressed="false">Dusk</button>
+      <button type="button" data-sun="21.8" aria-pressed="false">Night</button>
+    </div>
+    <span class="hint" id="hint"></span>
+  </div>
+  <div class="pad" id="pad" aria-label="Walking pad">
+    <button type="button" data-k="q" aria-label="Turn left">↺</button>
+    <button type="button" data-k="w" aria-label="Forward">↑</button>
+    <button type="button" data-k="e" aria-label="Turn right">↻</button>
+    <button type="button" data-k="a" aria-label="Step left">←</button>
+    <button type="button" data-k="s" aria-label="Back">↓</button>
+    <button type="button" data-k="d" aria-label="Step right">→</button>
+    <button type="button" data-k="shift" aria-label="Down, while flying">⤓</button>
+    <button type="button" data-k="space" aria-label="Jump; tap twice to fly, hold to rise" style="grid-column: span 2; font-size: 14px">Jump · fly</button>
+  </div>
+  <div class="dock">
+    <div class="time" role="group" aria-label="Show the Square as it stood in a year">
+      <div class="y" id="yv">Today</div>
+      <div class="rail"><input type="range" id="yr" min="1636" max="2026" step="1" value="2026" aria-label="Year"><div class="ticks" id="ticks"></div></div>
+      <div class="n" id="yn"></div>
+    </div>
+    <ol class="stops" id="stops"></ol>
+  </div>
+</div>
+
+<footer>
+  <h2>What you are looking at</h2>
+  <p>This is Harvard Square and Harvard Yard in Cambridge, Massachusetts: 700 by 700 metres, built entirely from open public data. <strong>The buildings</strong> are the City of Cambridge's 3D building models (2023), each with its measured roof. <strong>The ground</strong> is the city's terrain model; <strong>the streets, sidewalks, plazas and curbs</strong> come from the city's planimetric map, which records whether each sidewalk is brick, concrete or asphalt; the roofs and lawns are the city's 2025 aerial photograph, and the land beyond is the 2023 statewide aerial photograph. <strong>The trees</strong> are the city's tree inventory, sized from each trunk's measured diameter.</p>
+  <p>What is not measured is drawn: walls are brick, wood clapboard, stucco or stone as the city's assessor records them, with windows storey by storey. Up close the brick, clapboard and paving are photographed materials (from ambientCG), a likeness of each kind, not a photograph of each facade. Clapboard colours are chosen per house.</p>
+  <h2>Turning back the years</h2>
+  <p>The timeline keeps only the buildings standing by that year. Harvard Yard's buildings take their years from their histories (Massachusetts Hall, 1720, is the oldest); elsewhere the year is the city assessor's year built, or Wikidata's. Where several buildings share one parcel and no history was found, the building has no year and stays at every date. The assessor's year is the year of the present building and is sometimes an estimate.</p>
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://www.cambridgema.gov/GIS/3D">City of Cambridge GIS</a>: 3D building models (2023), orthophoto (2025) and terrain (2018)</li>
+    <li><a href="https://github.com/cambridgegis/cambridgegis_data">Cambridge GIS data</a>: sidewalks, curbs, roads, plazas, driveways, street trees and street lights</li>
+    <li><a href="https://data.cambridgema.gov/">Cambridge Open Data</a>: assessor's property database (year built, wall type, storeys)</li>
+    <li><a href="https://www.mass.gov/orgs/massgis-bureau-of-geographic-information">MassGIS</a>: 2023 statewide orthophotos</li>
+    <li><a href="https://www.wikidata.org">Wikidata</a> (CC0) and Wikipedia: construction years of named buildings</li>
+    <li><a href="https://ambientcg.com">ambientCG</a> (CC0): brick, clapboard, stucco, stone, roof and paving materials</li>
+  </ul>
+  <p>An independent map made with CadYam. It is not made by the City of Cambridge or Harvard University.</p>
+</footer>
+
+<script>
+(function () {
+  var viz = document.getElementById('viz'), stage = document.getElementById('stage');
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  // stops: [name, line, x, z, yaw, mode, dist, pitch]
+  var STOPS = [
+    ['Harvard Square from above', 'The Square, the Yard and Mass Ave, every building from the city’s model', -20, 20, 0.7, 'fly', 470, 0.5],
+    ['The Square', 'The kiosk and the subway entrance, where Mass Ave, Brattle and JFK Street meet', -120, 35, 1.75, 'walk', 0, 0.06],
+    ['Massachusetts Hall', 'Built 1720: the oldest building at Harvard, now the president’s office', 7, -99, -2.3, 'walk', 0, 0.14],
+    ['University Hall', 'Charles Bulfinch’s granite hall of 1815, between the Old Yard and the theatre', 74, -112, 3.09, 'walk', 0, 0.12],
+    ['Widener Library', 'Across Tercentenary Theatre, the library of 1915 faces Memorial Church', 124, -62, 3.14, 'walk', 0, 0.16],
+    ['Memorial Church', 'The white spire of 1932, across Tercentenary Theatre from Widener’s steps', 160, -62, 0.0, 'walk', 0, 0.32],
+    ['Mass Ave by the Yard', 'Brick sidewalks along the Yard’s wall, looking toward Quincy Street', 60, 98, 1.96, 'walk', 0, 0.04],
+    ['The Yard in 1720', 'Turn the timeline back: what still stands from the colonial college', 20, -110, 0.5, 'fly', 260, 0.55, 1720],
+  ];
+  var cur = 0, presses = 0;
+  document.getElementById('stops').innerHTML = STOPS.map(function (s, i) {
+    return '<li><button type="button" data-i="' + i + '" aria-current="' + (i === 0) + '"><span class="num">' + (i + 1) + ' · ' + (s[5] === 'walk' ? 'On foot' : 'From the air') + '</span><b>' + esc(s[0]) + '</b><span class="t">' + esc(s[1]) + '</span></button></li>';
+  }).join('');
+  function go(i, instant) {
+    cur = i; var s = STOPS[i];
+    document.querySelectorAll('#stops button').forEach(function (b) { b.setAttribute('aria-current', String(+b.dataset.i === i)); });
+    viz.setParams({ goto: [s[2], s[3], s[4], s[5], s[6], s[7]].join(',') + ':' + (instant ? 0 : ++presses), mode: s[5] });
+    setMode(s[5]);
+    setYear(s[8] || 2026, true);
+    history.replaceState(null, '', i ? '#stop=' + (i + 1) : location.pathname);
+  }
+  document.querySelectorAll('#stops button').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.i); }); });
+  var modes = [].slice.call(document.querySelectorAll('.seg button[data-mode]'));
+  function setMode(m) {
+    modes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
+    stage.classList.toggle('walking', m === 'walk');
+    var mac = /Mac/.test(navigator.platform), touch = matchMedia('(pointer: coarse)').matches;
+    document.getElementById('hint').textContent = touch ? '' : m === 'walk' ? 'Arrow keys or W A S D to walk, Shift to hurry · Space to jump, twice to fly (Space up, Shift down) · drag to look around · click a building' : 'Drag to turn · right-drag or Space-drag to move · ' + (mac ? '⌘' : 'Ctrl') + '-scroll to zoom · W A S D to glide';
+  }
+  modes.forEach(function (b) { b.addEventListener('click', function () { viz.setParams({ mode: b.dataset.mode }); setMode(b.dataset.mode); }); });
+  viz.addEventListener('viz:mode', function (e) { setMode(e.detail.mode); });
+  // day, dusk or night: lit windows, lamps and lanterns come on as the sun goes down
+  var suns = [].slice.call(document.querySelectorAll('.seg button[data-sun]'));
+  suns.forEach(function (b) { b.addEventListener('click', function () {
+    suns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+    viz.setParams({ sun: +b.dataset.sun });
+  }); });
+
+  // keys typed on the page (not in the frame) walk too
+  var held = {}, jumps = 0;
+  function sendKeys() { viz.setParams({ keys: Object.keys(held).join(',') }); }
+  addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    var k = e.key === ' ' ? 'space' : e.key.toLowerCase(); if (!/^(w|a|s|d|q|e|arrowup|arrowdown|arrowleft|arrowright|shift|space)$/.test(k)) return;
+    if (k === 'space' && e.target.closest && e.target.closest('button, a, select')) return;
+    if (/^arrow/.test(k) || k === 'space') { var r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; e.preventDefault(); }
+    if (k === 'space' && !e.repeat) { jumps++; viz.setParams({ jump: jumps }); }
+    if (!held[k]) { held[k] = 1; sendKeys(); }
+  });
+  addEventListener('keyup', function (e) { var k = e.key === ' ' ? 'space' : e.key.toLowerCase(); if (held[k]) { delete held[k]; sendKeys(); } });
+  addEventListener('blur', function () { held = {}; sendKeys(); });
+  // after a mouse click on a control (mode, light, a stop, the year), the keys go back to the scene, as if it had been clicked; keyboard users keep their place
+  function focusScene() { var f = viz.querySelector('iframe'); if (!f) return; try { var cv = f.contentDocument && f.contentDocument.querySelector('canvas'); f.focus({ preventScroll: true }); if (cv) cv.focus({ preventScroll: true }); else f.contentWindow.focus(); } catch (err) { f.focus(); } }
+  document.addEventListener('click', function (e) { if (e.detail > 0 && e.target.closest && e.target.closest('.seg button, #stops button')) setTimeout(focusScene, 0); });
+  document.getElementById('yr').addEventListener('pointerup', function () { setTimeout(focusScene, 0); });
+  document.querySelectorAll('#pad button').forEach(function (b) {
+    var on = function (e) { e.preventDefault(); if (b.dataset.k === 'space') { jumps++; viz.setParams({ jump: jumps }); } held[b.dataset.k] = 1; sendKeys(); }, off = function () { delete held[b.dataset.k]; sendKeys(); };
+    b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
+  });
+
+  // the year dial
+  var years = [], yr = document.getElementById('yr'), TICKS = [1636, 1720, 1800, 1850, 1900, 1950, 2026];
+  document.getElementById('ticks').innerHTML = TICKS.map(function (y) { return '<button type="button" style="left:' + ((y - 1636) / 390 * 100).toFixed(2) + '%' + (y === 2026 ? ';transform:translateX(-90%)' : y === 1636 ? ';transform:translateX(-10%)' : '') + '" data-y="' + y + '" aria-pressed="' + (y === 2026) + '">' + (y === 2026 ? 'Now' : y) + '</button>'; }).join('');
+  function setYear(y, send) {
+    y = Math.max(1636, Math.min(2026, Math.round(y))); yr.value = y;
+    document.getElementById('yv').textContent = y === 2026 ? 'Today' : y;
+    var n = years.filter(function (v) { return v && v <= y; }).length;
+    document.getElementById('yn').textContent = years.length ? (y === 2026 ? 'all ' + years.length.toLocaleString('en-US') + ' buildings' : n.toLocaleString('en-US') + ' of ' + years.length.toLocaleString('en-US') + ' standing') : '';
+    document.querySelectorAll('#ticks button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.y === y)); });
+    if (send) viz.setParams({ year: y });
+  }
+  yr.addEventListener('input', function () { setYear(+yr.value, true); });
+  document.querySelectorAll('#ticks button').forEach(function (b) { b.addEventListener('click', function () { setYear(+b.dataset.y, true); }); });
+
+  function pads() { viz.setParams({ padLeft: 0, padRight: 0 }); }
+  addEventListener('resize', pads);
+  viz.addEventListener('viz:ready', function (e) {
+    if (e.detail && e.detail.states) { pads(); viz.setParams({ places: 'Massachusetts Hall|-24|-71|19;University Hall|76|-72|19;Widener Library|124|38|30;Memorial Church|162|-120|58;Sever Hall|206|-63|28;The Square|-80|50|8;Massachusetts Avenue|200|112|6' }); }
+    if (e.detail && e.detail.years) {
+      years = e.detail.years; setYear(+yr.value, false);
+      document.getElementById('loading').classList.add('done');
+      var m = /stop=(\d+)/.exec(location.hash); if (m && STOPS[+m[1] - 1]) go(+m[1] - 1, true);
+    }
+  });
+  viz.addEventListener('viz:building', function (e) {
+    var b = e.detail, el = document.getElementById('picked');
+    if (!b) { el.textContent = 'Click a building to see when it was built.'; return; }
+    el.innerHTML = '<b>Built ' + (b.year || 'in an unknown year') + '</b>' + (b.floors > 0 ? ' · ' + b.floors + (b.floors === 1 ? ' storey' : ' storeys') : '') + ' · ' + Math.round(b.top) + ' m to the roof top' + (b.year && b.year <= 1850 ? '. One of ' + years.filter(function (v) { return v && v <= b.year; }).length + ' buildings here standing by then.' : '.');
+  });
+  setMode('fly');
+})();
+</script>
+<div data-cool-maps-footer style="clear:both;position:relative;z-index:3;margin:56px auto 0;padding:28px 20px 40px;max-width:760px;text-align:center;font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:inherit;background:none;border:0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);display:block;box-sizing:border-box;width:100%"><p style="margin:0 0 14px;opacity:.8;color:inherit">Made with CadYam. More maps of real places and real data to explore and share:</p><a href="cool-maps.html" style="display:inline-block;width:auto;padding:11px 18px;border-radius:10px;background:#1473e6;color:#fff;font-weight:600;text-decoration:none;border:0">See all Cool Maps &rarr;</a></div>
+</body>
+</html>
