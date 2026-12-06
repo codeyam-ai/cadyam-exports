@@ -245,7 +245,7 @@ vizkit.define({
   // soft shadow on the ground where it meets a wall: the footprints, blurred
   // ---- one look per roof: clay pantile or slate, and how light, from the photo averaged over that building's own roof ----
   roofLook: function (img) {
-    var gl = this.gl, N = this.buildings.length, W = Math.max(1, N), u8 = new Uint8Array(W * 4);
+    var gl = this.gl, N = this.buildings.length, W = Math.max(1, N), u8 = new Uint8Array(W * 8);
     if (img) {
       var cv = document.createElement('canvas'); cv.width = SIZE; cv.height = SIZE; var c2 = cv.getContext('2d', { willReadFrequently: true });
       c2.drawImage(img, 0, 0, SIZE, SIZE); var px = c2.getImageData(0, 0, SIZE, SIZE).data, CB = this.cellB;
@@ -257,11 +257,13 @@ vizkit.define({
         var r = acc[b * 4] / n, g = acc[b * 4 + 1] / n, bl = acc[b * 4 + 2] / n, L = 0.2126 * r + 0.7152 * g + 0.0722 * bl;
         var red = r - bl * 1.05 > 0.004 && !this.buildings[b].stone;
         u8[b * 4] = red ? 255 : 0; u8[b * 4 + 1] = Math.round(Math.min(1, L / 0.4) * 255); u8[b * 4 + 3] = 255;
+        // second row: the roof's mean colour (square-root encoded), for flat roofs
+        var o2 = (W + b) * 4; u8[o2] = Math.round(Math.sqrt(Math.min(1, r)) * 255); u8[o2 + 1] = Math.round(Math.sqrt(Math.min(1, g)) * 255); u8[o2 + 2] = Math.round(Math.sqrt(Math.min(1, bl)) * 255); u8[o2 + 3] = 255;
       }
     }
     if (!this.roofTex) this.roofTex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.roofTex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, W, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, u8);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, W, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, u8);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
   },
   groundAO: function () {
@@ -830,8 +832,14 @@ vizkit.define({
       // from high up the photo's own roofscape reads truer: some of it comes back with distance
       '      fw = smoothstep(250.0, 650.0, dist) * 0.6; phc = ph * (0.62 + 0.5 * max(dot(n, u_sun), 0.0) * u_sunUp) * 1.15;',
       '    } else {',
-      // a flat roof keeps the photo (gravel, bitumen, terraces, skylights) less its blue cast
-      '      float l = dot(ph, vec3(0.2126, 0.7152, 0.0722)); float d = max(dot(n, u_sun), 0.0) * u_sunUp; float sh = d > 0.0 ? shadowAt(v_pos, n) : 0.0; col = mix(ph, vec3(l) * vec3(1.03, 1.0, 0.95), 0.45) * (0.62 + 0.5 * d * sh) * 1.15;',
+      // a flat roof: bitumen or gravel in the roof's own mean colour, the photo's fine detail (skylights, plant boxes) kept as a damped ratio so its smeared shadows flatten, lit by this sun
+      '      vec3 mc = texelFetch(u_roof, ivec2(int(v_b2.w + 0.5), 1), 0).rgb; mc *= mc; float ml = dot(mc, vec3(0.2126, 0.7152, 0.0722));',
+      '      vec3 base = mix(vec3(ml), mc, 0.45) * vec3(1.02, 1.0, 0.96) * clamp(0.85 * ml, 0.05, 0.2) / max(ml, 0.01);',
+      '      float det = clamp(dot(ph, vec3(0.2126, 0.7152, 0.0722)) / max(ml, 0.01), 0.75, 1.3);',
+      '      vec2 gq = v_pos.xz * 9.0; float gr = fract(sin(dot(floor(gq), vec2(12.99, 78.23))) * 43758.5); float gfade = 1.0 - smoothstep(8.0, 40.0, dist);',
+      '      vec3 hue = ph / max(dot(ph, vec3(0.2126, 0.7152, 0.0722)), 0.01) * dot(base, vec3(0.2126, 0.7152, 0.0722));',
+      '      lA = mix(base, hue, 0.3) * det * (1.0 + (gr - 0.5) * 0.25 * gfade); lN = n; lO = 0.85; doL = true;',
+      '      fw = smoothstep(250.0, 650.0, dist) * 0.6; phc = ph * (0.62 + 0.5 * max(dot(n, u_sun), 0.0) * u_sunUp) * 1.15;',
       '    }',
       '  } else {',
       // walls: a brick or plaster per building, windows storey by storey below the eaves
@@ -1233,7 +1241,8 @@ vizkit.define({
         if (self.pinch) { var f = self.pinch / d; if (c.mode === 'fly') c.dist = Math.max(40, Math.min(1400, c.dist * f)); else self.step((d - self.pinch) * 0.08, 0); }
         self.pinch = d; return;
       }
-      if (c.mode === 'walk') { c.yaw += dx * 0.0042; c.pitch = Math.max(-1.2, Math.min(1.2, c.pitch + dy * 0.0035)); }
+      // the view follows the hand both ways: drag right to look right, drag up to look up (as fly mode does)
+      if (c.mode === 'walk') { c.yaw += dx * 0.0042; c.pitch = Math.max(-1.2, Math.min(1.2, c.pitch - dy * 0.0035)); }
       else if (self.drag.pan || self.holdPan) { var k = c.dist * 0.0016; c.fx -= (Math.cos(c.fyaw) * dx + Math.sin(c.fyaw) * dy) * k; c.fz -= (Math.sin(c.fyaw) * dx - Math.cos(c.fyaw) * dy) * k; c.fx = Math.max(-HALF, Math.min(HALF, c.fx)); c.fz = Math.max(-HALF, Math.min(HALF, c.fz)); }
       else { c.fyaw += dx * 0.005; c.fpitch = Math.max(0.12, Math.min(1.45, c.fpitch + dy * 0.004)); }
       self.ctx.emit('moved', {});
