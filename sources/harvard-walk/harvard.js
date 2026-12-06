@@ -1297,7 +1297,8 @@ vizkit.define({
       }
       // the view follows the hand both ways: drag right to look right, drag up to look up (as fly mode does)
       if (c.mode === 'walk') { c.yaw += dx * 0.0042; c.pitch = Math.max(-1.2, Math.min(1.2, c.pitch - dy * 0.0035)); }
-      else if (self.drag.pan || self.holdPan) { var k = c.dist * 0.0016; c.fx -= (Math.cos(c.fyaw) * dx + Math.sin(c.fyaw) * dy) * k; c.fz -= (Math.sin(c.fyaw) * dx - Math.cos(c.fyaw) * dy) * k; c.fx = Math.max(-HALF, Math.min(HALF, c.fx)); c.fz = Math.max(-HALF, Math.min(HALF, c.fz)); }
+      // panning grabs the ground on both axes: drag left and the view goes right, drag down and it goes up (forward)
+      else if (self.drag.pan || self.holdPan) { var k = c.dist * 0.0016; c.fx -= (Math.cos(c.fyaw) * dx - Math.sin(c.fyaw) * dy) * k; c.fz -= (Math.sin(c.fyaw) * dx + Math.cos(c.fyaw) * dy) * k; c.fx = Math.max(-HALF, Math.min(HALF, c.fx)); c.fz = Math.max(-HALF, Math.min(HALF, c.fz)); }
       else { c.fyaw += dx * 0.005; c.fpitch = Math.max(0.12, Math.min(1.45, c.fpitch + dy * 0.004)); }
       self.ctx.emit('moved', {});
     });
