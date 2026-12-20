@@ -667,17 +667,20 @@ vizkit.define({
       o.stone = false;
       self.buildings.push(o);
       var seed = ((bi * 2654435761) % 1000) / 1000;
+      // Memorial Church (1932): the tower is brick to its clock stage; the belfry stages and spire over it are white-painted wood
+      var spire = /^Memorial Church/.test(o.name) ? 37.5 : 1e9;
       var add = function (tris, roof) {
         if (!tris) return;
         String(tris).split(' ').forEach(function (t) {
           var k = t.split(','), A = V[+k[0]], Bv = V[+k[1]], C = V[+k[2]];
           if (!A || !Bv || !C) return;
+          var white = Math.max(A[1], Bv[1], C[1]) > spire && Math.min(A[1], Bv[1], C[1]) > spire - 1.5;
           var ux = Bv[0] - A[0], uy = Bv[1] - A[1], uz = Bv[2] - A[2], vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2];
           // CityJSON rings are counter-clockwise seen from outside; our z is flipped (south), so the cross flips
           var nx = -(uy * vz - uz * vy), ny = -(uz * vx - ux * vz), nz = -(ux * vy - uy * vx), l = Math.hypot(nx, ny, nz) || 1;
           [A, Bv, C].forEach(function (p) {
             pos.push(p[0], p[1], p[2]); nor.push(nx / l, ny / l, nz / l);
-            a1.push(o.year, o.stone ? -1 : Math.min(o.floors, 60) + o.mat / 16, o.eave, o.ground); a2.push(o.top, seed, roof ? 1 : 0, bi);
+            a1.push(o.year, o.stone ? -1 : Math.min(o.floors, 60) + (white ? 8 : o.mat) / 16, o.eave, o.ground); a2.push(o.top, seed, roof && !white ? 1 : 0, bi);
           });
           if (roof) self.rasterize(occ, A, Bv, C, o.year > 0 ? o.year : 1, bi);
         });
@@ -893,10 +896,12 @@ vizkit.define({
       '    if (mid > 2.5 && mid < 3.5) brick = pow(vec3(0.80, 0.76, 0.68), vec3(2.2));',
       '    if (mid > 3.5 && mid < 4.5) brick = pow(vec3(0.70, 0.67, 0.60), vec3(2.2));',
       '    if (mid > 4.5 && mid < 6.5) brick = pow(vec3(0.62, 0.61, 0.58), vec3(2.2));',
-      '    float ML = mid > 0.5 && mid < 1.5 ? (k < 0.45 ? 0.0 : k < 0.75 ? 1.0 : 2.0) : mid > 1.5 && mid < 2.5 ? 3.0 : mid > 2.5 && mid < 3.5 ? 4.0 : mid > 3.5 && mid < 4.5 ? 5.0 : mid > 4.5 && mid < 6.5 ? 10.0 : mid > 6.5 ? 5.0 : stone ? 5.0 : year < 1950.0 ? (k < 0.34 ? 0.0 : k < 0.62 ? 1.0 : k < 0.82 ? 2.0 : k < 0.91 ? 3.0 : 4.0) : (k < 0.4 ? 4.0 : k < 0.75 ? 1.0 : 2.0);',
+      '    if (mid > 7.5) brick = pow(vec3(0.90, 0.89, 0.85), vec3(2.2));',
+      '    float ML = mid > 0.5 && mid < 1.5 ? (k < 0.45 ? 0.0 : k < 0.75 ? 1.0 : 2.0) : mid > 1.5 && mid < 2.5 ? 3.0 : mid > 2.5 && mid < 3.5 ? 4.0 : mid > 3.5 && mid < 4.5 ? 5.0 : mid > 4.5 && mid < 6.5 ? 10.0 : mid > 7.5 ? 3.0 : mid > 6.5 ? 5.0 : stone ? 5.0 : year < 1950.0 ? (k < 0.34 ? 0.0 : k < 0.62 ? 1.0 : k < 0.82 ? 2.0 : k < 0.91 ? 3.0 : 4.0) : (k < 0.4 ? 4.0 : k < 0.75 ? 1.0 : 2.0);',
       '    vec2 t = normalize(vec2(-n.z, n.x) + 1e-5); float u = dot(v_pos.xz, t); float y = v_pos.y - ground;',
       '    vec2 muv = vec2(-u, v_pos.y) / (stone ? 2.2 : 1.15) + vec2(seed * 0.37, 0.0); vec3 mt = matC(muv, ML) * (0.88 + 0.24 * h1(seed * 5.0 + 2.0)) * (ML > 2.5 && ML < 4.5 ? vec3(0.86, 0.80, 0.70) : ML > 4.5 ? vec3(0.82, 0.84, 0.86) : vec3(1.0));',
       '    if (mid > 1.5) mt = brick * clamp(matC(muv, ML) / matAvg(ML), 0.45, 1.7);',
+      '    else if (mid > 0.5) { vec3 LW = vec3(0.2126, 0.7152, 0.0722); vec3 hue = mix(vec3(1.0), brick / max(dot(brick, LW), 1e-4), 0.72); mt = mix(mt, hue * dot(mt, LW), 0.6); }',
       '    vec3 nm = matN(muv, ML, n, -vec3(t.x, 0.0, t.y), vec3(0.0, 1.0, 0.0));',
       '    brick = mix(brick, mt, u_mat);',
       '    float storeys = max(1.0, floors); float sh = clamp((eave - ground) / storeys, 2.7, 4.2); float fl = floor(y / sh); float fy = fract(y / sh);',
@@ -1292,6 +1297,13 @@ vizkit.define({
     if (c.mode === 'walk') {
       var gy = (this.feet == null || this.anim ? this.walkGround(c.x, c.z) : this.feet) + EYE; this.eyeY = this.eyeY == null || Math.abs(this.eyeY - gy) > 3 || this.anim || !this.grounded ? gy : this.eyeY + (gy - this.eyeY) * 0.3;
       eye = [c.x, this.eyeY, c.z];
+      // the walker's head: highest mid-stride, dipping at each footfall, swaying a little side to side
+      var ga = this.gaitAmp || 0;
+      if (ga > 0.002) {
+        var sp = Math.PI * (this.stride || 0), A = (0.03 + 0.016 * Math.min(1, Math.max(0, ((this.gaitSpd || 0) - 3) / 5))) * ga;
+        var bob = A * (Math.abs(Math.sin(sp)) - 0.64), sw = 0.016 * ga * Math.sin(sp);
+        eye = [eye[0] + Math.cos(c.yaw) * sw, eye[1] + bob, eye[2] + Math.sin(c.yaw) * sw];
+      }
       at = [eye[0] + Math.sin(c.yaw) * Math.cos(c.pitch), eye[1] + Math.sin(c.pitch), eye[2] - Math.cos(c.yaw) * Math.cos(c.pitch)];
     } else {
       at = [c.fx, c.fy, c.fz];
@@ -1309,8 +1321,11 @@ vizkit.define({
     var self = this, cv = this.ctx.canvas, pts = {};
     cv.style.touchAction = 'none'; cv.tabIndex = 0;
     cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    try { self.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { self.reduceMotion = false; }
+    // double-click (or double-tap) the street to stride there
+    cv.addEventListener('dblclick', function (e) { if (self.cam.mode === 'walk') { e.preventDefault(); self.strideTo(e); } });
     cv.addEventListener('pointerdown', function (e) {
-      cv.setPointerCapture(e.pointerId); pts[e.pointerId] = [e.clientX, e.clientY];
+      cv.setPointerCapture(e.pointerId); pts[e.pointerId] = [e.clientX, e.clientY]; if (self.glide && self.glide.t > 0.15) self.glide = null;
       self.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey, moved: 0 };
       cv.focus({ preventScroll: true });
     });
@@ -1344,6 +1359,40 @@ vizkit.define({
     window.addEventListener('keydown', function (e) { var k = e.key.toLowerCase(); self.held[k] = true; if (k === ' ' && !e.repeat) self.taps = (self.taps || 0) + 1; if (k === ' ') self.holdPan = true; if (/^arrow/.test(k) || k === ' ') e.preventDefault(); });
     window.addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); delete self.held[k]; if (k === ' ') self.holdPan = false; });
     window.addEventListener('blur', function () { self.held = {}; });
+  },
+  // a stride to where a double-click lands: along open ground, stopping short of the first wall
+  strideTo: function (e) {
+    var r = this.ctx.canvas.getBoundingClientRect(), V = this.view(), c = this.cam, f = this.feet;
+    var inv = this.M.inv(V.VP), nx = (e.clientX - r.left) / V.w * 2 - 1, ny = 1 - (e.clientY - r.top) / V.h * 2;
+    var p0 = this.unproj(inv, nx, ny, -1), p1 = this.unproj(inv, nx, ny, 1), d = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]], L = Math.hypot(d[0], d[1], d[2]);
+    d = [d[0] / L, d[1] / L, d[2] / L];
+    var hit = null, last = [c.x, c.z];
+    for (var t = 0.5; t < 320; t += 0.25) {
+      var px = V.eye[0] + d[0] * t, py = V.eye[1] + d[1] * t, pz = V.eye[2] + d[2] * t;
+      if (Math.abs(px) > HALF - 2 || Math.abs(pz) > HALF - 2) { hit = last; break; }
+      if (this.blocked(px, pz, f)) { hit = last; break; }
+      if (py <= this.groundAt(px, pz) + 0.05) { hit = [px, pz]; break; }
+      last = [px, pz];
+    }
+    if (!hit) hit = last;
+    var dx = hit[0] - c.x, dz = hit[1] - c.z, dist = Math.min(250, Math.hypot(dx, dz));
+    if (dist < 1.2) return;
+    var ux = dx / Math.hypot(dx, dz), uz = dz / Math.hypot(dx, dz), go = 0;
+    for (var s = 0.25; s <= dist; s += 0.25) { if (this.blocked(c.x + ux * s, c.z + uz * s, f)) break; go = s; }
+    go = Math.max(0, go - 0.6);
+    if (go < 1) return;
+    var head = Math.atan2(ux, -uz), dy = ((head - c.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    this.glide = { x0: c.x, z0: c.z, ux: ux, uz: uz, dist: go, t: 0, dur: Math.min(6, Math.max(0.8, 0.45 + go / 8.5)), yaw0: c.yaw, dyaw: Math.abs(dy) > 0.12 ? dy : 0 };
+    this.vf = this.vs = 0; this.yv = 0;
+  },
+  glideStep: function (dt) {
+    var g = this.glide, c = this.cam; g.t += dt;
+    var k = Math.min(1, g.t / g.dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    var nx = g.x0 + g.ux * g.dist * e, nz = g.z0 + g.uz * g.dist * e;
+    if (this.blocked(nx, nz, this.feet)) { this.glide = null; return; }
+    c.x = nx; c.z = nz;
+    if (g.dyaw) { var ky = Math.min(1, k / 0.35); c.yaw = g.yaw0 + g.dyaw * (ky * ky * (3 - 2 * ky)); }
+    if (k >= 1) this.glide = null;
   },
   step: function (fwd, side) {
     var c = this.cam, nx = c.x + Math.sin(c.yaw) * fwd + Math.cos(c.yaw) * side, nz = c.z - Math.cos(c.yaw) * fwd + Math.sin(c.yaw) * side;
@@ -1380,7 +1429,7 @@ vizkit.define({
   // ---- frame --------------------------------------------------------------------------------
   frame: function (now) {
     var ctx = this.ctx, gl = this.gl, P = ctx.params || {}, c = this.cam, self = this;
-    var dt = this.lastT == null ? 0 : Math.min(0.05, (now - this.lastT) / 1000); this.lastT = now;
+    var dt = this.lastT == null ? 0 : Math.min(0.1, (now - this.lastT) / 1000); this.lastT = now;
     if (!this.sentReady && this.photoReady) { this.sentReady = true; ctx.emit('ready', this.summary); }
     // places
     if (P.goto && P.goto !== this.lastGoto) {
@@ -1400,11 +1449,31 @@ vizkit.define({
     var space = !!(keys[' '] || keys.space), nt = (this.taps || 0) + (+P.jump || 0), taps = nt - (this.tapsSeen == null ? nt : this.tapsSeen); this.tapsSeen = nt;
     var run = this.flying ? 3 : keys.shift ? 2.2 : 1;
     if (c.mode === 'walk') {
-      c.yaw += turn * 1.6 * dt;
+      // eased: a tapped arrow nudges the view, a held one sweeps round
+      var ek = function (tau) { return 1 - Math.exp(-dt / tau); };
+      this.yv = (this.yv || 0) + (turn * 1.7 - (this.yv || 0)) * ek(turn ? 0.18 : 0.08);
+      if (!turn && Math.abs(this.yv) < 0.002) this.yv = 0;
+      c.yaw += this.yv * dt;
       var tap = false; for (var ti = 0; ti < taps; ti++) { if (now - (this.lastTap || -1e9) < 350) { this.flying = !this.flying; this.vy = 0; this.lastTap = -1e9; tap = false; } else { this.lastTap = now; tap = true; } }
       if (this.lastXZ && Math.hypot(c.x - this.lastXZ[0], c.z - this.lastXZ[1]) > 6) this.feet = null;
       if (this.feet == null || this.anim) { this.feet = this.walkGround(c.x, c.z); this.vy = 0; if (this.anim) this.flying = false; }
-      if (fwd || side) this.step(fwd * 4.2 * run * dt, side * 3 * run * dt);
+      // the pace: a walk that strides out while the key is held, Shift to jog, a cruise when flying; eased in and out
+      var moving = !!(fwd || side); if (moving || this.anim) this.glide = null;
+      this.hold = moving ? (this.hold || 0) + dt : 0;
+      var ramp = Math.min(1, Math.max(0, (this.hold - 0.4) / 1.6)); ramp = ramp * ramp * (3 - 2 * ramp);
+      var pace = this.flying ? 13 : keys.shift ? 9 : 2.6 + 2.4 * ramp, nrm = Math.max(1, Math.hypot(fwd, side));
+      var ka = ek(moving ? 0.22 : 0.12);
+      this.vf = (this.vf || 0) + (fwd / nrm * pace - (this.vf || 0)) * ka; this.vs = (this.vs || 0) + (side / nrm * pace * 0.8 - (this.vs || 0)) * ka;
+      if (!moving && Math.abs(this.vf) < 0.04 && Math.abs(this.vs) < 0.04) this.vf = this.vs = 0;
+      if (this.anim) this.vf = this.vs = 0;
+      var bx = c.x, bz = c.z;
+      if (this.glide) this.glideStep(dt);
+      else if (this.vf || this.vs) { this.step(this.vf * dt, this.vs * dt); if (Math.hypot(c.x - bx, c.z - bz) < Math.hypot(this.vf, this.vs) * dt * 0.3) { this.vf *= 0.6; this.vs *= 0.6; } }
+      // the gait: steps counted by the ground covered, a bob and sway that fade in with speed
+      var spd = dt > 0 && !this.anim ? Math.hypot(c.x - bx, c.z - bz) / dt : 0;
+      var gon = !this.flying && !this.anim && !this.reduceMotion && String(P.gait) !== 'off' && String(P.gait) !== '0';
+      this.gaitAmp = (this.gaitAmp || 0) + ((gon ? Math.min(1, spd / 2.2) : 0) - (this.gaitAmp || 0)) * ek(0.15);
+      this.gaitSpd = spd; this.stride = (this.stride || 0) + spd * dt / (0.74 + Math.min(0.5, spd * 0.06));
       var sup = this.support(c.x, c.z, this.feet);
       if (this.flying) {
         this.feet = Math.min(sup + 320, this.feet + ((space ? 1 : 0) - (keys.shift ? 1 : 0)) * 10 * dt);

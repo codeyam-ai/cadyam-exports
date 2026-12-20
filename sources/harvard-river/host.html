@@ -34,6 +34,7 @@
   .seg button { border: 0; background: none; padding: 7px 14px; cursor: pointer; font-weight: 600; font-size: 14px; letter-spacing: .04em; }
   .seg button[aria-pressed="true"] { background: var(--paper); color: var(--slate); }
   .hint { font-size: 13px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); max-width: 300px; text-align: right; }
+  .dock { pointer-events: none; } .dock > * { pointer-events: auto; }
   .dock { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, color-mix(in srgb, var(--slate) 96%, transparent) 70%, transparent); padding: 26px 18px 14px; }
   .time { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; max-width: 1100px; }
   .time .y { font: 400 34px/1 var(--head); color: var(--paper); min-width: 96px; font-variant-numeric: lining-nums; }
@@ -168,7 +169,7 @@
     modes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
     stage.classList.toggle('walking', m === 'walk');
     var mac = /Mac/.test(navigator.platform), touch = matchMedia('(pointer: coarse)').matches;
-    document.getElementById('hint').textContent = touch ? '' : m === 'walk' ? 'Arrow keys or W A S D to walk, Shift to hurry · Space to jump, twice to fly (Space up, Shift down) · drag to look around · click a building' : 'Drag to turn · right-drag or Space-drag to move · ' + (mac ? '⌘' : 'Ctrl') + '-scroll to zoom · W A S D to glide';
+    document.getElementById('hint').textContent = touch ? '' : m === 'walk' ? 'Arrow keys or W A S D to walk (hold to stride out), Shift to jog · double-click the street to go there · Space to jump, twice to fly (Space up, Shift down) · drag to look around · click a building' : 'Drag to turn · right-drag or Space-drag to move · ' + (mac ? '⌘' : 'Ctrl') + '-scroll to zoom · W A S D to glide';
   }
   modes.forEach(function (b) { b.addEventListener('click', function () { viz.setParams({ mode: b.dataset.mode }); setMode(b.dataset.mode); }); });
   viz.addEventListener('viz:mode', function (e) { setMode(e.detail.mode); });
