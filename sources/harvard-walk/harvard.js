@@ -1382,7 +1382,7 @@ vizkit.define({
     go = Math.max(0, go - 0.6);
     if (go < 1) return;
     var head = Math.atan2(ux, -uz), dy = ((head - c.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-    this.glide = { x0: c.x, z0: c.z, ux: ux, uz: uz, dist: go, t: 0, dur: Math.min(6, Math.max(0.8, 0.45 + go / 8.5)), yaw0: c.yaw, dyaw: Math.abs(dy) > 0.12 ? dy : 0 };
+    this.glide = { x0: c.x, z0: c.z, ux: ux, uz: uz, dist: go, t: 0, dur: Math.min(4, Math.max(0.6, 0.35 + go / 17)), yaw0: c.yaw, dyaw: Math.abs(dy) > 0.12 ? dy : 0 };
     this.vf = this.vs = 0; this.yv = 0;
   },
   glideStep: function (dt) {
@@ -1461,7 +1461,7 @@ vizkit.define({
       var moving = !!(fwd || side); if (moving || this.anim) this.glide = null;
       this.hold = moving ? (this.hold || 0) + dt : 0;
       var ramp = Math.min(1, Math.max(0, (this.hold - 0.4) / 1.6)); ramp = ramp * ramp * (3 - 2 * ramp);
-      var pace = this.flying ? 13 : keys.shift ? 9 : 2.6 + 2.4 * ramp, nrm = Math.max(1, Math.hypot(fwd, side));
+      var pace = this.flying ? 13 : keys.shift ? 18 : 5.2 + 4.8 * ramp, nrm = Math.max(1, Math.hypot(fwd, side));
       var ka = ek(moving ? 0.22 : 0.12);
       this.vf = (this.vf || 0) + (fwd / nrm * pace - (this.vf || 0)) * ka; this.vs = (this.vs || 0) + (side / nrm * pace * 0.8 - (this.vs || 0)) * ka;
       if (!moving && Math.abs(this.vf) < 0.04 && Math.abs(this.vs) < 0.04) this.vf = this.vs = 0;
@@ -1471,7 +1471,7 @@ vizkit.define({
       else if (this.vf || this.vs) { this.step(this.vf * dt, this.vs * dt); if (Math.hypot(c.x - bx, c.z - bz) < Math.hypot(this.vf, this.vs) * dt * 0.3) { this.vf *= 0.6; this.vs *= 0.6; } }
       // the gait: steps counted by the ground covered, a bob and sway that fade in with speed
       var spd = dt > 0 && !this.anim ? Math.hypot(c.x - bx, c.z - bz) / dt : 0;
-      var gon = !this.flying && !this.anim && !this.reduceMotion && String(P.gait) !== 'off' && String(P.gait) !== '0';
+      var gon = String(P.gait) === 'on' && !this.flying && !this.anim && !this.reduceMotion;  // the head bob is off unless the page asks for it
       this.gaitAmp = (this.gaitAmp || 0) + ((gon ? Math.min(1, spd / 2.2) : 0) - (this.gaitAmp || 0)) * ek(0.15);
       this.gaitSpd = spd; this.stride = (this.stride || 0) + spd * dt / (0.74 + Math.min(0.5, spd * 0.06));
       var sup = this.support(c.x, c.z, this.feet);
